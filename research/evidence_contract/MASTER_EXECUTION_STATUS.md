@@ -2,7 +2,7 @@
 
 ## G06 v2 · Tái lập kỹ thuật độc lập · 29/11/2026
 
-G02 chạy 269 phép kiểm công khai. G03 v1 chạy 43 kiểm Node và G03 v2 chạy 17 unittest Python. Đối chiếu Python/JavaScript cho 128 panel synthetic khớp 2.688 metric và toàn bộ 12.032 giá trị vô hướng trong phạm vi chung. G03.5A và tương thích trường/nguồn đạt 61 test cùng 4 subtest. G06 v2 đạt thêm 3 test. Workflow GitHub Actions CPU đã mở trigger cho main. Full Evidence Contract nằm ngoài đợt replay này. G07A có thể tiếp tục ở phạm vi preflight chỉ đọc và synthetic. GO_PREPARATORY_ONLY, NO_GO_SUPERIORITY, P5B INFEASIBLE, TASK 6B/7B BLOCKED. [Báo cáo, receipt và workflow](cloud_g01_g03/G06_V2_REPORT_20261129_VI.md)
+G02 chạy 269 phép kiểm công khai. G03 v1 chạy 43 kiểm Node và G03 v2 chạy 17 unittest Python. Đối chiếu Python/JavaScript cho 128 panel synthetic khớp 2.688 metric và toàn bộ 12.032 giá trị vô hướng trong phạm vi chung. G03.5A và tương thích trường/nguồn đạt 61 test cùng 4 subtest. G06 v2 đạt thêm 3 test. GitHub Actions CPU trên main đã qua với commit `42618ad`. [Receipt CI](cloud_g01_g03/receipts/g06_v2_20261129/ci.json) Full Evidence Contract nằm ngoài đợt replay này. G07A có thể tiếp tục ở phạm vi preflight chỉ đọc và synthetic. GO_PREPARATORY_ONLY, NO_GO_SUPERIORITY, P5B INFEASIBLE, TASK 6B/7B BLOCKED. [Báo cáo, receipt và workflow](cloud_g01_g03/G06_V2_REPORT_20261129_VI.md)
 
 ## G05 · Research B technical-core draft · 29/11/2026
 
