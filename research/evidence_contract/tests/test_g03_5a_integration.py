@@ -154,7 +154,7 @@ def test_intake_fails_closed(intake_args, change):
         fixture.intake(**args)
 
 
-@pytest.mark.parametrize('change', ['complete', 'missing_side', 'missing_both', 'swapped', 'changed_pixel',
+@pytest.mark.parametrize('change', ['complete', 'missing_before', 'missing_after', 'missing_both', 'swapped', 'changed_pixel',
                                    'checkpoint', 'config', 'runtime', 'preprocessing', 'version', 'output', 'duplicate'])
 def test_pair_requires_both_frames_and_same_reader(change):
     item, _ = issued()
@@ -164,8 +164,10 @@ def test_pair_requires_both_frames_and_same_reader(change):
     if change == 'complete':
         assert fixture.paired_output(item, reader, records) == 'VERIFIED_PAIR'
         return
-    if change in ('missing_side', 'missing_both'):
-        assert fixture.paired_output(item, reader, records[:int(change == 'missing_side')]) == 'NO_VERIFIED_PAIR'
+    if change in ('missing_before', 'missing_after', 'missing_both'):
+        missing = change.removeprefix('missing_')
+        remaining = [] if missing == 'both' else [record for record in records if record[0] != missing]
+        assert fixture.paired_output(item, reader, remaining) == 'NO_VERIFIED_PAIR'
         return
     record = records[1][1]
     if change == 'swapped': record['input'] = item['full']['before']

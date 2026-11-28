@@ -1,0 +1,257 @@
+{
+  "baseline": "cdd758127ddd4990fd6a444e16f419bd983061ab",
+  "full_evidence_contract_regression": "NOT_RUN_OUTSIDE_SCOPED_REPLAY",
+  "input_sha256": {
+    ".github/workflows/g06-public-replay.yml": "f63f68db009c0efc7d0973e74076ddbaa28d30cf10b9fb4b014f5a6726bbb287",
+    "research/evidence_contract/cloud_g01_g03/c2_37_fixture.cjs": "ec6dea72d992a43ebd0a1fc4f34891cdc4842ba783a441db9a18fe5949af60de",
+    "research/evidence_contract/cloud_g01_g03/c2_37_fixture_v2.py": "8acecf5ac23e313885d08fb5628d1ba1c7afd914bace19b712917cb3fb4fa5da",
+    "research/evidence_contract/cloud_g01_g03/differential_v2.py": "f900f5921e1aabae938b1e80ed4062e937a6331cbeca7a00499d176004502385",
+    "research/evidence_contract/cloud_g01_g03/fixture_receipt.json": "bb11c0ad84d7bcf515a50f7039083dee194641c09b397fab5e7f5a6664cfff0e",
+    "research/evidence_contract/cloud_g01_g03/fixture_v2_receipt.json": "e87e126a4fc7da0d531ec076d14603db6a7c1b60b2d5aa35bfd271afd523b999",
+    "research/evidence_contract/cloud_g01_g03/g06_metric_replay.py": "277be5a1c14c76a34f06520eadc39b61b6ba83ab2f01a40bdffc8c9a15f0c07a",
+    "research/evidence_contract/cloud_g01_g03/g06_reproduction_receipt.json": "48f543a43d4a86b8dc55c36aa48ba6b9cb2bd2ca4d121bf60d82ea0d2dc9386e",
+    "research/evidence_contract/cloud_g01_g03/g06_v2_ci_requirements.txt": "f6d330073a385bbd4a076f16a6c8cbbf228dbf8755b01431d3cfa007e1a3e539",
+    "research/evidence_contract/cloud_g01_g03/public_recount.cjs": "43cf1888f4d30146dc2eda2a89304c8499f2ce8b57b1ac004b54eb5ab73e8122",
+    "research/evidence_contract/cloud_g01_g03/public_recount_receipt.json": "1efca800eab987c12add9265a585ca7435409313bb1f6cca50a7030243bb5531",
+    "research/evidence_contract/cloud_g01_g03/reproduce_g06_v2.py": "dcac90ba5dc7baad3b5ca8403f6735ee7e4cf2c0dc7a5ae1d36cb42ea07af343",
+    "research/evidence_contract/cloud_g01_g03/test_c2_37_fixture.cjs": "4f17bc7152b267a561df7f8e6d57879f8d01c9a8cbaee58c283e6f4f994b6637",
+    "research/evidence_contract/cloud_g01_g03/test_c2_37_fixture_v2.py": "5a8daf5da181e47f27833c074d10b072c4c635a161978d764b739aa8194e8403",
+    "research/evidence_contract/cloud_g01_g03/test_g06_metric_replay.py": "6ec02d3e183c07f2cb8f0e3f318f4be8147925a40215ae7c0ea0f4730b3465fb",
+    "research/evidence_contract/cloud_g01_g03/test_g06_regression.cjs": "763e9ad340ff2a9d944cc41226a32ca18b6bb1673acd77f180e83898a8964fee",
+    "research/evidence_contract/execution/master_01/d4_development_20261117/controls_01/control_results.json": "5aec74aaac1a36e2243a00aaa62d8819ae209d5ba318f502f931cb3a2955cc98",
+    "research/evidence_contract/execution/master_01/d4_development_20261117/controls_01/summary.json": "4ec904b4e8ede35a46af5b7708bb6f58de4db2647549bd622bbae08fecc887bf",
+    "research/evidence_contract/execution/master_01/d4_development_20261117/historical_01/summary.json": "349445a1655d09c1775077c9fdfc74f58af05d1f65f89f6bc950f5bc46ef77c0",
+    "research/evidence_contract/execution/master_01/p5_simulation_20261121/verification.json": "ba2001805cd056ed85bf4f1574a346b547d9fb1d81f825a984c52caad12aea49",
+    "research/evidence_contract/execution/master_01/p5b_calibration_20261121/calibration.json": "dcb0642492b0a469e3b4ecc4aed046601bcad478ab109d12ec294a1724357165",
+    "research/evidence_contract/execution/master_01/p5b_calibration_20261121/design.json": "4bb46c132721d854ae8823e1b94bfcbecb6dd1ee94338516628bdbd354875e96",
+    "research/evidence_contract/execution/master_01/p5b_calibration_20261121/held_out.json": "340aa894a8969a186e7b1c191403b266cd3a5de5aa90ac8b788d095098b5dc8a",
+    "research/evidence_contract/execution/master_01/p6_integrity_20261121/aggregate.json": "48ae64f2d9d9b21acf245e5c92419061174bf6dd105dc02a590fa16dbcaa6c38",
+    "research/evidence_contract/execution/master_01/p6_integrity_20261121/verification.json": "8f525e356e6f4628576191d00d031ab59329646aca90954dd3da9be79f624854",
+    "research/evidence_contract/execution/master_01/reviewer_intake_20261120_r03_phase2/author_r03_agreement.json": "f330a1a9063740ad6ee84a9bbd96dbd9931a4700b32ccdfb5f7a7963b15378dc",
+    "research/evidence_contract/execution/master_01/reviewer_intake_20261120_r03_phase2/r02_r03_agreement.json": "6f59b4d31f2af4344f22a67ae7b4aa345b398071ca934b1e5fb75172472d5699",
+    "research/evidence_contract/human_gate/integration37.py": "f25dd78b230dae1316654432b1820ff23b48aad7952dd1af7a4726e62427a9f5",
+    "research/evidence_contract/human_gate/integration37_fixture.py": "818608bc926c62eefaf45dd862b91e1b35ce7e1e1751370f51dee44b1d3cc899",
+    "research/evidence_contract/human_gate/receipts/c2_37_20261123/aggregate.json": "b60d5ac5f22f880e6fd59030554daeee5c19f1eeb9b86b41d4177bcef4e6e958",
+    "research/evidence_contract/human_gate/receipts/c2_37_20261123/verification.json": "61577f9ca40cebc4d6c5bb22287d465705200983dad500103a3e3f075b188c03",
+    "research/evidence_contract/human_gate/review.py": "454433a011bb58836d0d4683ea2cd36dd7eb926759253e06463f7fb71429513a",
+    "research/evidence_contract/human_gate/review.schema.json": "9a150cc223e4c7a9188fd36b53f7bfb75320562b26901102f55aa6fded59c395",
+    "research/evidence_contract/oracle_reliability/controls.py": "0187256b69934067cd611a39a3fc2b698f17569920e16f49662ac1e437124489",
+    "research/evidence_contract/oracle_reliability/g04_5_compatibility.py": "da33bf50651a401640669b88775fd6b523ad81fb4970f98d1456016348405d6d",
+    "research/evidence_contract/oracle_reliability/mrz_ablation_v1.py": "6e4228d501e4f32e37d366c97406442710bc7fc20c5b83cf326275ecf34f3bd8",
+    "research/evidence_contract/oracle_reliability/policy.py": "c30218c6e0727ac9a56efa4addd7390f2a68527af29d2ae60c0524a7b5518a26",
+    "research/evidence_contract/oracle_reliability/reference_registry.py": "8db68a78922759b3ebe586d8d037e688e7497bd0f3edd2565b819cfac7d210d6",
+    "research/evidence_contract/oracle_reliability/reporting.py": "44e72ee5f9a38f870ede8deb18defa44a37c692da3ccc4f3bc0bd1a3137f2b0f",
+    "research/evidence_contract/oracle_reliability/semantic_registry.json": "f7fe7be244a6211a7b42cc81d6ce02d04e089405dd2dd3faa9795843dc73adc7",
+    "research/evidence_contract/oracle_reliability/workflow_requirements.txt": "023ef9a016d67679b1fda793324002dd499853d02aaa8096cc008da3e6812568",
+    "research/evidence_contract/tests/test_g03_5a_integration.py": "6585d84b0d3af8b059bc4e968b9175c46b140bbacff2c493ce554fcdca2aba51",
+    "research/evidence_contract/tests/test_g04_5_compatibility.py": "97be135bbf6022395f8cc26cf29b401ec56fde87731330a35ff3938a25408af5"
+  },
+  "limitations": [
+    "G02 recounts stored public rows and aggregate arithmetic.",
+    "Per-value replay compares overlapping endpoints from Python v2 and JavaScript v1.",
+    "Enrolled and qualified frame behavior is covered by synthetic controls.",
+    "G03.5A exercises fixture entry points with synthetic data only.",
+    "No inference, training, private records, production or scientific effectiveness verification."
+  ],
+  "runtime": {
+    "dependencies": {
+      "Pillow": "13.0.0",
+      "cryptography": "50.0.2",
+      "numpy": "2.4.6",
+      "opencv-python-headless": "5.0.0.93",
+      "pytest": "9.1.1"
+    },
+    "node": "v26.13.1",
+    "python": "3.11.4",
+    "system": "Windows-10-10.0.26300-SP0"
+  },
+  "schema": "g06-v2-independent-reproduction/1",
+  "scope": "PUBLIC_AND_SYNTHETIC_ONLY",
+  "started_utc": "2026-11-28T19:38:12+00:00",
+  "status": "PASS_TECHNICAL",
+  "tests": [
+    {
+      "check": "G02 public recount",
+      "command": [
+        "node",
+        "research/evidence_contract/cloud_g01_g03/public_recount.cjs"
+      ],
+      "exit_code": 0,
+      "result": {
+        "checks": 269,
+        "failures": [],
+        "historical_blobs_matched": 13
+      },
+      "seconds": 0.109,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a39b3a3f5c712f01d77d9575842b8f1682b7b1f130c052e8dbc63a092dcd7ff2"
+    },
+    {
+      "check": "G03 v1 fixture",
+      "command": [
+        "node",
+        "research/evidence_contract/cloud_g01_g03/test_c2_37_fixture.cjs"
+      ],
+      "exit_code": 0,
+      "result": {
+        "failed": [],
+        "historical_summary_matches": true,
+        "missing_truth_assignments": 4096,
+        "tests_passed": 43
+      },
+      "seconds": 0.141,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e6d91af7aeca10a220a22a5ef9a9f9a098260a536993d54d267503a643796905"
+    },
+    {
+      "check": "G06 v1 regression",
+      "command": [
+        "node",
+        "research/evidence_contract/cloud_g01_g03/test_g06_regression.cjs"
+      ],
+      "exit_code": 0,
+      "result": {
+        "failed": 0,
+        "passed": 18,
+        "total": 18
+      },
+      "seconds": 0.109,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "cf36486b58d6f31ea7f09188504234b73dcfab8acdeec0cda43e8b20d96f1e0c"
+    },
+    {
+      "check": "G03 v2 unittest",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "research.evidence_contract.cloud_g01_g03.test_c2_37_fixture_v2"
+      ],
+      "exit_code": 0,
+      "result": {
+        "failed": 0,
+        "passed": 17
+      },
+      "seconds": 0.625,
+      "stderr_sha256": "9847a4adde58b4e24a17e5f25225b91436ad0053e19443944d7f05aad7296312",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "G03 v2 legacy checksum",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "research.evidence_contract.cloud_g01_g03.differential_v2"
+      ],
+      "exit_code": 0,
+      "result": {
+        "js_reference": {
+          "checksum": "b3b46e04",
+          "comparisons": 2688,
+          "scenarios": 128
+        },
+        "node_executed": true,
+        "python": {
+          "checksum": "b3b46e04",
+          "comparisons": 2688,
+          "scenarios": 128
+        },
+        "scope": "SYNTHETIC_ONLY"
+      },
+      "seconds": 0.703,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c54101c7e5214808f3aa29355e3001dc3291466a442e5c8989974ec3206001e8"
+    },
+    {
+      "check": "G03 v2 per-value replay",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "research.evidence_contract.cloud_g01_g03.g06_metric_replay"
+      ],
+      "exit_code": 0,
+      "result": {
+        "all_scalar_values": 12032,
+        "comparison": "exact numeric equality, exact booleans/null and path",
+        "discrepancies": [],
+        "inputs_sha256": "c2c3727a64110535f56b245498a4b3ac02d2fb1d51a6f15c5b45c557e58432b6",
+        "metric_values": 2688,
+        "panels": 128,
+        "scope": "SYNTHETIC_ONLY",
+        "seed": 20261124
+      },
+      "seconds": 2.406,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "78552ac6bdf1f7bca9a9b7424477ff30652ad24bcafb1e0cb57738382dd485fc"
+    },
+    {
+      "check": "G03.5A synthetic regressions",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "--import-mode=importlib",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "research/evidence_contract/tests/test_g03_5a_integration.py",
+        "research/evidence_contract/tests/test_g04_5_compatibility.py"
+      ],
+      "exit_code": 0,
+      "result": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 61,
+        "skipped": 0,
+        "subtests_passed": 4
+      },
+      "seconds": 2.422,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "13c8a2b610f6ce9bb16a2a2f7e3877f729ee6d5c38333dcc5b37160f8a66da8d"
+    },
+    {
+      "check": "G06 v2 comparison regressions",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "--import-mode=importlib",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "research/evidence_contract/cloud_g01_g03/test_g06_metric_replay.py"
+      ],
+      "exit_code": 0,
+      "result": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 3,
+        "skipped": 0,
+        "subtests_passed": 0
+      },
+      "seconds": 1.594,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f3c9a2c2b391b65b3b4f926edd2209019ab913e25c931495ab4a7bc09c388ee0"
+    }
+  ],
+  "verification": {
+    "historical_blob_mismatches": [],
+    "historical_git_blobs": 17,
+    "metric_discrepancies": []
+  }
+}
