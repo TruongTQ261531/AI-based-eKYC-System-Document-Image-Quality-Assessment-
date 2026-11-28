@@ -1,5 +1,18 @@
 # EASE 2027 · Master execution
 
+## G05 · Research B technical-core draft · 29/11/2026
+
+Added a separate English [G05 manuscript](paper/B_MANUSCRIPT_G05_20261129.md)
+using constructed controls, archived simulations and public technical audit
+receipts only. Fresh public-row recount: 579 checks, zero failures, 72 controls
+at two tiers; no frozen evaluator rerun or full regression claimed. The draft
+reports the withdrawal mechanism, the conditional P5B infeasibility result and
+0/37 structural compatibility from G04.5 without interpreting them as real
+comparative effectiveness. DRAFT_TECHNICAL_CORE / NOT_SUBMISSION_READY;
+novelty not established. No reviewer submissions, new inference, training,
+private data or human decisions used. All existing gates unchanged.
+Next independent tasks: G04 nearest-method review, G06 v2 replay, G09 and G10.
+
 ## C2-37 · D10 rights reassessment · 29/11/2026
 
 The documented FTP release supports reliance on CC BY-SA 2.5 for the proposed
