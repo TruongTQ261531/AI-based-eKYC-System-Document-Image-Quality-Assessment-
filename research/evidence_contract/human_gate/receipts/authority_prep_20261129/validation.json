@@ -1,0 +1,49 @@
+{
+  "schema": "human-gate-authority-preparation/1",
+  "date_local": "2026-11-29",
+  "baseline": "3e83e42b6bc77f1074a26627d42b14b07af9a0a8",
+  "scope": "PREPARATORY_ONLY",
+  "roles": 4,
+  "planned_slots": 5,
+  "registered_production_authorities": 0,
+  "closure": {
+    "round": "IFV-Round-1",
+    "cutoff": "2026-11-21",
+    "sealed_views": 3,
+    "status": "SIGNATURE_PENDING",
+    "canonical_draft_sha256": "ebce9c02ac81ec415ef40adf85fb68423b86201f0e35a7e53d5bb7eb0921f4c4",
+    "matched_frozen_draft": true
+  },
+  "real_adjudications": 0,
+  "approved_references": 0,
+  "real_signatures_created": 0,
+  "real_private_keys_accessed": 0,
+  "verification": {
+    "python": "3.11.4",
+    "cryptography": "50.0.2",
+    "targeted": {
+      "passed": 44,
+      "failed": 0
+    },
+    "full_evidence_contract": {
+      "passed": 736,
+      "subtests_passed": 10,
+      "failed": 0
+    },
+    "toolkit_members_verified": 4,
+    "standalone_cli_smoke": "PASS",
+    "powershell_blocks_parsed": 8,
+    "protected_files_byte_match": true,
+    "c2_review_files_opened": 0,
+    "model_calls": 0,
+    "training_runs": 0
+  },
+  "d12": {
+    "decision": "CONDITIONAL_RESEARCH_PAPERS",
+    "c2_37_scope": "DESCRIPTIVE_SOURCE_CHARACTERIZATION",
+    "panel_cases": 37,
+    "frozen_d4_compatible_cases": 0,
+    "scientific_gate": "GO_PREPARATORY_ONLY",
+    "superiority": "NO_GO_SUPERIORITY"
+  }
+}

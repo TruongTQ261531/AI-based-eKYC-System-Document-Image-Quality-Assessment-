@@ -1,5 +1,13 @@
 # EASE 2027 · Master execution
 
+## Production authority, Round 1 và D12 · 29/11/2026
+
+Đã xuất draft IFV Round 1 từ ba view niêm phong. Toolkit offline chuẩn bị năm
+slot cho bốn vai trò, ký closure và mở phân xử theo grant đã ký. Production
+trust hiện rỗng. Round 1 chờ chữ ký và quyền phân xử. Chủ dự án chọn Research
+Papers có điều kiện cho D12. C2-37 tiếp tục mô tả nguồn trên panel lịch sử,
+với 0/37 ca tương thích frozen D4. [Hồ sơ và checklist](HUMAN_GATE_AUTHORITY_PREP_20261129_VI.md)
+
 ## C2-37 · D11 ngày 28/11/2026
 
 Chủ dự án đã chấp thuận quy tắc exposure và dự án đã ghi thành hồ sơ D11.
