@@ -1,5 +1,13 @@
 # EASE 2027 · Master execution
 
+## C2-37 · D10 rights reassessment · 29/11/2026
+
+The documented FTP release supports reliance on CC BY-SA 2.5 for the proposed
+private non-Greek review, subject to its terms and an owner decision. No
+additional external permission requirement was identified. Greek candidates
+remain on HOLD. The revised owner record is unsigned and gates remain pending.
+[Evidence and recommendation](C2_37_D10_REASSESSMENT_20261129.md)
+
 ## Production authority, Round 1 và D12 · 29/11/2026
 
 Đã xuất draft IFV Round 1 từ ba view niêm phong. Toolkit offline chuẩn bị năm
