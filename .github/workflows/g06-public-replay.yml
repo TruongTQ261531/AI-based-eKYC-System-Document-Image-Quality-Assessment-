@@ -57,6 +57,9 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: -r research/evidence_contract/cloud_g01_g03/g06_v2_ci_requirements.txt
 
+      - name: G07A read-only synthetic preflight
+        run: python -B -m pytest --import-mode=importlib -p no:cacheprovider -q research/evidence_contract/tests/test_g07a_preflight.py
+
       - name: G02 recount, G03 v1 and v2, per-value replay, and synthetic G03.5A
         run: python -B -X utf8 -m research.evidence_contract.cloud_g01_g03.reproduce_g06_v2 --receipt "$RUNNER_TEMP/g06-v2-ci.json"
 
