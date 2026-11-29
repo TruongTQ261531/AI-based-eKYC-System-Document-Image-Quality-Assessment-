@@ -1,0 +1,75 @@
+{
+  "schema": "g07a-validation/1",
+  "date": "2026-11-29",
+  "status": "PASS_TECHNICAL",
+  "baseline": "8f4270c28162d4393132fa55981c04600099c9f5",
+  "tested_code_commit": "d7566a492ff2c12efeb325ce2959acc44514734f",
+  "changed_files": [
+    ".github/workflows/g06-public-replay.yml",
+    "research/evidence_contract/human_gate/g07a_preflight.py",
+    "research/evidence_contract/tests/test_g07a_preflight.py",
+    "research/evidence_contract/G07A_PREFLIGHT_20261129_VI.md",
+    "research/evidence_contract/human_gate/receipts/g07a_20261129/validation.json",
+    "research/evidence_contract/MASTER_EXECUTION_STATUS.md"
+  ],
+  "command_workdir": "repository root",
+  "local": {
+    "commands": [
+      {
+        "command": "python -B -m pytest --import-mode=importlib -p no:cacheprovider -q research/evidence_contract/tests/test_g07a_preflight.py research/evidence_contract/tests/test_g03_5a_integration.py research/evidence_contract/tests/test_g04_5_compatibility.py",
+        "exit": 1,
+        "reason": "System Python lacks pytest"
+      },
+      {
+        "command": "D:/laptrinhcuatao/Ekyc/.venv/Scripts/python.exe -B -m pytest --import-mode=importlib -p no:cacheprovider -q research/evidence_contract/tests/test_g07a_preflight.py research/evidence_contract/tests/test_g03_5a_integration.py research/evidence_contract/tests/test_g04_5_compatibility.py",
+        "exit": 0,
+        "passed": 90,
+        "subtests_passed": 4,
+        "g07a_tests": 29,
+        "regression_tests": 61,
+        "failed": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "ci": {
+    "workflow": "G06 Public Replay",
+    "run_id": 46232646894,
+    "job_id": 141251664382,
+    "url": "https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/actions/runs/46232646894",
+    "head_sha": "d7566a492ff2c12efeb325ce2959acc44514734f",
+    "conclusion": "success",
+    "step": "G07A read-only synthetic preflight",
+    "command": "python -B -m pytest --import-mode=importlib -p no:cacheprovider -q research/evidence_contract/tests/test_g07a_preflight.py",
+    "passed": 29,
+    "failed": 0
+  },
+  "fixture": {
+    "candidates": 37,
+    "clusters": 18,
+    "paired_sides": 74,
+    "unique_verified_input_reader_keys": 45
+  },
+  "scope": "Pinned in-memory synthetic fixtures, RGB PNG, opaque output bytes; no production provenance or current hardware verification.",
+  "g07b_blockers": [
+    "Applicable D10 and execution authorization pending",
+    "Scientific GO absent",
+    "Per-run reader/checkpoint/config/preprocessing/runtime and cache custody require actual evidence"
+  ],
+  "g03_6_blockers": [
+    "Historical verified pairs 0/37",
+    "Frozen D4 compatible 0/37",
+    "Independent truth, approved references and eligible frame pending"
+  ],
+  "preserved": [
+    "GO_PREPARATORY_ONLY",
+    "NO_GO_SUPERIORITY",
+    "P5B INFEASIBLE",
+    "TASK 6B/7B BLOCKED",
+    "NO_TRAIN_DECISION",
+    "GREEK_8_HOLD",
+    "REVIEW_ACCESS_PENDING",
+    "RETENTION_PENDING",
+    "RELEASE_PENDING"
+  ]
+}
