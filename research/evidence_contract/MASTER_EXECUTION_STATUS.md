@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## C2-37 · Phiếu R02 ngày 30/11/2026
+
+R02 nộp đủ 37/37 ca C2-37 trên 18 giấy tờ. Đã đối chiếu đủ danh sách ca, thứ tự, hash item và trích dẫn hai phía với queue niêm phong. R02 và R03 đều ở CONTENT_VALIDATED_ONLY, tổng cộng 74 phiếu cho cùng 37 ca. Chưa xác minh đúng phiên bản giao diện R02 đã dùng. D10 và xác thực thẩm quyền còn chờ. Có 0 proposal xác thực từ lần nộp này và 0 reference đã duyệt. [Biên nhận R02](human_gate/receipts/c2_37_20261123/r02_return_20261130.json)
+
 ## G09 · Gói tái lập độc lập · 29/11/2026
 
 G09_CORE_READY / PASS_TECHNICAL. ZIP ứng viên local có 63 tệp. Đã chạy từ bản giải nén sạch ngoài repo trên Windows với Python 3.11 và Node 22. G07A đã đối chiếu và 29 test đạt từ ZIP. Ba đối chứng integrity trả exit 1. Full G02 và G06 legacy nằm ngoài phạm vi ZIP, D4/P5B kiểm từ kết quả lưu. Release chờ quyết định về attribution, ẩn danh và quyền. [Báo cáo và receipt](replication/g09_20261129/G09_REPORT_20261129_VI.md)
