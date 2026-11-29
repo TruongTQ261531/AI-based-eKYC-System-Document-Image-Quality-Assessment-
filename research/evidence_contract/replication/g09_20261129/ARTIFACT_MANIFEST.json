@@ -1,0 +1,501 @@
+{
+  "entries": {
+    "LICENSE": {
+      "bytes": 1074,
+      "classification": "REQUIRED_DEPENDENCY",
+      "purpose": "MIT notice",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "bb99603b85698eacbe072b232582629c0fc5d74c585a783703933bb2ae32dea9"
+    },
+    "README.md": {
+      "bytes": 1859,
+      "classification": "OPTIONAL_DOCUMENTATION",
+      "purpose": "G09 integrity, replay or scope",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "9edbce34f3ce740194f785247271289e7356b60d28ddc7fedf19c5249b9ab35a"
+    },
+    "REPRODUCTION_SCOPE.md": {
+      "bytes": 1678,
+      "classification": "OPTIONAL_DOCUMENTATION",
+      "purpose": "G09 integrity, replay or scope",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "ae7200533efa8b0a83d9300cce8ae7db7a36c7ad2ef45902bd8e3c8dcbe16de1"
+    },
+    "evidence/calibration.json": {
+      "bytes": 114754,
+      "classification": "REQUIRED_PUBLIC_AGGREGATE",
+      "purpose": "D4 constructed rows or P5B archived summary checks",
+      "redistribution": "Local candidate; aggregate/constructed rows; release review pending",
+      "runtime": "Node 22",
+      "sha256": "dcb0642492b0a469e3b4ecc4aed046601bcad478ab109d12ec294a1724357165"
+    },
+    "evidence/compatibility.json": {
+      "bytes": 525,
+      "classification": "REQUIRED_PUBLIC_AGGREGATE",
+      "purpose": "G04.5 archived counts and cluster bounds",
+      "redistribution": "Local candidate; aggregate/constructed rows; release review pending",
+      "runtime": "Python 3.11",
+      "sha256": "90aa5d197afca30f1d32f948fc631d0c9e7edb72f6d2f4dee02bafc8603b91b6"
+    },
+    "evidence/controlSummary.json": {
+      "bytes": 1639,
+      "classification": "REQUIRED_PUBLIC_AGGREGATE",
+      "purpose": "D4 constructed rows or P5B archived summary checks",
+      "redistribution": "Local candidate; aggregate/constructed rows; release review pending",
+      "runtime": "Node 22",
+      "sha256": "4ec904b4e8ede35a46af5b7708bb6f58de4db2647549bd622bbae08fecc887bf"
+    },
+    "evidence/controls.json": {
+      "bytes": 915358,
+      "classification": "REQUIRED_PUBLIC_AGGREGATE",
+      "purpose": "D4 constructed rows or P5B archived summary checks",
+      "redistribution": "Local candidate; aggregate/constructed rows; release review pending",
+      "runtime": "Node 22",
+      "sha256": "5aec74aaac1a36e2243a00aaa62d8819ae209d5ba318f502f931cb3a2955cc98"
+    },
+    "evidence/design.json": {
+      "bytes": 4025,
+      "classification": "REQUIRED_PUBLIC_AGGREGATE",
+      "purpose": "D4 constructed rows or P5B archived summary checks",
+      "redistribution": "Local candidate; aggregate/constructed rows; release review pending",
+      "runtime": "Node 22",
+      "sha256": "4bb46c132721d854ae8823e1b94bfcbecb6dd1ee94338516628bdbd354875e96"
+    },
+    "evidence/heldOut.json": {
+      "bytes": 115267,
+      "classification": "REQUIRED_PUBLIC_AGGREGATE",
+      "purpose": "D4 constructed rows or P5B archived summary checks",
+      "redistribution": "Local candidate; aggregate/constructed rows; release review pending",
+      "runtime": "Node 22",
+      "sha256": "340aa894a8969a186e7b1c191403b266cd3a5de5aa90ac8b788d095098b5dc8a"
+    },
+    "recount_subset.cjs": {
+      "bytes": 4772,
+      "classification": "REQUIRED_CODE",
+      "purpose": "G02 D4 and P5B excerpts",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Node 22",
+      "sha256": "4bae8b8aa4db8335c34dfd706f4824c8dc81f9a0958bf769e22eedc5c1ba4801"
+    },
+    "reproduce.py": {
+      "bytes": 7327,
+      "classification": "REQUIRED_CODE",
+      "purpose": "G09 integrity, replay or scope",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "303d0c3f7554dff7625f4d523f68042fb80c2864553545f221feedaea2607caa"
+    },
+    "research/__init__.py": {
+      "bytes": 73,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "465a3f8bb4215ee83ff59460cf378e1ad0ec1f39bda12718e1474b080a28ea45"
+    },
+    "research/evidence_contract/__init__.py": {
+      "bytes": 78,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "eaf621b7e055b12a69e9ca0c0eb7701e122ad5db9532e90726c9fe3aeea35002"
+    },
+    "research/evidence_contract/adjudication/__init__.py": {
+      "bytes": 81,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "a1aacb9823ae112a32ea20d2b9e89e8136ab36c5b5afa81f58b2e2ae19e4c2b2"
+    },
+    "research/evidence_contract/adjudication/synthetic_dry_run.py": {
+      "bytes": 6252,
+      "classification": "REQUIRED_SYNTHETIC_FIXTURE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "df6659b689104854380986a5c54c5a4dbee9b2e694871b54948b82f78e60fb63"
+    },
+    "research/evidence_contract/adjudication/workflow.py": {
+      "bytes": 5820,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "7cc614924bf8f108155e90e02d744523383361b6ebc8801e7c8eb973384f7cd3"
+    },
+    "research/evidence_contract/cloud_g01_g03/c2_37_fixture.cjs": {
+      "bytes": 9755,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Node 22",
+      "sha256": "ec6dea72d992a43ebd0a1fc4f34891cdc4842ba783a441db9a18fe5949af60de"
+    },
+    "research/evidence_contract/cloud_g01_g03/c2_37_fixture_v2.py": {
+      "bytes": 13189,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "8acecf5ac23e313885d08fb5628d1ba1c7afd914bace19b712917cb3fb4fa5da"
+    },
+    "research/evidence_contract/cloud_g01_g03/differential_v2.py": {
+      "bytes": 4147,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "f900f5921e1aabae938b1e80ed4062e937a6331cbeca7a00499d176004502385"
+    },
+    "research/evidence_contract/cloud_g01_g03/fixture_receipt.json": {
+      "bytes": 6163,
+      "classification": "REQUIRED_SYNTHETIC_FIXTURE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "bb11c0ad84d7bcf515a50f7039083dee194641c09b397fab5e7f5a6664cfff0e"
+    },
+    "research/evidence_contract/cloud_g01_g03/g06_metric_replay.py": {
+      "bytes": 8894,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "277be5a1c14c76a34f06520eadc39b61b6ba83ab2f01a40bdffc8c9a15f0c07a"
+    },
+    "research/evidence_contract/cloud_g01_g03/g06_synthetic_subset.cjs": {
+      "bytes": 5542,
+      "classification": "REQUIRED_TEST",
+      "purpose": "G06 legacy synthetic regression subset",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Node 22",
+      "sha256": "04489e94f8f25a7a53106a91beaf61367ffcbaa7cbb4432177eefd876bf0b989"
+    },
+    "research/evidence_contract/cloud_g01_g03/g06_v2_ci_requirements.txt": {
+      "bytes": 193,
+      "classification": "REQUIRED_DEPENDENCY",
+      "purpose": "CPU test environment",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "f6d330073a385bbd4a076f16a6c8cbbf228dbf8755b01431d3cfa007e1a3e539"
+    },
+    "research/evidence_contract/cloud_g01_g03/test_c2_37_fixture.cjs": {
+      "bytes": 9151,
+      "classification": "REQUIRED_TEST",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Node 22",
+      "sha256": "4f17bc7152b267a561df7f8e6d57879f8d01c9a8cbaee58c283e6f4f994b6637"
+    },
+    "research/evidence_contract/cloud_g01_g03/test_c2_37_fixture_v2.py": {
+      "bytes": 9716,
+      "classification": "REQUIRED_TEST",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "5a8daf5da181e47f27833c074d10b072c4c635a161978d764b739aa8194e8403"
+    },
+    "research/evidence_contract/cloud_g01_g03/test_g06_metric_replay.py": {
+      "bytes": 2724,
+      "classification": "REQUIRED_TEST",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "6ec02d3e183c07f2cb8f0e3f318f4be8147925a40215ae7c0ea0f4730b3465fb"
+    },
+    "research/evidence_contract/human_gate/g07a_preflight.py": {
+      "bytes": 6668,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "50ab0fe63029c26fe61b30fddebb2c3224b745380d7dee1cab724b597ba26d51"
+    },
+    "research/evidence_contract/human_gate/integration37.py": {
+      "bytes": 9518,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "f25dd78b230dae1316654432b1820ff23b48aad7952dd1af7a4726e62427a9f5"
+    },
+    "research/evidence_contract/human_gate/integration37_fixture.py": {
+      "bytes": 3746,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "818608bc926c62eefaf45dd862b91e1b35ce7e1e1751370f51dee44b1d3cc899"
+    },
+    "research/evidence_contract/human_gate/review.py": {
+      "bytes": 6055,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "454433a011bb58836d0d4683ea2cd36dd7eb926759253e06463f7fb71429513a"
+    },
+    "research/evidence_contract/human_gate/review.schema.json": {
+      "bytes": 2306,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "9a150cc223e4c7a9188fd36b53f7bfb75320562b26901102f55aa6fded59c395"
+    },
+    "research/evidence_contract/master/__init__.py": {
+      "bytes": 87,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "aa7a5eb1addc040500c22c333bfacfb6ce8fb1fec497293ae841463e25c0adbd"
+    },
+    "research/evidence_contract/master/reference_policy.py": {
+      "bytes": 11766,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "66445d70031a2bb2a7333cdb004601cfa9ce988ee9a8b6897c49e7b1481ca35f"
+    },
+    "research/evidence_contract/normalized_output.py": {
+      "bytes": 10142,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "53ba8bf4c9df80ead46ac89c88297e04f9e02692610e5b2d8ad290f592a1dea0"
+    },
+    "research/evidence_contract/oracle_reliability/__init__.py": {
+      "bytes": 82,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "70fcf473b6592e8bfd06eef2a0f16d50f27ecf7db4eff29b0d390e26ec2399ed"
+    },
+    "research/evidence_contract/oracle_reliability/controls.py": {
+      "bytes": 11075,
+      "classification": "REQUIRED_SYNTHETIC_FIXTURE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "0187256b69934067cd611a39a3fc2b698f17569920e16f49662ac1e437124489"
+    },
+    "research/evidence_contract/oracle_reliability/corpus_audit.py": {
+      "bytes": 6325,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "1bad468a775d4488b868cb70829b9e7bdd74b95b571e35b8b32eb9f42b2ea46f"
+    },
+    "research/evidence_contract/oracle_reliability/g04_5_compatibility.py": {
+      "bytes": 11118,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "da33bf50651a401640669b88775fd6b523ad81fb4970f98d1456016348405d6d"
+    },
+    "research/evidence_contract/oracle_reliability/mrz_ablation_v1.py": {
+      "bytes": 5805,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "6e4228d501e4f32e37d366c97406442710bc7fc20c5b83cf326275ecf34f3bd8"
+    },
+    "research/evidence_contract/oracle_reliability/policy.py": {
+      "bytes": 15069,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "c30218c6e0727ac9a56efa4addd7390f2a68527af29d2ae60c0524a7b5518a26"
+    },
+    "research/evidence_contract/oracle_reliability/post_p6_geometry.py": {
+      "bytes": 6867,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "fc386a35a3948948aa15d186b752d0884c7da141b3e9314c2d5bb7c843489042"
+    },
+    "research/evidence_contract/oracle_reliability/reference_registry.py": {
+      "bytes": 10218,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "8db68a78922759b3ebe586d8d037e688e7497bd0f3edd2565b819cfac7d210d6"
+    },
+    "research/evidence_contract/oracle_reliability/reporting.py": {
+      "bytes": 3564,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "44e72ee5f9a38f870ede8deb18defa44a37c692da3ccc4f3bc0bd1a3137f2b0f"
+    },
+    "research/evidence_contract/oracle_reliability/semantic_registry.json": {
+      "bytes": 3829,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "f7fe7be244a6211a7b42cc81d6ce02d04e089405dd2dd3faa9795843dc73adc7"
+    },
+    "research/evidence_contract/oracle_reliability/semantic_registry.py": {
+      "bytes": 1411,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "8f4576204d7a11aec341534514728c72060add1a732413600882f138ba3eadc3"
+    },
+    "research/evidence_contract/oracle_reliability/workflow_requirements.txt": {
+      "bytes": 100,
+      "classification": "REQUIRED_DEPENDENCY",
+      "purpose": "CPU test environment",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "023ef9a016d67679b1fda793324002dd499853d02aaa8096cc008da3e6812568"
+    },
+    "research/evidence_contract/reviewer_tools/__init__.py": {
+      "bytes": 74,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "4d9f9134d0582fd6c98a859359680621de1fe67493dd83dae3743da54e17aa7e"
+    },
+    "research/evidence_contract/reviewer_tools/intake.py": {
+      "bytes": 10569,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "a86d3c333d0be70d1f879fa8a7e594eb0bcfee759e3aeb45d9bc62c9a0775216"
+    },
+    "research/evidence_contract/reviewer_tools/strict.py": {
+      "bytes": 2204,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "3c2ded6060abda7ae70348ad1a310bd6979a9937d57d9c0ca30b0c569b3f8695"
+    },
+    "research/evidence_contract/reviewer_tools/synthetic.py": {
+      "bytes": 3969,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "e5eed9a9ea7f779b37bd6bb4aa59a7283d8768f018f966bd406b963a1e7e6de3"
+    },
+    "research/evidence_contract/runner.py": {
+      "bytes": 15411,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "37ed6ff09b2cf973f17a5ee92c5e5ac549ab898ad986c4effe4d398542ee3190"
+    },
+    "research/evidence_contract/smoke_task4.py": {
+      "bytes": 11483,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "668f0dbeaeeb6846f27c4207f9591d2a4f2d0ec25e753cf96df6ad9f2ce7709f"
+    },
+    "research/evidence_contract/source_graph.py": {
+      "bytes": 18654,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "901489fdf95c754cf1c8dbf99007630d7f798d110b8bae6fbf796f0d39369466"
+    },
+    "research/evidence_contract/task55/__init__.py": {
+      "bytes": 88,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "0e38b995b8ac17be27c4ac53f2842149ada1028db6e4cdef0a952e16773b8a84"
+    },
+    "research/evidence_contract/task55/data.py": {
+      "bytes": 6225,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "ca7ddf52f96cfcc1afd9ee81f76a44a9732553b2a1f7621de5ff74ce3c577540"
+    },
+    "research/evidence_contract/task55/ifv.py": {
+      "bytes": 19244,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "76371bef2613586c62c5e2a4871d11327785cfb9c4c67e5fcb93e80201c0f304"
+    },
+    "research/evidence_contract/task55/ifv_sampling.py": {
+      "bytes": 3956,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "bdd1323f33a70e65c668ae801ab87c9221e75019175d2475fffb3967efbc8adc"
+    },
+    "research/evidence_contract/task55/review.py": {
+      "bytes": 11721,
+      "classification": "REQUIRED_CODE",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "c872a3ed223e7dfe56f97367d5920f34a3db22a09c17191203f4f3e31ff2cdaa"
+    },
+    "research/evidence_contract/tests/test_g03_5a_integration.py": {
+      "bytes": 10843,
+      "classification": "REQUIRED_TEST",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "6585d84b0d3af8b059bc4e968b9175c46b140bbacff2c493ce554fcdca2aba51"
+    },
+    "research/evidence_contract/tests/test_g04_5_compatibility.py": {
+      "bytes": 4856,
+      "classification": "REQUIRED_TEST",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "97be135bbf6022395f8cc26cf29b401ec56fde87731330a35ff3938a25408af5"
+    },
+    "research/evidence_contract/tests/test_g07a_preflight.py": {
+      "bytes": 7450,
+      "classification": "REQUIRED_TEST",
+      "purpose": "Runtime import closure and inputs for G03/G06/G03.5A/G07A",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "080fb41b88cf5b023861b789d822cbcbbd063f28b87a4f3bd53293e2630b8fef"
+    },
+    "verify_artifacts.py": {
+      "bytes": 1489,
+      "classification": "REQUIRED_CODE",
+      "purpose": "G09 integrity, replay or scope",
+      "redistribution": "MIT; retain original notice",
+      "runtime": "Python 3.11",
+      "sha256": "3686d86276f3cd736f64bbe9bb37342bd648952eb7cc4d96101af4cdf150e375"
+    }
+  },
+  "schema": "g09-payload/1"
+}

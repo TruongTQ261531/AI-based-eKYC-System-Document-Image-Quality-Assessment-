@@ -1,0 +1,97 @@
+{
+  "license": [
+    "LICENSE"
+  ],
+  "required_code": [
+    "research/__init__.py",
+    "research/evidence_contract/__init__.py",
+    "research/evidence_contract/adjudication/__init__.py",
+    "research/evidence_contract/adjudication/workflow.py",
+    "research/evidence_contract/cloud_g01_g03/c2_37_fixture.cjs",
+    "research/evidence_contract/cloud_g01_g03/c2_37_fixture_v2.py",
+    "research/evidence_contract/cloud_g01_g03/differential_v2.py",
+    "research/evidence_contract/cloud_g01_g03/g06_metric_replay.py",
+    "research/evidence_contract/human_gate/g07a_preflight.py",
+    "research/evidence_contract/human_gate/integration37.py",
+    "research/evidence_contract/human_gate/integration37_fixture.py",
+    "research/evidence_contract/human_gate/review.py",
+    "research/evidence_contract/human_gate/review.schema.json",
+    "research/evidence_contract/master/__init__.py",
+    "research/evidence_contract/master/reference_policy.py",
+    "research/evidence_contract/normalized_output.py",
+    "research/evidence_contract/oracle_reliability/__init__.py",
+    "research/evidence_contract/oracle_reliability/corpus_audit.py",
+    "research/evidence_contract/oracle_reliability/g04_5_compatibility.py",
+    "research/evidence_contract/oracle_reliability/mrz_ablation_v1.py",
+    "research/evidence_contract/oracle_reliability/policy.py",
+    "research/evidence_contract/oracle_reliability/post_p6_geometry.py",
+    "research/evidence_contract/oracle_reliability/reference_registry.py",
+    "research/evidence_contract/oracle_reliability/reporting.py",
+    "research/evidence_contract/oracle_reliability/semantic_registry.py",
+    "research/evidence_contract/oracle_reliability/semantic_registry.json",
+    "research/evidence_contract/reviewer_tools/__init__.py",
+    "research/evidence_contract/reviewer_tools/intake.py",
+    "research/evidence_contract/reviewer_tools/strict.py",
+    "research/evidence_contract/reviewer_tools/synthetic.py",
+    "research/evidence_contract/runner.py",
+    "research/evidence_contract/smoke_task4.py",
+    "research/evidence_contract/source_graph.py",
+    "research/evidence_contract/task55/__init__.py",
+    "research/evidence_contract/task55/data.py",
+    "research/evidence_contract/task55/ifv.py",
+    "research/evidence_contract/task55/ifv_sampling.py",
+    "research/evidence_contract/task55/review.py"
+  ],
+  "required_test": [
+    "research/evidence_contract/cloud_g01_g03/test_c2_37_fixture.cjs",
+    "research/evidence_contract/cloud_g01_g03/test_c2_37_fixture_v2.py",
+    "research/evidence_contract/cloud_g01_g03/test_g06_metric_replay.py",
+    "research/evidence_contract/tests/test_g03_5a_integration.py",
+    "research/evidence_contract/tests/test_g04_5_compatibility.py",
+    "research/evidence_contract/tests/test_g07a_preflight.py"
+  ],
+  "required_synthetic_fixture": [
+    "research/evidence_contract/adjudication/synthetic_dry_run.py",
+    "research/evidence_contract/oracle_reliability/controls.py",
+    "research/evidence_contract/cloud_g01_g03/fixture_receipt.json"
+  ],
+  "public_recount_keys": [
+    "controls",
+    "controlSummary",
+    "design",
+    "calibration",
+    "heldOut"
+  ],
+  "excluded": [
+    {
+      "classification": "RIGHTS_UNRESOLVED_EXCLUDED",
+      "scope": "2 IFV agreement artifacts and their human-related provenance",
+      "files": 2
+    },
+    {
+      "classification": "PRIVATE_EXCLUDED",
+      "scope": "Private submissions, notes, joins, approved-key material, raw OCR/VLM and caches",
+      "files": null
+    },
+    {
+      "classification": "RIGHTS_UNRESOLVED_EXCLUDED",
+      "scope": "Document corpora, original and cropped photographs, commercial model weights",
+      "files": null
+    },
+    {
+      "classification": "NOT_REQUIRED",
+      "scope": "6 further G02 inputs (historical, P5, P6/P6 verifier and C2/C2 verifier)",
+      "files": 6
+    },
+    {
+      "classification": "NOT_REQUIRED",
+      "scope": "G06 receipt runner and historical receipts, existing archives, manuscripts and non-closure paths",
+      "files": null
+    },
+    {
+      "classification": "OPTIONAL_DOCUMENTATION",
+      "scope": "Manuscript and project handoffs are excluded from the standalone snapshot",
+      "files": null
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G09 · Gói tái lập độc lập · 29/11/2026
+
+G09_CORE_READY / PASS_TECHNICAL. ZIP ứng viên local có 63 tệp. Đã chạy từ bản giải nén sạch ngoài repo trên Windows với Python 3.11 và Node 22. G07A đã đối chiếu và 29 test đạt từ ZIP. Ba đối chứng integrity trả exit 1. Full G02 và G06 legacy nằm ngoài phạm vi ZIP, D4/P5B kiểm từ kết quả lưu. Release chờ quyết định về attribution, ẩn danh và quyền. [Báo cáo và receipt](replication/g09_20261129/G09_REPORT_20261129_VI.md)
+
 ## G07A · Preflight chỉ đọc · 29/11/2026
 
 PASS_TECHNICAL trên fixture tổng hợp. Local đạt 90 test và 4 subtest. GitHub Actions xác nhận 29/29 test G07A trên commit `d7566a4`. 37 ca/18 cụm được giữ nguyên khi kiểm cặp và đếm tái sử dụng. G07B và production G03.6 tiếp tục bị chặn. [Báo cáo và blocker](G07A_PREFLIGHT_20261129_VI.md) · [Receipt xác minh](human_gate/receipts/g07a_20261129/validation.json)

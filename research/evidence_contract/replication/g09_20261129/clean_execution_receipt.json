@@ -1,0 +1,927 @@
+{
+  "archive": {
+    "bytes": 174483,
+    "entries": 63,
+    "sha256": "82c6912c74303668064b15d2607fb673da0f574094a49ec7156329496f57684c"
+  },
+  "negative_integrity": {
+    "extra": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "verify_artifacts.py"
+      ],
+      "exit_code": 1,
+      "result": {
+        "files": 64,
+        "invalid": [],
+        "missing": [],
+        "payload_hashes": 62,
+        "status": "FAIL",
+        "unexpected": [
+          "unexpected.txt"
+        ]
+      }
+    },
+    "missing": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "verify_artifacts.py"
+      ],
+      "exit_code": 1,
+      "result": {
+        "files": 62,
+        "invalid": [],
+        "missing": [
+          "evidence/design.json"
+        ],
+        "payload_hashes": 62,
+        "status": "FAIL",
+        "unexpected": []
+      }
+    },
+    "tampered": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "verify_artifacts.py"
+      ],
+      "exit_code": 1,
+      "result": {
+        "files": 63,
+        "invalid": [
+          "evidence/design.json"
+        ],
+        "missing": [],
+        "payload_hashes": 62,
+        "status": "FAIL",
+        "unexpected": []
+      }
+    }
+  },
+  "operations": {
+    "D4_EVALUATOR": {
+      "reason": "Saved rows only",
+      "status": "SKIPPED"
+    },
+    "D4_P5B": {
+      "command": [
+        "node",
+        "recount_subset.cjs"
+      ],
+      "exit_code": 0,
+      "result": {
+        "d4": {
+          "checks": 9,
+          "divergence_tier_pairs": 16,
+          "failures": [],
+          "matrices": {
+            "1": [
+              [
+                23,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                5,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                31,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5
+              ]
+            ],
+            "2": [
+              [
+                8,
+                0,
+                6,
+                0
+              ],
+              [
+                0,
+                2,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                49,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5
+              ]
+            ]
+          },
+          "unique_controls": 8
+        },
+        "p5b": {
+          "checks": 194,
+          "failures": [],
+          "stages": {
+            "calibration": {
+              "bounded": {
+                "coverage": [
+                  {
+                    "hi": 1,
+                    "k": 800,
+                    "lo": 0.995221123794324,
+                    "n": 800,
+                    "rate": 1
+                  },
+                  {
+                    "hi": 1,
+                    "k": 800,
+                    "lo": 0.995221123794324,
+                    "n": 800,
+                    "rate": 1
+                  },
+                  {
+                    "hi": 1,
+                    "k": 800,
+                    "lo": 0.995221123794324,
+                    "n": 800,
+                    "rate": 1
+                  }
+                ],
+                "marginalSizes": [
+                  {
+                    "hi": 0.004778876205676033,
+                    "k": 0,
+                    "lo": 4.336808689942018e-19,
+                    "n": 800,
+                    "rate": 0
+                  },
+                  {
+                    "hi": 0.004778876205676033,
+                    "k": 0,
+                    "lo": 4.336808689942018e-19,
+                    "n": 800,
+                    "rate": 0
+                  },
+                  {
+                    "hi": 0.004778876205676033,
+                    "k": 0,
+                    "lo": 4.336808689942018e-19,
+                    "n": 800,
+                    "rate": 0
+                  }
+                ],
+                "power": {
+                  "hi": 0.004778876205676033,
+                  "k": 0,
+                  "lo": 4.336808689942018e-19,
+                  "n": 800,
+                  "rate": 0
+                },
+                "sizes": {
+                  "null_coverage": {
+                    "hi": 0.004778876205676033,
+                    "k": 0,
+                    "lo": 4.336808689942018e-19,
+                    "n": 800,
+                    "rate": 0
+                  },
+                  "null_far": {
+                    "hi": 0.004778876205676033,
+                    "k": 0,
+                    "lo": 4.336808689942018e-19,
+                    "n": 800,
+                    "rate": 0
+                  },
+                  "null_joint": {
+                    "hi": 0.004778876205676033,
+                    "k": 0,
+                    "lo": 4.336808689942018e-19,
+                    "n": 800,
+                    "rate": 0
+                  },
+                  "null_sensitivity": {
+                    "hi": 0.004778876205676033,
+                    "k": 0,
+                    "lo": 4.336808689942018e-19,
+                    "n": 800,
+                    "rate": 0
+                  }
+                },
+                "verdict": "INFEASIBLE"
+              },
+              "cluster_t": {
+                "coverage": [
+                  {
+                    "hi": 0.9456340932163233,
+                    "k": 743,
+                    "lo": 0.9100765735062756,
+                    "n": 799,
+                    "rate": 0.9299123904881101
+                  },
+                  {
+                    "hi": 0.8787068756916161,
+                    "k": 684,
+                    "lo": 0.8300258308078872,
+                    "n": 799,
+                    "rate": 0.8560700876095119
+                  },
+                  {
+                    "hi": 0.9807430017080246,
+                    "k": 776,
+                    "lo": 0.9571756766647802,
+                    "n": 799,
+                    "rate": 0.9712140175219024
+                  }
+                ],
+                "marginalSizes": [
+                  {
+                    "hi": 0.07725108330681373,
+                    "k": 47,
+                    "lo": 0.04446627494469538,
+                    "n": 800,
+                    "rate": 0.05875
+                  },
+                  {
+                    "hi": 0.09258523333699402,
+                    "k": 58,
+                    "lo": 0.05650070581885901,
+                    "n": 800,
+                    "rate": 0.0725
+                  },
+                  {
+                    "hi": 0.029159072024568154,
+                    "k": 14,
+                    "lo": 0.010452543513909231,
+                    "n": 800,
+                    "rate": 0.0175
+                  }
+                ],
+                "power": {
+                  "hi": 0.9787447311674423,
+                  "k": 775,
+                  "lo": 0.9542750723897365,
+                  "n": 800,
+                  "rate": 0.96875
+                },
+                "sizes": {
+                  "null_coverage": {
+                    "hi": 0.06594851797399691,
+                    "k": 39,
+                    "lo": 0.03586441780162572,
+                    "n": 800,
+                    "rate": 0.04875
+                  },
+                  "null_far": {
+                    "hi": 0.029159072024568154,
+                    "k": 14,
+                    "lo": 0.010452543513909231,
+                    "n": 800,
+                    "rate": 0.0175
+                  },
+                  "null_joint": {
+                    "hi": 0.004778876205676033,
+                    "k": 0,
+                    "lo": 4.336808689942018e-19,
+                    "n": 800,
+                    "rate": 0
+                  },
+                  "null_sensitivity": {
+                    "hi": 0.0898123806615401,
+                    "k": 56,
+                    "lo": 0.05429745287534132,
+                    "n": 800,
+                    "rate": 0.07
+                  }
+                },
+                "verdict": "INFEASIBLE"
+              },
+              "v3": {
+                "coverage": [
+                  {
+                    "hi": 0.9565620609538642,
+                    "k": 753,
+                    "lo": 0.9240601244506151,
+                    "n": 799,
+                    "rate": 0.9424280350438048
+                  },
+                  {
+                    "hi": 0.8902586760458513,
+                    "k": 694,
+                    "lo": 0.8433855491355324,
+                    "n": 799,
+                    "rate": 0.8685857321652065
+                  },
+                  {
+                    "hi": 0.9776980996888858,
+                    "k": 773,
+                    "lo": 0.9527471230793547,
+                    "n": 799,
+                    "rate": 0.967459324155194
+                  }
+                ],
+                "marginalSizes": [
+                  {
+                    "hi": 0.08005523873987608,
+                    "k": 49,
+                    "lo": 0.04663822513060468,
+                    "n": 800,
+                    "rate": 0.06125
+                  },
+                  {
+                    "hi": 0.0898123806615401,
+                    "k": 56,
+                    "lo": 0.05429745287534132,
+                    "n": 800,
+                    "rate": 0.07
+                  },
+                  {
+                    "hi": 0.03829892145429392,
+                    "k": 20,
+                    "lo": 0.016241010941098317,
+                    "n": 800,
+                    "rate": 0.025
+                  }
+                ],
+                "power": {
+                  "hi": 0.981770368580089,
+                  "k": 778,
+                  "lo": 0.9587135934055472,
+                  "n": 800,
+                  "rate": 0.9725
+                },
+                "sizes": {
+                  "null_coverage": {
+                    "hi": 0.06878816735843825,
+                    "k": 41,
+                    "lo": 0.038000874036155985,
+                    "n": 800,
+                    "rate": 0.05125
+                  },
+                  "null_far": {
+                    "hi": 0.03829892145429392,
+                    "k": 20,
+                    "lo": 0.016241010941098317,
+                    "n": 800,
+                    "rate": 0.025
+                  },
+                  "null_joint": {
+                    "hi": 0.004778876205676033,
+                    "k": 0,
+                    "lo": 4.336808689942018e-19,
+                    "n": 800,
+                    "rate": 0
+                  },
+                  "null_sensitivity": {
+                    "hi": 0.08703318342803158,
+                    "k": 54,
+                    "lo": 0.052100544489878206,
+                    "n": 800,
+                    "rate": 0.0675
+                  }
+                },
+                "verdict": "INFEASIBLE"
+              }
+            },
+            "heldOut": {
+              "bounded": {
+                "coverage": [
+                  {
+                    "hi": 1,
+                    "k": 1600,
+                    "lo": 0.9976048388077468,
+                    "n": 1600,
+                    "rate": 1
+                  },
+                  {
+                    "hi": 1,
+                    "k": 1600,
+                    "lo": 0.9976048388077468,
+                    "n": 1600,
+                    "rate": 1
+                  },
+                  {
+                    "hi": 1,
+                    "k": 1600,
+                    "lo": 0.9976048388077468,
+                    "n": 1600,
+                    "rate": 1
+                  }
+                ],
+                "marginalSizes": [
+                  {
+                    "hi": 0.0023951611922532253,
+                    "k": 0,
+                    "lo": 2.168404344971009e-19,
+                    "n": 1600,
+                    "rate": 0
+                  },
+                  {
+                    "hi": 0.0023951611922532253,
+                    "k": 0,
+                    "lo": 2.168404344971009e-19,
+                    "n": 1600,
+                    "rate": 0
+                  },
+                  {
+                    "hi": 0.0023951611922532253,
+                    "k": 0,
+                    "lo": 2.168404344971009e-19,
+                    "n": 1600,
+                    "rate": 0
+                  }
+                ],
+                "power": {
+                  "hi": 0.0023951611922532253,
+                  "k": 0,
+                  "lo": 2.168404344971009e-19,
+                  "n": 1600,
+                  "rate": 0
+                },
+                "sizes": {
+                  "null_coverage": {
+                    "hi": 0.0023951611922532253,
+                    "k": 0,
+                    "lo": 2.168404344971009e-19,
+                    "n": 1600,
+                    "rate": 0
+                  },
+                  "null_far": {
+                    "hi": 0.0023951611922532253,
+                    "k": 0,
+                    "lo": 2.168404344971009e-19,
+                    "n": 1600,
+                    "rate": 0
+                  },
+                  "null_joint": {
+                    "hi": 0.0023951611922532253,
+                    "k": 0,
+                    "lo": 2.168404344971009e-19,
+                    "n": 1600,
+                    "rate": 0
+                  },
+                  "null_sensitivity": {
+                    "hi": 0.0023951611922532253,
+                    "k": 0,
+                    "lo": 2.168404344971009e-19,
+                    "n": 1600,
+                    "rate": 0
+                  }
+                },
+                "verdict": "INFEASIBLE"
+              },
+              "cluster_t": {
+                "coverage": [
+                  {
+                    "hi": 0.9528528218041667,
+                    "k": 1507,
+                    "lo": 0.9299543904831293,
+                    "n": 1599,
+                    "rate": 0.9424640400250156
+                  },
+                  {
+                    "hi": 0.8707282860646895,
+                    "k": 1366,
+                    "lo": 0.8361413757879653,
+                    "n": 1599,
+                    "rate": 0.8542839274546592
+                  },
+                  {
+                    "hi": 0.9842197169763356,
+                    "k": 1564,
+                    "lo": 0.9697111859121985,
+                    "n": 1599,
+                    "rate": 0.9781113195747342
+                  }
+                ],
+                "marginalSizes": [
+                  {
+                    "hi": 0.07272424946038798,
+                    "k": 96,
+                    "lo": 0.04938349238879486,
+                    "n": 1600,
+                    "rate": 0.06
+                  },
+                  {
+                    "hi": 0.11035284118026592,
+                    "k": 152,
+                    "lo": 0.0815872393854592,
+                    "n": 1600,
+                    "rate": 0.095
+                  },
+                  {
+                    "hi": 0.028097117003433404,
+                    "k": 32,
+                    "lo": 0.014202237741129692,
+                    "n": 1600,
+                    "rate": 0.02
+                  }
+                ],
+                "power": {
+                  "hi": 0.9729491970403316,
+                  "k": 1544,
+                  "lo": 0.9548233030508729,
+                  "n": 1600,
+                  "rate": 0.965
+                },
+                "sizes": {
+                  "null_coverage": {
+                    "hi": 0.0665910872019436,
+                    "k": 87,
+                    "lo": 0.044293600210652095,
+                    "n": 1600,
+                    "rate": 0.054375
+                  },
+                  "null_far": {
+                    "hi": 0.02736958938896389,
+                    "k": 31,
+                    "lo": 0.013682759307089523,
+                    "n": 1600,
+                    "rate": 0.019375
+                  },
+                  "null_joint": {
+                    "hi": 0.0023951611922532253,
+                    "k": 0,
+                    "lo": 2.168404344971009e-19,
+                    "n": 1600,
+                    "rate": 0
+                  },
+                  "null_sensitivity": {
+                    "hi": 0.10768910115940408,
+                    "k": 148,
+                    "lo": 0.0792629552122823,
+                    "n": 1600,
+                    "rate": 0.0925
+                  }
+                },
+                "verdict": "INFEASIBLE"
+              },
+              "v3": {
+                "coverage": [
+                  {
+                    "hi": 0.959056055675607,
+                    "k": 1518,
+                    "lo": 0.9374767811136825,
+                    "n": 1599,
+                    "rate": 0.949343339587242
+                  },
+                  {
+                    "hi": 0.8796146515301431,
+                    "k": 1381,
+                    "lo": 0.845971771007048,
+                    "n": 1599,
+                    "rate": 0.8636647904940588
+                  },
+                  {
+                    "hi": 0.9783633277103286,
+                    "k": 1553,
+                    "lo": 0.9618419506762123,
+                    "n": 1599,
+                    "rate": 0.9712320200125079
+                  }
+                ],
+                "marginalSizes": [
+                  {
+                    "hi": 0.07476211141433717,
+                    "k": 99,
+                    "lo": 0.05108664858037474,
+                    "n": 1600,
+                    "rate": 0.061875
+                  },
+                  {
+                    "hi": 0.1083553238234228,
+                    "k": 149,
+                    "lo": 0.07984373859677327,
+                    "n": 1600,
+                    "rate": 0.093125
+                  },
+                  {
+                    "hi": 0.03954988442351967,
+                    "k": 48,
+                    "lo": 0.02270156709719836,
+                    "n": 1600,
+                    "rate": 0.03
+                  }
+                ],
+                "power": {
+                  "hi": 0.97783814470071,
+                  "k": 1553,
+                  "lo": 0.9611574098270818,
+                  "n": 1600,
+                  "rate": 0.970625
+                },
+                "sizes": {
+                  "null_coverage": {
+                    "hi": 0.06795667934842778,
+                    "k": 89,
+                    "lo": 0.0454220201611873,
+                    "n": 1600,
+                    "rate": 0.055625
+                  },
+                  "null_far": {
+                    "hi": 0.0388425901729183,
+                    "k": 47,
+                    "lo": 0.022161855299290042,
+                    "n": 1600,
+                    "rate": 0.029375
+                  },
+                  "null_joint": {
+                    "hi": 0.0023951611922532253,
+                    "k": 0,
+                    "lo": 2.168404344971009e-19,
+                    "n": 1600,
+                    "rate": 0
+                  },
+                  "null_sensitivity": {
+                    "hi": 0.1070226838385969,
+                    "k": 147,
+                    "lo": 0.07868236648457982,
+                    "n": 1600,
+                    "rate": 0.091875
+                  }
+                },
+                "verdict": "INFEASIBLE"
+              }
+            }
+          }
+        }
+      },
+      "seconds": 0.172,
+      "status": "PASS"
+    },
+    "EMPIRICAL_C2": {
+      "reason": "No cleared real evaluation",
+      "status": "NOT_AVAILABLE"
+    },
+    "G02_FULL": {
+      "reason": "Human-related or out-of-scope inputs excluded",
+      "status": "NOT_AVAILABLE"
+    },
+    "G03_5A_AND_G06_V2": {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "--import-mode=importlib",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "research/evidence_contract/tests/test_g03_5a_integration.py",
+        "research/evidence_contract/tests/test_g04_5_compatibility.py",
+        "research/evidence_contract/cloud_g01_g03/test_g06_metric_replay.py"
+      ],
+      "exit_code": 0,
+      "result": {
+        "passed": 64,
+        "subtests": 4
+      },
+      "seconds": 4.218,
+      "status": "PASS"
+    },
+    "G03_V1": {
+      "command": [
+        "node",
+        "research/evidence_contract/cloud_g01_g03/test_c2_37_fixture.cjs"
+      ],
+      "exit_code": 0,
+      "result": {
+        "failed": 0,
+        "passed": 43
+      },
+      "seconds": 0.188,
+      "status": "PASS"
+    },
+    "G03_V2": {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "research.evidence_contract.cloud_g01_g03.test_c2_37_fixture_v2"
+      ],
+      "exit_code": 0,
+      "result": {
+        "passed": 17
+      },
+      "seconds": 0.656,
+      "status": "PASS"
+    },
+    "G03_V2_CHECKSUM": {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "research.evidence_contract.cloud_g01_g03.differential_v2"
+      ],
+      "exit_code": 0,
+      "result": {
+        "js_reference": {
+          "checksum": "b3b46e04",
+          "comparisons": 2688,
+          "scenarios": 128
+        },
+        "node_executed": true,
+        "python": {
+          "checksum": "b3b46e04",
+          "comparisons": 2688,
+          "scenarios": 128
+        },
+        "scope": "SYNTHETIC_ONLY"
+      },
+      "seconds": 0.797,
+      "status": "PASS"
+    },
+    "G03_V2_DIFFERENTIAL": {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "research.evidence_contract.cloud_g01_g03.g06_metric_replay"
+      ],
+      "exit_code": 0,
+      "result": {
+        "all_scalar_values": 12032,
+        "comparison": "exact numeric equality, exact booleans/null and path",
+        "discrepancies": [],
+        "inputs_sha256": "c2c3727a64110535f56b245498a4b3ac02d2fb1d51a6f15c5b45c557e58432b6",
+        "metric_values": 2688,
+        "panels": 128,
+        "scope": "SYNTHETIC_ONLY",
+        "seed": 20261124
+      },
+      "seconds": 2.438,
+      "status": "PASS"
+    },
+    "G04_5_AGGREGATE": {
+      "result": {
+        "enrolled": {
+          "candidates": 37,
+          "physical_ids": 18
+        },
+        "technical": {
+          "AMBIGUOUS_MAPPING": {
+            "candidates": 0,
+            "physical_ids": 0
+          },
+          "STRUCTURALLY_COMPATIBLE": {
+            "candidates": 0,
+            "physical_ids": 0
+          },
+          "UNSUPPORTED_LITERAL_PROFILE": {
+            "candidates": 0,
+            "physical_ids": 0
+          },
+          "UNSUPPORTED_PRECISION": {
+            "candidates": 26,
+            "physical_ids": 16
+          },
+          "UNSUPPORTED_SOURCE_SLOT": {
+            "candidates": 11,
+            "physical_ids": 11
+          }
+        }
+      },
+      "scope": "ARCHIVED_AGGREGATE_ONLY",
+      "status": "PASS"
+    },
+    "G04_5_PIXEL_AUDIT": {
+      "reason": "Restricted images and mappings excluded",
+      "status": "NOT_AVAILABLE"
+    },
+    "G06_FULL_LEGACY": {
+      "reason": "Full G02 inputs and historical receipt excluded",
+      "status": "NOT_AVAILABLE"
+    },
+    "G06_SYNTHETIC_SUBSET": {
+      "command": [
+        "node",
+        "research/evidence_contract/cloud_g01_g03/g06_synthetic_subset.cjs"
+      ],
+      "exit_code": 0,
+      "result": {
+        "failed": 0,
+        "passed": 9
+      },
+      "seconds": 0.156,
+      "status": "PASS"
+    },
+    "G07A": {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "--import-mode=importlib",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "research/evidence_contract/tests/test_g07a_preflight.py"
+      ],
+      "exit_code": 0,
+      "result": {
+        "passed": 29,
+        "subtests": 0
+      },
+      "seconds": 2.766,
+      "status": "PASS"
+    },
+    "INTEGRITY": {
+      "files": 63,
+      "invalid": [],
+      "missing": [],
+      "payload_hashes": 62,
+      "status": "PASS",
+      "unexpected": []
+    },
+    "P5B_REGENERATION": {
+      "reason": "Archived summaries only",
+      "status": "SKIPPED"
+    }
+  },
+  "runtime": {
+    "dependencies": {
+      "Pillow": "11.3.0",
+      "cryptography": "50.0.2",
+      "numpy": "2.2.6",
+      "opencv-python-headless": "4.12.0.88",
+      "pytest": "9.0.2"
+    },
+    "node": "v22.23.5",
+    "python": "3.11.4",
+    "release": "10",
+    "system": "Windows"
+  },
+  "schema": "g09-reproduction/1",
+  "setup": {
+    "clean_extraction_outside_repository": true,
+    "dependency_install_command": [
+      "python",
+      "-m",
+      "pip",
+      "install",
+      "--only-binary=:all:",
+      "-r",
+      "research/evidence_contract/cloud_g01_g03/g06_v2_ci_requirements.txt"
+    ],
+    "dependency_install_exit_code": 0,
+    "extracted_bytes": 1527358,
+    "git_on_replay_path": false,
+    "isolated": true,
+    "linux_validation": "NOT_RUN",
+    "node_setup_command": [
+      "npm",
+      "install",
+      "--prefix",
+      "<separate-runtime>",
+      "--no-audit",
+      "--no-fund",
+      "node@22.23.5"
+    ],
+    "node_setup_exit_code": 0,
+    "operations_child_elapsed_seconds": 11.391,
+    "reproduce_command": [
+      "python",
+      "-B",
+      "reproduce.py",
+      "--receipt",
+      "../clean_result.json"
+    ],
+    "reproduce_exit_code": 0,
+    "verify_command": [
+      "python",
+      "-I",
+      "-B",
+      "verify_artifacts.py"
+    ],
+    "verify_exit_code": 0
+  },
+  "source_baseline": "1b7d0cc55a5e96c8db57ffe903c9105ee3883f75",
+  "status": "PASS"
+}
