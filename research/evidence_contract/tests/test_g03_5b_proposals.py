@@ -141,3 +141,73 @@ def test_active_roster_requires_five_distinct_designated_keys(monkeypatch):
     monkeypatch.setattr(c2.registry,'production_trust',lambda:{'authorities':{}})
     with pytest.raises(ValueError,match='Five designated'):
         c2.checked_roster()
+
+
+def exception_panel(panel):
+    scope = panel['scope']
+    scope['return_sha256'] = {'R02':sha_bytes(canonical(panel['batch'])), 'R03':digest('synthetic R03 return')}
+    amendment = c2.amendment_record(scope)
+    raw = canonical(amendment)
+    envelope = off.seal(c2.amendment_draft(raw,scope,'SYNTHETIC'),panel['private']['OWNER-CLOSURE'],
+                        panel['signer']['OWNER-CLOSURE'])
+    panel['record'].update(schema=c2.D10_RECORD_V2,delivery=deepcopy(amendment['delivery']),
+                           delivery_amendment_sha256=digest(envelope))
+    panel['d10'] = off.seal(c2.d10_draft(canonical(panel['record']),scope,'SYNTHETIC'),
+                           panel['private']['OWNER-CLOSURE'],panel['signer']['OWNER-CLOSURE'])
+    return raw,envelope
+
+
+def verify_exception(panel,raw,envelope):
+    return c2.verified_d10(canonical(panel['record']),panel['d10'],panel['scope'],panel['trust'],
+                           'SYNTHETIC',date(2026,11,30),amendment_raw=raw,amendment=envelope)
+
+
+def test_v2_retains_unknown_delivery_in_signed_proposal(panel):
+    raw,envelope=exception_panel(panel)
+    assert verify_exception(panel,raw,envelope)==panel['record']
+    proposal=draft(panel)
+    assert proposal['schema']==off.C2_PROPOSAL_V2 and proposal['delivered_zip_sha256'] is None
+    assert proposal['delivery_status']==off.C2_UNVERIFIED_DELIVERY
+    assert proposal['delivery_amendment_sha256']==digest(envelope)
+    signed=off.seal(proposal,panel['private']['R02'],panel['signer']['R02'])
+    result=c2.verify_proposal(signed,proposal,panel['trust'],panel['d10'])
+    assert result['delivery_status']==off.C2_UNVERIFIED_DELIVERY
+
+
+@pytest.mark.parametrize('change',['no_amendment','bad_signature','different_scope','swapped_manifest',
+                                   'fake_zip','fake_ui','wrong_signed_amendment','changed_return'])
+def test_v2_rejects_missing_or_changed_bindings(panel,change):
+    raw,envelope=exception_panel(panel)
+    if change=='no_amendment': envelope=None
+    if change=='bad_signature': envelope['signature_hex']='00'*64
+    if change=='different_scope':
+        wider=c2.amendment_record(panel['scope'])
+        wider['applies_to_new_delivery']=True
+        raw=canonical(wider)
+        payload=dict(envelope['payload'],amendment_record_sha256=sha_bytes(raw))
+        envelope=off.make_envelope(payload,panel['private']['OWNER-CLOSURE'])
+    if change=='swapped_manifest':
+        panel['record']['delivery']['R03']['manifest_sha256']=panel['record']['delivery']['R02']['manifest_sha256']
+    if change=='fake_zip': panel['record']['delivery']['R02']['zip_sha256']=digest('made up zip')
+    if change=='fake_ui': panel['record']['delivery']['R02']['delivered_ui_sha256']=digest('made up UI')
+    if change=='wrong_signed_amendment':
+        payload=dict(envelope['payload'],timestamp='2026-11-30T04:00:00+00:00')
+        envelope=off.make_envelope(payload,panel['private']['OWNER-CLOSURE'])
+    if change=='changed_return':
+        panel['batch'][0]['rationale']='Synthetic mutation'
+        with pytest.raises(ValueError,match='Return differs'):
+            draft(panel)
+    else:
+        with pytest.raises(ValueError):
+            verify_exception(panel,raw,envelope)
+
+
+def test_v1_requires_a_real_zip_hash_and_v2_signer_rejects_fake_hash(panel):
+    panel['record']['delivery']['R02']['zip_sha256']=None
+    with pytest.raises(ValueError):
+        c2.d10_draft(canonical(panel['record']),panel['scope'],'SYNTHETIC')
+    exception_panel(panel)
+    proposal=draft(panel)
+    proposal['delivered_zip_sha256']=panel['scope']['package_sha256']['R02']
+    with pytest.raises(ValueError,match='unknown ZIP hash'):
+        off.seal(proposal,panel['private']['R02'],panel['signer']['R02'])

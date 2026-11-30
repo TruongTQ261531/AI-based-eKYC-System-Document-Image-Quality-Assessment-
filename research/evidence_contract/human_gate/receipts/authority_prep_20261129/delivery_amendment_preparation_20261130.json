@@ -1,0 +1,76 @@
+{
+  "acl_probe": {
+    "actual_returns_or_target_modified": false,
+    "child_acl_verified": true,
+    "evidence_sha256": "385ad0436be3d4c6dbdb6b6506e8d32ba7cc92bafb1eea9a064c388b0888c074",
+    "ntfs": true,
+    "owner_access_before_after": true,
+    "owner_and_system_only": true,
+    "rollback_ace_and_inheritance_verified": true,
+    "status": "PASS_SYNTHETIC_ONLY"
+  },
+  "amendment": "OWNER_SIGNATURE_PENDING",
+  "amendment_draft_sha256": "db49ae1c966a04812a033f311d6b11935903925c7328b0690f2ff6b3c4844e4e",
+  "amendment_record_sha256": "f0216e4ca4be95880c31ca7c9f5d74ccc912bc1a1ed31f1a27c656046f846238",
+  "approved_references": 0,
+  "authority": {
+    "missing": 3,
+    "production_authorities": 0,
+    "verified_public_registrations": 2
+  },
+  "baseline": "414336b7260595af33a607eab422e358b3fcbedc",
+  "d10": "PENDING_SIGNED_AMENDMENT_AND_CUSTODY_EVIDENCE",
+  "d10_schema_v1_verified_delivery_compatibility": true,
+  "date_local": "2026-11-30",
+  "delivery": {
+    "delivered_ui_sha256": null,
+    "delivered_zip_sha256": null,
+    "independently_verified": 0,
+    "owner_reports": 2
+  },
+  "ifv": "OFFLINE_VERIFIED_PENDING_TRUST",
+  "ifv_owner_binding_reverified": true,
+  "proposals": 0,
+  "registration_toolkit": {
+    "bytes": 7864,
+    "contains_private_files": false,
+    "files": 4,
+    "sha256": "7a2bc553b3b5e23c8138c9df6987b08f410c9fdccb0da3d893d3aa36713c7916",
+    "standalone_owner_registration_checks": 2
+  },
+  "schema": "c2-37-amendment-preparation/1",
+  "scientific_gate": "GO_PREPARATORY_ONLY",
+  "scope": {
+    "candidates": 37,
+    "forms": 74,
+    "greek_hold": 8,
+    "physical_ids": 18
+  },
+  "superiority": "NO_GO_SUPERIORITY",
+  "tests": {
+    "command": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "pytest",
+      "--import-mode=importlib",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "research/evidence_contract/tests/test_g03_5b_proposals.py",
+      "research/evidence_contract/tests/test_authority_preparation.py",
+      "research/evidence_contract/tests/test_g03_5a_integration.py"
+    ],
+    "exit_code": 0,
+    "log_sha256": "f3a75dec7347641d1ce22bb748af3503ff5ec72bc67dbd13127b5b9e0a019d0c",
+    "python": "3.11.4",
+    "source_sha256": {
+      "human_gate/authority_offline.py": "1c154167402810030fbe7ba829baa2e333a6d3c6b694c3bf82ac9ca434555569",
+      "human_gate/integration37_proposals.py": "0ff08e4f77ddbda7ee8f7a080c21521d2d7577c4fbaa9f04a485a1c755f0cb7a",
+      "tests/test_g03_5b_proposals.py": "c7602f122b147f9073b35bb2f253eb88c14a57b77331a9d9ae987117d0ba5fc8"
+    },
+    "summary": "96 passed in 2.26s"
+  }
+}

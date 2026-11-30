@@ -43,6 +43,9 @@ EVENT = 'reference-decision/1'
 HANDOFF = 'round-adjudication-handoff/1'
 C2_D10 = 'c2-37-d10-attestation/1'
 C2_PROPOSAL = 'c2-37-review-proposal/1'
+C2_PROPOSAL_V2 = 'c2-37-review-proposal/2'
+C2_DELIVERY_AMENDMENT = 'c2-37-delivery-amendment/1'
+C2_UNVERIFIED_DELIVERY = 'OWNER_REPORTED_ZIP_AND_UI_UNVERIFIED'
 C2_PANEL = 'c2_37_20261123'
 C2_PROPOSAL_HASHES = {'queue_sha256', 'manifest_sha256', 'delivered_zip_sha256',
                       'd10_envelope_sha256', 'source_return_sha256'}
@@ -120,11 +123,11 @@ def sha_list(values, *, at_least=1):
 def validate_payload(payload, signer, *, unsigned=False):
     need(isinstance(payload, dict), 'Expected a payload object')
     schema = payload.get('schema')
-    if schema in (CLOSURE, ACCESS, C2_D10):
+    if schema in (CLOSURE, ACCESS, C2_D10, C2_DELIVERY_AMENDMENT):
         role = 'round_owner'
     elif schema == DECISION:
         role = 'adjudicator'
-    elif schema == C2_PROPOSAL:
+    elif schema in (C2_PROPOSAL, C2_PROPOSAL_V2):
         role = 'reviewer'
     else:
         action = payload.get('action')
@@ -132,7 +135,10 @@ def validate_payload(payload, signer, *, unsigned=False):
         role = ROLES[action]
     fields = {CLOSURE: CLOSURE_FIELDS, ACCESS: ACCESS_FIELDS, DECISION: DECISION_FIELDS, EVENT: EVENT_FIELDS,
               C2_D10: {'panel', 'rights_record_sha256'},
-              C2_PROPOSAL: {'panel', 'assessor', 'cases'} | C2_PROPOSAL_HASHES}
+              C2_DELIVERY_AMENDMENT: {'panel', 'amendment_record_sha256'},
+              C2_PROPOSAL: {'panel', 'assessor', 'cases'} | C2_PROPOSAL_HASHES,
+              C2_PROPOSAL_V2: {'panel', 'assessor', 'cases', 'delivery_status', 'delivery_amendment_sha256'}
+                              | C2_PROPOSAL_HASHES}
     exact(payload, COMMON | fields[schema])
     need(payload['mode'] == signer['mode'] and payload['authority_role'] == signer['authority_role'] == role,
          'Signing mode or role mismatch')
@@ -164,7 +170,10 @@ def validate_payload(payload, signer, *, unsigned=False):
     elif schema == C2_D10:
         need(payload['panel'] == C2_PANEL, 'Unexpected D10 panel')
         sha_value(payload['rights_record_sha256'])
-    elif schema == C2_PROPOSAL:
+    elif schema == C2_DELIVERY_AMENDMENT:
+        need(payload['panel'] == C2_PANEL, 'Unexpected amendment panel')
+        sha_value(payload['amendment_record_sha256'])
+    elif schema in (C2_PROPOSAL, C2_PROPOSAL_V2):
         validate_c2_proposal(payload, signer)
     else:
         validate_event(payload)
@@ -174,7 +183,13 @@ def validate_c2_proposal(payload, signer):
     need(payload['panel'] == C2_PANEL, 'Unexpected proposal panel')
     need(payload['assessor'] in ('R02', 'R03') and
          actor_id(payload['assessor'], signer['mode']) == signer['authority_id'], 'Wrong assessor')
-    for key in C2_PROPOSAL_HASHES:
+    hashes = C2_PROPOSAL_HASHES
+    if payload['schema'] == C2_PROPOSAL_V2:
+        need(payload['delivery_status'] == C2_UNVERIFIED_DELIVERY and payload['delivered_zip_sha256'] is None,
+             'Unverified delivery must retain an unknown ZIP hash')
+        sha_value(payload['delivery_amendment_sha256'])
+        hashes = hashes - {'delivered_zip_sha256'}
+    for key in hashes:
         sha_value(payload[key])
     cases = payload['cases']
     need(isinstance(cases, list) and len(cases) == 37, 'Expected 37 C2 proposals')
@@ -337,6 +352,7 @@ def main():
             p.add_argument('--out', required=True, type=Path)
             p.add_argument('--handoff', type=Path, help='Required when signing adjudication access')
             p.add_argument('--rights-record', type=Path, help='Required for access or C2 D10 attestation')
+            p.add_argument('--amendment-record', type=Path, help='Required when signing C2-37 delivery amendment')
             p.add_argument('--review-return', type=Path, help='Required when signing C2-37 reviewer proposals')
         else:
             p.add_argument('--fingerprint', required=True)
@@ -383,7 +399,12 @@ def main():
             need(sha_bytes(a.rights_record.read_bytes()) == draft['rights_record_sha256'], 'Rights record changed')
         else:
             need(a.handoff is None and a.rights_record is None, 'Unexpected handoff or rights record')
-        if draft['schema'] == C2_PROPOSAL:
+        if draft['schema'] == C2_DELIVERY_AMENDMENT:
+            need(a.amendment_record is not None and sha_bytes(a.amendment_record.read_bytes()) ==
+                 draft['amendment_record_sha256'], 'Amendment record bytes differ')
+        else:
+            need(a.amendment_record is None, 'Unexpected amendment record')
+        if draft['schema'] in (C2_PROPOSAL, C2_PROPOSAL_V2):
             need(a.review_return is not None and
                  sha_bytes(a.review_return.read_bytes()) == draft['source_return_sha256'], 'Review return bytes differ')
         else:

@@ -1,5 +1,9 @@
 # Bàn giao Human Gate · 30/11/2026
 
+## Cập nhật sau bàn giao · 30/11/2026
+
+Hướng dẫn ký amendment, thử ACL và thu đăng ký ba khóa đã được cập nhật. Phần ký D10 và proposal bên dưới mô tả đường verified delivery v1. Với hai lần nộp hiện có, dùng hướng dẫn v2 sau khi amendment được chủ dự án ký. [Hướng dẫn hiện hành](C2_37_DELIVERY_AMENDMENT_AND_AUTHORITY_20261130_VI.md)
+
 ## IFV Round 1
 
 **OWNER_SIGNATURE_CREATED / OFFLINE_VERIFIED.** Đã xác minh chữ ký Ed25519 từ `OWNER-CLOSURE` với đăng ký khóa công khai local. Payload khớp bản đóng băng từng trường sau khi thay hai trường được điền lúc ký. Cutoff 21/11/2026, ba view và sáu phiếu gốc khớp. SHA-256 draft là `ebce9c02ac81ec415ef40adf85fb68423b86201f0e35a7e53d5bb7eb0921f4c4`. Production vẫn `PENDING_TRUST`. [Biên nhận kiểm chữ ký offline](human_gate/receipts/authority_prep_20261129/closure_offline_20261130.json)

@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## Human Gate · Amendment D10 và thu đăng ký khóa · 30/11/2026
+
+Đã chuẩn bị amendment riêng cho 74 phiếu C2-37 trên 37 ca/18 giấy tờ, giới hạn ở phân tích mô tả nguồn nội bộ. Hai lần giao do owner khai, 0/2 xác minh độc lập, ZIP/UI thực tế giữ UNKNOWN. Amendment chờ owner ký. Thử ACL trên thư mục NTFS trống đạt, còn chờ duyệt áp dụng thật và xử lý hai bản intake. D10 v2 chờ amendment đã ký, bằng chứng bảo vệ và ngày hiệu lực. Toolkit sạch đã kiểm, 2/5 đăng ký hợp lệ, 0 production authority. IFV Round 1 giữ OFFLINE_VERIFIED / PENDING_TRUST. G03.5B v2 đã kiểm tổng hợp, 0 proposal production, 0 reference. Tám ca Hy Lạp HOLD. D4 giữ 0/37 compatible, GO_PREPARATORY_ONLY và NO_GO_SUPERIORITY. [Bàn giao](C2_37_DELIVERY_AMENDMENT_AND_AUTHORITY_20261130_VI.md) · [Biên nhận](human_gate/receipts/authority_prep_20261129/delivery_amendment_preparation_20261130.json)
+
 ## Human Gate · Chữ ký IFV và chuẩn bị G03.5B · 30/11/2026
 
 IFV Round 1 OWNER_SIGNATURE_CREATED / OFFLINE_VERIFIED. Envelope khớp frozen closure, cutoff và ba view. Production PENDING_TRUST, 2/5 đăng ký khóa công khai có proof of possession. G03.5B có adapter chữ ký batch C2-37 và D10 attestation. 150 test mục tiêu đạt, CLI production từ chối trước khi đọc phiếu. D10 đã có mẫu cuối chờ minh chứng giao nhận, lưu giữ đã kiểm và chữ ký. 0 proposal production, 0 reference. [Biên bản và trình tự bàn giao](HUMAN_GATE_HANDOFF_20261130_VI.md)
