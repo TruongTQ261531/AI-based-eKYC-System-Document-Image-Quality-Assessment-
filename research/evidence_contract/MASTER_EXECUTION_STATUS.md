@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## C2-37 · Phạm vi D10 được chủ dự án chấp thuận · 30/11/2026
+
+Chủ dự án cho phép dùng hai lần nộp C2-37 hiện có để phân tích mô tả nguồn nội bộ trên 37 ca/18 giấy tờ và công bố số liệu tổng hợp đã khử định danh cùng mã, fixture và receipt an toàn. Phiên bản giao nhận, quyền xem phiếu gốc và kế hoạch lưu giữ còn chờ. Hai lần nộp giữ CONTENT_VALIDATED_ONLY. GO_PREPARATORY_ONLY, NO_GO_SUPERIORITY. [Quyết định và giới hạn công bố](C2_37_D10_VI.md)
+
 ## C2-37 · Phiếu R02 ngày 30/11/2026
 
 R02 nộp đủ 37/37 ca C2-37 trên 18 giấy tờ. Đã đối chiếu đủ danh sách ca, thứ tự, hash item và trích dẫn hai phía với queue niêm phong. R02 và R03 đều ở CONTENT_VALIDATED_ONLY, tổng cộng 74 phiếu cho cùng 37 ca. Chưa xác minh đúng phiên bản giao diện R02 đã dùng. D10 và xác thực thẩm quyền còn chờ. Có 0 proposal xác thực từ lần nộp này và 0 reference đã duyệt. [Biên nhận R02](human_gate/receipts/c2_37_20261123/r02_return_20261130.json)

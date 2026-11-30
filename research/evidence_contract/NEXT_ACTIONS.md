@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## C2-37 · Việc còn cần chủ dự án xác nhận · 30/11/2026
+
+Đã ghi quyết định D10 của chủ dự án về dùng hai lần nộp hiện có và công bố nội dung tổng hợp đã khử định danh. Cần xác nhận dấu vết giao gói theo từng assessor, người được xem phiếu gốc, nơi và hạn lưu, người xử lý yêu cầu rút phiếu. Organizer đối chiếu hash của gói thực tế với hồ sơ local và hoàn thiện record quyền trước khi đưa phiếu vào phân tích nội bộ. Xác thực proposal, phân xử và duyệt reference theo các bước có thẩm quyền riêng. [Chi tiết phạm vi](C2_37_D10_VI.md)
+
 ## C2-37 · Phiếu R02 ngày 30/11/2026
 
 Đã xác thực cấu trúc và liên kết bằng chứng của cả hai lần nộp C2-37. Bước tiếp theo là chốt D10 theo phiên bản gói thực tế và phạm vi lưu phản hồi, rồi xác thực thẩm quyền và proposal trước khi đối chiếu nội dung theo từng ca. 37 ca vẫn thuộc panel 18 giấy tờ. [Biên nhận R02](human_gate/receipts/c2_37_20261123/r02_return_20261130.json)
