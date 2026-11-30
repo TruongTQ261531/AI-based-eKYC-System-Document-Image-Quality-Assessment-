@@ -1,5 +1,10 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## C2-37 · Chốt bằng chứng giao nhận và triển khai lưu giữ · 30/11/2026
+
+Đã ghi tên gói, ngày và kênh theo xác nhận của chủ dự án. Cần bản ZIP đã gửi và bằng chứng giao nhận giới hạn ở từng tệp để đối chiếu SHA-256. Cần chỉ định nơi lưu thực tế, kiểm quyền Windows của thư mục và phiếu, xác minh backup và quy trình rút phiếu. Tính hạn 12 tháng từ ngày quyết định có hiệu lực sau khi ngày đó được ghi nhận. [Hồ sơ D10](C2_37_D10_VI.md)
+
+
 ## C2-37 · Việc còn cần chủ dự án xác nhận · 30/11/2026
 
 Đã ghi quyết định D10 của chủ dự án về dùng hai lần nộp hiện có và công bố nội dung tổng hợp đã khử định danh. Cần xác nhận dấu vết giao gói theo từng assessor, người được xem phiếu gốc, nơi và hạn lưu, người xử lý yêu cầu rút phiếu. Organizer đối chiếu hash của gói thực tế với hồ sơ local và hoàn thiện record quyền trước khi đưa phiếu vào phân tích nội bộ. Xác thực proposal, phân xử và duyệt reference theo các bước có thẩm quyền riêng. [Chi tiết phạm vi](C2_37_D10_VI.md)

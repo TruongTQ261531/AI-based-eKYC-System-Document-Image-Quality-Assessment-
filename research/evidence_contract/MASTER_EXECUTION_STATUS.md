@@ -1,5 +1,10 @@
 # EASE 2027 · Master execution
 
+## C2-37 · Đối chiếu giao nhận và lưu giữ D10 · 30/11/2026
+
+Chủ dự án đã xác nhận hai lần giao và chính sách lưu 12 tháng từ ngày hiệu lực. Đã khớp hash hai phiếu gốc và hai manifest local. Phiên bản thực tế đã giao còn chờ bằng chứng. ACL của hai tệp hiện tại có quyền rộng hơn phạm vi vai trò đã chọn. Ngày hiệu lực và việc triển khai biện pháp bảo vệ đang chờ. [Kết quả đối chiếu](C2_37_D10_VI.md)
+
+
 ## C2-37 · Phạm vi D10 được chủ dự án chấp thuận · 30/11/2026
 
 Chủ dự án cho phép dùng hai lần nộp C2-37 hiện có để phân tích mô tả nguồn nội bộ trên 37 ca/18 giấy tờ và công bố số liệu tổng hợp đã khử định danh cùng mã, fixture và receipt an toàn. Phiên bản giao nhận, quyền xem phiếu gốc và kế hoạch lưu giữ còn chờ. Hai lần nộp giữ CONTENT_VALIDATED_ONLY. GO_PREPARATORY_ONLY, NO_GO_SUPERIORITY. [Quyết định và giới hạn công bố](C2_37_D10_VI.md)
