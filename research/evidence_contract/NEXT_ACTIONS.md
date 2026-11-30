@@ -1,5 +1,10 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Human Gate · Những việc còn cần người xác nhận · 30/11/2026
+
+Chủ dự án duyệt nơi lưu và phương án thử ACL, xác định ngày hiệu lực rồi ký D10 sau kiểm chứng. Cần hai ZIP đã giao và chứng cứ giao nhận riêng, xác nhận cơ chế backup và tình trạng nháp của từng reviewer. R02/R03 và adjudicator gửi đăng ký khóa công khai và xác nhận fingerprint. Sau chỉ định trust, organizer xác minh envelope IFV đã ký, chuẩn bị quyền phân xử IFV theo phạm vi và draft G03.5B cho hai reviewer ký trên phiếu hiện có. [Hướng dẫn thực hiện](HUMAN_GATE_HANDOFF_20261130_VI.md)
+
+
 ## C2-37 · Chốt bằng chứng giao nhận và triển khai lưu giữ · 30/11/2026
 
 Đã ghi tên gói, ngày và kênh theo xác nhận của chủ dự án. Cần bản ZIP đã gửi và bằng chứng giao nhận giới hạn ở từng tệp để đối chiếu SHA-256. Cần chỉ định nơi lưu thực tế, kiểm quyền Windows của thư mục và phiếu, xác minh backup và quy trình rút phiếu. Tính hạn 12 tháng từ ngày quyết định có hiệu lực sau khi ngày đó được ghi nhận. [Hồ sơ D10](C2_37_D10_VI.md)

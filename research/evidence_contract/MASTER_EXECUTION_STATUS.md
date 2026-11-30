@@ -1,5 +1,10 @@
 # EASE 2027 · Master execution
 
+## Human Gate · Chữ ký IFV và chuẩn bị G03.5B · 30/11/2026
+
+IFV Round 1 OWNER_SIGNATURE_CREATED / OFFLINE_VERIFIED. Envelope khớp frozen closure, cutoff và ba view. Production PENDING_TRUST, 2/5 đăng ký khóa công khai có proof of possession. G03.5B có adapter chữ ký batch C2-37 và D10 attestation. 150 test mục tiêu đạt, CLI production từ chối trước khi đọc phiếu. D10 đã có mẫu cuối chờ minh chứng giao nhận, lưu giữ đã kiểm và chữ ký. 0 proposal production, 0 reference. [Biên bản và trình tự bàn giao](HUMAN_GATE_HANDOFF_20261130_VI.md)
+
+
 ## C2-37 · Đối chiếu giao nhận và lưu giữ D10 · 30/11/2026
 
 Chủ dự án đã xác nhận hai lần giao và chính sách lưu 12 tháng từ ngày hiệu lực. Đã khớp hash hai phiếu gốc và hai manifest local. Phiên bản thực tế đã giao còn chờ bằng chứng. ACL của hai tệp hiện tại có quyền rộng hơn phạm vi vai trò đã chọn. Ngày hiệu lực và việc triển khai biện pháp bảo vệ đang chờ. [Kết quả đối chiếu](C2_37_D10_VI.md)

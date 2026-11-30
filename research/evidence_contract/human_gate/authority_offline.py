@@ -41,6 +41,12 @@ ACCESS = 'round-adjudication-access/1'
 DECISION = 'adjudication-decision/1'
 EVENT = 'reference-decision/1'
 HANDOFF = 'round-adjudication-handoff/1'
+C2_D10 = 'c2-37-d10-attestation/1'
+C2_PROPOSAL = 'c2-37-review-proposal/1'
+C2_PANEL = 'c2_37_20261123'
+C2_PROPOSAL_HASHES = {'queue_sha256', 'manifest_sha256', 'delivered_zip_sha256',
+                      'd10_envelope_sha256', 'source_return_sha256'}
+C2_CASE_HASHES = {'candidate_id', 'item_sha256', 'observation_sha256'}
 REG_FIELDS = {'schema', 'mode', 'authority_id', 'authority_role', 'timestamp', 'slot',
               'public_key_hex', 'fingerprint_sha256'}
 COMMON = {'schema', 'mode', 'authority_id', 'authority_role', 'timestamp'}
@@ -114,15 +120,19 @@ def sha_list(values, *, at_least=1):
 def validate_payload(payload, signer, *, unsigned=False):
     need(isinstance(payload, dict), 'Expected a payload object')
     schema = payload.get('schema')
-    if schema in (CLOSURE, ACCESS):
+    if schema in (CLOSURE, ACCESS, C2_D10):
         role = 'round_owner'
     elif schema == DECISION:
         role = 'adjudicator'
+    elif schema == C2_PROPOSAL:
+        role = 'reviewer'
     else:
         action = payload.get('action')
         need(schema == EVENT and isinstance(action, str) and action in ROLES, 'Unsupported schema or action')
         role = ROLES[action]
-    fields = {CLOSURE: CLOSURE_FIELDS, ACCESS: ACCESS_FIELDS, DECISION: DECISION_FIELDS, EVENT: EVENT_FIELDS}
+    fields = {CLOSURE: CLOSURE_FIELDS, ACCESS: ACCESS_FIELDS, DECISION: DECISION_FIELDS, EVENT: EVENT_FIELDS,
+              C2_D10: {'panel', 'rights_record_sha256'},
+              C2_PROPOSAL: {'panel', 'assessor', 'cases'} | C2_PROPOSAL_HASHES}
     exact(payload, COMMON | fields[schema])
     need(payload['mode'] == signer['mode'] and payload['authority_role'] == signer['authority_role'] == role,
          'Signing mode or role mismatch')
@@ -151,8 +161,29 @@ def validate_payload(payload, signer, *, unsigned=False):
             sha_value(payload['candidate_id'])
         else:
             need(payload['candidate_id'] is None, 'Only ACCEPT cites a candidate')
+    elif schema == C2_D10:
+        need(payload['panel'] == C2_PANEL, 'Unexpected D10 panel')
+        sha_value(payload['rights_record_sha256'])
+    elif schema == C2_PROPOSAL:
+        validate_c2_proposal(payload, signer)
     else:
         validate_event(payload)
+
+
+def validate_c2_proposal(payload, signer):
+    need(payload['panel'] == C2_PANEL, 'Unexpected proposal panel')
+    need(payload['assessor'] in ('R02', 'R03') and
+         actor_id(payload['assessor'], signer['mode']) == signer['authority_id'], 'Wrong assessor')
+    for key in C2_PROPOSAL_HASHES:
+        sha_value(payload[key])
+    cases = payload['cases']
+    need(isinstance(cases, list) and len(cases) == 37, 'Expected 37 C2 proposals')
+    for row in cases:
+        exact(row, C2_CASE_HASHES | {'evidence_sha256'})
+        for key in C2_CASE_HASHES:
+            sha_value(row[key])
+        sha_list(row['evidence_sha256'])
+    sha_list([row['candidate_id'] for row in cases])
 
 
 def validate_event(p):
@@ -305,7 +336,8 @@ def main():
             p.add_argument('--key', required=True, type=Path)
             p.add_argument('--out', required=True, type=Path)
             p.add_argument('--handoff', type=Path, help='Required when signing adjudication access')
-            p.add_argument('--rights-record', type=Path, help='Required when signing adjudication access')
+            p.add_argument('--rights-record', type=Path, help='Required for access or C2 D10 attestation')
+            p.add_argument('--review-return', type=Path, help='Required when signing C2-37 reviewer proposals')
         else:
             p.add_argument('--fingerprint', required=True)
             p.add_argument('--envelope', required=True, type=Path)
@@ -346,8 +378,16 @@ def main():
             items = bound_items(read_json(a.handoff), draft, signer)
             show({'authorized_cases': [{'identity': item['case']['identity'], 'state': item['case']['state'],
                                        'candidate_id': item['candidate_id']} for item in items]})
+        elif draft['schema'] == C2_D10:
+            need(a.handoff is None and a.rights_record is not None, 'C2 D10 requires the final rights record')
+            need(sha_bytes(a.rights_record.read_bytes()) == draft['rights_record_sha256'], 'Rights record changed')
         else:
-            need(a.handoff is None and a.rights_record is None, 'Handoff and rights record apply only to access')
+            need(a.handoff is None and a.rights_record is None, 'Unexpected handoff or rights record')
+        if draft['schema'] == C2_PROPOSAL:
+            need(a.review_return is not None and
+                 sha_bytes(a.review_return.read_bytes()) == draft['source_return_sha256'], 'Review return bytes differ')
+        else:
+            need(a.review_return is None, 'Unexpected review return')
         show(draft)
         confirm('SIGN')
         write_json(a.out, seal(draft, load_key(a.key, password('Passphrase: ')), signer))
