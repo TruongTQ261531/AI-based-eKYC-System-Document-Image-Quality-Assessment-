@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Human Gate · Chỉ định Production Authority · 01/12/2026
+
+Chủ dự án đối chiếu fingerprint qua kênh xác thực và xác nhận tính độc lập, xung đột lợi ích của người phân xử. Duyệt và chỉ định năm slot từ roster draft local. Mốc này chỉ định khóa cho IFV/G03.5B. Hồ sơ phê duyệt protocol và checkpoint của reference registry vẫn là điều kiện riêng. Sau chỉ định, organizer kiểm IFV closure theo trust và chuẩn bị draft R02/R03 cho từng người tự ký. Quyền phân xử nói riêng theo từng luồng và phạm vi được phê duyệt. D10 và amendment đã ký. [Checklist chỉ định và cấp quyền](HUMAN_GATE_OFFLINE_CHECKLIST_VI.md)
+
 ## Human Gate · Thao tác tiếp theo · 30/11/2026
 
 Chủ dự án đọc và ký amendment giao nhận bằng OWNER-CLOSURE. Duyệt gộp nơi lưu, áp dụng ACL thật, sao nguyên byte rồi xử lý hai bản intake cũ sau khi khớp SHA-256. Dừng truy tìm ZIP lịch sử và tin nhắn. Song song gửi toolkit sạch để thu ba public registration R02, R03 và ADJUDICATOR cùng fingerprint đã xác nhận. Organizer hoàn thiện chứng cứ bảo vệ và ngày hiệu lực thực tế trước khi đưa bản D10 v2 cho owner ký. Khi đủ năm public registration, trình roster để owner chỉ định trust. [Lệnh ký, phương án ACL và hướng dẫn theo vai trò](C2_37_DELIVERY_AMENDMENT_AND_AUTHORITY_20261130_VI.md)

@@ -1,0 +1,52 @@
+{
+  "authority": {
+    "active_production_authorities": 0,
+    "approval": "PENDING_OWNER_DESIGNATION",
+    "distinct_keys": 5,
+    "fingerprints_match_draft": true,
+    "independent_identity_and_conflict_check": "REQUIRES_OWNER_VERIFICATION",
+    "matches_existing_roster_draft": true,
+    "registration_proofs_verified": 5
+  },
+  "baseline": "ea0540a312dd639e6d9b0f94a25d9fd2def102df",
+  "custody": {
+    "acl_objects_checked": 13,
+    "backup": "LOCAL_QUARANTINE_ONLY_PER_CUSTODY_PROOF",
+    "browser_drafts": "OWNER_REPORTED_CLEARED_NOT_INDEPENDENTLY_VERIFIED",
+    "file_system": "NTFS",
+    "old_intake_files_still_present": 0,
+    "protected_parent_owner_and_system_only": true,
+    "quarantine_matching_intake_hash": 2,
+    "reparse_points_found_in_checked_objects": 0,
+    "returns_and_quarantine_acl_owner_and_system_only": true,
+    "returns_matching_intake_hash": 2,
+    "withdrawal": "PROCEDURE_RECORDED_NO_REAL_WITHDRAWAL"
+  },
+  "d10": {
+    "amendment_envelope_sha256": "a39560441fa3d9f6a2044d9dae4ece0b33d35f4e00a52d0fc8c43f3b0bc92832",
+    "attestation_sha256": "eb63043ac2d3d812c609ec6b4a1c27ccf154f66f3ca84048a232daefd1fcc11a",
+    "cli_action": "python -B -X utf8 -m research.evidence_contract.human_gate.integration37_proposals d10-verify-offline",
+    "effective_date_inclusive_local": "2026-12-01",
+    "exact_delivered_zip_and_ui": "UNKNOWN",
+    "expiry_date_exclusive_local": "2027-12-01",
+    "owner_reported_delivery_count": 2,
+    "protection_proof_hashes_matched": 4,
+    "record_sha256": "f772d3704b6562bedbe7a7332e332e715d7bb10d7aa4e33f722b9930b94fb136",
+    "reproduced_prior_offline_receipt": true,
+    "result": "OFFLINE_VERIFIED",
+    "verified_delivery_count": 0,
+    "within_retention_window_on_recheck": true
+  },
+  "date_local": "2026-12-01",
+  "g03_5b": {
+    "approved_references": 0,
+    "exit_code": 1,
+    "production_proposals": 0,
+    "technical_check": "CLI_REJECTS_DRAFT_AT_TRUST_GATE_BEFORE_D10_ENVELOPE_OPEN"
+  },
+  "ifv": "OFFLINE_VERIFIED_PENDING_PRODUCTION_TRUST",
+  "runtime": "Python 3.11.4 on Windows",
+  "schema": "c2-37-d10-custody-and-roster-recheck/1",
+  "scientific_gate": "GO_PREPARATORY_ONLY",
+  "superiority": "NO_GO_SUPERIORITY"
+}

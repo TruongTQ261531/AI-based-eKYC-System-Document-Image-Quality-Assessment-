@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## Human Gate · D10 đã ký, roster đủ năm đăng ký · 01/12/2026
+
+D10 C2-37 v2 và amendment đã xác minh lại offline, khớp bốn hash minh chứng. Ngày hiệu lực 01/12/2026 và hết hiệu lực từ 01/12/2027 theo giờ Bangkok. Hai bản lưu và hai bản cách ly khớp SHA-256 intake. ACL hiện tại chỉ cấp owner và SYSTEM. Hai vị trí intake cũ đã trống. Việc xử lý nháp do chủ dự án xác nhận. Đã kiểm proof of possession của 5/5 khóa phân biệt và tái tạo khớp roster draft. Production vẫn 0 authority, chờ owner chỉ định riêng. IFV Round 1 OFFLINE_VERIFIED / PENDING_TRUST. CLI G03.5B dừng ở trust, 0 proposal production và 0 approved reference. [Biên nhận tái kiểm](human_gate/receipts/authority_prep_20261129/d10_custody_and_roster_recheck_20261201.json)
+
 ## Human Gate · Amendment D10 và thu đăng ký khóa · 30/11/2026
 
 Đã chuẩn bị amendment riêng cho 74 phiếu C2-37 trên 37 ca/18 giấy tờ, giới hạn ở phân tích mô tả nguồn nội bộ. Hai lần giao do owner khai, 0/2 xác minh độc lập, ZIP/UI thực tế giữ UNKNOWN. Amendment chờ owner ký. Thử ACL trên thư mục NTFS trống đạt, còn chờ duyệt áp dụng thật và xử lý hai bản intake. D10 v2 chờ amendment đã ký, bằng chứng bảo vệ và ngày hiệu lực. Toolkit sạch đã kiểm, 2/5 đăng ký hợp lệ, 0 production authority. IFV Round 1 giữ OFFLINE_VERIFIED / PENDING_TRUST. G03.5B v2 đã kiểm tổng hợp, 0 proposal production, 0 reference. Tám ca Hy Lạp HOLD. D4 giữ 0/37 compatible, GO_PREPARATORY_ONLY và NO_GO_SUPERIORITY. [Bàn giao](C2_37_DELIVERY_AMENDMENT_AND_AUTHORITY_20261130_VI.md) · [Biên nhận](human_gate/receipts/authority_prep_20261129/delivery_amendment_preparation_20261130.json)
