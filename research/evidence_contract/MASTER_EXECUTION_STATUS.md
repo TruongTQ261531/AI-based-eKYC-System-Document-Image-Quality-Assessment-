@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## Human Gate · Production Authority, IFV và draft G03.5B · 01/12/2026
+
+Chủ dự án xác nhận người giữ khóa, fingerprint, vai trò và tính độc lập/xung đột lợi ích của người phân xử. Đã chỉ định năm khóa trong cấu hình local cho IFV/G03.5B. IFV Round 1 PRODUCTION_SIGNATURE_VERIFIED bằng chữ ký hiện có trên 46 ca. G03.5B đã tạo hai draft 37 ca theo D10 v2, chờ từng reviewer ký. Có 0 batch đã ký được xác minh, 0 quyền phân xử đã cấp và 0 approved reference. Hồ sơ IFV và C2 chuẩn bị riêng. Protocol approval và journal checkpoint còn thiếu. 48 test mục tiêu đạt. [Biên nhận](human_gate/receipts/authority_prep_20261129/production_designation_ifv_g03_5b_20261201.json)
+
 ## Human Gate · D10 đã ký, roster đủ năm đăng ký · 01/12/2026
 
 D10 C2-37 v2 và amendment đã xác minh lại offline, khớp bốn hash minh chứng. Ngày hiệu lực 01/12/2026 và hết hiệu lực từ 01/12/2027 theo giờ Bangkok. Hai bản lưu và hai bản cách ly khớp SHA-256 intake. ACL hiện tại chỉ cấp owner và SYSTEM. Hai vị trí intake cũ đã trống. Việc xử lý nháp do chủ dự án xác nhận. Đã kiểm proof of possession của 5/5 khóa phân biệt và tái tạo khớp roster draft. Production vẫn 0 authority, chờ owner chỉ định riêng. IFV Round 1 OFFLINE_VERIFIED / PENDING_TRUST. CLI G03.5B dừng ở trust, 0 proposal production và 0 approved reference. [Biên nhận tái kiểm](human_gate/receipts/authority_prep_20261129/d10_custody_and_roster_recheck_20261201.json)

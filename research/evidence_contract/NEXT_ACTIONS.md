@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Human Gate · Ký batch và chuẩn bị quyền phân xử · 01/12/2026
+
+R02/R03 mỗi người ký một batch 37 ca bằng khóa hiện có. Organizer xác minh hai batch, sau đó xác định ca C2 bất đồng/uncertainty. Song song chủ dự án có thể rà 28 ca IFV bất đồng/uncertainty và hồ sơ quyền riêng. Khi cả hai hồ sơ có phạm vi, chủ dự án duyệt và ký grant riêng cho mỗi luồng trước khi giao. Protocol approval cho reference registry và journal checkpoint cần hồ sơ thật và quyết định riêng. [Trình tự và trạng thái](human_gate/receipts/authority_prep_20261129/production_designation_ifv_g03_5b_20261201.json)
+
 ## Human Gate · Chỉ định Production Authority · 01/12/2026
 
 Chủ dự án đối chiếu fingerprint qua kênh xác thực và xác nhận tính độc lập, xung đột lợi ích của người phân xử. Duyệt và chỉ định năm slot từ roster draft local. Mốc này chỉ định khóa cho IFV/G03.5B. Hồ sơ phê duyệt protocol và checkpoint của reference registry vẫn là điều kiện riêng. Sau chỉ định, organizer kiểm IFV closure theo trust và chuẩn bị draft R02/R03 cho từng người tự ký. Quyền phân xử nói riêng theo từng luồng và phạm vi được phê duyệt. D10 và amendment đã ký. [Checklist chỉ định và cấp quyền](HUMAN_GATE_OFFLINE_CHECKLIST_VI.md)
