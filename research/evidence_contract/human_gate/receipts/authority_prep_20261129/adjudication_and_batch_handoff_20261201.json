@@ -1,0 +1,62 @@
+{
+  "baseline": "d53152163c7b25294366005a67f0fe899332835e",
+  "c2": {
+    "batch_packages": {
+      "R02": {
+        "cases": 37,
+        "members": 7,
+        "zip_sha256": "0dd48a395beb754e0fb6cd5bf6736daff9ba165b7f1d1809431d4cc05542e68c"
+      },
+      "R03": {
+        "cases": 37,
+        "members": 7,
+        "zip_sha256": "d7b95dddce0196fecb9467a41b51b55904cf3a762810e6af99185e8b4d940ba0"
+      }
+    },
+    "case_grant": "WORKSHEET_PENDING_VERIFIED_CASE_SCOPE",
+    "expected_signed_batches": 2,
+    "external_transfer_performed": false,
+    "signed_batches_received_or_verified": 0,
+    "triage": "PENDING_BOTH_SIGNED_BATCHES"
+  },
+  "date_local": "2026-12-01",
+  "frozen_d4_modified": false,
+  "ifv": {
+    "case_data_in_toolkit": false,
+    "cases_in_proposed_grant": 28,
+    "cases_reviewed_from_verified_packet": 46,
+    "grant": "UNSIGNED_PENDING_OWNER_RIGHTS_REVIEW",
+    "grants_signed_or_released": 0,
+    "proposed_validity_days": 14,
+    "registry_candidates_bound": 0,
+    "round_closure": "PRODUCTION_SIGNATURE_VERIFIED",
+    "states_in_proposed_grant": {
+      "DISAGREEMENT": 13,
+      "UNRESOLVED": 15
+    },
+    "toolkit_only_zip_sha256": "7d981e2af2a9142e933f4f9bfd86d7d2ba69f02d5e7278619294ee82bbae83d2"
+  },
+  "production_authorities_designated_local": 5,
+  "registry": {
+    "approved_references": 0,
+    "journal_checkpoint_configured": false,
+    "journal_checkpoint_review_prepared": true,
+    "protocol_approval_configured": false,
+    "protocol_approval_review_prepared": true
+  },
+  "schema": "ifv-c2-registry-handoff-preparation/1",
+  "scientific_gate": "GO_PREPARATORY_ONLY",
+  "superiority": "NO_GO_SUPERIORITY",
+  "validation": {
+    "ci_verified": false,
+    "full_regression_run": false,
+    "ifv_unsigned_scope_binding_checked": true,
+    "missing_signature_guards_checked": true,
+    "powershell_examples_parsed": 6,
+    "powershell_scripts_parsed": 4,
+    "private_acl_objects_checked": 10,
+    "synthetic_observation_comparison_checked": true,
+    "targeted_tests_passed": 48,
+    "zip_membership_crc_and_byte_checks_passed": 3
+  }
+}

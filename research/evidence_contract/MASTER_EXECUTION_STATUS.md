@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## Human Gate · Gói ký, grant IFV chưa ký và hồ sơ registry · 01/12/2026
+
+IFV đã rà ba view của 46 ca, đề xuất grant giới hạn 13 DISAGREEMENT và 15 UNRESOLVED. Handoff và grant draft đã kiểm binding, chờ quyền và chữ ký của chủ dự án. Toolkit adjudicator chỉ chứa công cụ. C2-37 có hai ZIP riêng từ draft 37 ca của từng reviewer. Đã kiểm membership, CRC, byte và ACL. Chưa nhận hai envelope nên chờ lập danh sách ca C2 và grant riêng. Đã chuẩn bị hồ sơ xem xét protocol approval và journal checkpoint. Chưa kích hoạt registry, 0 approved reference. 48 test mục tiêu đạt. [Biên nhận](human_gate/receipts/authority_prep_20261129/adjudication_and_batch_handoff_20261201.json)
+
 ## Human Gate · Production Authority, IFV và draft G03.5B · 01/12/2026
 
 Chủ dự án xác nhận người giữ khóa, fingerprint, vai trò và tính độc lập/xung đột lợi ích của người phân xử. Đã chỉ định năm khóa trong cấu hình local cho IFV/G03.5B. IFV Round 1 PRODUCTION_SIGNATURE_VERIFIED bằng chữ ký hiện có trên 46 ca. G03.5B đã tạo hai draft 37 ca theo D10 v2, chờ từng reviewer ký. Có 0 batch đã ký được xác minh, 0 quyền phân xử đã cấp và 0 approved reference. Hồ sơ IFV và C2 chuẩn bị riêng. Protocol approval và journal checkpoint còn thiếu. 48 test mục tiêu đạt. [Biên nhận](human_gate/receipts/authority_prep_20261129/production_designation_ifv_g03_5b_20261201.json)

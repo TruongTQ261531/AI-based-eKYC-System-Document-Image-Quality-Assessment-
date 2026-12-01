@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Human Gate · Ký grant IFV và hai batch C2 · 01/12/2026
+
+Chủ dự án rà phạm vi quyền của 28 ca IFV và ký grant riêng. Organizer kiểm chữ ký, quyền, đúng người nhận và hiệu lực trước khi giao. R02/R03 nhận đúng ZIP và mỗi người ký một envelope. Chỉ đối chiếu ca C2 bất đồng hoặc UNKNOWN sau khi cả hai batch hợp lệ. Xem hai hồ sơ protocol approval và checkpoint trước khi quyết định registry. [Biên nhận](human_gate/receipts/authority_prep_20261129/adjudication_and_batch_handoff_20261201.json)
+
 ## Human Gate · Ký batch và chuẩn bị quyền phân xử · 01/12/2026
 
 R02/R03 mỗi người ký một batch 37 ca bằng khóa hiện có. Organizer xác minh hai batch, sau đó xác định ca C2 bất đồng/uncertainty. Song song chủ dự án có thể rà 28 ca IFV bất đồng/uncertainty và hồ sơ quyền riêng. Khi cả hai hồ sơ có phạm vi, chủ dự án duyệt và ký grant riêng cho mỗi luồng trước khi giao. Protocol approval cho reference registry và journal checkpoint cần hồ sơ thật và quyết định riêng. [Trình tự và trạng thái](human_gate/receipts/authority_prep_20261129/production_designation_ifv_g03_5b_20261201.json)
