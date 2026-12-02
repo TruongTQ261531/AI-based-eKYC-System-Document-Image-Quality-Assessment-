@@ -23,7 +23,8 @@ $registration = Join-Path $local 'authority_prep_20261129\offline_toolkit\OWNER-
 $privateDir = Join-Path $env:LOCALAPPDATA 'EkycPrivateKeys'
 $signed = Join-Path $followup 'delivery_amendment_signed.json'
 Get-Content -LiteralPath $record -Raw -Encoding utf8
-py -3.11 "$ec\human_gate\authority_offline.py" sign --registration $registration --key "$privateDir\OWNER-CLOSURE.key.pem" --draft $draft --expect-sha256 'db49ae1c966a04812a033f311d6b11935903925c7328b0690f2ff6b3c4844e4e' --amendment-record $record --out $signed
+Set-Location -LiteralPath $repo
+py -3.11 -m research.evidence_contract.human_gate.authority_offline sign --registration $registration --key "$privateDir\OWNER-CLOSURE.key.pem" --draft $draft --expect-sha256 'db49ae1c966a04812a033f311d6b11935903925c7328b0690f2ff6b3c4844e4e' --amendment-record $record --out $signed
 ```
 
 ## Duyệt một lần việc chuyển phiếu và xử lý vị trí cũ

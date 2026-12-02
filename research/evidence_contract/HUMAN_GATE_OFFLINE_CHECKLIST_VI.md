@@ -5,6 +5,10 @@ Có thể thay py -3.11 bằng đường dẫn Python sẵn có. Toolkit gồm a
 strict.py và workflow_requirements.txt. Organizer đối chiếu SHA-256 bộ mã với
 bản đã duyệt trước khi chuyển.
 
+Khi dùng mã từ worktree, mở PowerShell ở gốc repo và chạy
+`python -m research.evidence_contract.human_gate.authority_offline` cùng các
+tham số tương ứng. Chọn Python đã cài dependency cho workflow.
+
 ## 1. Mỗi người tạo khóa trên máy của mình
 
 | Người | Slot | Vai trò |
