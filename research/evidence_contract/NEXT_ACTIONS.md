@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Human Gate · Hoàn tất buổi ký IFV và cấp quyền C2 · 02/12/2026
+
+ADJUDICATOR tiếp tục từng ca IFV bằng grant hiện hành. Grant chờ chữ ký OWNER-CLOSURE. Chỉ mở bảng C2 tại máy organizer sau khi grant hợp lệ và ghi nhận điểm cần đối chiếu trước khi chuẩn bị quyết định chính thức. Reference registry chờ journal production và xác nhận checkpoint riêng. [Biên nhận](human_gate/receipts/authority_prep_20261129/c2_scope_and_registry_protocol_20261202.json)
+
 ## Human Gate · Tiếp tục 27 ca IFV còn lại · 02/12/2026
 
 Dùng grant gắn khóa ADJUDICATOR mới. Sau mỗi ca, lưu đúng tệp quyết định đã ký và tệp lý do. Organizer xác minh từng cặp trước khi ghi nhận. Grant C2-37 dùng phạm vi riêng, đang chờ rà 31 ca. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_replacement_grant_first_verified_decision_20261202.json)

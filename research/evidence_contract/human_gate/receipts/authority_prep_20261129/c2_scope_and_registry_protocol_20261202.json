@@ -1,0 +1,29 @@
+{
+  "baseline": "967af858e7b90f4598e8471b40bdf0f8f97da243",
+  "c2": {
+    "adjudication_or_truth_approval_created_by_tool": false,
+    "approved_by_owner": true,
+    "authorized_cases": 31,
+    "case_review_available_before_signature": false,
+    "disclosure": "ORGANIZER_LOCAL_INTERNAL_CONFLICT_REVIEW_METADATA_ONLY",
+    "draft_sha256": "bb24e4ec43238b0ec19dff77457d90587e33446da2db8c998c7238dd84c871f4",
+    "grant_status": "PENDING_OWNER_SIGNATURE",
+    "max_validity_days": 14
+  },
+  "date_local": "2026-12-02",
+  "registry": {
+    "approved_references": 0,
+    "checkpoint_configured": false,
+    "journal_custodian": "PROJECT_OWNER",
+    "protocol_owner_approved": true,
+    "protocol_source_pins_verified": 4
+  },
+  "schema": "c2-scope-and-registry-protocol-approval/1",
+  "validation": {
+    "ifv_readonly_launcher_checked": true,
+    "real_c2_batch_bindings_rechecked": 2,
+    "real_sign_preview_checked": true,
+    "targeted_tests_passed": 69,
+    "unsigned_open_blocked": true
+  }
+}
