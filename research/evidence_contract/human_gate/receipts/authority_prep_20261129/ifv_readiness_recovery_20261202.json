@@ -1,0 +1,64 @@
+{
+  "schema": "ifv-round1-readiness-recovery/1",
+  "date_local": "2026-12-02",
+  "baseline": "f565cb5959833e8604d285f2a5de8281ddc3f0c5",
+  "authority": {
+    "verified_production_registrations": 5,
+    "fingerprint_confirmed_against_owner_designation": 5,
+    "owner_closure_duplicate_byte_match": true,
+    "adjudicator_duplicate_byte_match": true,
+    "local_key_presence_metadata_checks": 5,
+    "non_owner_role_files_on_organizer_machine": 3,
+    "non_owner_independent_custody": "BLOCKED_CUSTODY",
+    "trust_overlay_published": false
+  },
+  "ifv": {
+    "closure": "VERIFIED",
+    "round_id": "IFV-Round-1",
+    "cutoff_local": "2026-11-21",
+    "frozen_views": 3,
+    "cases": 46,
+    "states": {
+      "AGREEMENT": 18,
+      "DISAGREEMENT": 13,
+      "UNRESOLVED": 15
+    },
+    "rights_record_binding": "VERIFIED",
+    "signed_access": "VERIFIED",
+    "authorized_cases": 28,
+    "registry_candidate_bindings": 0,
+    "grant_valid_until_local": "2026-12-16T11:51:33+07:00",
+    "formal_decisions_created": 0,
+    "delivery": "BLOCKED_CUSTODY",
+    "prior_zip_found_at_recorded_path": false,
+    "replacement_zip": {
+      "verified_members": 13,
+      "crc_and_byte_check": true,
+      "controlled_acl_verified": true,
+      "delivered": false
+    }
+  },
+  "validation": {
+    "python": "3.11.4",
+    "cryptography": "50.0.2",
+    "command": "python -B -X utf8 -m pytest --import-mode=importlib -p no:cacheprovider -q research/evidence_contract/tests/test_authority_preparation.py research/evidence_contract/tests/test_reference_workflow.py research/evidence_contract/tests/test_ifv_round1_offline.py research/evidence_contract/tests/test_g03_5b_proposals.py research/evidence_contract/tests/test_g03_5a_integration.py",
+    "tests_passed": 120,
+    "tests_failed": 0,
+    "initial_synthetic_fixture_errors": 8,
+    "fix": "Supply a sorted list of three view digests for the synthetic closure.",
+    "powershell": "Windows PowerShell 5.1",
+    "production_read_only_checks": [
+      "preflight",
+      "open-cases (28)",
+      "wrong owner fingerprint"
+    ],
+    "wrapper_guards": [
+      "case 29",
+      "ACCEPT",
+      "missing rationale",
+      "no overwrite"
+    ],
+    "production_key_contents_accessed": 0,
+    "production_signatures_created": 0
+  }
+}

@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Human Gate · Đối chiếu custody trước khi giao IFV · 02/12/2026
+
+Xác minh lại người kiểm soát khóa R02, R03 và ADJUDICATOR qua kênh xác thực trước khi giao gói IFV đã dựng lại. Kiểm người nhận, tình trạng thu hồi và hạn của grant (11:51:33 ngày 16/12/2026 giờ Bangkok). Nếu đủ điều kiện, organizer chuyển một ZIP đã kiểm SHA-256 và fingerprint, adjudicator tự ký và trả từng envelope kèm tệp căn cứ đúng byte. Chỉ ghi nhận quyết định sau khi xác minh scope, thời gian ký, packet và rationale. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_readiness_recovery_20261202.json)
+
 ## Human Gate · Giao gói IFV đã xác minh · 02/12/2026
 
 Chủ dự án gửi một ZIP qua kênh riêng đã xác thực, cùng SHA-256 và fingerprint OWNER-CLOSURE để người phân xử đối chiếu. Người nhận giải nén và làm theo 00_DOC_TOI_TRUOC.txt, sau đó trả lại từng quyết định đã ký cùng tệp căn cứ đúng byte. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_access_release_package_20261202.json)

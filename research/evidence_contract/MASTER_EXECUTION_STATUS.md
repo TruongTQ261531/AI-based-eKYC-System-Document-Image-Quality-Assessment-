@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## Human Gate · Khôi phục toolkit IFV Round 1 · 02/12/2026
+
+Đã tái xác minh 5 registration theo hồ sơ chỉ định, closure với ba frozen view và grant IFV trên 28/46 ca (13 DISAGREEMENT, 15 UNRESOLVED). Toolkit mới kiểm SHA-256 hồ sơ quyền, chữ ký, fingerprint, hạn 14 ngày và chỉ cho phép REJECT/UNRESOLVED trong 28 ca. Windows PowerShell 5.1 mở đúng 28 ca. 120 test mục tiêu đạt. Gói được lưu riêng, trạng thái giao và ký quyết định là BLOCKED_CUSTODY vì tệp khóa ba vai trò ngoài owner hiện diện trên máy organizer. Chờ chủ dự án xác minh lại quyền kiểm soát độc lập. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_readiness_recovery_20261202.json)
+
 ## Human Gate · Grant IFV đã xác minh và gói giao riêng · 02/12/2026
 
 Đã kiểm chữ ký, binding phạm vi 28 ca và thời hạn của grant IFV. ZIP giao riêng đã chuẩn bị, gồm hướng dẫn trực tiếp. Đã kiểm CRC, ACL và CLI trong ZIP mở đúng 28 ca. Chờ chủ dự án giao cho adjudicator đã chỉ định. Chưa giao hoặc tiếp nhận quyết định phân xử ở lượt này. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_access_release_package_20261202.json)
