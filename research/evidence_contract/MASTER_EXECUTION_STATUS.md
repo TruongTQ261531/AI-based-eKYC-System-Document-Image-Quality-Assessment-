@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## Human Gate · Đủ 28 quyết định IFV và grant C2 hợp lệ · 02/12/2026
+
+Đã kiểm đủ 28/28 quyết định ký, không trùng ca. Khớp packet, grant, chữ ký, thời điểm ký và hash căn cứ. Có 27 UNRESOLVED và 1 REJECT, 0 reference được duyệt. Grant C2 đã kiểm hợp lệ trên 31 ca, chưa tìm thấy ghi chú trong thư mục nhận dự kiến. Đã tạo bảng đối chiếu các trường bất đồng/UNKNOWN. Protocol registry đã duyệt. Checkpoint vẫn chờ journal thực tế. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_round1_completed_c2_access_verified_20261202.json)
+
 ## Human Gate · Duyệt phạm vi C2 và protocol registry · 02/12/2026
 
 Chủ dự án duyệt đúng 31 ca C2 để rà soát nội bộ trên máy organizer, tối đa 14 ngày. Công cụ grant gắn dữ liệu tối thiểu với hai batch đã ký, D10, scope và khóa adjudicator mới. Grant chờ chữ ký OWNER-CLOSURE. Chủ dự án duyệt protocol registry theo nguồn đã ghim và giữ journal. Checkpoint chưa chỉ định, 0 reference được duyệt. 69 test mục tiêu đạt. [Biên nhận](human_gate/receipts/authority_prep_20261129/c2_scope_and_registry_protocol_20261202.json)
