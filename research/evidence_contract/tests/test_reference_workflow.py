@@ -23,12 +23,18 @@ def test_signed_synthetic_workflow_has_no_production_authority():
     assert result['exact_agreement'][0]['denominator']==3
 
 
-def test_candidate_cannot_approve_itself_or_supply_a_trusted_key():
+def test_candidate_cannot_approve_itself_or_supply_a_trusted_key(monkeypatch):
     private,keys,candidate,args,events=journal()
     empty=registry.replay([candidate],[],keys=keys,mode='SYNTHETIC')
     assert empty['states'][candidate['candidate_id']]=='MECHANICALLY_VALIDATED'
     assert not empty['approved_reference_ids']
-    assert not registry.approved_ids([candidate],events)
+    config = dict(authorities=keys, owner_protocol_approval_sha256='a' * 64, expected_journal_head_sha256=None)
+    monkeypatch.setattr(registry, 'production_trust', lambda: config)
+    assert not registry.approved_ids([candidate], events)
+    config['expected_journal_head_sha256'] = '0' * 64
+    assert registry.approved_ids([], []) == frozenset()
+    with pytest.raises(ValueError, match='Candidate mode'):
+        registry.approved_ids([candidate], events)
     # Forging a new key with the same display ID cannot authenticate to the designated key.
     forged,_=unit.test_keys()
     events[-1]=unit.sign(events[-1]['payload'],forged)

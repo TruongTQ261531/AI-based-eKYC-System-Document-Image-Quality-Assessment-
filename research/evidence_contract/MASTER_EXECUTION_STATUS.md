@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## Human Gate · Journal production khởi tạo và checkpoint đã chốt · 02/12/2026
+
+Chủ dự án phê duyệt checkpoint ban đầu. Journal production riêng khởi tạo với 0 candidate, 0 event. Replay hai lượt đối chiếu head khởi tạo và hash snapshot với checkpoint local. Cấu hình xác minh hoạt động; 0 approved reference. Đã kiểm lại grant C2 31 ca. 61 test mục tiêu đạt và demo synthetic tách khỏi cấu hình live. [Biên nhận](human_gate/receipts/authority_prep_20261129/reference_production_initial_checkpoint_20261202.json)
+
 ## Human Gate · Đủ 28 quyết định IFV và grant C2 hợp lệ · 02/12/2026
 
 Đã kiểm đủ 28/28 quyết định ký, không trùng ca. Khớp packet, grant, chữ ký, thời điểm ký và hash căn cứ. Có 27 UNRESOLVED và 1 REJECT, 0 reference được duyệt. Grant C2 đã kiểm hợp lệ trên 31 ca, chưa tìm thấy ghi chú trong thư mục nhận dự kiến. Đã tạo bảng đối chiếu các trường bất đồng/UNKNOWN. Protocol registry đã duyệt. Checkpoint vẫn chờ journal thực tế. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_round1_completed_c2_access_verified_20261202.json)

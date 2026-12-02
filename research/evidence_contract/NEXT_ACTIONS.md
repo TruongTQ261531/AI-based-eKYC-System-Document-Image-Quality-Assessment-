@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Human Gate · Rà căn cứ C2 sau checkpoint khởi tạo · 02/12/2026
+
+Checkpoint ban đầu đã xác nhận và replay. ADJUDICATOR lưu kết quả rà C2 theo số queue và nêu căn cứ còn thiếu. Organizer chỉ dựng candidate khi có hồ sơ đủ quyền và căn cứ. R02/R03, adjudicator và OWNER-REFERENCE ký theo từng candidate đáp ứng điều kiện. [Biên nhận](human_gate/receipts/authority_prep_20261129/reference_production_initial_checkpoint_20261202.json)
+
 ## Human Gate · Rà căn cứ C2 và chuẩn bị điều kiện registry · 02/12/2026
 
 IFV đã đủ 28 quyết định xác minh. Nếu đã rà C2, lưu ghi chú hiện có vào hồ sơ organizer để đối chiếu. Với ca thiếu căn cứ, adjudicator nêu rõ tài liệu cần bổ sung trước khi chuẩn bị quyết định C2 chính thức. Chỉ chốt journal checkpoint sau replay journal production thật. Việc ký reference theo candidate phụ thuộc chứng cứ và quyền. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_round1_completed_c2_access_verified_20261202.json)

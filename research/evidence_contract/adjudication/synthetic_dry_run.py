@@ -79,8 +79,13 @@ def run():
     events.append(event(candidate,'REVOKED','SYNTHETIC_OWNER',events,private))
     after=registry.replay([candidate],events,keys=keys,mode='SYNTHETIC')
     assert len(before['approved_reference_ids'])==1 and after['approved_reference_ids']==[]
-    assert registry.approved_ids([candidate],events)==frozenset()
-    assert registry.evaluate_production(*args,candidates=[candidate],events=events)['pointwise']['state']=='UNKNOWN'
+    try:
+        registry.replay([candidate], events, keys={}, mode='PRODUCTION')
+    except ValueError as exc:
+        assert str(exc) == 'Candidate mode/duplication'
+    else:
+        raise AssertionError('Synthetic candidate entered production replay')
+    assert policy.evaluate(*args, approved_external_ids=frozenset())['pointwise']['state']=='UNKNOWN'
     return dict(status='PASS_SYNTHETIC_ONLY',synthetic_views=len(views),synthetic_cases=len(packet['items']),
         packet_states={s:sum(i['state']==s for i in packet['items']) for s in ('AGREEMENT','DISAGREEMENT','UNRESOLVED')},
         exact_agreement=packet['pre_adjudication_exact_agreement'],explicit_decisions=len(decisions),
