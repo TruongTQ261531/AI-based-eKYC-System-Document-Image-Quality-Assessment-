@@ -1,0 +1,67 @@
+{
+  "baseline": "40e196c54be90caab0c1c7e3e5a31781f466beaf",
+  "date_local": "2026-12-02",
+  "human_scope": {
+    "c2_metadata_cases_in_existing_grant": 31,
+    "new_rights_or_data": false,
+    "raw_assessor_submissions_opened_for_audit": false,
+    "review_required_for_current_claims": false
+  },
+  "manuscript": {
+    "claims_audited": [
+      "RQ1",
+      "RQ2",
+      "RQ3"
+    ],
+    "separate_g05_v2": "NOT_LOCATED",
+    "sources_sha256": {
+      "D4 controls": "5aec74aaac1a36e2243a00aaa62d8819ae209d5ba318f502f931cb3a2955cc98",
+      "G04.5 compatibility": "b56649ff9bc7dd125771f12423338a0da04680f5a8d44866ccb3d618a3343d5b",
+      "G05": "8ae53ae2f2b503b7c36b52a124fb9109ef3f99d0073b49fa5ee476e191352dcd",
+      "P5B calibration": "dcb0642492b0a469e3b4ecc4aed046601bcad478ab109d12ec294a1724357165",
+      "P5B held_out": "340aa894a8969a186e7b1c191403b266cd3a5de5aa90ac8b788d095098b5dc8a"
+    },
+    "status": "DRAFT_TECHNICAL_CORE_NOT_SUBMISSION_READY",
+    "verified": "G05_20261129"
+  },
+  "recounts": {
+    "d4_saved_rows_by_tier": {
+      "1": {
+        "binary_reversals": 0,
+        "cases": 72,
+        "fault_to_unknown": 6,
+        "no_fault_to_unknown": 2
+      },
+      "2": {
+        "binary_reversals": 0,
+        "cases": 72,
+        "fault_to_unknown": 6,
+        "no_fault_to_unknown": 2
+      }
+    },
+    "g04_5": {
+      "compatible": 0,
+      "enrolled_cases": 37,
+      "physical_ids": 18,
+      "real_d4_evaluations": 0,
+      "unsupported_precision": 26,
+      "unsupported_source_slot": 11
+    },
+    "p5b_archived_cohorts": 55200,
+    "p5b_methods_infeasible": 3,
+    "scope": "SAVED_ARTIFACT_VERIFICATION_ONLY"
+  },
+  "registry": {
+    "approved_references": 0,
+    "candidates": 0,
+    "events": 0,
+    "initial_journal_and_checkpoint_unchanged": true,
+    "review_proposed_adjudicated_owner_approved": "DEFERRED_NOT_REQUIRED_FOR_CURRENT_MANUSCRIPT"
+  },
+  "schema": "ease-current-manuscript-claim-scope/1",
+  "validation": {
+    "audit_source_links_checked": 12,
+    "evidence_reruns_or_model_runs": 0,
+    "protected_hashes_matched": 13
+  }
+}

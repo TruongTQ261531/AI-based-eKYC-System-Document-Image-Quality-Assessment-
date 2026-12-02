@@ -1,5 +1,13 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## EASE 2027 Research Paper · Đường găng hiện hành · 02/12/2026
+
+1. Hoàn thiện claim RQ1–RQ3 trong phạm vi G05 đã đối chiếu. Dùng hàng control D4, summary P5B và audit G04.5. Hoàn thiện so sánh phương pháp gần nhất, threats, gói tái lập và build ẩn danh trước khi chốt bản nộp.
+2. Trong grant C2 hiện có, chỉ ghi trường bất đồng, căn cứ thực có, bằng chứng thiếu và UNKNOWN trên 31 ca. Bảng này phục vụ nội bộ và không chặn manuscript.
+3. Giữ journal và checkpoint khởi tạo. Các bước tạo candidate, REVIEW_PROPOSED, ADJUDICATED và OWNER_APPROVED là DEFERRED / NOT_REQUIRED_FOR_CURRENT_MANUSCRIPT. Chỉ trình mở lại khi nêu được claim/RQ thiết yếu, khoảng trống chứng cứ và tương thích frozen comparator.
+
+Các mục Human Gate bên dưới là lịch sử theo từng lần cập nhật. [Rà phạm vi và nguồn bằng chứng](paper/G05_MANUSCRIPT_SCOPE_AUDIT_20261202_VI.md)
+
 ## Human Gate · Rà căn cứ C2 sau checkpoint khởi tạo · 02/12/2026
 
 Checkpoint ban đầu đã xác nhận và replay. ADJUDICATOR lưu kết quả rà C2 theo số queue và nêu căn cứ còn thiếu. Organizer chỉ dựng candidate khi có hồ sơ đủ quyền và căn cứ. R02/R03, adjudicator và OWNER-REFERENCE ký theo từng candidate đáp ứng điều kiện. [Biên nhận](human_gate/receipts/authority_prep_20261129/reference_production_initial_checkpoint_20261202.json)

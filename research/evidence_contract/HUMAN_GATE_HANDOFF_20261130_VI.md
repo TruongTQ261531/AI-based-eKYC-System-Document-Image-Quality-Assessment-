@@ -1,5 +1,11 @@
 # Bàn giao Human Gate · 30/11/2026
 
+## Bàn giao hiện hành cho Research Paper B · 02/12/2026
+
+IFV đã xác minh 28 quyết định. C2 có hai batch đã xác minh và grant đọc metadata 31 ca. Phần C2 hiện chỉ ghi trường bất đồng, căn cứ thực có, bằng chứng thiếu và UNKNOWN trên máy organizer theo grant. Bảng rà là hồ sơ nội bộ tùy chọn cho manuscript. Giữ nguyên hồ sơ quyền, chữ ký và journal/checkpoint. Registry hiện có 0 candidate, 0 event và 0 approved reference.
+
+G05 dùng D4 controls, mô phỏng P5B và audit tương thích G04.5. 0/37 ca tương thích frozen D4 ở đúng field và precision. REVIEW_PROPOSED, ADJUDICATED và OWNER_APPROVED là DEFERRED / NOT_REQUIRED_FOR_CURRENT_MANUSCRIPT. Các bước mở quyền, ký và phân xử trong lịch sử bên dưới chưa được mở lại. Chỉ đề xuất mở rộng nếu xác định claim hoặc RQ thiết yếu thiếu bằng chứng và ca tương thích với comparator. [Audit và phạm vi hiện hành](paper/G05_MANUSCRIPT_SCOPE_AUDIT_20261202_VI.md)
+
 ## Cập nhật sau bàn giao · 30/11/2026
 
 Hướng dẫn ký amendment, thử ACL và thu đăng ký ba khóa đã được cập nhật. Phần ký D10 và proposal bên dưới mô tả đường verified delivery v1. Với hai lần nộp hiện có, dùng hướng dẫn v2 sau khi amendment được chủ dự án ký. [Hướng dẫn hiện hành](C2_37_DELIVERY_AMENDMENT_AND_AUTHORITY_20261130_VI.md)

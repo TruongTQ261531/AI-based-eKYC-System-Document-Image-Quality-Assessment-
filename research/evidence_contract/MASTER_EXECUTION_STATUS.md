@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## EASE 2027 Research Paper · Phạm vi thu gọn theo claim-to-evidence · 02/12/2026
+
+Research Paper B giữ RQ1 cơ chế D4 trên controls, RQ2 cận và kết quả P5B có điều kiện, RQ3 chẩn đoán tương thích 0/37 (11 lệch ô nguồn, 26 lệch precision). Rà 31 ca C2 trong grant metadata phục vụ nội bộ và không là điều kiện của các claim hiện có. Journal vẫn 0 candidate, 0 event và 0 approved reference. REVIEW_PROPOSED, ADJUDICATED và OWNER_APPROVED là DEFERRED / NOT_REQUIRED_FOR_CURRENT_MANUSCRIPT. Chưa tìm thấy G05 v2 riêng để đối chiếu. Mục mới này điều phối các bước hiện hành. [Rà phạm vi và nguồn bằng chứng](paper/G05_MANUSCRIPT_SCOPE_AUDIT_20261202_VI.md)
+
 ## Human Gate · Journal production khởi tạo và checkpoint đã chốt · 02/12/2026
 
 Chủ dự án phê duyệt checkpoint ban đầu. Journal production riêng khởi tạo với 0 candidate, 0 event. Replay hai lượt đối chiếu head khởi tạo và hash snapshot với checkpoint local. Cấu hình xác minh hoạt động; 0 approved reference. Đã kiểm lại grant C2 31 ca. 61 test mục tiêu đạt và demo synthetic tách khỏi cấu hình live. [Biên nhận](human_gate/receipts/authority_prep_20261129/reference_production_initial_checkpoint_20261202.json)
