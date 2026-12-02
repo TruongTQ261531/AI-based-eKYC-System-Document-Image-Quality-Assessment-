@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Human Gate · Giao gói IFV đã xác minh · 02/12/2026
+
+Chủ dự án gửi một ZIP qua kênh riêng đã xác thực, cùng SHA-256 và fingerprint OWNER-CLOSURE để người phân xử đối chiếu. Người nhận giải nén và làm theo 00_DOC_TOI_TRUOC.txt, sau đó trả lại từng quyết định đã ký cùng tệp căn cứ đúng byte. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_access_release_package_20261202.json)
+
 ## Human Gate · Ký grant IFV và hai batch C2 · 01/12/2026
 
 Chủ dự án rà phạm vi quyền của 28 ca IFV và ký grant riêng. Organizer kiểm chữ ký, quyền, đúng người nhận và hiệu lực trước khi giao. R02/R03 nhận đúng ZIP và mỗi người ký một envelope. Chỉ đối chiếu ca C2 bất đồng hoặc UNKNOWN sau khi cả hai batch hợp lệ. Xem hai hồ sơ protocol approval và checkpoint trước khi quyết định registry. [Biên nhận](human_gate/receipts/authority_prep_20261129/adjudication_and_batch_handoff_20261201.json)
