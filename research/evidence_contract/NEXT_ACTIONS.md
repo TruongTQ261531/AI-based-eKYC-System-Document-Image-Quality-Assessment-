@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## EASE 2027 · Sau G05 v2 · 02/12/2026
+
+Tiếp tục RQ1–RQ3 trên [G05 v2](paper/B_MANUSCRIPT_G05_V2_20261202.md). Đã hoàn thành đối chiếu sáu nguồn toàn văn có mục tiêu. Giữ giới hạn novelty và chuẩn bị bản ẩn danh G10, kiểm tham chiếu và Data Availability, dùng lại gói G09 đã xác minh kỹ thuật khi đủ điều kiện release. Rà C2 31/31 đã được đối chiếu nội bộ, giữ UNKNOWN và căn cứ còn thiếu. Không có reference mới cần ký cho manuscript hiện hành. [Audit phương pháp gần](paper/G04_NEAREST_METHODS_AUDIT_20261202_VI.md)
+
 ## EASE 2027 Research Paper · Đường găng hiện hành · 02/12/2026
 
 1. Hoàn thiện claim RQ1–RQ3 trong phạm vi G05 đã đối chiếu. Dùng hàng control D4, summary P5B và audit G04.5. Hoàn thiện so sánh phương pháp gần nhất, threats, gói tái lập và build ẩn danh trước khi chốt bản nộp.

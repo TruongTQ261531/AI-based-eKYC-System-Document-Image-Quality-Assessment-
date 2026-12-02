@@ -1,5 +1,9 @@
 # Bàn giao Human Gate · 30/11/2026
 
+## Rà metadata C2 đã hoàn tất trong phạm vi grant · 02/12/2026
+
+Đã đối chiếu 31/31 ca ghi chú theo số queue, trường bất đồng/UNKNOWN và các cột quan sát đã khóa. Lưu worksheet nguyên byte ở organizer. Đây là hồ sơ rà metadata nội bộ. Journal, checkpoint, phán quyết IFV và chữ ký C2 đã thu tiếp tục làm hồ sơ lịch sử. Các sự kiện reference chưa cần cho [G05 v2](paper/B_MANUSCRIPT_G05_V2_20261202.md) và giữ DEFERRED / NOT_REQUIRED_FOR_CURRENT_MANUSCRIPT. [Biên nhận tổng hợp](human_gate/receipts/authority_prep_20261129/g05_v2_and_c2_metadata_completion_20261202.json)
+
 ## Bàn giao hiện hành cho Research Paper B · 02/12/2026
 
 IFV đã xác minh 28 quyết định. C2 có hai batch đã xác minh và grant đọc metadata 31 ca. Phần C2 hiện chỉ ghi trường bất đồng, căn cứ thực có, bằng chứng thiếu và UNKNOWN trên máy organizer theo grant. Bảng rà là hồ sơ nội bộ tùy chọn cho manuscript. Giữ nguyên hồ sơ quyền, chữ ký và journal/checkpoint. Registry hiện có 0 candidate, 0 event và 0 approved reference.

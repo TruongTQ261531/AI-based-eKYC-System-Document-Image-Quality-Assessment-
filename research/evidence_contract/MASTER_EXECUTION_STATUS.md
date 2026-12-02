@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## EASE 2027 · G05 v2 và rà metadata C2 hoàn tất · 02/12/2026
+
+Đã đối chiếu đủ 31/31 ghi chú C2 với grant và các cột quan sát đã khóa. Mỗi ghi chú nêu phần thiếu chứng cứ và UNKNOWN. Kết quả lưu nội bộ. [G05 v2](paper/B_MANUSCRIPT_G05_V2_20261202.md) đối chiếu sáu nguồn toàn văn theo phương pháp và endpoint, bổ sung giới hạn baseline guard tương đương. RQ1–RQ3 và các bảng kết quả giữ theo artifact đã lưu, gồm 0/37 tương thích. DRAFT_TECHNICAL_CORE / NOT_SUBMISSION_READY, novelty chưa xác lập. Registry vẫn 0 approved reference, chuỗi ký mới DEFERRED / NOT_REQUIRED_FOR_CURRENT_MANUSCRIPT. [Audit](paper/G04_NEAREST_METHODS_AUDIT_20261202_VI.md) · [Biên nhận](human_gate/receipts/authority_prep_20261129/g05_v2_and_c2_metadata_completion_20261202.json)
+
 ## EASE 2027 Research Paper · Phạm vi thu gọn theo claim-to-evidence · 02/12/2026
 
 Research Paper B giữ RQ1 cơ chế D4 trên controls, RQ2 cận và kết quả P5B có điều kiện, RQ3 chẩn đoán tương thích 0/37 (11 lệch ô nguồn, 26 lệch precision). Rà 31 ca C2 trong grant metadata phục vụ nội bộ và không là điều kiện của các claim hiện có. Journal vẫn 0 candidate, 0 event và 0 approved reference. REVIEW_PROPOSED, ADJUDICATED và OWNER_APPROVED là DEFERRED / NOT_REQUIRED_FOR_CURRENT_MANUSCRIPT. Chưa tìm thấy G05 v2 riêng để đối chiếu. Mục mới này điều phối các bước hiện hành. [Rà phạm vi và nguồn bằng chứng](paper/G05_MANUSCRIPT_SCOPE_AUDIT_20261202_VI.md)
