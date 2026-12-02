@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Human Gate · Xác nhận khóa ADJUDICATOR mới · 02/12/2026
+
+Chủ dự án đối chiếu fingerprint khóa thay thế với người phân xử. Organizer chỉ định khóa mới sau xác nhận, sau đó chủ dự án ký grant mới cho 28 ca IFV. Người phân xử dùng phần lý do đã lưu để ký tiếp. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_adjudicator_rotation_draft_20261202.json)
+
 ## Human Gate · Phân xử IFV và duyệt phạm vi C2 · 02/12/2026
 
 ADJUDICATOR có thể tự xem và ký từng quyết định IFV theo grant hiện tại. Organizer kiểm envelope cùng rationale trước khi ghi nhận. Chờ chủ dự án duyệt phạm vi 31 ca C2 và ký grant C2 riêng trước khi giao. Protocol approval, journal checkpoint và quyết định reference vẫn là các bước riêng. [Biên nhận](human_gate/receipts/authority_prep_20261129/c2_signed_batches_and_ifv_custody_20261202.json)

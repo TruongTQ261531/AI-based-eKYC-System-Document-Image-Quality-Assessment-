@@ -1,0 +1,21 @@
+{
+  "activation": {
+    "custody_secret_accessed": false,
+    "new_grant_signed": false,
+    "old_grant_in_use_when_draft_prepared": true,
+    "status_at_draft_completion": "PENDING_OWNER_FINGERPRINT_CONFIRMATION"
+  },
+  "baseline": "ae42db08dcb22ba67c4d155a35596f04157c71cb",
+  "date_local": "2026-12-02",
+  "draft": {
+    "acl_objects_checked": 15,
+    "ifv_cases": 28,
+    "retained_rationale_files": 4,
+    "scope_matches_prior_grant": true,
+    "signature_preview_checked": true
+  },
+  "reason": "Existing encrypted key did not decrypt during owner-reported attempt",
+  "replacement_key_distinct_from_active_authorities": true,
+  "replacement_registration_proof_of_possession_verified": true,
+  "schema": "ifv-adjudicator-rotation-preparation/1"
+}
