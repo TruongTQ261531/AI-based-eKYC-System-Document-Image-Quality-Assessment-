@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Human Gate · Phân xử IFV và duyệt phạm vi C2 · 02/12/2026
+
+ADJUDICATOR có thể tự xem và ký từng quyết định IFV theo grant hiện tại. Organizer kiểm envelope cùng rationale trước khi ghi nhận. Chờ chủ dự án duyệt phạm vi 31 ca C2 và ký grant C2 riêng trước khi giao. Protocol approval, journal checkpoint và quyết định reference vẫn là các bước riêng. [Biên nhận](human_gate/receipts/authority_prep_20261129/c2_signed_batches_and_ifv_custody_20261202.json)
+
 ## Human Gate · Đối chiếu custody trước khi giao IFV · 02/12/2026
 
 Xác minh lại người kiểm soát khóa R02, R03 và ADJUDICATOR qua kênh xác thực trước khi giao gói IFV đã dựng lại. Kiểm người nhận, tình trạng thu hồi và hạn của grant (11:51:33 ngày 16/12/2026 giờ Bangkok). Nếu đủ điều kiện, organizer chuyển một ZIP đã kiểm SHA-256 và fingerprint, adjudicator tự ký và trả từng envelope kèm tệp căn cứ đúng byte. Chỉ ghi nhận quyết định sau khi xác minh scope, thời gian ký, packet và rationale. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_readiness_recovery_20261202.json)

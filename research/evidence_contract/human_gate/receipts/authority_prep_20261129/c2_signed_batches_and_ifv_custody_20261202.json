@@ -1,0 +1,33 @@
+{
+  "authority": {
+    "custody": "OWNER_ATTESTED_ROLE_CONTROL",
+    "grant_fingerprint_changed": false,
+    "non_owner_roles_confirmed": 3
+  },
+  "baseline": "967858005865f86316ac2c3fc40ac00c53095c34",
+  "c2": {
+    "access_grant_issued": false,
+    "batch_envelopes_verified": 2,
+    "cases_per_batch": 37,
+    "disagreement_with_unknown": 16,
+    "disagreement_without_unknown": 15,
+    "outside_proposed_adjudication_scope": 6,
+    "owner_scope_review_prepared": true,
+    "proposed_adjudication_cases": 31,
+    "unique_panel_cases": 37
+  },
+  "date_local": "2026-12-02",
+  "ifv": {
+    "delivery_performed_by_codex": false,
+    "formal_decisions_found": 0,
+    "grant_valid_until_local": "2026-12-16T11:51:33+07:00",
+    "scoped_open_cases_rechecked": 28,
+    "signed_grant_reverified": true
+  },
+  "registry": {
+    "approved_references": 0,
+    "journal_checkpoint_configured": false,
+    "protocol_approval_configured": false
+  },
+  "schema": "c2-ifv-signed-batches-and-custody/1"
+}
