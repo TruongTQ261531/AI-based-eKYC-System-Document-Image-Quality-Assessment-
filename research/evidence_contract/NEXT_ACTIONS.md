@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Human Gate · Tiếp tục 27 ca IFV còn lại · 02/12/2026
+
+Dùng grant gắn khóa ADJUDICATOR mới. Sau mỗi ca, lưu đúng tệp quyết định đã ký và tệp lý do. Organizer xác minh từng cặp trước khi ghi nhận. Grant C2-37 dùng phạm vi riêng, đang chờ rà 31 ca. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_replacement_grant_first_verified_decision_20261202.json)
+
 ## Human Gate · Ký grant IFV gắn khóa mới · 02/12/2026
 
 Khóa thay thế đã chỉ định. OWNER-CLOSURE ký grant mới, organizer xác minh 28 ca. ADJUDICATOR dùng khóa mới và có thể nối lại ca 02 với tệp lý do đã lưu. Grant cũ giữ trong hồ sơ lịch sử. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_adjudicator_rotation_activation_20261202.json)

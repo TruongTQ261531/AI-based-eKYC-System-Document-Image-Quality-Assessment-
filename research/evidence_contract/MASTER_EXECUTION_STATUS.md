@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## Human Gate · Grant IFV thay thế đã ký và một quyết định đã xác minh · 02/12/2026
+
+Grant gắn khóa ADJUDICATOR mới đã xác minh đủ 28 ca. Đã đối chiếu một quyết định UNRESOLVED với packet gốc, chữ ký, hiệu lực và hash căn cứ. Còn 27 ca trong grant chưa có quyết định đã ký. Không thay nhãn. Reference registry vẫn 0 approved reference. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_replacement_grant_first_verified_decision_20261202.json)
+
 ## Human Gate · Đã chỉ định khóa ADJUDICATOR thay thế · 02/12/2026
 
 Chủ dự án xác nhận trực tiếp fingerprint thay thế. Cấu hình local chỉ thay vị trí ADJUDICATOR. Bốn vị trí còn lại khớp và đăng ký cũ bị từ chối bởi trust hiện hành. Tái kiểm closure IFV 46 ca và hai batch C2-37 đạt. Grant thay thế cho 28 ca với thời hạn 14 ngày chờ chữ ký thật của OWNER-CLOSURE. [Biên nhận](human_gate/receipts/authority_prep_20261129/ifv_adjudicator_rotation_activation_20261202.json)
