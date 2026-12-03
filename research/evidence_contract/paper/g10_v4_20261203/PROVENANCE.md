@@ -14,7 +14,11 @@ VERIFIED below means an artifact, explicit historical attribution or current ope
 
 The owner reported completing the individual pilot and soliciting external forms. Aggregate human-review records document earlier assessment activity. Neither constitutes human review of the manuscript or independent fault truth. The assistant in this audit is OpenAI Codex (GPT-6 family per session description). Exact deployed snapshot UNKNOWN. Do not extend that attribution to prior chats.
 
-## Draft for the anonymous paper, pending author confirmation
+## Owner confirmation · 3 December 2026
+
+**AI_USAGE_AUDIT_COMPLETED / RESEARCH_PROVENANCE_COMPLETED_WITH_LIMITATIONS / OWNER_CONFIRMATION_CONFIRMED / DRAFT_AI_DISCLOSURE_OWNER_ACCEPTED.** The project owner confirmed in conversation that the AI Usage & Provenance work may be closed and the project may proceed. This is an owner-reported confirmation of the documented scope of AI assistance and acceptance of the disclosure draft as a working basis, not evidence of independent human validation, final authorship approval or a signed attestation. Historical UNKNOWN entries, source limitations and actual human involvement remain unchanged. The final manuscript must still reflect any subsequent AI-assisted research and be reviewed for accurate disclosure and scientific content before submission. No additional confirmation workflow is required for this closed audit scope.
+
+## Draft for the anonymous paper, owner accepted as working basis
 
 “OpenAI ChatGPT and Codex assisted with research planning, development and review of analysis code and tests, targeted literature screening, and drafting and revising the manuscript. Codex also assisted with recounting archived results, checking finite-frame calculations, verifying references, and typesetting and inspecting the anonymous paper. The evaluation distinguishes executable checks on authored controls, saved simulation results, and historical compatibility evidence. The AI-assisted critical readings were internal development activities.”
 
