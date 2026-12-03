@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## Paper B · 03/12/2026
+
+G04.6 xác minh 144/144 cặp checked/flat cùng state và grade. G10 đã biên dịch bản kỹ thuật ẩn danh bốn trang từ G05 v2. G09 giữ RELEASE_PENDING. G05 v3 đã có trên main; bước kế tiếp là tích hợp bản đó vào G10; owner quyết định phương án phát hành và ẩn danh cho đúng ZIP. [Handoff, claim matrix và receipts](paper/technical_20261203/HANDOFF.md)
+
 ## EASE 2027 · G05 v2 và rà metadata C2 hoàn tất · 02/12/2026
 
 Đã đối chiếu đủ 31/31 ghi chú C2 với grant và các cột quan sát đã khóa. Mỗi ghi chú nêu phần thiếu chứng cứ và UNKNOWN. Kết quả lưu nội bộ. [G05 v2](paper/B_MANUSCRIPT_G05_V2_20261202.md) đối chiếu sáu nguồn toàn văn theo phương pháp và endpoint, bổ sung giới hạn baseline guard tương đương. RQ1–RQ3 và các bảng kết quả giữ theo artifact đã lưu, gồm 0/37 tương thích. DRAFT_TECHNICAL_CORE / NOT_SUBMISSION_READY, novelty chưa xác lập. Registry vẫn 0 approved reference, chuỗi ký mới DEFERRED / NOT_REQUIRED_FOR_CURRENT_MANUSCRIPT. [Audit](paper/G04_NEAREST_METHODS_AUDIT_20261202_VI.md) · [Biên nhận](human_gate/receipts/authority_prep_20261129/g05_v2_and_c2_metadata_completion_20261202.json)

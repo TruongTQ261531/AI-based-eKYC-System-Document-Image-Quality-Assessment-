@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Paper B · 03/12/2026
+
+G04.6 xác minh 144/144 cặp checked/flat cùng state và grade. G10 đã biên dịch bản kỹ thuật ẩn danh bốn trang từ G05 v2. G09 giữ RELEASE_PENDING. G05 v3 đã có trên main; bước kế tiếp là tích hợp bản đó vào G10; owner quyết định phương án phát hành và ẩn danh cho đúng ZIP. [Handoff, claim matrix và receipts](paper/technical_20261203/HANDOFF.md)
+
 ## EASE 2027 · Sau G05 v2 · 02/12/2026
 
 Tiếp tục RQ1–RQ3 trên [G05 v2](paper/B_MANUSCRIPT_G05_V2_20261202.md). Đã hoàn thành đối chiếu sáu nguồn toàn văn có mục tiêu. Giữ giới hạn novelty và chuẩn bị bản ẩn danh G10, kiểm tham chiếu và Data Availability, dùng lại gói G09 đã xác minh kỹ thuật khi đủ điều kiện release. Rà C2 31/31 đã được đối chiếu nội bộ, giữ UNKNOWN và căn cứ còn thiếu. Không có reference mới cần ký cho manuscript hiện hành. [Audit phương pháp gần](paper/G04_NEAREST_METHODS_AUDIT_20261202_VI.md)
