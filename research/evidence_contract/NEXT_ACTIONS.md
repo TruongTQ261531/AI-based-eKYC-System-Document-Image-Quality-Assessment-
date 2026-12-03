@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G10 v4 · 03/12/2026
+
+Bản ACM ẩn danh G05 v4 đã biên dịch và kiểm tra 6 trang. Đối chiếu 144/144 cặp checked/flat cùng state và grade; kiểm 12.596 cấu hình toán học, 74.612 cách phân bổ. Chủ dự án rà cách diễn đạt mẫu số, ý nghĩa khoa học và phương án release trước quyết định nộp. [Handoff, math audit và bibliography](paper/g10_v4_20261203/HANDOFF.md)
+
 ## Paper B · 03/12/2026
 
 G04.6 xác minh 144/144 cặp checked/flat cùng state và grade. G10 đã biên dịch bản kỹ thuật ẩn danh bốn trang từ G05 v2. G09 giữ RELEASE_PENDING. G05 v3 đã có trên main; bước kế tiếp là tích hợp bản đó vào G10; owner quyết định phương án phát hành và ẩn danh cho đúng ZIP. [Handoff, claim matrix và receipts](paper/technical_20261203/HANDOFF.md)
