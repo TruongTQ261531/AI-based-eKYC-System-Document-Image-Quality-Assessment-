@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Paper B · Sau G05.7 và kiểm tra G10 · 03/12/2026
+
+G05.6 và G05.7 đã hoàn thành trong phạm vi ghi nhận. Bản G10 v4 sáu trang còn khớp receipt. Chủ dự án đọc PDF, quyết định đóng góp và track, xác nhận khai báo AI và phạm vi chia sẻ. Khi chốt nội dung, dùng bibliography đã hiệu chỉnh và sửa câu về missingness trước lần build tiếp theo. Các mốc bên dưới là lịch sử. [Kiểm tra bản thảo](paper/g10_v4_20261203/QA.md) · [Nguồn gốc sử dụng AI](paper/g10_v4_20261203/PROVENANCE.md) · [Audit kho và thứ tự ưu tiên](paper/g10_v4_20261203/READINESS.md)
+
 ## G10 v4 · 03/12/2026
 
 Bản ACM ẩn danh G05 v4 đã biên dịch và kiểm tra 6 trang. Đối chiếu 144/144 cặp checked/flat cùng state và grade; kiểm 12.596 cấu hình toán học, 74.612 cách phân bổ. Chủ dự án rà cách diễn đạt mẫu số, ý nghĩa khoa học và phương án release trước quyết định nộp. [Handoff, math audit và bibliography](paper/g10_v4_20261203/HANDOFF.md)
