@@ -2,7 +2,7 @@
 
 ## Paper B · Sau G05.7 và kiểm tra G10 · 03/12/2026
 
-G05.6 và G05.7 đã hoàn thành trong phạm vi ghi nhận. Bản G10 v4 sáu trang còn khớp receipt. Chủ dự án đọc PDF, quyết định đóng góp và track, xác nhận khai báo AI và phạm vi chia sẻ. Khi chốt nội dung, dùng bibliography đã hiệu chỉnh và sửa câu về missingness trước lần build tiếp theo. Các mốc bên dưới là lịch sử. [Kiểm tra bản thảo](paper/g10_v4_20261203/QA.md) · [Nguồn gốc sử dụng AI](paper/g10_v4_20261203/PROVENANCE.md) · [Audit kho và thứ tự ưu tiên](paper/g10_v4_20261203/READINESS.md)
+G05.6 và G05.7 đã hoàn thành trong phạm vi ghi nhận. Bản G10 v4 sáu trang còn khớp receipt. AI Usage & Provenance đã chốt theo xác nhận của chủ dự án ngày 03/12/2026 (`OWNER_CONFIRMATION_CONFIRMED`, `DRAFT_AI_DISCLOSURE_OWNER_ACCEPTED`, giữ nguyên UNKNOWN và giới hạn chứng cứ). Không cần quy trình xác nhận bổ sung cho phạm vi audit này. Chủ dự án còn đọc PDF và quyết định đóng góp, track; kiểm tra khai báo cuối theo nội dung bản thảo thực tế. Các quyết định khác giữ nguyên trạng thái. Khi chốt nội dung, dùng bibliography đã hiệu chỉnh và sửa câu về missingness trước lần build tiếp theo. Các mốc bên dưới là lịch sử. [Kiểm tra bản thảo](paper/g10_v4_20261203/QA.md) · [Nguồn gốc sử dụng AI](paper/g10_v4_20261203/PROVENANCE.md) · [Audit kho và thứ tự ưu tiên](paper/g10_v4_20261203/READINESS.md)
 
 ## G10 v4 · 03/12/2026
 
