@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G05.6 · Kiểm chứng kỹ thuật độc lập · 04/12/2026
+
+Node local tái tạo JSON đúng từng byte. Bộ kiểm độc lập khớp 384 ô confusion và 28 cặp bị loại. Nếu tích hợp vào bài, ghi rõ B2 và C cùng bỏ ngỏ 336/1.224 truy vấn khi thiếu ràng buộc tương quan. Giữ phạm vi minh họa ký hiệu và RESEARCH_SUBMISSION_HOLD. [Receipt và giới hạn kết luận](paper/g05_6_20261203/TECHNICAL_VERIFICATION_20261204.md)
+
 ## Paper B · Sau G05.7 và kiểm tra G10 · 03/12/2026
 
 G05.6 và G05.7 đã hoàn thành trong phạm vi ghi nhận. Bản G10 v4 sáu trang còn khớp receipt. AI Usage & Provenance đã chốt theo xác nhận của chủ dự án ngày 03/12/2026 (`OWNER_CONFIRMATION_CONFIRMED`, `DRAFT_AI_DISCLOSURE_OWNER_ACCEPTED`, giữ nguyên UNKNOWN và giới hạn chứng cứ). Không cần quy trình xác nhận bổ sung cho phạm vi audit này. Chủ dự án còn đọc PDF và quyết định đóng góp, track; kiểm tra khai báo cuối theo nội dung bản thảo thực tế. Các quyết định khác giữ nguyên trạng thái. Khi chốt nội dung, dùng bibliography đã hiệu chỉnh và sửa câu về missingness trước lần build tiếp theo. Các mốc bên dưới là lịch sử. [Kiểm tra bản thảo](paper/g10_v4_20261203/QA.md) · [Nguồn gốc sử dụng AI](paper/g10_v4_20261203/PROVENANCE.md) · [Audit kho và thứ tự ưu tiên](paper/g10_v4_20261203/READINESS.md)
