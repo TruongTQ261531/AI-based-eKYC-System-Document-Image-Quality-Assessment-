@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Scientific Finalization & Manuscript Integration · 04/12/2026
+
+Đã tạo [bản thảo tích hợp cho tác giả đọc](paper/B_MANUSCRIPT_SCIENTIFIC_FINALIZATION_20261204.md) tại 768381e và [claim-to-evidence / handoff](paper/SCIENTIFIC_FINALIZATION_HANDOFF_20261204_VI.md) tại 36edf91. Bốn bảng kết quả định lượng và ba RQ giữ nguyên; sửa mẫu số, missingness, bổ sung đối chiếu endpoint và nguồn prior art. Đóng góp giới hạn ở chẩn đoán tính hợp lệ của thiết kế đánh giá; AI Usage & Provenance đã chốt trong phạm vi audit. Bản G05 v4 và G10 v4 giữ nguyên. G05.6 không tích hợp vào kết quả chính; Codex có thể hoàn thành kiểm chứng độc lập đang được phân công, không mở thí nghiệm mới. Tác giả xem bản tích hợp, đánh giá ý nghĩa khoa học và chọn track; Codex chỉ build phiên bản mới khi nội dung được chốt. INTEGRATED_AUTHOR_REVIEW_CANDIDATE / RESEARCH_SUBMISSION_HOLD / NOVELTY_NOT_ESTABLISHED / NOT_SUBMISSION_READY. Các trạng thái blocked/deferred và quyết định khác giữ nguyên. Các mục phía dưới phản ánh các mốc lịch sử.
+
 ## G05.6 · Kiểm chứng kỹ thuật độc lập · 04/12/2026
 
 Node local tái tạo JSON đúng từng byte. Bộ kiểm độc lập khớp 384 ô confusion và 28 cặp bị loại. Nếu tích hợp vào bài, ghi rõ B2 và C cùng bỏ ngỏ 336/1.224 truy vấn khi thiếu ràng buộc tương quan. Giữ phạm vi minh họa ký hiệu và RESEARCH_SUBMISSION_HOLD. [Receipt và giới hạn kết luận](paper/g05_6_20261203/TECHNICAL_VERIFICATION_20261204.md)
