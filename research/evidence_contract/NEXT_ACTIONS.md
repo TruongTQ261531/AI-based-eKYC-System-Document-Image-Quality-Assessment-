@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## Final Reviewer Issue Resolution · 05/12/2026
+
+Đã xử lý nội dung P0.1–P0.2 và C1–C7 từ báo cáo reviewer 2949377 trong [manuscript](paper/B_MANUSCRIPT_SCIENTIFIC_FINALIZATION_20261204.md) tại bb87e88, [issue map và handoff](paper/EASE_2027_REVIEWER_ISSUE_RESOLUTION_20261205.md) tại ed99e1d. Bổ sung joint cell law, clustering, seed, runtime, issuance, decision rule và provenance; Data Availability sau Conclusion; giữ title, abstract, RQ1–RQ3, bốn bảng định lượng, 22 nguồn, dataset, comparator, kết quả khóa. Không chạy lại thí nghiệm hoặc mở rộng scope. AI Usage & Provenance và G05.6 giữ đã chốt. Bản PDF 8 trang trước là phiên bản cũ, chưa kiểm PDF mới. Việc tiếp theo duy nhất về kỹ thuật: Codex kiểm delta và build một bản versioned, chỉ sửa lỗi cụ thể nếu cần; tác giả đọc bản cuối và quyết định nộp. Weak Reject 13/25 là đánh giá lịch sử của PDF cũ, không tự nâng điểm. U1–U3 chưa giải quyết trong phạm vi. REVIEWER_REPORTING_REVISION_COMPLETE / DELTA_BUILD_PENDING / RESEARCH_SUBMISSION_HOLD / NOVELTY_NOT_ESTABLISHED / NOT_SUBMISSION_READY; các trạng thái blocked/deferred và quyết định khác giữ nguyên. Các mục phía dưới là lịch sử.
+
 ## G10 · Bản đọc cuối của tác giả · 05/12/2026
 
 Đã đối chiếu RQ1–RQ3 và build bản ẩn danh tám trang từ nguồn tích hợp. Tác giả đọc PDF và quyết định về đóng góp, track và việc nộp. RESEARCH_SUBMISSION_HOLD. [Ma trận, checklist và receipt](paper/g10_final_20261205/REVIEW.md)
