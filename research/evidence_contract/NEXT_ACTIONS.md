@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G10 · Bản đọc cuối của tác giả · 05/12/2026
+
+Đã đối chiếu RQ1–RQ3 và build bản ẩn danh tám trang từ nguồn tích hợp. Tác giả đọc PDF và quyết định về đóng góp, track và việc nộp. RESEARCH_SUBMISSION_HOLD. [Ma trận, checklist và receipt](paper/g10_final_20261205/REVIEW.md)
+
 ## Scientific Gap Closure & EASE 2027 Readiness · 05/12/2026
 
 Kế hoạch hiện hành chỉ phục vụ Research Paper B, giữ RQ1–RQ3, dataset, comparator và kết quả khóa. Không triển khai A–F, S01–S10 hoặc SE01–SE06 thành nhánh độc lập; không phát sinh công việc thu thập bằng chứng từ con người. [Rà năm tiêu chí và kế hoạch rút gọn](paper/EASE_2027_SCIENTIFIC_GAP_CLOSURE_20261205_VI.md) tại 489035c; [manuscript đã chỉnh](paper/B_MANUSCRIPT_SCIENTIFIC_FINALIZATION_20261204.md) tại c07e0a9. G05.6 kiểm chứng độc lập đã hoàn thành tại 9b6392f, không giao lại. AI Usage & Provenance giữ trạng thái đã chốt. Soundness và transparency có căn cứ trong phạm vi; Novelty chưa xác lập, Significance còn hạn chế. Tiếp theo: Codex kiểm chứng delta và build ứng viên ẩn danh theo G10; ChatGPT chỉ xử lý lỗi cụ thể phát hiện; tác giả đọc bản cuối và quyết định nộp. Không lặp review/thí nghiệm chỉ để tăng điểm. RESEARCH_SUBMISSION_HOLD / NOT_SUBMISSION_READY; các trạng thái blocked/deferred và quyết định khác giữ nguyên. Các mục phía dưới là lịch sử.
