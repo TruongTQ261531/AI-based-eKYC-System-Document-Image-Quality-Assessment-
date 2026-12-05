@@ -1,0 +1,35 @@
+# Scientific Gap Closure & EASE 2027 Readiness · 05/12/2026
+
+**Disposition: SCOPED_GAP_REVIEW_COMPLETE / AUTHOR_REVIEW_CANDIDATE / RESEARCH_SUBMISSION_HOLD / NOVELTY_NOT_ESTABLISHED / NOT_SUBMISSION_READY.** This is a bounded assessment, not conference acceptance, final author approval or a new scientific result. Keep the Research Paper B scope and RQ1–RQ3. No A–F, S01–S10 or SE01–SE06 workstreams, new benchmark, dataset, human evidence, training, or arbitrary experiments. Historical plans remain records, not active tasks.
+
+## Baseline and changes
+
+Main inspected at 81312377b4dec8c46da4d11293a4c44727bfb444. The existing G05.6 local independent technical verification at 9b6392f5c33e7c2a71090c26fb7a7e32c3638232 reproduced the saved JSON byte-for-byte and matched 384 confusion cells and the 28 excluded pairs. It is COMPLETE within the frozen specification; do not assign it again. Equal-information parity and absence of independent empirical validation remain.
+
+[Integrated manuscript](B_MANUSCRIPT_SCIENTIFIC_FINALIZATION_20261204.md) revised at c07e0a91c7a463e9afa0f47ee17dfd29f1f08b69, blob 6b694f07d63410fdd421dab5b16a72e9aa8de69d. The title distinguishes passing literal checks from reference eligibility. Related work distinguishes the reference-revision/labeling intervention in Kang, Aw and Lo (ICSE 2022, DOI 10.1145/3510003.3510214, author copy https://arxiv.org/abs/2202.05982, sections 5.1–5.3) from the fixed-payload pointwise oracle intervention. No claim that reference quality is novel. The discussion explicitly links the three RQs to decisions to withhold incompatible comparisons, distinguish withdrawals from corrections, and withhold statistical superiority.
+
+Read-only checks against the existing P5B design (blob 467889e40a2d7779ffef793d4747bd888e72a965), calibration (fbd39c98678321079843231f9803bbf8b85bfe36) and held-out (4c991c83f073fb42b912e9e258b56cde65461152) confirmed locked thresholds, both stages' three INFEASIBLE dispositions, zero joint passes at the joint null, zero issued bounds at the rare-fault scenario (sparse_units=1600 per method), held-out n=1600, and the previously reported missingness counts. The manuscript now documents the coverage/sensitivity floors .80, FAR margin .05, power .80, alpha .05, coverage .95, and the pointwise Wilson selection rule from the design, including the insufficient-evidence case and lack of simultaneous guarantee. No new simulation or evaluator execution. RQ strings, four quantitative result tables and all 22 reference entries were checked byte-identical against the preceding integrated manuscript.
+
+## EASE Research review criteria
+
+Official track reference: https://conf.researchr.org/track/ease-2027/ease-2027-papers . Use the five criteria recorded by the earlier dated G10 CFP audit: soundness, significance, novelty, verifiability/transparency and presentation. Research abstract 15 January 2027 and paper 22 January 2027 AoE; 10 main pages plus 2 reference-only pages, ACM review/anonymous/sigconf, EasyChair, double anonymity. Recheck the live official CFP at final submission; no new policy waiver is asserted. The following is an internal qualitative assessment, not an official scoring rule or acceptance probability.
+
+| Criterion | Assessment | Remaining work / boundary |
+|---|---|---|
+| Soundness | Supported within bounded design | D4 matched controls and code-bound invariant; independent finite-frame verification; archived P5B and G04.5. More precise threshold reporting resolves a presentation/method gap. No real-effect inference; no new verification needed unless a concrete discrepancy appears. |
+| Significance | Partial, high reviewer risk | Three concrete design decisions supported by distinct evidence. Added value beyond standard reference/schema/design checks remains unmeasured. No claim of savings, real-world effectiveness or validated utility. |
+| Novelty | Not established | Existing oracle assessment, reference construction, selective judgment and statistical feasibility are antecedents. Equal-information D4 and G05.6 parity rule out demonstrated algorithmic advantage. A domain-specific integrated case diagnosis is defensible as a bounded contribution, not proven original. |
+| Verifiability/transparency | Supported internally; final submission check open | Existing pinned receipts, independent technical checks, preserved failures and AI disclosure. Current integrated manuscript requires final source/claim and anonymous PDF check; availability statement must reflect actual access, not a promised release. |
+| Presentation | Improved; final build pending | Title, contribution, protocol and interpretation corrected. Previous six-page PDF is v4 only. New PDF, final 22-reference bibliography, layout and anonymity not verified. |
+
+No credible quantitative update to the previous heuristic 64% or acceptance probability: these edits improve clarity and auditability, not the strength of empirical evidence.
+
+## Scientific stopping rule and reduced submission plan
+
+The strongest defensible contribution is a bounded diagnostic case study of the validity of an intended eKYC oracle efficacy comparison. The 37/37 versus 0/37 contrast is not measured false-accept frequency; six withdrawals are not six verified false alarms; 55,200 simulated cohorts are not natural data; G05.6 is separate illustrative work and not evidence of independent transfer or new logic. The remaining novelty/significance objection cannot honestly be marked resolved by rewriting or reanalyzing the same evidence. Do not create additional research phases to manufacture novelty. Keep the current target Research Paper B; no automatic switch or submission.
+
+1. **Codex — focused final claim-to-evidence verification and versioned anonymous candidate build.** Read this report, the revised manuscript and prior receipts. Check the delta against the P5B locked design, G04.5 and D4; verify reference 22 metadata and claim alignment, reconcile with references.qa.bib; use the official ACM class and current CFP; compile a new candidate once, preserving v4. Inspect pages, tables, citations, metadata, AI disclosure and actual availability wording. No full regression or G05.6 rerun without a specific defect. Report PASS/PARTIAL/FAIL/NOT_VERIFIABLE and exact local paths/hash.
+2. **ChatGPT — resolve only concrete issues in that handoff.** No serial novelty-review loop, no broad new literature search or experiments absent a specific material issue.
+3. **Author — final ordinary paper review and submission decision.** No new surveys, signatures, annotation, adjudication or repeat AI confirmation. The owner-confirmed AI Usage & Provenance audit remains closed. A final author check of accuracy and actual disclosure is distinct from that closed audit. Research submission HOLD remains because scientific significance/novelty are unresolved; technical build success is not scientific GO.
+
+Other blocked/deferred statuses and decisions remain unchanged. Do not publish, release or submit in this task. No new private materials accessed. No PDF built or local environment inspected by this review.
