@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G12-R3 · Điều kiện mở đánh giá độc lập · 07/12/2026
+
+Tiếp tục phép kiểm hình học khi có kho đầu ra đủ quyền, liên kết được hai hệ tọa độ và cùng truth trường, có layout và ID độc lập với V3/V4. Phép kiểm tiếp theo là đổi hộp trên token cố định và đối chiếu với phép thử 2×2, sau khi khóa endpoint và ngân sách. Phiên bản ưu tiên theo bất đồng parser đã bị loại vì không tăng phát hiện lỗi ở ngân sách chính. [Quyết định và cách tái lập](g12_r3/VALIDATION_VI.md) · [Trạng thái bàn giao](g12_r3/VALIDATION_STATE.md)
+
 ## G12-R2 · Điều kiện mở lại kiểm chứng tính mới · 07/12/2026
 
 Mốc R2 đã đối chiếu dữ liệu do bên ngoài phát hành và bác bỏ giả thuyết đảo thứ tự trên hai frame đã kiểm. Chỉ mở lại C khi có gói đầu ra eKYC lưu sẵn, đủ quyền, có hai arm trên cùng trường nguồn native và có căn cứ độc lập cho hai cách hiểu hợp lệ. Khi đó đối chiếu ngay với scorer gốc và cận ghép trên cùng frame. Chưa cần thêm phiếu, chữ ký hoặc một lần chạy reader. [Điều kiện và số liệu](g12_r2/FINDINGS_VI.md) · [Checkpoint](g12_r2/STATE.md)

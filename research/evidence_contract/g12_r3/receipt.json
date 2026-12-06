@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "panels": 3,
+  "reconciled_switches": 20,
+  "rank_prefix_comparisons": 120,
+  "reconciled_coordinate_contrasts": 4,
+  "regression_occurrences_checked": 301,
+  "published_input_hashes": 11,
+  "aggregate_sha256": "5acca182cb5dd3361b25de298f8ca9419adb945dd0d3fbd2caf4a4e0d620bf30",
+  "sqlite": "3.42.0",
+  "base_git": "67b284b7cc5c2000b08b9c242fa1ca30857aaf37",
+  "commands": [
+    ".venv/Scripts/python.exe -B -m research.evidence_contract.g12_r3.replay",
+    "python -B -m research.evidence_contract.g12_r3.evaluate",
+    "python -B -m research.evidence_contract.g12_r3.recount"
+  ],
+  "files_sha256": {
+    "replay.py": "4aa06e9b3e570bfd9191cce2fefc635f4dae8a81d2ba9acbd262a24385626462",
+    "evaluate.py": "43c804cb7d63fc8a30a623633926b1a8f6f44f880911a4c1d6268c69d3b731f3",
+    "recount.py": "46c70bc16694c667339e7f281f6f58cebeb43b0f12ff0950622ffa2ed6323af6",
+    "CROSS_LAYER_DISCOVERY_20261207.md": "4cd51d0bae65084b0d548e21bff150d28ace686016e8b3aef139ba118a026ae8"
+  },
+  "local_exploratory_replay_sha256": "9c713563dbbb768ed00c130d76cfbeeb965dee2e594438bf1d2e38f11dcc1712",
+  "new_reader_executions": 0,
+  "fresh_confirmatory_runs": 0,
+  "targeted_regression": {
+    "command": ".venv/Scripts/python.exe -B -m pytest research/tests/test_layout_kie.py research/tests/test_recovery_semantics.py -q",
+    "status": "PASS",
+    "passed": 8,
+    "reported_wall_seconds": 9.69
+  }
+}

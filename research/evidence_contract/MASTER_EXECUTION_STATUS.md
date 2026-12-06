@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G12-R3 · Kiểm chứng hồi quy xuyên tầng · 07/12/2026
+
+Tái lập parser trên 440 ảnh mẫu/110 ID từ cache với 0 lượt OCR mới. Đổi riêng tọa độ khôi phục 17/17 lỗi trên mẫu hai cột. Trên test có 16 lỗi khi đổi đồng thời completion và parser, gồm 2 trường trọng yếu, dù từng thay đổi đơn giữ kết quả đúng. Cách ưu tiên xuyên tầng hòa đối chứng ghép cặp trong cả 20 phép so sánh ở ngân sách 20%. Kết quả cơ chế có giá trị trong phạm vi mẫu đã xem. Tính mới cấp phương pháp và đánh giá xác nhận vẫn chờ bằng chứng độc lập. [Kết quả và biên nhận](g12_r3/VALIDATION_VI.md)
+
 ## G12-R2 · Kiểm khả năng đảo kết luận bằng dữ liệu ngoài · 07/12/2026
 
 `NOT_READY_BLOCKED` cho đánh giá xác nhận eKYC. R2 tìm được một lỗi reference có thể đối chiếu đến biểu đồ gốc và giải thích vì sao phân nhóm MMLongBench-Doc đếm chồng 7 câu. Cả sáu cặp trong bốn hệ thống giữ dấu trên archive 1.082 hàng và trên bản Hugging Face 1.091 hàng dưới các sửa đổi membership đã nêu. Baseline chấm lại và cận cho outcome thiếu giải thích kết quả. Phát hiện thực nghiệm giới hạn theo release được xác minh; tính mới cấp phương pháp chưa đạt. Duy trì `GO_PREPARATORY_ONLY`, `NO_GO_SUPERIORITY`, `RESEARCH_SUBMISSION_HOLD` và P5B `INFEASIBLE`. [Kết quả và đối thủ gần nhất](g12_r2/FINDINGS_VI.md) · [Biên nhận](g12_r2/receipt.json)
