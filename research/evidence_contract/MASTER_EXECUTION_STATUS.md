@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G12-R2 · Kiểm khả năng đảo kết luận bằng dữ liệu ngoài · 07/12/2026
+
+`NOT_READY_BLOCKED` cho đánh giá xác nhận eKYC. R2 tìm được một lỗi reference có thể đối chiếu đến biểu đồ gốc và giải thích vì sao phân nhóm MMLongBench-Doc đếm chồng 7 câu. Cả sáu cặp trong bốn hệ thống giữ dấu trên archive 1.082 hàng và trên bản Hugging Face 1.091 hàng dưới các sửa đổi membership đã nêu. Baseline chấm lại và cận cho outcome thiếu giải thích kết quả. Phát hiện thực nghiệm giới hạn theo release được xác minh; tính mới cấp phương pháp chưa đạt. Duy trì `GO_PREPARATORY_ONLY`, `NO_GO_SUPERIORITY`, `RESEARCH_SUBMISSION_HOLD` và P5B `INFEASIBLE`. [Kết quả và đối thủ gần nhất](g12_r2/FINDINGS_VI.md) · [Biên nhận](g12_r2/receipt.json)
+
 ## G12-R1 · Exact paired bounds và khả năng áp dụng · 06/12/2026
 
 `CONTINUE_RESEARCH_WITH_CHECKPOINT`. Pin baseline `98ce57e`. Exactness của mô hình hữu hạn đã kiểm trên 310 instance, 1.290 truy vấn ghép và 2.580 báo cáo được kiểm SMT. G11 dev replay xác nhận cận ghép hẹp hơn marginal subtraction trong bốn so sánh, trong đó hai endpoint trên eligible frame cùng bằng zero. A/B có reduction về FAQ và fractional optimization. C còn là hướng chẩn đoán với bằng chứng synthetic. D có tiền lệ thực nghiệm mạnh về scorer reranking. Chưa có paired source frame đủ quyền và truth độc lập cho G12 confirmatory. Giữ G11, frozen D4, `GO_PREPARATORY_ONLY`, `NO_GO_SUPERIORITY`, `RESEARCH_SUBMISSION_HOLD` và P5B `INFEASIBLE`. [Checkpoint](g12_raven/README.md) · [Gate](g12_raven/DATA_AND_GATE.md)

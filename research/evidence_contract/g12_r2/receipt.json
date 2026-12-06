@@ -1,0 +1,56 @@
+{
+  "status": "PASS for specified development calculations",
+  "baseline_git": "d7257bfa3fd3b99cfc8519c845aedad71ec49fe7",
+  "schema": "g12-r2-aggregate-receipt/1",
+  "local_date": "2026-12-07",
+  "research_disposition": "NOT_READY_BLOCKED for native eKYC confirmatory",
+  "runtime": {
+    "python": "3.11.4",
+    "duckdb": "1.4.3",
+    "poppler": "26.11.0",
+    "os": "Windows"
+  },
+  "commands": [
+    "python -B research/evidence_contract/g12_r2/audit.py",
+    "python -B research/evidence_contract/g12_r2/verify.py --fetch (existing local cache verified)",
+    "python -B research/evidence_contract/g12_r2/audit.py (repeat compared as JSON)",
+    "pdftoppm -f 97 -l 97 -r 115 -singlefile <source.pdf> <output-prefix> (each PDF)"
+  ],
+  "wall_seconds_on_cached_inputs": {
+    "audit": 1.355,
+    "separate_recount": 1.885
+  },
+  "cached_source_bytes": 22201501,
+  "cpu_only": true,
+  "model_calls": 0,
+  "new_human_labels": 0,
+  "repeat_json_equal": true,
+  "verified": {
+    "memberships": 524288,
+    "equality_only_gap_pp": [
+      -12.775330396,
+      -2.978723404
+    ],
+    "source_checked_pairs": 6,
+    "hf_pairs": 6,
+    "sql_joins": 6,
+    "pooled_discordance_totals": 214,
+    "verified_input_hashes": 15,
+    "python": "3.11.4"
+  },
+  "physical_page_97_ppm_sha256": {
+    "publisher": "9b5d32e4f06a120baa28ed29b1f37d36f3b6d1c6baeef10dac7a63037a72d905",
+    "benchmark": "9b5d32e4f06a120baa28ed29b1f37d36f3b6d1c6baeef10dac7a63037a72d905"
+  },
+  "source_and_result_lf_sha256": {
+    "audit.py": "53d2ffc294c990325eaa9ea5ebdab31125f214fe9b45dd8677feb0e6cc6ba305",
+    "verify.py": "84817d9e59cf38f1e6a9f55d7b73db4ffee170e1f3470dcb72fbce270b2ea954",
+    "sources.tsv": "90851043840041c8ac187ee6e6039b72012036baecf49bcdea7c8cb9e4b5f52f",
+    "result.json": "dbcea6fd690381b14810727cf8fdd6eab7b2f25496727c8cbe73ff621126e155"
+  },
+  "limitations": [
+    "Researcher implementation checked by a separate implementation in the same project.",
+    "Per-request historical renderer, prompts and model reruns not attested. Regional membership envelopes hold other classifications fixed except the explicitly source-resolved input.",
+    "No eKYC same-estimand truth and paired-output frame. No confirmatory or paper build."
+  ]
+}

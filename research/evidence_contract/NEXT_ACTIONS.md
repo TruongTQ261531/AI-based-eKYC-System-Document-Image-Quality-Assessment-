@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G12-R2 · Điều kiện mở lại kiểm chứng tính mới · 07/12/2026
+
+Mốc R2 đã đối chiếu dữ liệu do bên ngoài phát hành và bác bỏ giả thuyết đảo thứ tự trên hai frame đã kiểm. Chỉ mở lại C khi có gói đầu ra eKYC lưu sẵn, đủ quyền, có hai arm trên cùng trường nguồn native và có căn cứ độc lập cho hai cách hiểu hợp lệ. Khi đó đối chiếu ngay với scorer gốc và cận ghép trên cùng frame. Chưa cần thêm phiếu, chữ ký hoặc một lần chạy reader. [Điều kiện và số liệu](g12_r2/FINDINGS_VI.md) · [Checkpoint](g12_r2/STATE.md)
+
 ## G12-R1 · Nguồn bằng chứng độc lập cho cùng estimand · 06/12/2026
 
 Tìm một paired development case có bằng chứng độc lập cho thấy eligibility của trường nguồn hoặc precision thực sự chưa quyết định, cùng điều kiện reuse rõ. Kiểm frame cố định, giao eligibility và phạm vi riêng từng arm trên cùng output. Phép tính exact, cận G11 dev và nguồn ngoại miền đã có receipt. Chờ case phù hợp trước khi khóa external protocol. [Bước tiếp tục và lệnh tái lập](g12_raven/NEXT_ACTIONS.md)

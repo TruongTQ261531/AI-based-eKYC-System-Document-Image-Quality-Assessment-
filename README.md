@@ -6,6 +6,7 @@ Repository này giữ cả ứng dụng eKYC mentor, các nghiên cứu tiền n
 
 | Mục đích | Tài liệu hiện hành |
 | --- | --- |
+| G12-R2 · Kiểm chứng tính mới bằng dữ liệu ngoài | [Phát hiện và giới hạn](research/evidence_contract/g12_r2/FINDINGS_VI.md) · [Biên nhận tái lập](research/evidence_contract/g12_r2/receipt.json) |
 | Bản thảo G11 để tác giả đọc | [Markdown](research/evidence_contract/paper/B_MANUSCRIPT_G11_20261206.md) · [LaTeX](research/evidence_contract/paper/g11_20261206/main.tex) · [Bibliography](research/evidence_contract/paper/g11_20261206/references.bib) |
 | Kết quả, protocol và tái lập G11 | [Results](research/evidence_contract/experiments/g11_20261206/RESULTS.md) · [Protocol](research/evidence_contract/experiments/g11_20261206/PROTOCOL.md) · [Reproduction](research/evidence_contract/experiments/g11_20261206/README.md) · [Receipt](research/evidence_contract/experiments/g11_20261206/receipt.json) |
 | G12-R1 RAVEN | [Checkpoint, mã và cách tái lập](research/evidence_contract/g12_raven/README.md) · [Kết quả và phản biện](research/evidence_contract/g12_raven/RESULTS_AND_RED_TEAM.md) · [Điều kiện tiếp tục](research/evidence_contract/g12_raven/DATA_AND_GATE.md) |
