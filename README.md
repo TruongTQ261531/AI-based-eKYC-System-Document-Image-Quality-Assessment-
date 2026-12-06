@@ -1,5 +1,28 @@
 # eKYC cục bộ: camera → giấy tờ → xác nhận thông tin → selfie
 
+## Điểm bắt đầu hiện hành — EASE 2027 (06/12/2026)
+
+Repository này giữ cả ứng dụng eKYC mentor, các nghiên cứu tiền nhiệm và nghiên cứu **Paper B / Research Track** hiện hành. Các báo cáo cũ là snapshot lịch sử, không phải trạng thái nộp bài mới nhất. Khi có khác biệt về tiến độ, dùng hai tài liệu trạng thái bên dưới và receipt có phiên bản tương ứng.
+
+| Mục đích | Tài liệu hiện hành |
+| --- | --- |
+| Bản thảo G11 để tác giả đọc | [Markdown](research/evidence_contract/paper/B_MANUSCRIPT_G11_20261206.md) · [LaTeX](research/evidence_contract/paper/g11_20261206/main.tex) · [Bibliography](research/evidence_contract/paper/g11_20261206/references.bib) |
+| Kết quả, protocol và tái lập G11 | [Results](research/evidence_contract/experiments/g11_20261206/RESULTS.md) · [Protocol](research/evidence_contract/experiments/g11_20261206/PROTOCOL.md) · [Reproduction](research/evidence_contract/experiments/g11_20261206/README.md) · [Receipt](research/evidence_contract/experiments/g11_20261206/receipt.json) |
+| Trạng thái và việc tiếp theo | [Master execution status](research/evidence_contract/MASTER_EXECUTION_STATUS.md) · [Next actions](research/evidence_contract/NEXT_ACTIONS.md) |
+| Bằng chứng D4, C2-37, thiết kế thống kê | [D4 characterization](research/evidence_contract/P6_D4_CHARACTERIZATION_VI.md) · [Claim-to-evidence](research/evidence_contract/P6_CLAIM_TO_EVIDENCE_MATRIX.md) · [P5B calibration](research/evidence_contract/P5B_STATISTICAL_CALIBRATION_VI.md) |
+
+G11 đã thực thi endpoint tổng hợp trên 192 profile, 5.760 cặp và 1.920 hàng thiếu đầu ra. D4 checked và typed MRZ độc lập khớp 5.760/5.760 verdict; không xác lập superiority. Theo trạng thái G11, `RESEARCH_SUBMISSION_HOLD`, `NO_GO_SUPERIORITY`, P5B `INFEASIBLE` và G09 `RELEASE_PENDING` vẫn áp dụng. Đây không phải bản đã nộp hay supplement đã duyệt phát hành.
+
+### Phân biệt các khu vực lịch sử và runtime
+
+- `ekyc/`, `web/`, `scripts/`, `models/`, `data/` và các launcher: ứng dụng mentor và đầu vào/kiểm thử liên quan; không phải toàn bộ phạm vi Paper B.
+- [Research extension](research/README.md), `research/results/` và các thế hệ V1–V4/VLM/HP/FC: nghiên cứu tiền nhiệm, bao gồm kết quả âm và bằng chứng provenance; không dùng làm nguồn trạng thái nộp bài hiện tại.
+- `research/evidence_contract/execution/`, các bản manuscript cũ, các gói replay và `engineering/`: lịch sử thí nghiệm, bản mã đông băng, receipt và bằng chứng đối chiếu. Không xóa chỉ vì trùng nội dung hoặc cũ; xem [chính sách bảo toàn](AGENTS.md) và [đồng bộ](PROJECT_SYNC_POLICY.md).
+
+## Lịch sử phát triển, bằng chứng và hướng dẫn ứng dụng
+
+Các mốc và hướng dẫn dưới đây được giữ nguyên theo thời điểm ghi nhận; những câu mô tả trạng thái đang chờ hoặc kết quả cũ không thay thế trạng thái G11 phía trên.
+
 [Audit P6 ở cấp checkpoint](research/evidence_contract/P6_CHECKPOINT_LEAKAGE_AUDIT_VI.md) xác nhận 24 nhóm pixel V4 được dùng khi train 12 adapter LoRA ở các nghiên cứu sau. Lượt đo V4 sử dụng RapidOCR. [Đặc tính D4](research/evidence_contract/P6_D4_CHARACTERIZATION_VI.md) và [ma trận claim](research/evidence_contract/P6_CLAIM_TO_EVIDENCE_MATRIX.md) ghi phạm vi của từng kết luận.
 
 Xem [kết quả P5B](research/evidence_contract/P5B_STATISTICAL_CALIBRATION_VI.md) cho quyết định chuyển trọng tâm sang mô tả hành vi D4. Ba phương pháp đã thử đều chưa đủ để mở đánh giá superiority trong trần 200 ID.
