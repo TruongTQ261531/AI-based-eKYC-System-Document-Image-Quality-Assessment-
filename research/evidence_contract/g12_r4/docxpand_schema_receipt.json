@@ -1,0 +1,41 @@
+{
+  "all_labels_prefix_opening_kind": "{",
+  "archive_prefix_sha256": "d09c902c99817c7ed34d40a457c38190bc1d656389bbf71306c302e6a7794e89",
+  "candidate_document_stems": 69,
+  "distinct_scene_ids": 125,
+  "distinct_side_record_ids": 128,
+  "distinct_templates": 2,
+  "field_counts": {
+    "birth_date": {
+      "inside": 66,
+      "labeled": 66,
+      "value_present": 66,
+      "value_present_geometry_unavailable": 0
+    },
+    "document_number": {
+      "inside": 66,
+      "labeled": 66,
+      "value_present": 66,
+      "value_present_geometry_unavailable": 0
+    },
+    "expires": {
+      "inside": 66,
+      "labeled": 66,
+      "value_present": 66,
+      "value_present_geometry_unavailable": 0
+    }
+  },
+  "member_uncompressed_bytes": 201174379,
+  "multiple_rows_per_stem": 59,
+  "multiple_scenes_per_stem": 59,
+  "multiple_stems_per_scene": 3,
+  "record_id_suffix_counts": {
+    "back": 62,
+    "front": 66
+  },
+  "records": 128,
+  "repeated_number_values": 0,
+  "request_bytes": 4194304,
+  "rows_without_scene_id": 0,
+  "rows_without_template_id": 0
+}

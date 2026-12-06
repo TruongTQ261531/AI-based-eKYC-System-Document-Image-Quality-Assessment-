@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G12-R4 · Điều kiện cho xác nhận sau kiểm split · 07/12/2026
+
+Chỉ mở thực nghiệm khi có panel đủ quyền, ground truth KIE cùng trường và precision, đầu ra token/hộp ghép được và phép đổi frame đã kiểm. Tách theo UUID và scene trước xem điểm. Với DocXPand, so trước với phương án purge đã định lượng hoặc một split group có kích thước khác. Kết quả kiểm release không đổi RQ1–RQ3 và chưa đủ đưa vào G11. [Cổng dữ liệu và lệnh đã chạy](g12_r4/INDEPENDENT_EVIDENCE_GATE.md) · [Trạng thái chạy tiếp](g12_r4/RUN_STATE.json)
+
 ## G12-R3 · Điều kiện mở đánh giá độc lập · 07/12/2026
 
 Tiếp tục phép kiểm hình học khi có kho đầu ra đủ quyền, liên kết được hai hệ tọa độ và cùng truth trường, có layout và ID độc lập với V3/V4. Phép kiểm tiếp theo là đổi hộp trên token cố định và đối chiếu với phép thử 2×2, sau khi khóa endpoint và ngân sách. Phiên bản ưu tiên theo bất đồng parser đã bị loại vì không tăng phát hiện lỗi ở ngân sách chính. [Quyết định và cách tái lập](g12_r3/VALIDATION_VI.md) · [Trạng thái bàn giao](g12_r3/VALIDATION_STATE.md)

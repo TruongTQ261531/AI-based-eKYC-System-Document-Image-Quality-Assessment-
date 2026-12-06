@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G12-R4 · Bằng chứng độc lập và tính mới · 07/12/2026
+
+Đã kiểm đủ 24.994 nhãn DocXPand v1.0.0. Split tách được 5.027 scene nhưng 4.157 cặp front/back cùng UUID nằm khác tập. Thành phần document–scene lớn nhất có 20.680 dòng, nên không thể giữ mọi dòng và ba cỡ split gốc mà đồng thời tách cả scene lẫn document. Kết quả thực nghiệm trên release được hỗ trợ, hiệu ứng lên điểm mô hình chưa đo. Native docTR và OCR-D đã giải quyết chuyển hệ tọa độ, nên remap không còn là claim mới. Chưa đủ cổng xác nhận OCR→KIE. `NOVELTY_NOT_ESTABLISHED` và `RESEARCH_SUBMISSION_HOLD`. [Quyết định và phản biện](g12_r4/SCIENTIFIC_DECISION.md)
+
 ## G12-R3 · Kiểm chứng hồi quy xuyên tầng · 07/12/2026
 
 Tái lập parser trên 440 ảnh mẫu/110 ID từ cache với 0 lượt OCR mới. Đổi riêng tọa độ khôi phục 17/17 lỗi trên mẫu hai cột. Trên test có 16 lỗi khi đổi đồng thời completion và parser, gồm 2 trường trọng yếu, dù từng thay đổi đơn giữ kết quả đúng. Cách ưu tiên xuyên tầng hòa đối chứng ghép cặp trong cả 20 phép so sánh ở ngân sách 20%. Kết quả cơ chế có giá trị trong phạm vi mẫu đã xem. Tính mới cấp phương pháp và đánh giá xác nhận vẫn chờ bằng chứng độc lập. [Kết quả và biên nhận](g12_r3/VALIDATION_VI.md)
