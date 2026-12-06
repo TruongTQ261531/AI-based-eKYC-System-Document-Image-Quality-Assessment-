@@ -1,0 +1,61 @@
+{
+  "schema": "g12-raven-checkpoint/1",
+  "local_date": "2026-12-06",
+  "initial": "a5ba5f3e5292f2a6ff691c87424f155910365a7f",
+  "baseline": "98ce57ee4c3eaa2dd3490eb470b79a37330df494",
+  "checkpoint": "G12-R1",
+  "status": "CONTINUE_RESEARCH_WITH_CHECKPOINT",
+  "stage": "development complete for finite spike; external construct and truth gates open",
+  "hypothesis": "Independent source-level semantic ambiguity can change an exact paired performance comparison after ordinary validation.",
+  "candidates": {
+    "A": "PROVED / SPECIAL_CASE of FAQ / broad novelty killed",
+    "B": "PROVED for common D / known linearization / retained as baseline",
+    "C": "counterexamples and archived synthetic replay verified / NOT_VERIFIED for natural source uncertainty",
+    "D": "broad novelty refuted by Chen / no raw external replay"
+  },
+  "completed": [
+    "git fast-forward and audit",
+    "prior-art falsification",
+    "finite exact model and separate SMT encoding",
+    "development stress",
+    "read-only G11 recount",
+    "independent SMT replay",
+    "published external aggregate check",
+    "two AI red-team passes"
+  ],
+  "command_results": {
+    "python -B -m unittest research.evidence_contract.g12_raven.test_g12 -v": "PASS 9",
+    "python -B -m research.evidence_contract.g12_raven.run research/evidence_contract/g12_raven/development-receipt.json": "PASS 1290 query agreements, 2580 SMT verified reports, 2664 margin comparisons, 0 timeouts",
+    "python -B -m research.evidence_contract.g12_raven.stratified research/evidence_contract/g12_raven/stratified-receipt.json": "PASS 1290 query agreements, 2384 reachable positive denominator strata, 0 timeouts",
+    "python -B -m research.evidence_contract.g12_raven.historical research/evidence_contract/g12_raven/historical-receipt.json": "PASS archived recounts and developmental paired bounds",
+    "python -B -m research.evidence_contract.g12_raven.verify_historical research/evidence_contract/g12_raven/historical-receipt.json": "PASS four development endpoints",
+    "python -B -m research.evidence_contract.g12_raven.external_summary research/evidence_contract/g12_raven/external-receipt.json": "PASS Table 4 policy contrast from published aggregates"
+  },
+  "next": "Admit one rights-cleared paired-output development case with a documented source-role or precision ambiguity, then check three populations on identical inputs.",
+  "next_check": "See NEXT_ACTIONS.md and README.md",
+  "blockers": [
+    "independent rights-cleared same-estimand source frame",
+    "novelty beyond standard structural and optimization reductions",
+    "preregistration and true external cohort",
+    "author-only final approval"
+  ],
+  "official_main_deadlines_aoe": {
+    "abstract": "2027-01-15",
+    "paper": "2027-01-22"
+  },
+  "run_budget": {
+    "synthetic_design": "CPU-only and 3000 ms per SMT query",
+    "human_labels": 0,
+    "reader_calls": 0,
+    "training_runs": 0,
+    "p5b_historical_id_cap": 200
+  },
+  "preserved": [
+    "GO_PREPARATORY_ONLY",
+    "RESEARCH_SUBMISSION_HOLD",
+    "NO_GO_SUPERIORITY",
+    "P5B INFEASIBLE",
+    "G09 RELEASE_PENDING",
+    "frozen D4 and G11"
+  ]
+}

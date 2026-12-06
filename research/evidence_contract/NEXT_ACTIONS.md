@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G12-R1 · Nguồn bằng chứng độc lập cho cùng estimand · 06/12/2026
+
+Tìm một paired development case có bằng chứng độc lập cho thấy eligibility của trường nguồn hoặc precision thực sự chưa quyết định, cùng điều kiện reuse rõ. Kiểm frame cố định, giao eligibility và phạm vi riêng từng arm trên cùng output. Phép tính exact, cận G11 dev và nguồn ngoại miền đã có receipt. Chờ case phù hợp trước khi khóa external protocol. [Bước tiếp tục và lệnh tái lập](g12_raven/NEXT_ACTIONS.md)
+
 ## G11 · Quyết định Research Track sau benchmark kiểm soát · 06/12/2026
 
 Đọc bản G11 đã xác minh cùng kết quả parity, bảng sai khác theo họ lỗi và các giới hạn U1–U3. Mốc hiện tại vẫn `RESEARCH_SUBMISSION_HOLD`. Nếu cần claim về hiệu quả tự nhiên, điều kiện tối thiểu là một panel có quyền và không trùng, tương thích đúng trường/precision, có truth nguồn độc lập và đầu ra reader ghép cặp. Nếu mục tiêu chỉ là bài chẩn đoán có phạm vi hẹp, cần tác giả quyết định ý nghĩa tăng thêm dựa trên kết quả hiện có và xử lý quyền truy cập supplement ẩn danh trước quyết định nộp. Không mở lại phiếu, phân xử hoặc phê duyệt reference cho C2-37 chỉ để tiếp tục workflow. [Kết quả và receipt](experiments/g11_20261206/RESULTS.md)

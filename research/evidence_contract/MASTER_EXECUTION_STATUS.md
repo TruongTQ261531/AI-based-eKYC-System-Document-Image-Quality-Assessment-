@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G12-R1 · Exact paired bounds và khả năng áp dụng · 06/12/2026
+
+`CONTINUE_RESEARCH_WITH_CHECKPOINT`. Pin baseline `98ce57e`. Exactness của mô hình hữu hạn đã kiểm trên 310 instance, 1.290 truy vấn ghép và 2.580 báo cáo được kiểm SMT. G11 dev replay xác nhận cận ghép hẹp hơn marginal subtraction trong bốn so sánh, trong đó hai endpoint trên eligible frame cùng bằng zero. A/B có reduction về FAQ và fractional optimization. C còn là hướng chẩn đoán với bằng chứng synthetic. D có tiền lệ thực nghiệm mạnh về scorer reranking. Chưa có paired source frame đủ quyền và truth độc lập cho G12 confirmatory. Giữ G11, frozen D4, `GO_PREPARATORY_ONLY`, `NO_GO_SUPERIORITY`, `RESEARCH_SUBMISSION_HOLD` và P5B `INFEASIBLE`. [Checkpoint](g12_raven/README.md) · [Gate](g12_raven/DATA_AND_GATE.md)
+
 ## G11 · Benchmark kiểm soát và bản thảo Paper B · 06/12/2026
 
 `EXECUTED_FULL` cho endpoint tổng hợp đã khóa. 192 profile, 7.680 hàng, 5.760 cặp và 1.920 thiếu đầu ra. D4 và typed MRZ độc lập khớp 5.760/5.760 verdict. LMDX trùng tỷ lệ tổng nhưng khác 1.152 verdict. Không có contrast định trước nào xác lập superiority. Kiểm đếm độc lập PASS và 226 test liên quan đạt. Bản G11 ẩn danh 10 trang và 27 tài liệu tham khảo. `RESEARCH_SUBMISSION_HOLD`, `NO_GO_SUPERIORITY`, P5B `INFEASIBLE`, G09 `RELEASE_PENDING` vẫn áp dụng. U1–U3 còn giới hạn về ý nghĩa tăng thêm, hiệu quả tự nhiên và giá trị ngoại suy. [G11 results và gates](experiments/g11_20261206/RESULTS.md) · [Bản thảo](paper/B_MANUSCRIPT_G11_20261206.md)

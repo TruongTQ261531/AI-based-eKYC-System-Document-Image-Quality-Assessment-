@@ -1,0 +1,142 @@
+{
+  "scope": "REUSED_PUBLISHED_AGGREGATES",
+  "source": "https://arxiv.org/html/2610.16067v3",
+  "source_location": "Section 4.1; Table 4",
+  "episodes_per_agent": 1080,
+  "pooled_passes": [
+    4073,
+    2829
+  ],
+  "archived_count_vectors": [
+    [
+      1058,
+      1055,
+      1036,
+      924
+    ]
+  ],
+  "state_corrected_count_vectors": [
+    [
+      695,
+      790,
+      777,
+      567
+    ],
+    [
+      696,
+      789,
+      777,
+      567
+    ],
+    [
+      696,
+      790,
+      776,
+      567
+    ]
+  ],
+  "pairs": [
+    {
+      "a": "DeepSeek-V4.1-Flash",
+      "b": "Qwen3.7-Plus",
+      "archived_pp": [
+        "5/18",
+        "5/18"
+      ],
+      "state_corrected_pp": [
+        "-475/54",
+        "-155/18"
+      ],
+      "joint_policy_hull_pp": [
+        "-475/54",
+        "5/18"
+      ],
+      "strict_reversal": true
+    },
+    {
+      "a": "DeepSeek-V4.1-Flash",
+      "b": "Qwen3.8-Max",
+      "archived_pp": [
+        "55/27",
+        "55/27"
+      ],
+      "state_corrected_pp": [
+        "-205/27",
+        "-200/27"
+      ],
+      "joint_policy_hull_pp": [
+        "-205/27",
+        "55/27"
+      ],
+      "strict_reversal": true
+    },
+    {
+      "a": "DeepSeek-V4.1-Flash",
+      "b": "Qwen3.8-Flash",
+      "archived_pp": [
+        "335/27",
+        "335/27"
+      ],
+      "state_corrected_pp": [
+        "320/27",
+        "215/18"
+      ],
+      "joint_policy_hull_pp": [
+        "320/27",
+        "335/27"
+      ],
+      "strict_reversal": false
+    },
+    {
+      "a": "Qwen3.7-Plus",
+      "b": "Qwen3.8-Max",
+      "archived_pp": [
+        "95/54",
+        "95/54"
+      ],
+      "state_corrected_pp": [
+        "10/9",
+        "35/27"
+      ],
+      "joint_policy_hull_pp": [
+        "10/9",
+        "95/54"
+      ],
+      "strict_reversal": false
+    },
+    {
+      "a": "Qwen3.7-Plus",
+      "b": "Qwen3.8-Flash",
+      "archived_pp": [
+        "655/54",
+        "655/54"
+      ],
+      "state_corrected_pp": [
+        "185/9",
+        "1115/54"
+      ],
+      "joint_policy_hull_pp": [
+        "655/54",
+        "1115/54"
+      ],
+      "strict_reversal": false
+    },
+    {
+      "a": "Qwen3.8-Max",
+      "b": "Qwen3.8-Flash",
+      "archived_pp": [
+        "280/27",
+        "280/27"
+      ],
+      "state_corrected_pp": [
+        "1045/54",
+        "175/9"
+      ],
+      "joint_policy_hull_pp": [
+        "280/27",
+        "175/9"
+      ],
+      "strict_reversal": false
+    }
+  ]
+}

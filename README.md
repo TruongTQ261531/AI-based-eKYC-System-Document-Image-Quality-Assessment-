@@ -8,6 +8,7 @@ Repository này giữ cả ứng dụng eKYC mentor, các nghiên cứu tiền n
 | --- | --- |
 | Bản thảo G11 để tác giả đọc | [Markdown](research/evidence_contract/paper/B_MANUSCRIPT_G11_20261206.md) · [LaTeX](research/evidence_contract/paper/g11_20261206/main.tex) · [Bibliography](research/evidence_contract/paper/g11_20261206/references.bib) |
 | Kết quả, protocol và tái lập G11 | [Results](research/evidence_contract/experiments/g11_20261206/RESULTS.md) · [Protocol](research/evidence_contract/experiments/g11_20261206/PROTOCOL.md) · [Reproduction](research/evidence_contract/experiments/g11_20261206/README.md) · [Receipt](research/evidence_contract/experiments/g11_20261206/receipt.json) |
+| G12-R1 RAVEN | [Checkpoint, mã và cách tái lập](research/evidence_contract/g12_raven/README.md) · [Kết quả và phản biện](research/evidence_contract/g12_raven/RESULTS_AND_RED_TEAM.md) · [Điều kiện tiếp tục](research/evidence_contract/g12_raven/DATA_AND_GATE.md) |
 | Trạng thái và việc tiếp theo | [Master execution status](research/evidence_contract/MASTER_EXECUTION_STATUS.md) · [Next actions](research/evidence_contract/NEXT_ACTIONS.md) |
 | Bằng chứng D4, C2-37, thiết kế thống kê | [D4 characterization](research/evidence_contract/P6_D4_CHARACTERIZATION_VI.md) · [Claim-to-evidence](research/evidence_contract/P6_CLAIM_TO_EVIDENCE_MATRIX.md) · [P5B calibration](research/evidence_contract/P5B_STATISTICAL_CALIBRATION_VI.md) |
 

@@ -1,0 +1,17 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "comparison": "integer stratification vs convolution",
+  "z3": "4.15.4",
+  "instances": 310,
+  "queries_equal": 1290,
+  "total_nonempty_strata": 2384,
+  "maximum_strata_per_query": 22,
+  "timeouts": [],
+  "wall_seconds": 27.544931899989024,
+  "input_hashes": {
+    "stratified.py": "78dbff7847f545318d82663a2e4128704e5dd85f40eef6e3728c324fcdb629b7",
+    "model.py": "36e85e3167d06a74cad9f060cab1bfce6f9414ef1284c31f1ce0b3fef0726cfc",
+    "run.py": "1fa04ed0666d7b56f21012402528e86cc194ea0e31c7e4ff90ac2c47aeaed6c5",
+    "fixtures.json": "1a867d0e94fde2c4c466a462aac9b64d47a255287e269c0b9b63b8ac97f88d71"
+  }
+}

@@ -1,0 +1,631 @@
+{
+  "scope": "REUSED_OUTPUT",
+  "node": "v26.13.1",
+  "archived_final": {
+    "recount": {
+      "status": "PASS",
+      "rows": 7680,
+      "profiles": 192,
+      "matched": 5760,
+      "missing_outputs": 1920,
+      "checked_twin_pairs": 768,
+      "methods": 8
+    },
+    "source_files_sha256": {
+      "observations.json": "9ad7f3b88b547e3e64fa391e295d511077cb927d05f25237de5301bf8f84d6b6",
+      "truth.json": "ad508e4a52566d74fe99b52743c4b2c82b61cab0b0eada6ce8e936311e149e77",
+      "predictions.json": "e6fd96e16a04037ac2f85c5d736d0f16344ae6cbccc36e837373309b108f3104",
+      "aggregate.json": "9bd0fb2a632ea882e3d2e9404baa0c5c8779138b8318a9f40cfc012353e87043"
+    },
+    "eligible": 1152,
+    "ineligible": 4608,
+    "faults": 4224,
+    "nonfaults": 1536,
+    "checked": {
+      "rows": 7680,
+      "missing_output": 1920,
+      "eligible": 1152,
+      "eligible_admitted": 1152,
+      "ineligible": 4608,
+      "unsupported": 1152,
+      "admitted": 2304,
+      "faults": 4224,
+      "nonfaults": 1536,
+      "tp": 1344,
+      "fp": 192,
+      "binary_wrong": 384,
+      "unknown": 3456,
+      "invalid": 0
+    },
+    "asserted": {
+      "rows": 7680,
+      "missing_output": 1920,
+      "eligible": 1152,
+      "eligible_admitted": 1152,
+      "ineligible": 4608,
+      "unsupported": 2880,
+      "admitted": 4032,
+      "faults": 4224,
+      "nonfaults": 1536,
+      "tp": 2304,
+      "fp": 192,
+      "binary_wrong": 768,
+      "unknown": 1728,
+      "invalid": 0
+    },
+    "methods": {
+      "d4_checked": {
+        "rows": 7680,
+        "missing_output": 1920,
+        "eligible": 1152,
+        "eligible_admitted": 1152,
+        "ineligible": 4608,
+        "unsupported": 1152,
+        "admitted": 2304,
+        "faults": 4224,
+        "nonfaults": 1536,
+        "tp": 1344,
+        "fp": 192,
+        "binary_wrong": 384,
+        "unknown": 3456,
+        "invalid": 0
+      },
+      "d4_asserted": {
+        "rows": 7680,
+        "missing_output": 1920,
+        "eligible": 1152,
+        "eligible_admitted": 1152,
+        "ineligible": 4608,
+        "unsupported": 2880,
+        "admitted": 4032,
+        "faults": 4224,
+        "nonfaults": 1536,
+        "tp": 2304,
+        "fp": 192,
+        "binary_wrong": 768,
+        "unknown": 1728,
+        "invalid": 0
+      },
+      "mrz_native": {
+        "rows": 7680,
+        "missing_output": 1920,
+        "eligible": 1152,
+        "eligible_admitted": 1152,
+        "ineligible": 4608,
+        "unsupported": 1152,
+        "admitted": 2304,
+        "faults": 4224,
+        "nonfaults": 1536,
+        "tp": 1344,
+        "fp": 192,
+        "binary_wrong": 384,
+        "unknown": 3456,
+        "invalid": 0
+      },
+      "extractbench_attributed": {
+        "rows": 7680,
+        "missing_output": 1920,
+        "eligible": 1152,
+        "eligible_admitted": 1152,
+        "ineligible": 4608,
+        "unsupported": 1560,
+        "admitted": 2712,
+        "faults": 4224,
+        "nonfaults": 1536,
+        "tp": 1616,
+        "fp": 192,
+        "binary_wrong": 384,
+        "unknown": 3048,
+        "invalid": 0
+      },
+      "lmdx_segment": {
+        "rows": 7680,
+        "missing_output": 1920,
+        "eligible": 1152,
+        "eligible_admitted": 1152,
+        "ineligible": 4608,
+        "unsupported": 1152,
+        "admitted": 2304,
+        "faults": 4224,
+        "nonfaults": 1536,
+        "tp": 1344,
+        "fp": 192,
+        "binary_wrong": 384,
+        "unknown": 3456,
+        "invalid": 0
+      },
+      "declared_schema": {
+        "rows": 7680,
+        "missing_output": 1920,
+        "eligible": 1152,
+        "eligible_admitted": 1152,
+        "ineligible": 4608,
+        "unsupported": 3456,
+        "admitted": 4608,
+        "faults": 4224,
+        "nonfaults": 1536,
+        "tp": 2688,
+        "fp": 192,
+        "binary_wrong": 768,
+        "unknown": 1152,
+        "invalid": 0
+      },
+      "checksum_only": {
+        "rows": 7680,
+        "missing_output": 1920,
+        "eligible": 1152,
+        "eligible_admitted": 1152,
+        "ineligible": 4608,
+        "unsupported": 2304,
+        "admitted": 3456,
+        "faults": 4224,
+        "nonfaults": 1536,
+        "tp": 1920,
+        "fp": 192,
+        "binary_wrong": 768,
+        "unknown": 2304,
+        "invalid": 0
+      },
+      "mrz_native_span": {
+        "rows": 7680,
+        "missing_output": 1920,
+        "eligible": 1152,
+        "eligible_admitted": 1152,
+        "ineligible": 4608,
+        "unsupported": 576,
+        "admitted": 1728,
+        "faults": 4224,
+        "nonfaults": 1536,
+        "tp": 960,
+        "fp": 192,
+        "binary_wrong": 384,
+        "unknown": 4032,
+        "invalid": 0
+      }
+    },
+    "native_disagreements": 0,
+    "lmdx_disagreements": 1152,
+    "hidden_substitution_wrong_checked": 384,
+    "checked_marginal_bounds": {
+      "far": [
+        "1/19",
+        "5/12"
+      ],
+      "sensitivity": [
+        "7/33",
+        "11/26"
+      ]
+    },
+    "masked_truth": 1920
+  },
+  "archived_dev": {
+    "recount": {
+      "status": "PASS",
+      "rows": 960,
+      "profiles": 24,
+      "matched": 720,
+      "missing_outputs": 240,
+      "checked_twin_pairs": 96,
+      "methods": 8
+    },
+    "source_files_sha256": {
+      "observations.json": "d51a3d3d627b9be6a909888e09af3727228715716890d5cbfb0dc8e3eaedfa58",
+      "truth.json": "17c05a5a73bae2568302411e23072901b2638f9c2f11958257b81cc50aedfd8c",
+      "predictions.json": "8bdc642842fca66426576a47c739fe119bc1069b20b7e1d20ce51c56779464c1",
+      "aggregate.json": "8631937039c89b1c17cf133195ab68773b1699a05c1d375741ac6a162ace4577"
+    },
+    "eligible": 144,
+    "ineligible": 576,
+    "faults": 528,
+    "nonfaults": 192,
+    "checked": {
+      "rows": 960,
+      "missing_output": 240,
+      "eligible": 144,
+      "eligible_admitted": 144,
+      "ineligible": 576,
+      "unsupported": 144,
+      "admitted": 288,
+      "faults": 528,
+      "nonfaults": 192,
+      "tp": 168,
+      "fp": 24,
+      "binary_wrong": 48,
+      "unknown": 432,
+      "invalid": 0
+    },
+    "asserted": {
+      "rows": 960,
+      "missing_output": 240,
+      "eligible": 144,
+      "eligible_admitted": 144,
+      "ineligible": 576,
+      "unsupported": 360,
+      "admitted": 504,
+      "faults": 528,
+      "nonfaults": 192,
+      "tp": 288,
+      "fp": 24,
+      "binary_wrong": 96,
+      "unknown": 216,
+      "invalid": 0
+    },
+    "methods": {
+      "d4_checked": {
+        "rows": 960,
+        "missing_output": 240,
+        "eligible": 144,
+        "eligible_admitted": 144,
+        "ineligible": 576,
+        "unsupported": 144,
+        "admitted": 288,
+        "faults": 528,
+        "nonfaults": 192,
+        "tp": 168,
+        "fp": 24,
+        "binary_wrong": 48,
+        "unknown": 432,
+        "invalid": 0
+      },
+      "d4_asserted": {
+        "rows": 960,
+        "missing_output": 240,
+        "eligible": 144,
+        "eligible_admitted": 144,
+        "ineligible": 576,
+        "unsupported": 360,
+        "admitted": 504,
+        "faults": 528,
+        "nonfaults": 192,
+        "tp": 288,
+        "fp": 24,
+        "binary_wrong": 96,
+        "unknown": 216,
+        "invalid": 0
+      },
+      "mrz_native": {
+        "rows": 960,
+        "missing_output": 240,
+        "eligible": 144,
+        "eligible_admitted": 144,
+        "ineligible": 576,
+        "unsupported": 144,
+        "admitted": 288,
+        "faults": 528,
+        "nonfaults": 192,
+        "tp": 168,
+        "fp": 24,
+        "binary_wrong": 48,
+        "unknown": 432,
+        "invalid": 0
+      },
+      "extractbench_attributed": {
+        "rows": 960,
+        "missing_output": 240,
+        "eligible": 144,
+        "eligible_admitted": 144,
+        "ineligible": 576,
+        "unsupported": 195,
+        "admitted": 339,
+        "faults": 528,
+        "nonfaults": 192,
+        "tp": 202,
+        "fp": 24,
+        "binary_wrong": 48,
+        "unknown": 381,
+        "invalid": 0
+      },
+      "lmdx_segment": {
+        "rows": 960,
+        "missing_output": 240,
+        "eligible": 144,
+        "eligible_admitted": 144,
+        "ineligible": 576,
+        "unsupported": 144,
+        "admitted": 288,
+        "faults": 528,
+        "nonfaults": 192,
+        "tp": 168,
+        "fp": 24,
+        "binary_wrong": 48,
+        "unknown": 432,
+        "invalid": 0
+      },
+      "declared_schema": {
+        "rows": 960,
+        "missing_output": 240,
+        "eligible": 144,
+        "eligible_admitted": 144,
+        "ineligible": 576,
+        "unsupported": 432,
+        "admitted": 576,
+        "faults": 528,
+        "nonfaults": 192,
+        "tp": 336,
+        "fp": 24,
+        "binary_wrong": 96,
+        "unknown": 144,
+        "invalid": 0
+      },
+      "checksum_only": {
+        "rows": 960,
+        "missing_output": 240,
+        "eligible": 144,
+        "eligible_admitted": 144,
+        "ineligible": 576,
+        "unsupported": 288,
+        "admitted": 432,
+        "faults": 528,
+        "nonfaults": 192,
+        "tp": 240,
+        "fp": 24,
+        "binary_wrong": 96,
+        "unknown": 288,
+        "invalid": 0
+      },
+      "mrz_native_span": {
+        "rows": 960,
+        "missing_output": 240,
+        "eligible": 144,
+        "eligible_admitted": 144,
+        "ineligible": 576,
+        "unsupported": 72,
+        "admitted": 216,
+        "faults": 528,
+        "nonfaults": 192,
+        "tp": 120,
+        "fp": 24,
+        "binary_wrong": 48,
+        "unknown": 504,
+        "invalid": 0
+      }
+    },
+    "native_disagreements": 0,
+    "lmdx_disagreements": 144,
+    "hidden_substitution_wrong_checked": 48,
+    "checked_marginal_bounds": {
+      "far": [
+        "1/19",
+        "5/12"
+      ],
+      "sensitivity": [
+        "7/33",
+        "11/26"
+      ]
+    },
+    "masked_truth": 240
+  },
+  "paired_dev_only": {
+    "far/all_matched": {
+      "known_denominator": 128,
+      "unknown_truth_count": 240,
+      "paired_hull": [
+        "0",
+        "5/21"
+      ],
+      "marginal_subtraction": [
+        "-47/132",
+        "256/551"
+      ]
+    },
+    "far/eligible": {
+      "known_denominator": 32,
+      "unknown_truth_count": 48,
+      "paired_hull": [
+        "0",
+        "0"
+      ],
+      "marginal_subtraction": [
+        "-1/2",
+        "1/2"
+      ]
+    },
+    "sensitivity/all_matched": {
+      "known_denominator": 352,
+      "unknown_truth_count": 240,
+      "paired_hull": [
+        "-15/49",
+        "-10/69"
+      ],
+      "marginal_subtraction": [
+        "-274/627",
+        "47/1586"
+      ]
+    },
+    "sensitivity/eligible": {
+      "known_denominator": 64,
+      "unknown_truth_count": 48,
+      "paired_hull": [
+        "0",
+        "0"
+      ],
+      "marginal_subtraction": [
+        "-1/5",
+        "1/5"
+      ]
+    }
+  },
+  "p5b": {
+    "receipt_sha256": "53fe13ba84e1bab205961ebc27ee81c744f136839ad588da2e6612d200c9a707",
+    "phase_counts": {
+      "calibration": 18400,
+      "held_out": 36800,
+      "simulated_scenarios_per_stage": 23,
+      "rejected_before_sampling_per_stage": 1
+    },
+    "decision": [
+      "GO_PREPARATORY_ONLY",
+      "NO_GO_SUPERIORITY"
+    ]
+  },
+  "historical_compatibility": {
+    "receipt_sha256": "b56649ff9bc7dd125771f12423338a0da04680f5a8d44866ccb3d618a3343d5b",
+    "enrolled": {
+      "candidates": 37,
+      "physical_ids": 18
+    },
+    "groups": {
+      "body_precision": {
+        "FOUR_DIGIT_YEAR": {
+          "candidates": 26,
+          "physical_ids": 16
+        },
+        "IDENTIFIER": {
+          "candidates": 11,
+          "physical_ids": 11
+        }
+      },
+      "both_mrz_crop_files": {
+        "AT_LEAST_ONE_DIFFERS": {
+          "candidates": 5,
+          "physical_ids": 3
+        },
+        "IDENTICAL": {
+          "candidates": 32,
+          "physical_ids": 15
+        }
+      },
+      "both_mrz_polygon_pixels": {
+        "IDENTICAL": {
+          "candidates": 37,
+          "physical_ids": 18
+        }
+      },
+      "diagnostic_yymmdd_projection": {
+        "DIFFERENT": {
+          "candidates": 1,
+          "physical_ids": 1
+        },
+        "MATCH": {
+          "candidates": 25,
+          "physical_ids": 16
+        }
+      },
+      "field": {
+        "dob": {
+          "candidates": 14,
+          "physical_ids": 14
+        },
+        "expiry_date": {
+          "candidates": 12,
+          "physical_ids": 12
+        },
+        "id_number": {
+          "candidates": 11,
+          "physical_ids": 11
+        }
+      },
+      "locked_identifier_vs_optional_data": {
+        "DIFFERENT": {
+          "candidates": 4,
+          "physical_ids": 4
+        },
+        "MATCH_EXACT": {
+          "candidates": 7,
+          "physical_ids": 7
+        }
+      },
+      "mutation": {
+        "field_clip": {
+          "candidates": 5,
+          "physical_ids": 4
+        },
+        "value_mask": {
+          "candidates": 32,
+          "physical_ids": 15
+        }
+      },
+      "number_vs_document_slot": {
+        "MATCH": {
+          "candidates": 11,
+          "physical_ids": 11
+        }
+      },
+      "td3_native_precision": {
+        "td3_literal_checks_pass": {
+          "candidates": 37,
+          "physical_ids": 18
+        }
+      },
+      "technical": {
+        "AMBIGUOUS_MAPPING": {
+          "candidates": 0,
+          "physical_ids": 0
+        },
+        "STRUCTURALLY_COMPATIBLE": {
+          "candidates": 0,
+          "physical_ids": 0
+        },
+        "UNSUPPORTED_LITERAL_PROFILE": {
+          "candidates": 0,
+          "physical_ids": 0
+        },
+        "UNSUPPORTED_PRECISION": {
+          "candidates": 26,
+          "physical_ids": 16
+        },
+        "UNSUPPORTED_SOURCE_SLOT": {
+          "candidates": 11,
+          "physical_ids": 11
+        }
+      },
+      "template": {
+        "aze_passport": {
+          "candidates": 12,
+          "physical_ids": 7
+        },
+        "lva_passport": {
+          "candidates": 11,
+          "physical_ids": 4
+        },
+        "srb_passport": {
+          "candidates": 14,
+          "physical_ids": 7
+        }
+      },
+      "template_field": {
+        "aze_passport/dob": {
+          "candidates": 5,
+          "physical_ids": 5
+        },
+        "aze_passport/expiry_date": {
+          "candidates": 4,
+          "physical_ids": 4
+        },
+        "aze_passport/id_number": {
+          "candidates": 3,
+          "physical_ids": 3
+        },
+        "lva_passport/dob": {
+          "candidates": 4,
+          "physical_ids": 4
+        },
+        "lva_passport/expiry_date": {
+          "candidates": 3,
+          "physical_ids": 3
+        },
+        "lva_passport/id_number": {
+          "candidates": 4,
+          "physical_ids": 4
+        },
+        "srb_passport/dob": {
+          "candidates": 5,
+          "physical_ids": 5
+        },
+        "srb_passport/expiry_date": {
+          "candidates": 5,
+          "physical_ids": 5
+        },
+        "srb_passport/id_number": {
+          "candidates": 4,
+          "physical_ids": 4
+        }
+      }
+    },
+    "scientific_eligible": {
+      "candidates": 0,
+      "physical_ids": 0
+    },
+    "real_d4_evaluations": 0
+  }
+}
