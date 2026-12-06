@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G11 · Benchmark kiểm soát và bản thảo Paper B · 06/12/2026
+
+`EXECUTED_FULL` cho endpoint tổng hợp đã khóa. 192 profile, 7.680 hàng, 5.760 cặp và 1.920 thiếu đầu ra. D4 và typed MRZ độc lập khớp 5.760/5.760 verdict. LMDX trùng tỷ lệ tổng nhưng khác 1.152 verdict. Không có contrast định trước nào xác lập superiority. Kiểm đếm độc lập PASS và 226 test liên quan đạt. Bản G11 ẩn danh 10 trang và 27 tài liệu tham khảo. `RESEARCH_SUBMISSION_HOLD`, `NO_GO_SUPERIORITY`, P5B `INFEASIBLE`, G09 `RELEASE_PENDING` vẫn áp dụng. U1–U3 còn giới hạn về ý nghĩa tăng thêm, hiệu quả tự nhiên và giá trị ngoại suy. [G11 results và gates](experiments/g11_20261206/RESULTS.md) · [Bản thảo](paper/B_MANUSCRIPT_G11_20261206.md)
+
 ## Final Delta Verification & Revised Manuscript Build · 05/12/2026
 
 **PASS** phạm vi delta và bản dựng ẩn danh cho tác giả. Nguồn bb87e88 khớp blob 566becc, checkpoint origin/main 7f7480b. Đã kiểm 9 trang và 22 references. PDF local có SHA-256 `0ca5620db41ba661e27aa08a63bb1136e136ab5224576f44ae99fee66da9e458`, bản 8 trang trước còn khớp hash. P5B INFEASIBLE, GO_PREPARATORY_ONLY, NO_GO_SUPERIORITY, G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD tiếp tục áp dụng. Vẫn chưa có căn cứ cho novelty, natural efficacy hoặc external model validity. [Delta verification và receipt](paper/EASE_2027_FINAL_DELTA_VERIFICATION_20261205.md)

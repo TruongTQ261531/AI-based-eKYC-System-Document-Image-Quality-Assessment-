@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G11 · Quyết định Research Track sau benchmark kiểm soát · 06/12/2026
+
+Đọc bản G11 đã xác minh cùng kết quả parity, bảng sai khác theo họ lỗi và các giới hạn U1–U3. Mốc hiện tại vẫn `RESEARCH_SUBMISSION_HOLD`. Nếu cần claim về hiệu quả tự nhiên, điều kiện tối thiểu là một panel có quyền và không trùng, tương thích đúng trường/precision, có truth nguồn độc lập và đầu ra reader ghép cặp. Nếu mục tiêu chỉ là bài chẩn đoán có phạm vi hẹp, cần tác giả quyết định ý nghĩa tăng thêm dựa trên kết quả hiện có và xử lý quyền truy cập supplement ẩn danh trước quyết định nộp. Không mở lại phiếu, phân xử hoặc phê duyệt reference cho C2-37 chỉ để tiếp tục workflow. [Kết quả và receipt](experiments/g11_20261206/RESULTS.md)
+
 ## Kiểm delta và bản PDF sửa đổi · 05/12/2026
 
 Delta P0.1–P0.2 và C1–C7 đã kiểm trên revision bb87e88. Bản ẩn danh local có 9 trang, nội dung ở tr. 1–8, tr. 9 chỉ có tài liệu tham khảo. Tiêu đề, abstract, ba RQ và bốn bảng định lượng giữ nguyên. Công việc kỹ thuật của đợt này đã hoàn tất. Tác giả đọc bản mới và quyết định riêng về đóng góp, track và việc nộp. Giữ RESEARCH_SUBMISSION_HOLD, NOT_SUBMISSION_READY, NOVELTY_NOT_ESTABLISHED và các điều kiện quyền đang chờ. [Báo cáo delta và PDF receipt](paper/EASE_2027_FINAL_DELTA_VERIFICATION_20261205.md)
