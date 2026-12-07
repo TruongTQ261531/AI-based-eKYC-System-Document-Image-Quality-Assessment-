@@ -1,0 +1,190 @@
+﻿{
+  "doc_level_error_pairs_scan_err_photo_err": {
+    "(False, False)": 17,
+    "(False, True)": 5,
+    "(True, True)": 8
+  },
+  "observed_doc_discordance_rates": {
+    "scan_ok_photo_err": 0.16666666666666666,
+    "scan_err_photo_ok": 0.0
+  },
+  "photo_gate_blind_spots_on_scan_ok_photo_err_ids": {
+    "quality": 5,
+    "schema": 1,
+    "confidence": 1
+  },
+  "wrong_value_events": [
+    {
+      "arm": "predicted",
+      "type": "fin_id",
+      "modality": "photo",
+      "role": "id_number",
+      "gates": {
+        "quality": true,
+        "confidence": false,
+        "mrz": null,
+        "schema": true,
+        "combined": false
+      }
+    },
+    {
+      "arm": "oracle",
+      "type": "fin_id",
+      "modality": "photo",
+      "role": "id_number",
+      "gates": {
+        "quality": true,
+        "confidence": false,
+        "mrz": null,
+        "schema": false,
+        "combined": false
+      }
+    },
+    {
+      "arm": "oracle",
+      "type": "fin_id",
+      "modality": "scan",
+      "role": "id_number",
+      "gates": {
+        "quality": true,
+        "confidence": true,
+        "mrz": null,
+        "schema": true,
+        "combined": true
+      }
+    }
+  ],
+  "fail_breakdown": {
+    "('alb_id', 'photo', 'dob', 'missing')": 1,
+    "('alb_id', 'photo', 'expiry_date', 'missing')": 1,
+    "('alb_id', 'photo', 'id_number', 'abstained')": 3,
+    "('alb_id', 'scan', 'dob', 'missing')": 1,
+    "('alb_id', 'scan', 'expiry_date', 'missing')": 1,
+    "('alb_id', 'scan', 'id_number', 'abstained')": 2,
+    "('est_id', 'photo', 'dob', 'missing')": 3,
+    "('est_id', 'photo', 'expiry_date', 'missing')": 2,
+    "('est_id', 'scan', 'dob', 'missing')": 3,
+    "('est_id', 'scan', 'expiry_date', 'missing')": 2,
+    "('fin_id', 'photo', 'expiry_date', 'missing')": 1,
+    "('fin_id', 'photo', 'id_number', 'missing')": 1,
+    "('fin_id', 'photo', 'id_number', 'wrong_value')": 1,
+    "('rus_internalpassport', 'photo', 'dob', 'missing')": 3,
+    "('rus_internalpassport', 'photo', 'id_number', 'missing')": 3,
+    "('rus_internalpassport', 'scan', 'dob', 'missing')": 3,
+    "('rus_internalpassport', 'scan', 'id_number', 'missing')": 3,
+    "('srb_passport', 'photo', 'dob', 'missing')": 1,
+    "('srb_passport', 'photo', 'expiry_date', 'missing')": 1
+  },
+  "risk_coverage_predicted_domain": {
+    "aurc": 0.18697510861533806,
+    "at_targets": {
+      "0.20": {
+        "accepted": 12,
+        "coverage": 0.2,
+        "harmful": 1,
+        "risk": 0.08333333333333333
+      },
+      "0.33": {
+        "accepted": 20,
+        "coverage": 0.3333333333333333,
+        "harmful": 2,
+        "risk": 0.1
+      },
+      "0.50": {
+        "accepted": 30,
+        "coverage": 0.5,
+        "harmful": 7,
+        "risk": 0.23333333333333334
+      },
+      "0.67": {
+        "accepted": 40,
+        "coverage": 0.6666666666666666,
+        "harmful": 10,
+        "risk": 0.25
+      },
+      "0.80": {
+        "accepted": 48,
+        "coverage": 0.8,
+        "harmful": 13,
+        "risk": 0.2708333333333333
+      },
+      "1.00": {
+        "accepted": 60,
+        "coverage": 1.0,
+        "harmful": 21,
+        "risk": 0.35
+      }
+    }
+  },
+  "risk_coverage_oracle_domain": {
+    "aurc": 0.22191200186162693,
+    "at_targets": {
+      "0.20": {
+        "accepted": 12,
+        "coverage": 0.2,
+        "harmful": 2,
+        "risk": 0.16666666666666666
+      },
+      "0.33": {
+        "accepted": 20,
+        "coverage": 0.3333333333333333,
+        "harmful": 4,
+        "risk": 0.2
+      },
+      "0.50": {
+        "accepted": 30,
+        "coverage": 0.5,
+        "harmful": 6,
+        "risk": 0.2
+      },
+      "0.67": {
+        "accepted": 40,
+        "coverage": 0.6666666666666666,
+        "harmful": 10,
+        "risk": 0.25
+      },
+      "0.80": {
+        "accepted": 48,
+        "coverage": 0.8,
+        "harmful": 15,
+        "risk": 0.3125
+      },
+      "1.00": {
+        "accepted": 60,
+        "coverage": 1.0,
+        "harmful": 21,
+        "risk": 0.35
+      }
+    }
+  },
+  "sizing_given_observed_rates_max_778_untouched": [
+    {
+      "ids": 200,
+      "mcnemar_power_at_observed_doc_discordance": 0.9999999998649549,
+      "wilson_width_pp_at_observed_schema_harm": 3.861886617795739,
+      "wilson_width_pp_at_observed_conf_harm": 5.150945006705568,
+      "wilson_width_pp_at_1pct_benchmark": 3.1987239212185483
+    },
+    {
+      "ids": 384,
+      "mcnemar_power_at_observed_doc_discordance": 1.0000000000000004,
+      "wilson_width_pp_at_observed_schema_harm": 2.6790249464235463,
+      "wilson_width_pp_at_observed_conf_harm": 3.6572715622717675,
+      "wilson_width_pp_at_1pct_benchmark": 2.1562717685704937
+    },
+    {
+      "ids": 600,
+      "mcnemar_power_at_observed_doc_discordance": 0.9999999999999998,
+      "wilson_width_pp_at_observed_schema_harm": 2.1093062453221862,
+      "wilson_width_pp_at_observed_conf_harm": 2.9067915977686836,
+      "wilson_width_pp_at_1pct_benchmark": 1.6771668172789713
+    },
+    {
+      "ids": 778,
+      "mcnemar_power_at_observed_doc_discordance": 1.0,
+      "wilson_width_pp_at_observed_schema_harm": 1.8402201646855034,
+      "wilson_width_pp_at_observed_conf_harm": 2.5458706117493706,
+      "wilson_width_pp_at_1pct_benchmark": 1.4558081603128077
+    }
+  ]
+}

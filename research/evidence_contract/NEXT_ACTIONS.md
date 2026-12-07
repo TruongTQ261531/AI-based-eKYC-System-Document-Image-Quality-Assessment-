@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G13.10 · Signal recovery & independent dev validation · 07/12/2026
+
+`CONDITIONAL_GO` (`GO_CORE_ONLY` technical path; chưa tích hợp manuscript). Adapter cô lập (`field_adapter.py`, đã khóa hash trước G13.10-D) nâng độ chính xác trên cache 20 ID từ `0/108` lên `85/108 (78,7%)` và khái quát hóa trên `30` ID độc lập chưa phơi nhiễm (`60` ảnh thật, `0` trùng lặp với `192` ID đã audit; còn `778` ID chưa chạm) đạt `124/160 (77,5%)` so với `1/160 (0,6%)` bản gốc (`+76,875 pp`, `6/65` hồi quy scan→photo, `5/30` ID bất đối xứng scan-đúng/photo-sai). Cổng đơn cho thấy blind spot rõ (`quality` `20/59 = 33,9%`, `confidence` `2/19 = 10,5%`, `AURC = 0,187`, `schema` `1/40 = 2,5%`), nhưng `combined` chỉ đạt `8/60 (13,3%)` (dưới mức mục tiêu `15,0%`), `same_wrong = 0/80` và thiếu comparator kiến trúc thứ hai (`C3 = UNSUPPORTED`). Oracle GT-quad cho chuyển trạng thái hai chiều `+2 / -5` và `1` ca harmful `combined` mới (`1/12`). Bước tiếp theo trước `G14`: chủ dự án chốt (1) chấp nhận phạm vi `GO_CORE_ONLY` bỏ `C3` hay bổ sung một reader đa ngôn ngữ tương thích trên cùng panel `30` ID, (2) khóa operating point cho `combined`/`schema`/`confidence`, rồi (3) khóa split `N >= 384` từ `778` ID chưa chạm trước mọi lượt suy luận holdout. [Kết quả G13.10](g13/G13_10_RESULTS.md) · [Checkpoint](g13/HANDOFF.md)
+
 ## G13 · Paired capture pilot · 07/12/2026
 
 `NO_GO_INSUFFICIENT_SIGNAL` cho đánh giá xác nhận với cấu hình đã thử. Pilot MIDV-2020 có 20 ID, 40 ảnh và 54 cặp trường. Modular đạt 0/54 ở cả hai phương thức và combined coverage 0/40. Vintern đạt 1/54 trên scan và 0/54 trên photo với matched schema coverage 0/40. Bước phát triển có căn cứ là kiểm khả năng gán trường của parser tương thích với tài liệu trước khi dùng số đếm mới để thiết kế confirmatory study. [Kết quả G13](g13/RESULTS.md) · [Checkpoint](g13/HANDOFF.md)

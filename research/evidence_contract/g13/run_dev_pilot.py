@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import sys
 import time
 
 import cv2
@@ -21,7 +22,7 @@ from ekyc.module1_quality import QualityAssessment
 from research.recovery_runtime import RecoveryEngine, make_view
 from .field_adapter import adapt_predictions
 from .oracle_order import author_rectify
-from .pilot import refs, schema
+from .pilot import DATE_FORMAT, canonical_date, prediction, refs, schema
 from .pilot_analysis import analyze, compare, matched_gate_budget
 from .run_modular import LOCK, MRZ, READER, mrz_gate, write_once
 from .score import judge
@@ -77,9 +78,29 @@ def observe_ocr_and_gates(engine, img, rec, quality, kind, threshold):
     }
 
 
+def dev_refs(rec):
+    """Wrap pilot.refs, excluding only fields absent from publisher template annotations."""
+    by_key = {f["author_key"]: f["value"] for f in rec["fields"]}
+    if "number" in by_key:
+        return refs(rec), False
+    code = rec["document_type"]
+    result = {}
+    if code in DATE_FORMAT:
+        for source, target in (("birth_date", "dob"), ("expiry_date", "expiry_date")):
+            if source == "expiry_date" and code == "rus_internalpassport":
+                continue
+            truth = canonical_date(by_key[source], code)
+            if truth is None:
+                raise ValueError("Date reference outside declared source format")
+            result[target] = {"kind": "date", "truth": truth}
+    return result, True
+
+
 def score_mode_rows(records, run_dir, arm, adapter_mode):
     by_id = {}
     times = []
+    missing_author_number_ids = set()
+    token_avail = {"scan": 0, "photo": 0}
     for i, rec in enumerate(records):
         obs = json.loads((run_dir / f"{i:03d}_{arm}.json").read_text(encoding="utf-8"))
         if obs["image_sha256"] != rec["sha256"]:
@@ -87,7 +108,12 @@ def score_mode_rows(records, run_dir, arm, adapter_mode):
         ident = rec["physical_document_id"]
         mod = rec["capture_modality"]
         kind = rec["document_type"]
-        field_specs = refs(rec)
+        field_specs, missing_num = dev_refs(rec)
+        if missing_num:
+            missing_author_number_ids.add(ident)
+        for role, spec in field_specs.items():
+            if any(judge(prediction(role, t["text"], kind), spec)[0] == "correct" for t in obs["tokens"]):
+                token_avail[mod] += 1
         preds = adapt_predictions(obs["tokens"], field_specs, kind, mode=adapter_mode)
         gates = dict(obs["base_gates"])
         gates["schema"] = schema(preds, field_specs)
@@ -106,7 +132,7 @@ def score_mode_rows(records, run_dir, arm, adapter_mode):
             "confidence": obs["confidence"],
         }
         times.append(obs["ocr_geometry_gate_seconds"] + obs["quality_seconds"])
-    return [by_id[k] for k in sorted(by_id)], times
+    return [by_id[k] for k in sorted(by_id)], times, len(missing_author_number_ids), token_avail
 
 
 def two_capture_agreement_policy(rows):
@@ -136,6 +162,7 @@ def two_capture_agreement_policy(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--score-only", action="store_true")
+    parser.add_argument("--run-dir", type=Path)
     args = parser.parse_args()
 
     verify_frozen_protocol()
@@ -156,12 +183,19 @@ def main():
         Path("research/evidence_contract/local/g11_20261206/package-lock.json"),
     ]
     signature = hashlib.sha256(json.dumps([digest(p) for p in paths]).encode()).hexdigest()
-    out_dir = DEV_ROOT / ("dev_modular_" + signature[:12])
-    out_dir.mkdir(parents=True, exist_ok=True)
-    write_once(
-        out_dir / "run.json",
-        json.dumps({"files": {p.name: digest(p) for p in paths}, "reader": READER, "signature": signature}, indent=2),
-    )
+    if args.run_dir:
+        out_dir = args.run_dir
+        run_cfg = json.loads((out_dir / "run.json").read_text(encoding="utf-8"))
+        if run_cfg["files"]["dev_captures.jsonl"] != digest(MANIFEST):
+            raise ValueError("Run directory manifest hash mismatch")
+        signature = run_cfg["signature"]
+    else:
+        out_dir = DEV_ROOT / ("dev_modular_" + signature[:12])
+        out_dir.mkdir(parents=True, exist_ok=True)
+        write_once(
+            out_dir / "run.json",
+            json.dumps({"files": {p.name: digest(p) for p in paths}, "reader": READER, "signature": signature}, indent=2),
+        )
 
     if not args.score_only:
         torch.set_num_threads(2)
@@ -188,18 +222,19 @@ def main():
                 obs = observe_ocr_and_gates(engine, img, rec, quality, arm, threshold)
                 obs.update(image_sha256=rec["sha256"], quality_seconds=q_time)
                 write_once(dest, json.dumps(obs, ensure_ascii=False))
-            print(f"Completed dev capture {i + 1}/{len(records)}", flush=True)
+            print(f"Completed dev capture {i + 1}/{len(records)}", file=sys.stderr, flush=True)
 
     td3 = {r["physical_document_id"] for r in records if r["MRZ_applicability"]}
     arms = {}
     rows_by_key = {}
+    missing_num_ids = 0
     for key, arm, mode in (
         ("predicted_original", "predicted", "original"),
         ("predicted_combined_strict", "predicted", "combined_strict"),
         ("predicted_combined_domain", "predicted", "combined_domain"),
         ("oracle_combined_domain", "oracle", "combined_domain"),
     ):
-        rows, times = score_mode_rows(records, out_dir, arm, mode)
+        rows, times, missing_num_ids, token_avail = score_mode_rows(records, out_dir, arm, mode)
         rows_by_key[key] = rows
         rep = analyze(rows, td3)
         sc_ok = rep["critical_field_accuracy"]["scan"]["n"]
@@ -210,6 +245,7 @@ def main():
             "d": tot_d,
             "rate": (sc_ok + ph_ok) / tot_d,
         }
+        rep["exact_label_free_standalone_tokens"] = token_avail
         rep["two_capture_agreement_diagnostic"] = two_capture_agreement_policy(rows)
         rep["observed_seconds_sum"] = sum(times)
         rep["observed_seconds_median"] = float(np.median(times))
@@ -221,6 +257,10 @@ def main():
         "run_signature": signature,
         "frozen_hashes": FROZEN_HASHES,
         "attrition": 0,
+        "author_annotation_defects": {
+            "lva_passport_missing_number_ids": missing_num_ids,
+            "note": "One MIDV-2020 lva_passport template lacks author 'number' annotation; dob and expiry_date remain eligible.",
+        },
         "arms": arms,
         "comparisons": {
             "domain_vs_original": compare(rows_by_key["predicted_original"], rows_by_key["predicted_combined_domain"]),
