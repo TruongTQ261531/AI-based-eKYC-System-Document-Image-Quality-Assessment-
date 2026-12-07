@@ -7,7 +7,7 @@ This protocol is locked **prior to** acquiring or observing any inference outcom
 - `field_adapter.py`: `5b7f5293e14f9cfd582aa220ca14953282601e09e47f59225e82ef490eace7c6`
 - `pilot.py`: `ae0f6793d3da60a29f3c7115114574d4c4c95e26ce723b5745ca19d8cdf37ba4`
 - `score.py`: `1cd590342fc701b8cbbd2b8c74f8d2063ebd8b7ef8bd2fd64be7f317b956808c`
-- `pilot_analysis.py`: `30b88a6659727fe7fc9d72bbf9fd80ae14366ad64c1de2d6b3eae0128cbb705`
+- `pilot_analysis.py`: `30b88a6659727fe7fc9d72bbf9fd80ae14366ad64c1de2d6b3eae40128cbb705`
 - `run_modular.py`: `b32de5fe38efd535a9d1a592eca23dc8db8070a83a08c8022aeb822519c4c70d`
 - `exposure_audit.py`: `9e6bb96c56464d00f12eb528666d7785b7e34d47848abd0efe69660e48fe6b44`
 
