@@ -1,0 +1,361 @@
+{
+  "acquisition": {
+    "fetched": [
+      {
+        "bytes": 1510373,
+        "git_blob": null,
+        "http": 200,
+        "lfs_sha256": "f2d6794d19c4bdce4be758b137ec721a445fdb355c2b4fe07180d70b56c75b2a",
+        "name": "hf/ground_truth.zip",
+        "request_url": "https://huggingface.co/datasets/Gritworks/docling-degraded-scan-bench/resolve/16f334a2bb9f181533baf3880c6e26233993f33e/ground_truth.zip",
+        "sha256": "f2d6794d19c4bdce4be758b137ec721a445fdb355c2b4fe07180d70b56c75b2a"
+      },
+      {
+        "bytes": 2364089,
+        "git_blob": null,
+        "http": 200,
+        "lfs_sha256": "1479bb0345e482c9f4fad73a9a19fdf0f1904adbdd82fe6b27188bc91595118a",
+        "name": "hf/predictions.zip",
+        "request_url": "https://huggingface.co/datasets/Gritworks/docling-degraded-scan-bench/resolve/16f334a2bb9f181533baf3880c6e26233993f33e/predictions.zip",
+        "sha256": "1479bb0345e482c9f4fad73a9a19fdf0f1904adbdd82fe6b27188bc91595118a"
+      },
+      {
+        "bytes": 9726,
+        "git_blob": "db538d1f1ba7641e077f28c82ab2ee754f01b533",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "hf/README.md",
+        "request_url": "https://huggingface.co/datasets/Gritworks/docling-degraded-scan-bench/resolve/16f334a2bb9f181533baf3880c6e26233993f33e/README.md",
+        "sha256": "2eb20347e17e960bdcfa5d61b22a0370a4ce79471b7b5c203130ef07fb127d6e"
+      },
+      {
+        "bytes": 30325,
+        "git_blob": "84c8a31a6657a9bc7d73782fc3cfa11b022879f6",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/LICENSE",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/LICENSE",
+        "sha256": "01213bd591bbe268f877334d520feff8c5ef1e42c94db5575aeb0103431bbaa1"
+      },
+      {
+        "bytes": 13157,
+        "git_blob": "017de715c4a228ca674702b0f0b4a3cf13751c30",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/README.md",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/README.md",
+        "sha256": "d8d44949b142c91c38eaa6f8e86163572d4ae40ae699ed820e1b8f9249285e4b"
+      },
+      {
+        "bytes": 12544,
+        "git_blob": "a813f5b885d512a1afdc906b39c2613f498d335d",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/REVIEW_NOTES.md",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/REVIEW_NOTES.md",
+        "sha256": "38b422118b09df5ac73cf3789abbcb3bff776b8929ce1c4ee303fdf9670a40b0"
+      },
+      {
+        "bytes": 95591,
+        "git_blob": "0f4dee33e52f527d081ab48392c1447fedec7caa",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/data/pairs.jsonl",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/data/pairs.jsonl",
+        "sha256": "763737aae7e8bf57d42ea2283b0b859ec9f8f9927037445a509a06d89ca61188"
+      },
+      {
+        "bytes": 313,
+        "git_blob": "833553487c8448e0b1b9beb5bf761f56779f10ca",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/requirements.txt",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/requirements.txt",
+        "sha256": "17a2e6f083033f444541c9a92621e1cb980c801d76e2d228ed7a71f0050497c1"
+      },
+      {
+        "bytes": 3996020,
+        "git_blob": "76a3170754a72a88554e27b80729eaa16170bdff",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/results/page_scores.jsonl",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/results/page_scores.jsonl",
+        "sha256": "466f5e294f73d78308e6f7f67bf76abbb5ca49f3d0f1ac16287fbab69df83106"
+      },
+      {
+        "bytes": 2317,
+        "git_blob": "ce947fa410c0243b97632abcb75de5ffb8e6e2e9",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/scripts/ablation_easyocr_conf.py",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/scripts/ablation_easyocr_conf.py",
+        "sha256": "921418f2ec6e4fcb314c112bb6e947cdbab42accce0700d3b8b9a1197611e976"
+      },
+      {
+        "bytes": 3562,
+        "git_blob": "2dd94a6e29889acd9f9dace368a15fd8f8af2c76",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/scripts/ablation_scale.py",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/scripts/ablation_scale.py",
+        "sha256": "2b6d8544ca673efa9db5648ffccb652dea000e588753b3574af6da57f080da07"
+      },
+      {
+        "bytes": 15001,
+        "git_blob": "cd3478e4af5d76e9633f73828d6b7e546b4038b6",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/scripts/build_pairs.py",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/scripts/build_pairs.py",
+        "sha256": "16bd1f4ef55b2f7c6ba0d660f69023c7204fa686dd61f9099cdb8e61554da685"
+      },
+      {
+        "bytes": 2081,
+        "git_blob": "88aaacfb134d0e9d1090a4d50d7a5c820273e71e",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/scripts/fetch_packs.py",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/scripts/fetch_packs.py",
+        "sha256": "af67ccd2b6c6061260da28292c27f9fbb122732c5eec312eb56cf69c51f6f794"
+      },
+      {
+        "bytes": 1553,
+        "git_blob": "afdc3d0cdb9d5376ab1ac656be70ef82ca4aeddc",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/scripts/inventory.py",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/scripts/inventory.py",
+        "sha256": "6d6329465451b8e3406b6f9e4c975a986b6f5d6db3a75a4973d3363fc0d6db53"
+      },
+      {
+        "bytes": 3499,
+        "git_blob": "410d5c2a30f092778116511fb4b5dd6549fcc491",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/scripts/make_hf.py",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/scripts/make_hf.py",
+        "sha256": "182fa01d8e526a8749b82488a800ec44c7efecc7df1b46975d9154a3c5ecd318"
+      },
+      {
+        "bytes": 30352,
+        "git_blob": "065469f2a7bdf974e42daf1190e80027b626aae8",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/scripts/run_eval.py",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/scripts/run_eval.py",
+        "sha256": "36d9ee8fa8b1d86f49570db954a83efa86eb987363b271a3ead4ef08e014b856"
+      },
+      {
+        "bytes": 4230,
+        "git_blob": "691d8807b38f3a2a33619ea2808bb7a90acb2dd0",
+        "http": 200,
+        "lfs_sha256": null,
+        "name": "github/scripts/to_doclang.py",
+        "request_url": "https://raw.githubusercontent.com/darshilbabel/docling-degraded-scan-bench/9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee/scripts/to_doclang.py",
+        "sha256": "e7e49f98437c5c8026e671527031c8a87fcd921212aebcce10a3911125be4035"
+      }
+    ],
+    "github_revision": "9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee",
+    "github_tree_sha": "9e73af142a22bfc4ab3e2f9ffbd58cd0e5d4bcee",
+    "hf_image_asset_names": [
+      "data/native-00000-of-00008.parquet",
+      "data/native-00001-of-00008.parquet",
+      "data/native-00002-of-00008.parquet",
+      "data/native-00003-of-00008.parquet",
+      "data/native-00004-of-00008.parquet",
+      "data/native-00005-of-00008.parquet",
+      "data/native-00006-of-00008.parquet",
+      "data/native-00007-of-00008.parquet",
+      "data/synthetic-00000-of-00042.parquet",
+      "data/synthetic-00001-of-00042.parquet",
+      "data/synthetic-00002-of-00042.parquet",
+      "data/synthetic-00003-of-00042.parquet",
+      "data/synthetic-00004-of-00042.parquet",
+      "data/synthetic-00005-of-00042.parquet",
+      "data/synthetic-00006-of-00042.parquet",
+      "data/synthetic-00007-of-00042.parquet",
+      "data/synthetic-00008-of-00042.parquet",
+      "data/synthetic-00009-of-00042.parquet",
+      "data/synthetic-00010-of-00042.parquet",
+      "data/synthetic-00011-of-00042.parquet",
+      "data/synthetic-00012-of-00042.parquet",
+      "data/synthetic-00013-of-00042.parquet",
+      "data/synthetic-00014-of-00042.parquet",
+      "data/synthetic-00015-of-00042.parquet",
+      "data/synthetic-00016-of-00042.parquet",
+      "data/synthetic-00017-of-00042.parquet",
+      "data/synthetic-00018-of-00042.parquet",
+      "data/synthetic-00019-of-00042.parquet",
+      "data/synthetic-00020-of-00042.parquet",
+      "data/synthetic-00021-of-00042.parquet",
+      "data/synthetic-00022-of-00042.parquet",
+      "data/synthetic-00023-of-00042.parquet",
+      "data/synthetic-00024-of-00042.parquet",
+      "data/synthetic-00025-of-00042.parquet",
+      "data/synthetic-00026-of-00042.parquet",
+      "data/synthetic-00027-of-00042.parquet",
+      "data/synthetic-00028-of-00042.parquet",
+      "data/synthetic-00029-of-00042.parquet",
+      "data/synthetic-00030-of-00042.parquet",
+      "data/synthetic-00031-of-00042.parquet",
+      "data/synthetic-00032-of-00042.parquet",
+      "data/synthetic-00033-of-00042.parquet",
+      "data/synthetic-00034-of-00042.parquet",
+      "data/synthetic-00035-of-00042.parquet",
+      "data/synthetic-00036-of-00042.parquet",
+      "data/synthetic-00037-of-00042.parquet",
+      "data/synthetic-00038-of-00042.parquet",
+      "data/synthetic-00039-of-00042.parquet",
+      "data/synthetic-00040-of-00042.parquet",
+      "data/synthetic-00041-of-00042.parquet"
+    ],
+    "hf_license": "cc-by-4.0",
+    "hf_metadata_url": "https://huggingface.co/api/datasets/Gritworks/docling-degraded-scan-bench/revision/main?blobs=true",
+    "hf_revision": "16f334a2bb9f181533baf3880c6e26233993f33e",
+    "image_downloads": 0,
+    "reader_calls": 0
+  },
+  "geometry": {
+    "affine_vertices_error_max_px": 0.004986447442547615,
+    "birth_date_consistent": true,
+    "checked_critical_roles": 9,
+    "distinct_fictional_identity_groups": 1,
+    "per_document": {
+      "driving_license": {
+        "frame": [
+          1500,
+          1011
+        ],
+        "literal_viz_date_precision": "day, four-digit year",
+        "scored_fields": 8,
+        "skew_deg": 4.443,
+        "visible_critical_roles": 3
+      },
+      "passport": {
+        "frame": [
+          1876,
+          1926
+        ],
+        "literal_viz_date_precision": "day, four-digit year",
+        "scored_fields": 11,
+        "skew_deg": 4.934,
+        "visible_critical_roles": 3
+      },
+      "passport_card": {
+        "frame": [
+          1876,
+          1103
+        ],
+        "literal_viz_date_precision": "day, four-digit year",
+        "scored_fields": 8,
+        "skew_deg": -4.366,
+        "visible_critical_roles": 3
+      }
+    },
+    "physical_document_groups": 3
+  },
+  "hf_revision": "16f334a2bb9f181533baf3880c6e26233993f33e",
+  "input_zip_sha256": {
+    "ground_truth.zip": "f2d6794d19c4bdce4be758b137ec721a445fdb355c2b4fe07180d70b56c75b2a",
+    "predictions.zip": "1479bb0345e482c9f4fad73a9a19fdf0f1904adbdd82fe6b27188bc91595118a"
+  },
+  "ocr_calls": 0,
+  "project_baseline": "2fd331d91c260dbe26ab779092d72094a1d84c0d",
+  "raw_page_outputs_verified": 12,
+  "source_corrections_selected_documents": {
+    "passport": 3
+  },
+  "source_sha256": {
+    "data/pairs.jsonl": "763737aae7e8bf57d42ea2283b0b859ec9f8f9927037445a509a06d89ca61188",
+    "results/page_scores.jsonl": "466f5e294f73d78308e6f7f67bf76abbb5ca49f3d0f1ac16287fbab69df83106",
+    "scripts/build_pairs.py": "16bd1f4ef55b2f7c6ba0d660f69023c7204fa686dd61f9099cdb8e61554da685",
+    "scripts/run_eval.py": "36d9ee8fa8b1d86f49570db954a83efa86eb987363b271a3ead4ef08e014b856"
+  },
+  "targeted_recount": {
+    "ocrmac|clean": {
+      "anywhere": 24,
+      "assembled_text": 16,
+      "assembled_with_key_value_tags": 0,
+      "critical_anywhere": 9,
+      "critical_assembled_text": 6,
+      "critical_doclang_text": 9,
+      "critical_region": 9,
+      "doclang_anywhere_new_vs_raw": 0,
+      "doclang_text": 24,
+      "fields": 27,
+      "pages": 3,
+      "raw_anywhere_flag_differences": 0,
+      "raw_anywhere_missing_from_doclang": 0,
+      "raw_cells": 95,
+      "raw_cells_out_of_bounds": 0,
+      "raw_degenerate_cells": 0,
+      "raw_flags_compared": 54,
+      "raw_region_flag_differences": 0,
+      "region": 23
+    },
+    "ocrmac|skew": {
+      "anywhere": 25,
+      "assembled_text": 17,
+      "assembled_with_key_value_tags": 0,
+      "critical_anywhere": 9,
+      "critical_assembled_text": 6,
+      "critical_doclang_text": 9,
+      "critical_region": 9,
+      "doclang_anywhere_new_vs_raw": 0,
+      "doclang_text": 25,
+      "fields": 27,
+      "pages": 3,
+      "raw_anywhere_flag_differences": 0,
+      "raw_anywhere_missing_from_doclang": 0,
+      "raw_cells": 96,
+      "raw_cells_out_of_bounds": 2,
+      "raw_degenerate_cells": 0,
+      "raw_flags_compared": 54,
+      "raw_region_flag_differences": 0,
+      "region": 24
+    },
+    "rapidocr|clean": {
+      "anywhere": 23,
+      "assembled_text": 15,
+      "assembled_with_key_value_tags": 0,
+      "critical_anywhere": 8,
+      "critical_assembled_text": 5,
+      "critical_doclang_text": 8,
+      "critical_region": 8,
+      "doclang_anywhere_new_vs_raw": 0,
+      "doclang_text": 23,
+      "fields": 27,
+      "pages": 3,
+      "raw_anywhere_flag_differences": 0,
+      "raw_anywhere_missing_from_doclang": 0,
+      "raw_cells": 95,
+      "raw_cells_out_of_bounds": 0,
+      "raw_degenerate_cells": 0,
+      "raw_flags_compared": 54,
+      "raw_region_flag_differences": 0,
+      "region": 21
+    },
+    "rapidocr|skew": {
+      "anywhere": 23,
+      "assembled_text": 15,
+      "assembled_with_key_value_tags": 0,
+      "critical_anywhere": 9,
+      "critical_assembled_text": 6,
+      "critical_doclang_text": 9,
+      "critical_region": 9,
+      "doclang_anywhere_new_vs_raw": 0,
+      "doclang_text": 23,
+      "fields": 27,
+      "pages": 3,
+      "raw_anywhere_flag_differences": 0,
+      "raw_anywhere_missing_from_doclang": 0,
+      "raw_cells": 93,
+      "raw_cells_out_of_bounds": 1,
+      "raw_degenerate_cells": 1,
+      "raw_flags_compared": 54,
+      "raw_region_flag_differences": 0,
+      "region": 21
+    }
+  },
+  "validation_status": "PASS_TARGETED_ARCHIVE_VERIFICATION"
+}

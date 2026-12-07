@@ -1,0 +1,17 @@
+# G12-R4.5 · Checkpoint thực thi
+
+Đã fetch, đọc và fast-forward tới `2fd331d91c260dbe26ab779092d72094a1d84c0d`. Giữ phân tích báo cáo EM trước đó làm đối chiếu, không lặp sáu điều kiện. Đích mới là lần lượt xác minh hợp đồng artifact native, exact join, và can thiệp giữ nguyên nhận dạng, trước khi cân nhắc đóng góp.
+
+1. Pin cây GitHub và revision HF qua API. Tải metadata và hai ZIP riêng vào thư mục local được ignore, giới hạn mỗi ZIP 24 MiB. Ghi HTTP, kích thước, hash và nhận dạng nội dung từ manifest, không đẩy gói thô. Chỉ dùng ba mẫu Passport, Passport card, Driving license của một fictional identity. Tìm đúng trường VIZ số giấy tờ, ngày sinh, ngày hết hạn và ghi riêng MRZ khi thấy; không giả định đủ precision hay quyền của logo.
+2. Kiểm từng ranh giới biểu diễn trong mã tác giả: raw cells, serialized DocLang, normalized substring gần hộp, normalized substring toàn trang và native semantic KIE. Target kiểm score archived RapidOCR và ocrmac trên clean/skew, không lặp toàn phân tích trước.
+3. Chỉ cân nhắc can thiệp và tạo thêm đầu ra nếu đủ token/hộp, exact join và biến đổi gốc có thể kiểm, hoặc ảnh chọn lẻ hợp lệ với một OCR độc lập. Nếu cần ảnh, ưu tiên đúng ba ảnh clean đã biết, đọc qua truy cập chọn lọc và chỉ thực thi trong ngân sách đã ghi trước khi tải. Khóa protocol và hash trước khi xem kết quả mới. Không dùng hộp truth trong nhận dạng/trích trường native.
+
+Điểm tiếp tục hiện tại là kiểm revision HF và schema asset. Chưa có ảnh, model call, kết quả KIE hay thay đổi Paper B.
+
+4. **Mốc acquisition.** Revision HF `16f334a2bb9f181533baf3880c6e26233993f33e`, CC BY 4.0. Hai tệp ZIP tải riêng, 1.510.373 và 2.364.089 byte, khớp LFS SHA-256. Mã GitHub và manifest khớp Git blobs. ZIP predictions có cả JSON cell thô với text, bbox, confidence và XML DocLang đã ghép. Trên 12 đầu ra clean/skew của OCRmac/RapidOCR đã thấy page size trùng raster khai báo và confidence có mặt. Nhãn VIZ hạng ngày có năm bốn chữ số cả khi chỉ có sáu chữ số tổng cộng vì tháng viết bằng chữ. Quyền pack khai một danh tính hư cấu, logo bên thứ ba ngoài giấy phép. Nhánh tải ảnh và chạy reader mới không cần để kiểm cơ chế này.
+
+5. **Tiêu chí vào pilot.** So khớp 12 bản ghi và đối chiếu lại hai cờ trên 108 lượt trường với báo cáo. Chỉ tiến hành khi seed skew phát lại góc và đa giác truth, dựa trên kích thước trang và code generator đã pin. Chấp nhận giữ nguyên cell OCR vượt biên nếu hữu hạn và có diện tích dương, báo số và độ lệch. Nhánh trích trường dùng cùng parser dự án, phải ghi là external OCR + project KIE. Không xem điểm KIE trước khi khóa input và phép thử.
+
+6. **Gate Stage 1–2 đã đạt trong phạm vi pilot.** Nối 12 raw page outputs với cùng truth và manifest. So chính xác 108 trường × hai cờ EM, khớp toàn bộ 216/216. Affine tái tạo polygon của tác giả với sai khác lớn nhất 0,00499 px. Có một cell RapidOCR suy biến do biểu diễn đã lưu, giữ nguyên trong đếm lại EM và loại ở adapter pilot trước khi chạy parser. Đã sửa trích XML để lấy cả phần văn bản nằm sau thẻ `location`. Văn bản DocLang khớp cờ raw-anywhere trên subset này, còn `document_text` cho số đếm khác. Không thấy các thẻ key–value native trong 12 tệp DocLang. [Biên nhận archive](docling_archive_receipt.json)
+
+7. **Trước kết quả KIE.** Đã khóa input, endpoint ID chính, phân tích portability ngày, 2×2 frame/parser và đối chứng nhầm frame trong scorer. Chạy đúng các arm trên cache, không tạo dự đoán OCR mới. [Giao thức](DOCLING_MECHANISM_PROTOCOL_20261207.md)
