@@ -2,7 +2,7 @@ import unittest
 
 from scipy.stats import binom, binomtest
 
-from pilot_analysis import analyze, compare
+from pilot_analysis import analyze, compare, matched_gate_budget
 from planning import expected_wilson_width, mcnemar_power
 from test_score import prediction, row
 
@@ -24,6 +24,9 @@ class AnalysisTest(unittest.TestCase):
         self.assertEqual(out["error_to_correct"], {"n": 2, "d": 3, "rate": 2/3})
         self.assertEqual((out["newly_harmful_captures"], out["resolved_harmful_captures"]), (1, 1))
         self.assertEqual(analyze([a])["paired_field_accuracy_effect"]["photo_minus_scan_pp"], -50)
+        budget = matched_gate_budget([a], [b], "combined")
+        self.assertEqual(budget["matched_coverage"]["rate"], .5)
+        self.assertEqual([risk["rate"] for risk in budget["expected_accepted_capture_risks"]], [1, .5])
         b["physical_document_id"] = "different_fixture"
         with self.assertRaises(ValueError):
             compare([a], [b])

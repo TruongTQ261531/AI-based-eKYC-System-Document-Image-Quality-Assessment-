@@ -7,7 +7,10 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import binomtest
 
-from score import MODALITIES, evaluate, judge, rate
+if __package__:
+    from .score import MODALITIES, evaluate, judge, rate
+else:
+    from score import MODALITIES, evaluate, judge, rate
 
 
 def load_rows(path):
@@ -37,13 +40,16 @@ def stratified_delta(rows):
                 exploratory_cluster_percentile_95_pp=[float(lo), float(hi)])
 
 
-def breakdown(rows):
+def breakdown(rows, td3_ids=None):
     """Keep capture gates on the full extraction; slice accuracy only."""
     counts = defaultdict(lambda: [0, 0, 0])
     for row in rows:
         for field, spec in row["fields"].items():
             correct = [judge(row[m]["predictions"][field], spec)[0] == "correct" for m in MODALITIES]
-            for group in ("field/" + field, "type/" + row["document_type"]):
+            groups = ["field/" + field, "type/" + row["document_type"]]
+            if td3_ids is not None:
+                groups.append("mrz/td3" if row["physical_document_id"] in td3_ids else "mrz/inapplicable")
+            for group in groups:
                 c = counts[group]
                 c[0] += correct[0]
                 c[1] += correct[1]
@@ -77,7 +83,7 @@ def compare(rows, other):
                 newly_harmful_captures=newly_harmful, resolved_harmful_captures=resolved_harmful)
 
 
-def analyze(rows):
+def analyze(rows, td3_ids=None):
     out = evaluate(rows)
     # Confidence thresholds stay private. Report risk and coverage at tied operating points.
     for point in out["capture_risk_coverage"] or []:
@@ -85,18 +91,50 @@ def analyze(rows):
     primary = out["combined_harmful_pass_prevalence_either_capture_per_id"]
     interval = binomtest(primary["n"], primary["d"]).proportion_ci(method="exact")
     out.update(descriptive_iid_binomial_95=[interval.low, interval.high],
-               paired_field_accuracy_effect=stratified_delta(rows), strata=breakdown(rows))
+               paired_field_accuracy_effect=stratified_delta(rows), strata=breakdown(rows, td3_ids))
     return out
+
+
+def matched_gate_budget(rows, other, gate):
+    """Common gate on paired captures; uniform review of surplus accepted cases.
+
+    All ties among accepted captures are exchangeable for this policy. The
+    reported risks are expectations over that lottery, not scored selections.
+    """
+    compare(rows, other)
+    panel = []
+    for a, b in zip(rows, other):
+        for m in MODALITIES:
+            pair = []
+            for row in (a, b):
+                accept = row[m]["gates"][gate]
+                error = any(judge(row[m]["predictions"][f], s)[0] != "correct"
+                            for f, s in row["fields"].items())
+                pair.append((accept, error))
+            if all(accept is not None for accept, _ in pair):
+                panel.append(pair)
+    counts = [sum(pair[i][0] for pair in panel) for i in (0, 1)]
+    target = min(counts)
+    return dict(common_eligible_captures=len(panel), accepted_counts=counts,
+                matched_coverage=rate(target, len(panel)),
+                expected_accepted_capture_risks=[
+                    rate(sum(pair[i][0] and pair[i][1] for pair in panel), counts[i]) if target
+                    else rate(0, 0) for i in (0, 1)])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("--alternative", type=Path)
+    parser.add_argument("--common-gate", help="Shared deterministic gate for a matched review budget")
     args = parser.parse_args()
     rows = load_rows(args.input)
     result = analyze(rows)
     if args.alternative:
         alt = load_rows(args.alternative)
         result["paired_alternative"] = compare(rows, alt)
+        if args.common_gate:
+            result["matched_budget"] = matched_gate_budget(rows, alt, args.common_gate)
+    elif args.common_gate:
+        parser.error("--common-gate requires --alternative")
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
