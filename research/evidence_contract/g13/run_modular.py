@@ -57,13 +57,13 @@ console.log(r.format==='TD3' && r.valid); } catch { console.log(false); }"""
     return result.stdout.strip() == "true"
 
 
-def observe(engine, img, rec, quality, kind, threshold):
+def observe(engine, img, rec, quality, kind, threshold, rectify=warp_document):
     start = time.perf_counter()
     if kind == "predicted":
         location = engine.locate(img)
         pixels, _, mode, _ = make_view(img, location, "completion")
     else:
-        pixels, _ = warp_document(img, np.float32(rec["quad"]))
+        pixels, _ = rectify(img, np.float32(rec["quad"]))
         mode = "gt_quad"
     tokens = engine.ocr(pixels, READER)["predictions"]
     raw_fields, _, _ = extract(tokens)
@@ -108,8 +108,7 @@ def main():
         ident, mod = rec["physical_document_id"], rec["capture_modality"]
         image_path = Path(rec["image_path"])
         image_hash = digest(image_path)
-        ref_hash = rec.get("image_sha256", rec.get("artifact_sha256"))
-        if ref_hash is not None and image_hash != ref_hash:
+        if image_hash != rec["sha256"]:
             raise ValueError("Manifest image hash mismatch")
         img = cv2.imread(str(image_path), cv2.IMREAD_COLOR)
         if img is None:

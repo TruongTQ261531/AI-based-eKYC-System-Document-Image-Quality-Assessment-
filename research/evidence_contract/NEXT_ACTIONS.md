@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G13 · Paired capture pilot · 07/12/2026
+
+`NO_GO_INSUFFICIENT_SIGNAL` cho đánh giá xác nhận với cấu hình đã thử. Pilot MIDV-2020 có 20 ID, 40 ảnh và 54 cặp trường. Modular đạt 0/54 ở cả hai phương thức và combined coverage 0/40. Vintern đạt 1/54 trên scan và 0/54 trên photo với matched schema coverage 0/40. Bước phát triển có căn cứ là kiểm khả năng gán trường của parser tương thích với tài liệu trước khi dùng số đếm mới để thiết kế confirmatory study. [Kết quả G13](g13/RESULTS.md) · [Checkpoint](g13/HANDOFF.md)
+
 ## G11 · Bàn giao bản author-review v01 · 07/12/2026
 
 Tác giả có thể rà PDF local v01 dựa vào báo cáo 10 trang và receipt gắn revision. Bản tái lập synthetic-only đã có kiểm kê. Việc gửi supplement cần quyết định đúng phiên bản, phạm vi phát hành và cách giữ thông báo quyền trong luồng ẩn danh. `G09 RELEASE_PENDING`; các cổng khoa học hiện hành giữ nguyên. Nhánh G12 đã đóng. [PDF và giới hạn](paper/g11_author_review_20261207/VERIFICATION_VI.md) · [Phụ thuộc tái lập và quyền](paper/g11_author_review_20261207/REPRODUCIBILITY_INVENTORY_VI.md)

@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G13 · Cross-capture development feasibility · 07/12/2026
+
+Đã xác minh và chạy 20 giấy tờ mẫu MIDV-2020 ghép scan–photo. Độ chính xác modular 0/54 trên mỗi phương thức và combined coverage 0/40. 98/108 trường có literal đúng trong token OCR, nhưng đầu ra gán trường nằm ở sàn. Vintern chạy đủ 40 ảnh và có một cặp trường discordant. GT quad khôi phục 0/108 lỗi, kể cả kiểm độ nhạy theo hướng góc gốc. `NO_GO_INSUFFICIENT_SIGNAL` cho confirmatory run của các cấu hình đã thử. [Kết quả và quyết định](g13/RESULTS.md) · [Tái lập](g13/HANDOFF.md)
+
 ## G11 · PDF author-review v01 và kiểm kê tái lập · 07/12/2026
 
 Build local từ nguồn nguyên byte tại `9c303e9`. Đã render và xem 10/10 trang, gồm 9 trang nội dung và một trang chỉ references. Giải quyết 27/27 citations. Thông tin tác giả và metadata ẩn danh. Markdown và TeX lệch receipt GitHub cũ nhưng khớp receipt related-work local sau đó. Receipt mới gắn đúng revision. Kiểm kê synthetic-only và hash đã hoàn tất. `NOVELTY_NOT_ESTABLISHED`, `RESEARCH_SUBMISSION_HOLD` và `G09 RELEASE_PENDING` giữ nguyên. [Xác minh PDF](paper/g11_author_review_20261207/VERIFICATION_VI.md) · [Kiểm kê tái lập](paper/g11_author_review_20261207/REPRODUCIBILITY_INVENTORY_VI.md)
