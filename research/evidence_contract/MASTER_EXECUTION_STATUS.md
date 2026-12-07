@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G11 · PDF author-review v01 và kiểm kê tái lập · 07/12/2026
+
+Build local từ nguồn nguyên byte tại `9c303e9`. Đã render và xem 10/10 trang, gồm 9 trang nội dung và một trang chỉ references. Giải quyết 27/27 citations. Thông tin tác giả và metadata ẩn danh. Markdown và TeX lệch receipt GitHub cũ nhưng khớp receipt related-work local sau đó. Receipt mới gắn đúng revision. Kiểm kê synthetic-only và hash đã hoàn tất. `NOVELTY_NOT_ESTABLISHED`, `RESEARCH_SUBMISSION_HOLD` và `G09 RELEASE_PENDING` giữ nguyên. [Xác minh PDF](paper/g11_author_review_20261207/VERIFICATION_VI.md) · [Kiểm kê tái lập](paper/g11_author_review_20261207/REPRODUCIBILITY_INVENTORY_VI.md)
+
 ## G12-R4.5 · Đóng pilot cơ chế Docling · 07/12/2026
 
 Đã ghép 12 output với archive, khớp 216/216 cờ EM và tái lập affine đến 0,00499 px. Pilot đã khóa, thực thi và cho kết quả byte-identical khi chạy lại. Hai parser đều thiếu số giấy tờ ở cả sáu cặp dù literal có trong OCR. Một role ngày sinh của cùng bằng lái nhạy với phép xoay hộp clean khi dùng parser theo dòng ở hai reader, nhưng chuẩn hóa skew không khôi phục. Không có KIE độc lập hay tái lập thuận nghịch ở endpoint chính. Đóng nhánh Docling. `NOVELTY_NOT_ESTABLISHED` và `RESEARCH_SUBMISSION_HOLD` giữ nguyên. [Kết quả và giới hạn](g12_r4/DOCLING_PILOT_RESULTS_20261207.md)

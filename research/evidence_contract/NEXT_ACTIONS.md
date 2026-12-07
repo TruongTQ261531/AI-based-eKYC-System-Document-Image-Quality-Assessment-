@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G11 · Bàn giao bản author-review v01 · 07/12/2026
+
+Tác giả có thể rà PDF local v01 dựa vào báo cáo 10 trang và receipt gắn revision. Bản tái lập synthetic-only đã có kiểm kê. Việc gửi supplement cần quyết định đúng phiên bản, phạm vi phát hành và cách giữ thông báo quyền trong luồng ẩn danh. `G09 RELEASE_PENDING`; các cổng khoa học hiện hành giữ nguyên. Nhánh G12 đã đóng. [PDF và giới hạn](paper/g11_author_review_20261207/VERIFICATION_VI.md) · [Phụ thuộc tái lập và quyền](paper/g11_author_review_20261207/REPRODUCIBILITY_INVENTORY_VI.md)
+
 ## G12-R4.5 · Pilot Docling đã đóng · 07/12/2026
 
 Đã hoàn tất acquisition, kiểm archive, giao thức khóa trước và pilot trên saved OCR. Nhánh Docling không còn tác vụ thực thi. Kết quả là ví dụ chẩn đoán trên một fictional identity, với giới hạn sàn ở endpoint số giấy tờ và thiếu native KIE độc lập. Kết luận này không mở Paper B hoặc thay đổi các cổng nghiên cứu và phát hành. [Quyết định và receipt](g12_r4/DOCLING_PILOT_RESULTS_20261207.md)

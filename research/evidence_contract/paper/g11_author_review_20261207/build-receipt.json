@@ -1,0 +1,297 @@
+{
+  "build_directory": "research/evidence_contract/local/g11_author_review_20261207_9c303e9_v01",
+  "compiler": {
+    "acmart": "2.22",
+    "bundle": "default_bundle_v33",
+    "cache": "research/evidence_contract/local/tools/tectonic_cache",
+    "cached_bundle_index_key": "6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c",
+    "command": [
+      "tectonic",
+      "--only-cached",
+      "--keep-intermediates",
+      "--keep-logs",
+      "main.tex"
+    ],
+    "compiler_executable_sha256": "b2f26b7bce481f617035cdd9af826e8c6c1a370d96a210b839b6bb96942f81f1",
+    "exit_code": 0,
+    "file_sha256": {
+      "ACM-Reference-Format.bst": "7a1307213cd4bb8661530587293578fe9b32fcd47040bebd2de0b423135b8765",
+      "acmart.cls": "240f8f02aeda394e2912b75751d0cbb671f59159001fc09d6bef682093df4f1b",
+      "main.aux": "39b9d50c1acd597395386bed4cf4be5b3955391009189bcd0a22214993cdc8c3",
+      "main.bbl": "058e14637fd58143b685098598f9a783c0e94066bb403ce680b01a6c4d23a80e",
+      "main.blg": "4f1fc5207bcf375614e922b02fd404c30cdbd4f9068f18d2c9f47c25eef6f219",
+      "main.log": "08fb592c2a8c08236c0763aec29f66bf1e33ce129ef4790e84e98f43862035f3"
+    },
+    "tool": "Tectonic 0.17.0+20260731"
+  },
+  "format": {
+    "bibliography_entries": 27,
+    "bibtex_warning_count": 14,
+    "bibtex_warnings": [
+      "empty publisher in r10",
+      "empty address in r10",
+      "empty address in r4",
+      "page numbers missing in both pages and numpages fields in r4",
+      "empty address in r13",
+      "empty address in r14",
+      "articleno or eid field, but no numpages field, in r20",
+      "page numbers missing in both pages and numpages fields in r20",
+      "articleno or eid, but no pages or numpages field in r20",
+      "empty address in r22",
+      "empty publisher in r17",
+      "empty address in r17",
+      "page numbers missing in both pages and numpages fields in r17",
+      "empty address in r19"
+    ],
+    "cfp": "https://conf.researchr.org/track/ease-2027/ease-2027-papers#How-to-Submit",
+    "citations_resolved": 27,
+    "extra_references_only_page_limit": 2,
+    "headings": [
+      [
+        3,
+        "3.3ai-assistedresearchactivities"
+      ],
+      [
+        9,
+        "8conclusion"
+      ],
+      [
+        9,
+        "dataavailability"
+      ],
+      [
+        9,
+        "references"
+      ]
+    ],
+    "horizontal_overflow": 0,
+    "main_page_limit": 10,
+    "missing_characters": 0,
+    "table_rules": [
+      {
+        "max_rule_x": 552.91302,
+        "min_rule_x": 59.08701,
+        "n_rules": 3,
+        "page": 3
+      },
+      {
+        "max_rule_x": 557.87891,
+        "min_rule_x": 54.12111,
+        "n_rules": 6,
+        "page": 6
+      },
+      {
+        "max_rule_x": 552.91302,
+        "min_rule_x": 59.08701,
+        "n_rules": 3,
+        "page": 7
+      },
+      {
+        "max_rule_x": 547.92783,
+        "min_rule_x": 64.07219,
+        "n_rules": 9,
+        "page": 8
+      }
+    ],
+    "tables_by_page": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "underfull_hboxes": 56,
+    "underfull_vboxes": 8,
+    "vertical_overflow_pt": [
+      1.16599
+    ]
+  },
+  "pdf": {
+    "allowed_upstream_github_targets": [
+      "https://github.com/cheminfo/mrz",
+      "https://github.com/run-llama/ExtractBench"
+    ],
+    "annotations": "GoTo and HTTPS Link only",
+    "attachments_forms_scripts": 0,
+    "bytes": 151090,
+    "creation_date_pdf": "D:20261207020245-00'00'",
+    "embedded_font_faces": [
+      "Inconsolatazi4-Regular-Identity-H",
+      "LibertinusMath-Regular-Identity-H",
+      "LinBiolinumO-Identity-H",
+      "LinBiolinumOB-Identity-H",
+      "LinLibertineO-Identity-H",
+      "LinLibertineOB-Identity-H",
+      "LinLibertineOI-Identity-H"
+    ],
+    "linked_https_targets": 27,
+    "page_dimensions_pt": [
+      612,
+      792
+    ],
+    "pages": 10,
+    "pages_including_main_text": 9,
+    "path": "research/evidence_contract/local/g11_author_review_20261207_9c303e9_v01/G11_author_review_v01.pdf",
+    "pdf_author_info_field": null,
+    "references_only_pages": 1,
+    "same_extracted_text_as_related_work_local_build_all_pages": true,
+    "sha256": "eb53452e42e024ec7ef44076e9b96ff380e91f65e23dba001b3b1943968e9e50",
+    "xmp_creators": [
+      "Anonymous Author(s)"
+    ]
+  },
+  "release_status": {
+    "g09": "RELEASE_PENDING",
+    "scientific": "NOVELTY_NOT_ESTABLISHED",
+    "submission": "RESEARCH_SUBMISSION_HOLD"
+  },
+  "reproducibility_inventory": {
+    "archived_independent_json_explicit_content_match": true,
+    "archived_synthetic_run_file_hash_checks": 4,
+    "benchmark_reruns": 0,
+    "clean_room_runs": 0,
+    "saved_source_hash_checks": 7,
+    "scope": "G11 synthetic-only"
+  },
+  "schema": "g11-author-review-build/1",
+  "source_drift": {
+    "matches_previous_local_related_work_source": true,
+    "previous_local_related_work_pdf_sha256": "2ab88f746924edd088a548db1a13dec9b04598444901b37643c7279d0c730e08",
+    "previous_tracked_receipt_pdf_sha256": "f99a454778c360b0b74e8de409b4f90a2d3ed38f32eba11fa409a79f1fad811b",
+    "relative_to_tracked_historical_receipt": {
+      "main.tex": {
+        "matches": false,
+        "previous_sha256": "3d84e72afea26aad1b6c4601c32d198b60204c58a4373cf31aa18dc1232b514a"
+      },
+      "manuscript": {
+        "matches": false,
+        "previous_sha256": "b80c21e9206ab368bb56370ce3a681c6abab3ee5f83c79d5c43473018c9fc4c3"
+      },
+      "references.bib": {
+        "matches": true,
+        "previous_sha256": "d609d053590c8a7e5512fa72eed09caef02ef7b2919ceaee3c226f6b3544bc99"
+      }
+    }
+  },
+  "source_edits": 0,
+  "source_files": {
+    "main.tex": {
+      "git_blob": "89a356851e9a6c45cfd5f8e41e0ef58eed321261",
+      "path": "research/evidence_contract/paper/g11_20261206/main.tex",
+      "sha256": "d2a4f2b54476ec7a77cf221db9d4fb9f2aa98dd2a4c9df6e4671529ef4675885"
+    },
+    "manuscript": {
+      "git_blob": "302fc4795e2045f7ac17ef9e5738c0f451ca4a26",
+      "path": "research/evidence_contract/paper/B_MANUSCRIPT_G11_20261206.md",
+      "sha256": "dd298ecea9b2374a02004f8585604be01fb452fb9369638e53615d0e2a974398"
+    },
+    "previous_tracked_receipt": {
+      "git_blob": "715e03a178fbc58de8c8e8c12442d7f3ca1203e2",
+      "path": "research/evidence_contract/experiments/g11_20261206/build-receipt.json",
+      "sha256": "ab68cb02ba5c598090d462b3591442dbe08c3d3f7e4e855187f2d1a030ddee34"
+    },
+    "references.bib": {
+      "git_blob": "29112384b829ec55fee574ade44dcc219c415eb6",
+      "path": "research/evidence_contract/paper/g11_20261206/references.bib",
+      "sha256": "d609d053590c8a7e5512fa72eed09caef02ef7b2919ceaee3c226f6b3544bc99"
+    }
+  },
+  "source_revision": "9c303e9d4d8f6ab09b727f24d931951ba140d686",
+  "status": "PASS_AUTHOR_REVIEW",
+  "verification": {
+    "dpi": 144,
+    "layout_defects_requiring_source_edit": 0,
+    "pdfplumber": "0.11.9",
+    "pypdf": "6.21.4",
+    "render_png_sha256": {
+      "page-01.png": "893e708bf67cb06581c08c21c6f748759e0b40dcc8b27674dba133e93df15df3",
+      "page-02.png": "9bb52f1818b4a6e1d98d610676a9d305f039e7b121bf489baa163b108a2692d4",
+      "page-03.png": "7e0d44e76e67cb10ba858967e86a2b2186577b4ef0962904402e1f18f775281f",
+      "page-04.png": "38de0f1a2c779df2d404c83d13dce02f4dbaf6ca91752d1afb172681c5d934a7",
+      "page-05.png": "d28dc558e46bb58341f4b37200e98688a4d44211808403ddea7cc83cee05641a",
+      "page-06.png": "1cbaa5c28bf6945cea95d121d4cc1956a7620414d593f35cb52d75fe2341e25a",
+      "page-07.png": "82bf018d74217561563e10becb4ce5053f613662eb6abea02af59f6a7c860d09",
+      "page-08.png": "3a459e18070f2b2b3659789d575bf8e0f1d021eb731d668d1a885ba980ce92e8",
+      "page-09.png": "908617f1fef372c6a27e7904fff0c6eadf56f18c67f032425b1c9157c1620263",
+      "page-10.png": "f767d75866034d84b5c58aa99dba9e98a0c622d700eece7b937b23a4497ee35b"
+    },
+    "rendered_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "renderer": "Poppler pdftoppm 26.11.0",
+    "visual_inspection": [
+      {
+        "focus": "title, abstract, anonymous author block, first-page margins",
+        "page": 1
+      },
+      {
+        "focus": "two columns, citation placement and RQ1–RQ3",
+        "page": 2
+      },
+      {
+        "focus": "table 1, caption and beginning of AI disclosure",
+        "page": 3
+      },
+      {
+        "focus": "continuation of AI disclosure, equation and columns",
+        "page": 4
+      },
+      {
+        "focus": "control-method text, numeric and probability notation",
+        "page": 5
+      },
+      {
+        "focus": "tables 2–3, denominators and equations",
+        "page": 6
+      },
+      {
+        "focus": "table 4 and body reading order",
+        "page": 7
+      },
+      {
+        "focus": "tables 5–7, column widths and captions",
+        "page": 8
+      },
+      {
+        "focus": "Conclusion, Data Availability and opening of References",
+        "page": 9
+      },
+      {
+        "focus": "references-only page, two columns and absence of clipping",
+        "page": 10
+      }
+    ]
+  }
+}
