@@ -1,0 +1,191 @@
+{
+  "archive_prefix_sha256": "f432abd6f9d458581ffa77f6637bb724099258ce59463a361722ab2152a1ef47",
+  "bytes": 50331648,
+  "policies": {
+    "fixed_test_purged_train": {
+      "all_three_in_frame_by_template_side": {
+        "ID_CARD_TD1_A/front": 1170,
+        "ID_CARD_TD2_B/front": 811,
+        "PP_TD3_A/front": 1073,
+        "PP_TD3_B/front": 1013,
+        "PP_TD3_C/front": 1028,
+        "RP_CARD_TD1/front": 1193,
+        "RP_CARD_TD2/front": 719
+      },
+      "all_three_in_frame_labeled": 7007,
+      "in_frame_labeled_fields": {
+        "birth_date": 8507,
+        "document_number": 9340,
+        "expires": 9588
+      },
+      "min_nonempty_class_rows": 719,
+      "missing_full_three_test_template_sides": [],
+      "physical_groups": 11265,
+      "rows": 16261,
+      "scenes": 3685,
+      "template_sides": {
+        "ID_CARD_TD1_A/back": 1201,
+        "ID_CARD_TD1_A/front": 1170,
+        "ID_CARD_TD1_B/back": 1208,
+        "ID_CARD_TD1_B/front": 1182,
+        "ID_CARD_TD2_A/back": 1128,
+        "ID_CARD_TD2_A/front": 1151,
+        "ID_CARD_TD2_B/back": 1103,
+        "ID_CARD_TD2_B/front": 1160,
+        "PP_TD3_A/front": 1073,
+        "PP_TD3_B/front": 1013,
+        "PP_TD3_C/front": 1028,
+        "RP_CARD_TD1/back": 1213,
+        "RP_CARD_TD1/front": 1193,
+        "RP_CARD_TD2/back": 719,
+        "RP_CARD_TD2/front": 719
+      }
+    },
+    "fixed_test_purged_val": {
+      "all_three_in_frame_by_template_side": {
+        "ID_CARD_TD1_A/front": 43,
+        "ID_CARD_TD2_B/front": 35,
+        "PP_TD3_A/front": 200,
+        "PP_TD3_B/front": 200,
+        "PP_TD3_C/front": 200,
+        "RP_CARD_TD1/front": 44,
+        "RP_CARD_TD2/front": 38
+      },
+      "all_three_in_frame_labeled": 760,
+      "in_frame_labeled_fields": {
+        "birth_date": 825,
+        "document_number": 851,
+        "expires": 877
+      },
+      "min_nonempty_class_rows": 38,
+      "missing_full_three_test_template_sides": [],
+      "physical_groups": 977,
+      "rows": 1130,
+      "scenes": 567,
+      "template_sides": {
+        "ID_CARD_TD1_A/back": 39,
+        "ID_CARD_TD1_A/front": 43,
+        "ID_CARD_TD1_B/back": 41,
+        "ID_CARD_TD1_B/front": 48,
+        "ID_CARD_TD2_A/back": 53,
+        "ID_CARD_TD2_A/front": 43,
+        "ID_CARD_TD2_B/back": 43,
+        "ID_CARD_TD2_B/front": 57,
+        "PP_TD3_A/front": 200,
+        "PP_TD3_B/front": 200,
+        "PP_TD3_C/front": 200,
+        "RP_CARD_TD1/back": 43,
+        "RP_CARD_TD1/front": 44,
+        "RP_CARD_TD2/back": 38,
+        "RP_CARD_TD2/front": 38
+      }
+    },
+    "held_out_test_subset": {
+      "all_three_in_frame_by_template_side": {
+        "ID_CARD_TD1_A/front": 49,
+        "ID_CARD_TD2_B/front": 36,
+        "PP_TD3_A/front": 200,
+        "PP_TD3_B/front": 200,
+        "PP_TD3_C/front": 200,
+        "RP_CARD_TD1/front": 55,
+        "RP_CARD_TD2/front": 50
+      },
+      "all_three_in_frame_labeled": 790,
+      "in_frame_labeled_fields": {
+        "birth_date": 852,
+        "document_number": 889,
+        "expires": 911
+      },
+      "min_nonempty_class_rows": 42,
+      "missing_full_three_test_template_sides": [],
+      "physical_groups": 1022,
+      "rows": 1214,
+      "scenes": 607,
+      "template_sides": {
+        "ID_CARD_TD1_A/back": 51,
+        "ID_CARD_TD1_A/front": 49,
+        "ID_CARD_TD1_B/back": 49,
+        "ID_CARD_TD1_B/front": 57,
+        "ID_CARD_TD2_A/back": 50,
+        "ID_CARD_TD2_A/front": 42,
+        "ID_CARD_TD2_B/back": 49,
+        "ID_CARD_TD2_B/front": 56,
+        "PP_TD3_A/front": 200,
+        "PP_TD3_B/front": 200,
+        "PP_TD3_C/front": 200,
+        "RP_CARD_TD1/back": 61,
+        "RP_CARD_TD1/front": 55,
+        "RP_CARD_TD2/back": 45,
+        "RP_CARD_TD2/front": 50
+      }
+    },
+    "outside_largest_component": {
+      "all_three_in_frame_by_template_side": {
+        "PP_TD3_A/front": 1473,
+        "PP_TD3_B/front": 1413,
+        "PP_TD3_C/front": 1428
+      },
+      "all_three_in_frame_labeled": 4314,
+      "in_frame_labeled_fields": {
+        "birth_date": 4314,
+        "document_number": 4314,
+        "expires": 4314
+      },
+      "min_nonempty_class_rows": 1413,
+      "missing_full_three_test_template_sides": [
+        "ID_CARD_TD1_A/front",
+        "ID_CARD_TD2_B/front",
+        "RP_CARD_TD1/front",
+        "RP_CARD_TD2/front"
+      ],
+      "physical_groups": 4314,
+      "rows": 4314,
+      "scenes": 1978,
+      "template_sides": {
+        "PP_TD3_A/front": 1473,
+        "PP_TD3_B/front": 1413,
+        "PP_TD3_C/front": 1428
+      }
+    },
+    "published_test": {
+      "all_three_in_frame_by_template_side": {
+        "ID_CARD_TD1_A/front": 241,
+        "ID_CARD_TD2_B/front": 176,
+        "PP_TD3_A/front": 200,
+        "PP_TD3_B/front": 200,
+        "PP_TD3_C/front": 200,
+        "RP_CARD_TD1/front": 237,
+        "RP_CARD_TD2/front": 200
+      },
+      "all_three_in_frame_labeled": 1454,
+      "in_frame_labeled_fields": {
+        "birth_date": 1741,
+        "document_number": 1919,
+        "expires": 1984
+      },
+      "min_nonempty_class_rows": 200,
+      "missing_full_three_test_template_sides": [],
+      "physical_groups": 3254,
+      "rows": 3446,
+      "scenes": 678,
+      "template_sides": {
+        "ID_CARD_TD1_A/back": 251,
+        "ID_CARD_TD1_A/front": 241,
+        "ID_CARD_TD1_B/back": 257,
+        "ID_CARD_TD1_B/front": 238,
+        "ID_CARD_TD2_A/back": 253,
+        "ID_CARD_TD2_A/front": 227,
+        "ID_CARD_TD2_B/back": 245,
+        "ID_CARD_TD2_B/front": 236,
+        "PP_TD3_A/front": 200,
+        "PP_TD3_B/front": 200,
+        "PP_TD3_C/front": 200,
+        "RP_CARD_TD1/back": 261,
+        "RP_CARD_TD1/front": 237,
+        "RP_CARD_TD2/back": 200,
+        "RP_CARD_TD2/front": 200
+      }
+    }
+  },
+  "score_access": false
+}
