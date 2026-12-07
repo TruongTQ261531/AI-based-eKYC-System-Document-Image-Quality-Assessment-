@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G12-R4 · Đóng nhánh xác nhận tại cổng dữ liệu · 07/12/2026
+
+Chỉ mở lại khi có một subset ảnh đủ quyền, ghép chính xác với ground truth và lineage, có chi phí lấy mẫu rõ. Khi đó có thể tự tạo token/hộp bằng pipeline native và khóa paired protocol trước khi xem output. Không cần archive OCR phát hành sẵn. Với câu hỏi benchmark, phương án test cố định và arm cùng kích thước đã dựng trên metadata. Chỉ cân nhắc fit sau khi support, mức hiệu ứng cần phân biệt, quyền và dự toán throughput đủ. Hướng benchmark được giữ ngoài Paper B. [Kết quả và điều kiện mở](g12_r4/TARGETED_RESOLUTION_20261207.md)
+
 ## G12-R4 · Điều kiện cho xác nhận sau kiểm split · 07/12/2026
 
 Đợt tiếp tục đã kiểm phương án giữ test DocXPand và purge nguồn chồng lấn, đồng thời loại preview EST và bộ báo cáo OCR đã tinh chỉnh khỏi đường xác nhận. Chỉ mở R4.4 sau khi có một gói ghép đủ token, hộp, map frame, trường chuẩn và lineage. [Kết quả và điều kiện tiếp tục](g12_r4/CONTINUATION_20261207.md)

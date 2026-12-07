@@ -23,6 +23,15 @@
     "decision": "R4 feasible work audited and verified. Confirmatory R4.4 remains gated by traceable paired evidence.",
     "checkpoint": "CONTINUATION_20261207.md"
   },
+  "targeted_resolution": {
+    "baseline": "b440d7ee110bd3cd494f0ea0ed127a868d3f273d",
+    "checkpoint": "TARGETED_EXECUTION_STATE.md",
+    "receipt": "targeted_docxpand_receipt.json",
+    "decision": "TARGETED_RESOLUTION_20261207.md",
+    "fixed_test_design": "FIXED_TEST_DESIGN_20261207.md",
+    "ocr_kie_confirmation": "BLOCKED_BY_EVIDENCE",
+    "benchmark_performance_effect": "NOT_MEASURED"
+  },
   "commands": [
     "python -B research/evidence_contract/g12_r4/probe_docxpand.py",
     "python -B research/evidence_contract/g12_r4/audit_docxpand_split.py",
@@ -36,5 +45,5 @@
     "source_checks": "PASS Python AST, JSON parsing, relative report links, count arithmetic, cached docTR hash, and two small boundary fixtures",
     "g11_manuscript_expected_git_blob": "302fc4795e2045f7ac17ef9e5738c0f451ca4a26"
   },
-  "next": "If a rights-cleared independent frame with traceable OCR/KIE outputs becomes available, first verify unique joins and native field/precision, then lock a paired ID+scene-disjoint protocol before rating any model. For DocXPand, test an estimand of document-group independence only against an explicitly frozen purge or differently sized group split. Do not repeat the released-label census without new data or a concrete discrepancy."
+  "next": "Targeted confirmation is closed for this pass. Reopen only with an affordable rights-cleared independent image frame that joins to field role, precision and lineage. Lock the paired ID+scene-disjoint protocol before generating new OCR/KIE outputs or inspecting cached outputs. The separately scoped benchmark design keeps test fixed and has evaluated equal-size overlap controls on metadata only. Do not repeat the released-label census without new data or a concrete discrepancy."
 }

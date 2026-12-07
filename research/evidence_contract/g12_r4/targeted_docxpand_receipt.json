@@ -1,0 +1,136 @@
+{
+  "baseline": "b440d7ee110bd3cd494f0ea0ed127a868d3f273d",
+  "content_range": "bytes 0-100663295/1572864000",
+  "decisions": {
+    "benchmark_performance_effect": "NOT_MEASURED",
+    "fixed_test_match_design": "PASS_METADATA_ONLY",
+    "ocr_kie_confirmation": "BLOCKED_BY_EVIDENCE",
+    "paper_b": "RESEARCH_SUBMISSION_HOLD",
+    "scientific_novelty": "NOVELTY_NOT_ESTABLISHED"
+  },
+  "document_image_headers": 0,
+  "eligible_image_bodies": 0,
+  "exact_filename_matches": 0,
+  "fixed_test_design": {
+    "eligible_exposure_rows": 1892,
+    "matched_same_scene": {
+      "changed_training_scene_counts": 0,
+      "exact_strata": 58,
+      "exposed_test_documents": 58,
+      "exposed_test_rows": 58,
+      "membership_sha256": "3412e014ad5a6d9e4d82761a5a453a2a0abcd0bdbdc1f0acc3e27010b2b275cc",
+      "replaced_train_rows": 58,
+      "test_rows": 3446,
+      "train_rows": 16261,
+      "validation_rows": 1130
+    },
+    "matched_without_scene": {
+      "changed_training_scene_counts": 1506,
+      "exact_strata": 14,
+      "exposed_test_documents": 1892,
+      "exposed_test_rows": 1892,
+      "membership_sha256": "0c94727c5cad38bb2b765017229332b162eb88710c15012812c9f6e5b0010287",
+      "replaced_train_rows": 1892,
+      "test_rows": 3446,
+      "train_rows": 16261,
+      "validation_rows": 1130
+    },
+    "published": {
+      "membership_sha256": "fd54ffdd4a01dab25517eeb444697d0afd7f510dd16c2c9c722791d120655740",
+      "test_rows": 3446,
+      "train_rows": 18153,
+      "validation_rows": 3395
+    },
+    "seed": "docxpand-overlap-matched/v1",
+    "singleton_donors": 6269,
+    "strict": {
+      "membership_sha256": "e88c3d343d6d79cf59eadfac4df88b00c9387e797a8a07308dea120a3a1db3ac",
+      "test_rows": 3446,
+      "train_rows": 16261,
+      "validation_rows": 1130
+    }
+  },
+  "http_status": 206,
+  "label_headers": [
+    {
+      "bytes": 201174379,
+      "header_offset_uncompressed": 1024,
+      "suffix": ".json",
+      "tree": "labels"
+    },
+    {
+      "bytes": 145996325,
+      "header_offset_uncompressed": 201177088,
+      "suffix": ".json",
+      "tree": "labels"
+    },
+    {
+      "bytes": 27516368,
+      "header_offset_uncompressed": 347174400,
+      "suffix": ".json",
+      "tree": "labels"
+    },
+    {
+      "bytes": 27538465,
+      "header_offset_uncompressed": 374691328,
+      "suffix": ".json",
+      "tree": "labels"
+    },
+    {
+      "bytes": 151819551,
+      "header_offset_uncompressed": 402231296,
+      "suffix": ".json",
+      "tree": "labels"
+    },
+    {
+      "bytes": 24615791,
+      "header_offset_uncompressed": 554051584,
+      "suffix": ".json",
+      "tree": "labels"
+    },
+    {
+      "bytes": 24615816,
+      "header_offset_uncompressed": 578668032,
+      "suffix": ".json",
+      "tree": "labels"
+    }
+  ],
+  "native_preflight": {
+    "asset_hash_checks": {
+      "fastvit_sa24.onnx": true,
+      "latin_PP-OCRv5_rec_mobile.onnx": true,
+      "lcnet100.onnx": true,
+      "rapidocr-1.4.4.whl": true
+    },
+    "cv2": "5.0.0",
+    "native_symbols_imported": [
+      "RecoveryEngine.ocr",
+      "make_view",
+      "extract",
+      "to_source"
+    ],
+    "numpy": "2.4.6",
+    "onnx_sessions_started": 0,
+    "onnxruntime": "1.24.4",
+    "onnxruntime_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "python": "3.11.4",
+    "reader_calls": 0,
+    "readers": [
+      "rapid_v4",
+      "rapid_latin_v5"
+    ],
+    "scipy": "1.17.1"
+  },
+  "pinned_earlier_prefix_sha256": "f432abd6f9d458581ffa77f6637bb724099258ce59463a361722ab2152a1ef47",
+  "prefix_bytes": 100663296,
+  "prefix_sha256": "1123696fcaa758bdd8d83410b95a7fb8a5631e692ac2fb8c1e3e9a44d261cf3f",
+  "python": "3.11.4",
+  "reader_calls": 0,
+  "release_asset": "https://github.com/QuickSign/docxpand/releases/download/v1.0.0/DocXPand-25k.tar.gz.00",
+  "schema": "g12-r4-targeted-docxpand/1",
+  "stop": "bounded compressed prefix ended",
+  "training_fits": 0
+}

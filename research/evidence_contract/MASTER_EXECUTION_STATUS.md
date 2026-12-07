@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G12-R4 · Kết quả thực nghiệm khả thi có mục tiêu · 07/12/2026
+
+DocXPand trả đúng 96 MiB đầu release và chưa tới ảnh tài liệu. Runtime OCR/KIE import thành công, bốn asset khớp hash. Nhánh xác nhận dừng ở `BLOCKED_BY_EVIDENCE`, 0 reader call và 0 lượt fit. Thiết kế benchmark giữ cố định 3.446 ảnh test. Đối chứng cùng cỡ 16.261 train và 1.130 validation khớp scene cho 58 ca overlap. Nới scene khôi phục 1.892 ca, đổi số dòng ở 1.506 scene train. Hiệu ứng model chưa đo. `NOVELTY_NOT_ESTABLISHED` và `RESEARCH_SUBMISSION_HOLD` tiếp tục áp dụng. [Báo cáo và biên nhận](g12_r4/TARGETED_RESOLUTION_20261207.md)
+
 ## G12-R4 · Bằng chứng độc lập và tính mới · 07/12/2026
 
 Đợt tiếp tục xác minh split DocXPand tách mẫu còn 1.214 dòng, đủ 15 lớp và 790 mặt đủ ba trường, nhưng 600/790 là passport. Phương án giữ test và purge cả train/validation bảo toàn 15 lớp với phân tách mẫu và scene. Báo cáo OCR của pipeline ngoài có 88 cải thiện và 0 hồi quy trong 266 trường trên tuning suite, thiếu token/hộp. IDSpace EST preview có 0 join scan–template trên 10 ca dương. R4.4 còn thiếu dữ liệu xác nhận. [Nghiệm thu đợt tiếp tục](g12_r4/CONTINUATION_20261207.md)
