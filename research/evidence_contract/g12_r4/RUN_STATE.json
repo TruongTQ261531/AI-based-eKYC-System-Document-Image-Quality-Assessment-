@@ -32,6 +32,18 @@
     "ocr_kie_confirmation": "BLOCKED_BY_EVIDENCE",
     "benchmark_performance_effect": "NOT_MEASURED"
   },
+  "docling_mechanism_pilot": {
+    "baseline": "2fd331d91c260dbe26ab779092d72094a1d84c0d",
+    "protocol_lock_commit": "98e91c949e02d344928baec73b08c96e7dc452bf",
+    "checkpoint": "DOCLING_PILOT_STATE_20261207.md",
+    "archive_receipt": "docling_archive_receipt.json",
+    "pilot_receipt": "docling_mechanism_receipt.json",
+    "decision": "DOCLING_PILOT_RESULTS_20261207.md",
+    "status": "CLOSED_AFTER_EXECUTED_MECHANISM_PILOT",
+    "native_kie_confirmation": "BLOCKED_BY_EVIDENCE",
+    "methodological_novelty": "NOT_NOVEL",
+    "new_reader_calls": 0
+  },
   "commands": [
     "python -B research/evidence_contract/g12_r4/probe_docxpand.py",
     "python -B research/evidence_contract/g12_r4/audit_docxpand_split.py",

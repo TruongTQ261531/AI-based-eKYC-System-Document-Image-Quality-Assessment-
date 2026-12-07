@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G12-R4.5 · Pilot Docling đã đóng · 07/12/2026
+
+Đã hoàn tất acquisition, kiểm archive, giao thức khóa trước và pilot trên saved OCR. Nhánh Docling không còn tác vụ thực thi. Kết quả là ví dụ chẩn đoán trên một fictional identity, với giới hạn sàn ở endpoint số giấy tờ và thiếu native KIE độc lập. Kết luận này không mở Paper B hoặc thay đổi các cổng nghiên cứu và phát hành. [Quyết định và receipt](g12_r4/DOCLING_PILOT_RESULTS_20261207.md)
+
 ## G12-R4 · Đóng nhánh xác nhận tại cổng dữ liệu · 07/12/2026
 
 Chỉ mở lại khi có một subset ảnh đủ quyền, ghép chính xác với ground truth và lineage, có chi phí lấy mẫu rõ. Khi đó có thể tự tạo token/hộp bằng pipeline native và khóa paired protocol trước khi xem output. Không cần archive OCR phát hành sẵn. Với câu hỏi benchmark, phương án test cố định và arm cùng kích thước đã dựng trên metadata. Chỉ cân nhắc fit sau khi support, mức hiệu ứng cần phân biệt, quyền và dự toán throughput đủ. Hướng benchmark được giữ ngoài Paper B. [Kết quả và điều kiện mở](g12_r4/TARGETED_RESOLUTION_20261207.md)

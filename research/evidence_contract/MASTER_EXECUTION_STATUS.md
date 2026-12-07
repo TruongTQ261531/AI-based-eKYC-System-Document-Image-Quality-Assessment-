@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G12-R4.5 · Đóng pilot cơ chế Docling · 07/12/2026
+
+Đã ghép 12 output với archive, khớp 216/216 cờ EM và tái lập affine đến 0,00499 px. Pilot đã khóa, thực thi và cho kết quả byte-identical khi chạy lại. Hai parser đều thiếu số giấy tờ ở cả sáu cặp dù literal có trong OCR. Một role ngày sinh của cùng bằng lái nhạy với phép xoay hộp clean khi dùng parser theo dòng ở hai reader, nhưng chuẩn hóa skew không khôi phục. Không có KIE độc lập hay tái lập thuận nghịch ở endpoint chính. Đóng nhánh Docling. `NOVELTY_NOT_ESTABLISHED` và `RESEARCH_SUBMISSION_HOLD` giữ nguyên. [Kết quả và giới hạn](g12_r4/DOCLING_PILOT_RESULTS_20261207.md)
+
 ## G12-R4 · Kết quả thực nghiệm khả thi có mục tiêu · 07/12/2026
 
 DocXPand trả đúng 96 MiB đầu release và chưa tới ảnh tài liệu. Runtime OCR/KIE import thành công, bốn asset khớp hash. Nhánh xác nhận dừng ở `BLOCKED_BY_EVIDENCE`, 0 reader call và 0 lượt fit. Thiết kế benchmark giữ cố định 3.446 ảnh test. Đối chứng cùng cỡ 16.261 train và 1.130 validation khớp scene cho 58 ca overlap. Nới scene khôi phục 1.892 ca, đổi số dòng ở 1.506 scene train. Hiệu ứng model chưa đo. `NOVELTY_NOT_ESTABLISHED` và `RESEARCH_SUBMISSION_HOLD` tiếp tục áp dụng. [Báo cáo và biên nhận](g12_r4/TARGETED_RESOLUTION_20261207.md)
