@@ -34,3 +34,5 @@ python -B research/evidence_contract/g12_r4/audit_docxpand_split.py
 ```
 
 [Schema receipt](docxpand_schema_receipt.json) · [Split receipt](docxpand_split_receipt.json) · [Geometry receipt](geometry_receipt.json)
+
+**Kết quả bổ sung.** Phương án giữ test và lọc tập phát triển DocXPand bảo toàn 15 lớp mặt, nhưng tính mới về KIE vẫn cần kiểm trên đầu ra ghép. Bộ OCR độc lập đã phát hành cờ chấm trước/sau và vẫn thiếu token/hộp. Preview IDSpace có nhãn và bốn góc nhưng không nối được hai view EST. [Nghiệm thu, lệnh và biên nhận bổ sung](CONTINUATION_20261207.md)

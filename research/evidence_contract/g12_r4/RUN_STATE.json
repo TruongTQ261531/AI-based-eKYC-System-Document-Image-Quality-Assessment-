@@ -17,6 +17,12 @@
     "Same-key critical label check returned zero both-present and zero same-literal for birth_date, document_number and expires among 1892 train-test pairs. All pair counts and structural remedy type included in docxpand_split_receipt.json. Raw archive bytes and synthetic values were never written to disk.",
     "H1 standard mechanism NOT_NOVEL as a method, development PARTIALLY_SUPPORTED, independent effect BLOCKED_BY_EVIDENCE. H2 split structure and impossibility at original sizes SUPPORTED for the released labels, group-check method NOT_NOVEL, model evaluation consequence BLOCKED_BY_EVIDENCE. See SCIENTIFIC_DECISION.md. G11 RQ1–RQ3 are a separate locked comparator question."
   ],
+  "continuation": {
+    "verified_first_remote_milestone": "b470b0174ca00c1f6276ca893114f315fca6b63d",
+    "evidence": ["docxpand_coverage_receipt.json", "external_pairs_receipt.json", "idspace_preview_receipt.json"],
+    "decision": "R4 feasible work audited and verified. Confirmatory R4.4 remains gated by traceable paired evidence.",
+    "checkpoint": "CONTINUATION_20261207.md"
+  },
   "commands": [
     "python -B research/evidence_contract/g12_r4/probe_docxpand.py",
     "python -B research/evidence_contract/g12_r4/audit_docxpand_split.py",

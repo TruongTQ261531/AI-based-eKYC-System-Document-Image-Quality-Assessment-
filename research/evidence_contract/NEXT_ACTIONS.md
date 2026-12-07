@@ -2,6 +2,8 @@
 
 ## G12-R4 · Điều kiện cho xác nhận sau kiểm split · 07/12/2026
 
+Đợt tiếp tục đã kiểm phương án giữ test DocXPand và purge nguồn chồng lấn, đồng thời loại preview EST và bộ báo cáo OCR đã tinh chỉnh khỏi đường xác nhận. Chỉ mở R4.4 sau khi có một gói ghép đủ token, hộp, map frame, trường chuẩn và lineage. [Kết quả và điều kiện tiếp tục](g12_r4/CONTINUATION_20261207.md)
+
 Chỉ mở thực nghiệm khi có panel đủ quyền, ground truth KIE cùng trường và precision, đầu ra token/hộp ghép được và phép đổi frame đã kiểm. Tách theo UUID và scene trước xem điểm. Với DocXPand, so trước với phương án purge đã định lượng hoặc một split group có kích thước khác. Kết quả kiểm release không đổi RQ1–RQ3 và chưa đủ đưa vào G11. [Cổng dữ liệu và lệnh đã chạy](g12_r4/INDEPENDENT_EVIDENCE_GATE.md) · [Trạng thái chạy tiếp](g12_r4/RUN_STATE.json)
 
 ## G12-R3 · Điều kiện mở đánh giá độc lập · 07/12/2026
