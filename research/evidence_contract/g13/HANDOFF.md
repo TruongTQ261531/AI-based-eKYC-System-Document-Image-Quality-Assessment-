@@ -1,31 +1,30 @@
 # G13 execution checkpoint
 
-**State · G13.10 recovery & independent validation complete. Scientific decision `CONDITIONAL_GO` (`GO_CORE_ONLY` path; hold manuscript integration).** Original G13 pilot (`RESULTS.md`, `pilot_aggregate.json`, `modular_2079243aed8e`) and G13.10-A (`binding_audit_aggregate.json`) are preserved unchanged. G13.10-B/C recovered binding on cached OCR (`0/108 -> 85/108 = 78.7%`). G13.10-D froze `field_adapter.py` (`5b7f5293e14f9cfd582aa220ca14953282601e09e47f59225e82ef490eace7c6`) prior to acquiring `30` unexposed MIDV-2020 IDs (`60` captures, `0` overlap with `192` exposed IDs; `778` untouched candidates remain) and generalized to `124/160 (77.5%)` vs `1/160 (0.6%)` original, with `6/65 (9.2%)` scan→photo regressions and bidirectional oracle recoverability (`+2 / -5`). [G13.10 results](G13_10_RESULTS.md) · [Original pilot](RESULTS.md) · [Contribution matrix](CONTRIBUTIONS.md)
+**State · G13.11-A–D independent audit, statistical correction, lineage audit, and MRZ independence ablation complete. Stopping after G13.11-D for independent review.** Original G13 pilot (`RESULTS.md`, `pilot_aggregate.json`, `modular_2079243aed8e`), G13.10-A (`binding_audit_aggregate.json`), and G13.10-D (`dev_recovery_aggregate.json`, `field_adapter.py` `5b7f5293...`) are preserved unchanged. [G13.11 audit & ablations](G13_11_AUDIT_AND_ABLATIONS.md) · [G13.10 results](G13_10_RESULTS.md) · [Contribution matrix](CONTRIBUTIONS.md)
 
 | Milestones | State |
 | --- | --- |
 | G13.0–G13.9 | Original pilot (`20` IDs / `40` captures) complete and preserved (`NO_GO_INSUFFICIENT_SIGNAL` for original parser). |
-| G13.10-A | Read-only binding diagnostic complete (`98/108` exact standalone tokens present; `binding_audit_aggregate.json`). |
-| G13.10-B/C | Isolated `field_adapter.py` (`16` unit tests pass) + cached ablation re-evaluation complete (`85/108 = 78.7%`, `0` wrong values; `cached_recovery_aggregate.json`). |
-| G13.10-D | Frozen protocol (`G13_10_D_PROTOCOL.md`), exposure audit (`192` exposed / `808` unexposed), bounded `30`-ID (`60`-capture) acquisition, real OCR + oracle execution (`dev_modular_15a73ae74a63`, `dev_recovery_aggregate.json`). |
-| G13.10-E/F | Baseline, risk–coverage (`AURC = 0.187`), sizing (`N >= 384` of `778` untouched IDs), contribution update, and `CONDITIONAL_GO` decision recorded (`dev_signal_analysis.json`). |
+| G13.10-A–F | Cached binding diagnostic + recovery (`85/108 = 78.7%`) + frozen `30`-ID independent dev pilot (`124/160 = 77.5%`). |
+| G13.11-A | Independent integrity/parity/permutation/error-anatomy audit complete (`100/100` images, `160/160` checkpoints, exact parity, `100/100` order invariance; `g13_11_audit_aggregate.json`). |
+| G13.11-B | Statistical correction complete (`DEFF=1.69–1.76`, exact ID McNemar `p=0.0625`, Cochran ratio CI `[-13.33, -1.67] pp`, `AURC=0.187`, Bayesian sizing; `g13_11_stats_aggregate.json`). |
+| G13.11-C | Exhaustive exposure/lineage audit complete across `314` artifacts & `1,000` MIDV-2020 templates (`192` exposed / `30` dev [`0` overlap] / `778` untouched; `g13_11_lineage_aggregate.json`). |
+| G13.11-D | MRZ independence ablation complete (`viz_only` `73.1%` dev / `75.0%` cached; `viz_mrz_cross_check` raises combined dev cov `13.3% -> 23.3%`, `0/14` errors; `g13_11_mrz_ablation_aggregate.json`). |
 
 ## Replay
 
 Run from the research worktree root (`d:\laptrinhcuatao\Ekyc\versions\research-document-recovery`).
 
 ```powershell
-# 1. Targeted G13 unit tests (16 tests, including 8 adapter tests) + binding audit self-test
+# 1. All G13 targeted unit tests (22 tests) + binding audit self-test
 .\.venv\Scripts\python.exe -m unittest discover -s research/evidence_contract/g13 -p 'test_*.py' -v
 .\.venv\Scripts\python.exe -m research.evidence_contract.g13.binding_audit --self-test
 
-# 2. Cached G13.10-C re-evaluation on preserved 20-ID modular run (no OCR rerun)
-.\.venv\Scripts\python.exe -m research.evidence_contract.g13.eval_cached_recovery
-
-# 3. G13.10-D exposure audit & independent 30-ID checkpoint scoring (no OCR rerun)
-.\.venv\Scripts\python.exe -m research.evidence_contract.g13.exposure_audit --select-per-type 3
-.\.venv\Scripts\python.exe -m research.evidence_contract.g13.run_dev_pilot --score-only --run-dir research/evidence_contract/local/g13/dev_panel/dev_modular_15a73ae74a63
-.\.venv\Scripts\python.exe -m research.evidence_contract.g13.analyze_dev_signals
+# 2. G13.11-A..D deterministic verification scripts (no new OCR/VLM calls)
+.\.venv\Scripts\python.exe -m research.evidence_contract.g13.audit_g13_11
+.\.venv\Scripts\python.exe -m research.evidence_contract.g13.stats_correction
+.\.venv\Scripts\python.exe -m research.evidence_contract.g13.lineage_audit
+.\.venv\Scripts\python.exe -m research.evidence_contract.g13.mrz_ablation
 ```
 
 Original archived pilot replay (commit `44ae354` / `223f9c6`):
