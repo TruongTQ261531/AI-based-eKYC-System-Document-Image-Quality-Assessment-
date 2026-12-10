@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G13.12 · Thiết kế EAC-MT v0.1 · 10/12/2026
+
+`GO_G13_12_PROTOTYPE_INTEGRATION` / `NOVELTY_UNESTABLISHED` / `SUPERIORITY_NOT_TESTED` / `G14_HOLD`. ChatGPT đã đối chiếu closest prior art, thu hẹp claim vào role-competitive evidence trên cặp thu nhận vật lý, xác định đối chứng mạnh có spatial/context fusion và local role-aware evidence, endpoint recall cấp physical-ID tại review budget 30% (đề xuất), và tạo prototype tính pair features + fixed-budget metrics. Synthetic self-test chạy thành công; chưa có dữ liệu thực nghiệm EAC-MT. Antigravity tiếp tục graph builder, kiểm chứng GT-free và chạy cached feature pilot trên 50 ID đã dùng, sau đó thực nghiệm development theo specification. Không mở holdout, không thay manuscript, không vượt approval để tải model. [Thiết kế và handoff](g13/G13_12_EAC_MT_DESIGN.md) · [Core](g13/eac_mt_core.py).
+
 ## G13.11-E–G · Chốt baseline nghiên cứu · 10/12/2026
 
 `GO_G13_12_NARROWED_SCOPE` cho phát triển phương pháp trên hai cấu hình modular. PP-OCRv6 đạt 128/160 trên panel chính, so với 124/160 của RapidOCR Latin v5. Fallback Cyrillic thực hiện 15 lượt OCR bổ sung trên hai panel và khôi phục 0 trường. Vintern đã chạy đủ 100 ảnh, đạt tối đa 97/160 trên panel chính sau khi chiếu đầu ra JSON về các trường yêu cầu. Giữ Vintern làm đối chứng chẩn đoán. G13.12 cần khóa endpoint theo ID và so sánh ở cùng ngân sách review với confidence, quality, disagreement, evidence-only và fusion. Đánh giá xuyên kiến trúc cần thêm comparator end-to-end đạt chuẩn. [Quyết định](g13/SCIENTIFIC_READINESS.md) · [Checkpoint](g13/QUALIFICATION_CHECKPOINT.md)
