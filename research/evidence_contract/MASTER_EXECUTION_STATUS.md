@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G13.12 · EAC-MT design & prototype · 10/12/2026
+
+Cloud design checkpoint `DESIGN_AND_SYNTHETIC_CORE_READY`: prior-art overlap (ExtractConf, ConfBench, FiReIQ, grounding, graph KIE, NIST) đã được ghi nhận; ứng viên đóng góp là incremental role-competitive pair interactions so với matched-budget strong fusion và role-aware controls. Prototype Python core commit 16d308e, synthetic self-test PASS và Git blob đã đối chiếu với file đã chạy. Chưa có graph integration trên raw cache, chưa train/evaluate risk ranking, chưa có kết quả vượt baseline. `GO_G13_12_PROTOTYPE_INTEGRATION`, `NOVELTY_UNESTABLISHED`, `SUPERIORITY_NOT_TESTED`, `G14_HOLD`. [Specification](g13/G13_12_EAC_MT_DESIGN.md) · [Core](g13/eac_mt_core.py).
+
 ## G13.11-E–G · Strong baseline qualification · 10/12/2026
 
 Hoàn tất hai panel phát triển với 100 ảnh scan/photo. PP-OCRv6 chạy đủ 100 ảnh, đạt 128/160 trên panel chính và coverage 51/60 với 8/51 ảnh được nhận có lỗi. RapidOCR đạt 124/160 và coverage 48/60 với 9/48 ảnh được nhận có lỗi. Vintern chạy đủ 100 ảnh, đạt 52/160 ở parser nghiêm ngặt và 97/160 ở phép chiếu trường hậu kiểm. Phép chiếu có 27 trường sai giá trị và ba cặp cùng sai trên panel chính. Fallback Cyrillic thêm 15 lượt OCR và khôi phục 0 trường. `GO_G13_12_NARROWED_SCOPE`, với hai cấu hình modular đủ điều kiện nghiên cứu phát triển và end-to-end chỉ đủ điều kiện chẩn đoán. [E](g13/MODULAR_QUALIFICATION.md) · [F](g13/END_TO_END_QUALIFICATION.md) · [G](g13/SCIENTIFIC_READINESS.md)
