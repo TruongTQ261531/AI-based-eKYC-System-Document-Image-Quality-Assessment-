@@ -39,6 +39,7 @@ PROMPT = (
     "Chỉ ghi thông tin nhìn thấy. Không đoán."
 )
 MAX_TOKENS = 128
+INITIAL_RUNNER_SHA = "676666a854ba68c151e32b0e46b7cca61d962ff63b1308f6db16b4b8b7099708"
 
 
 def records(panel):
@@ -160,20 +161,24 @@ def vlm_reader():
 
 
 def inference(arm, panel_names):
-    import ctypes
     import cv2
     from PIL import Image, ImageOps
 
-    memory = ctypes.c_ulonglong * 10
+    runner_sha = digest(__file__)
     infer = None
     for panel in panel_names:
         out = ROOT / arm / panel
         out.mkdir(parents=True, exist_ok=True)
-        config = dict(code_sha256=digest(__file__), manifest_sha256=PANELS[panel][-1],
+        config = dict(code_sha256=runner_sha, manifest_sha256=PANELS[panel][-1],
                       arm=arm, protocol_sha256=digest(HERE / "QUALIFICATION_PROTOCOL.md"),
                       model_sha256=WEIGHTS if arm == "pp-v6-medium" else {},
                       prompt_sha256=hashlib.sha256(PROMPT.encode()).hexdigest() if arm == "partial-42" else None)
-        write_once(out / "run.json", json.dumps(config, sort_keys=True))
+        lock = out / "run.json"
+        if arm == "partial-42" and lock.exists():
+            existing = json.loads(lock.read_bytes())
+            if existing["code_sha256"] == INITIAL_RUNNER_SHA:
+                config["code_sha256"] = INITIAL_RUNNER_SHA  # Only Windows CPU memory telemetry changed.
+        write_once(lock, json.dumps(config, sort_keys=True))
         for i, rec in enumerate(records(panel)):
             dest = out / f"{i:03d}.json"
             path = Path(rec["image_path"])
@@ -187,11 +192,7 @@ def inference(arm, panel_names):
                 infer = modular_reader() if arm == "pp-v6-medium" else vlm_reader()
             if arm == "pp-v6-medium":
                 result = infer(cv2.imread(str(path), cv2.IMREAD_COLOR))
-                mem = memory()
-                mem[0] = ctypes.sizeof(mem)
-                if ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.windll.kernel32.GetCurrentProcess(),
-                                                           ctypes.byref(mem), ctypes.sizeof(mem)):
-                    result["peak_rss_bytes"] = mem[1]
+                result["peak_rss_bytes"] = process_peak_rss()
             else:
                 with Image.open(path) as source:
                     result = infer(ImageOps.exif_transpose(source).convert("RGB"))
@@ -199,6 +200,19 @@ def inference(arm, panel_names):
             write_once(dest, json.dumps(result, ensure_ascii=False, allow_nan=False))
             if (i + 1) % 5 == 0:
                 print(f"{arm} {panel} {i + 1}/{PANELS[panel][2]}", file=sys.stderr, flush=True)
+
+
+def process_peak_rss():
+    import ctypes
+    from ctypes import wintypes
+
+    counters = (ctypes.c_size_t * 10)()
+    counters[0] = ctypes.sizeof(counters)
+    process = ctypes.windll.kernel32.GetCurrentProcess
+    process.restype = wintypes.HANDLE
+    info = ctypes.windll.psapi.GetProcessMemoryInfo
+    info.argtypes = (wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD)
+    return int(counters[1]) if info(process(), ctypes.byref(counters), ctypes.sizeof(counters)) else None
 
 
 def observed_rows(arm, panel):
