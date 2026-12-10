@@ -1,6 +1,8 @@
 # G13 execution checkpoint
 
-**State · G13.11-A–D independent audit, statistical correction, lineage audit, and MRZ independence ablation complete. Stopping after G13.11-D for independent review.** Original G13 pilot (`RESULTS.md`, `pilot_aggregate.json`, `modular_2079243aed8e`), G13.10-A (`binding_audit_aggregate.json`), and G13.10-D (`dev_recovery_aggregate.json`, `field_adapter.py` `5b7f5293...`) are preserved unchanged. [G13.11 audit & ablations](G13_11_AUDIT_AND_ABLATIONS.md) · [G13.10 results](G13_10_RESULTS.md) · [Contribution matrix](CONTRIBUTIONS.md)
+**Current state · G13.11-E–G complete with `GO_G13_12_NARROWED_SCOPE`.** The two selected modular configurations are PP-OCRv6 medium and RapidOCR Latin v5 using the frozen domain KIE. The trained Vintern configuration is a diagnostic end-to-end arm. G13.12 starts with a fixed-budget method comparison design under the GT-free evidence interface. [Scientific decision](SCIENTIFIC_READINESS.md) · [Current replay commands](QUALIFICATION_CHECKPOINT.md)
+
+**Earlier checkpoint · G13.11-A–D independent audit, statistical correction, lineage audit, and MRZ ablations.** [G13.11 audit & ablations](G13_11_AUDIT_AND_ABLATIONS.md) · [G13.10 results](G13_10_RESULTS.md) · [Contribution matrix](CONTRIBUTIONS.md)
 
 | Milestones | State |
 | --- | --- |
@@ -35,7 +37,7 @@ $g13Order = python -m research.evidence_contract.g13.oracle_order $g13Run
 python -m research.evidence_contract.g13.replay $g13Run --orientation $g13Order
 ```
 
-## Exact remaining tasks before G14 / EASE 2027 integration
+## G13.11-D historical handoff before baseline qualification
 
 1. **PI scope decision (`C3` & novelty)**: Decide whether to proceed `GO_CORE_ONLY` (dropping C3 on single-benchmark MIDV-2020 evidence) or add one domain-compatible second reader architecture on the same `30`-ID dev panel before locking G14.
 2. **Operating-point lock**: Decide whether G14 retains the strict `combined` gate (`8/60 = 13.3%` coverage due to `mrz` `2/24` + `confidence` `19/60`) or evaluates `schema` (`40/60`) and `confidence`/relaxed-MRZ operating points separately.

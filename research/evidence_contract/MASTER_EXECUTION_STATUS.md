@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G13.11-E–G · Strong baseline qualification · 10/12/2026
+
+Hoàn tất hai panel phát triển với 100 ảnh scan/photo. PP-OCRv6 chạy đủ 100 ảnh, đạt 128/160 trên panel chính và coverage 51/60 với 8/51 ảnh được nhận có lỗi. RapidOCR đạt 124/160 và coverage 48/60 với 9/48 ảnh được nhận có lỗi. Vintern chạy đủ 100 ảnh, đạt 52/160 ở parser nghiêm ngặt và 97/160 ở phép chiếu trường hậu kiểm. Phép chiếu có 27 trường sai giá trị và ba cặp cùng sai trên panel chính. Fallback Cyrillic thêm 15 lượt OCR và khôi phục 0 trường. `GO_G13_12_NARROWED_SCOPE`, với hai cấu hình modular đủ điều kiện nghiên cứu phát triển và end-to-end chỉ đủ điều kiện chẩn đoán. [E](g13/MODULAR_QUALIFICATION.md) · [F](g13/END_TO_END_QUALIFICATION.md) · [G](g13/SCIENTIFIC_READINESS.md)
+
 ## G13.11 · Independent audit, statistical correction, lineage & MRZ ablation · 08/12/2026
 
 Hoàn tất đúng phạm vi G13.11-A/B/C/D (không tải model hay chạy inference mới) và dừng bàn giao cho rà soát khoa học độc lập. G13.11-A xác minh khớp hash/parity toàn bộ `100` ảnh và `160` checkpoint, `100/100` bất biến hoán vị token, đa dạng 5 điều kiện chụp trên panel `30` ID và quy toàn bộ `3/3` `wrong_value` về nhánh fallback `fin_id` `id_number`. G13.11-B hiệu chỉnh phân cụm theo ID (`DEFF = 1,47–1,76`, `N_eff = 34,1–40,8`), McNemar cấp ID `p = 0,0625`, Cochran cluster CI `[-13,33; -1,67] pp`, `AURC = 0,187` (`p_beats_random = 1,000`) và Bayesian assurance `96,3%` ở `N = 384`. G13.11-C quét `314` tệp và `1.000` template xác nhận `192` đã phơi nhiễm / `30` dev (`0` chồng lấn) / `778` chưa chạm, duy nhất `1` lỗi nhãn tác giả (`lva_passport` thiếu `number`). G13.11-D tách độc lập MRZ: `viz_only` đạt `73,1%` dev (`75,0%` cache) và `viz_mrz_cross_check` nâng `combined` dev từ `8/60 (13,3%)` lên `14/60 (23,3%)` (`0/14` lỗi). Giữ nguyên chưa tích hợp manuscript. [Báo cáo G13.11](g13/G13_11_AUDIT_AND_ABLATIONS.md) · [Checkpoint](g13/HANDOFF.md)

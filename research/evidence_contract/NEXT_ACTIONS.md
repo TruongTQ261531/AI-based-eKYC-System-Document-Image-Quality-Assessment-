@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G13.11-E–G · Chốt baseline nghiên cứu · 10/12/2026
+
+`GO_G13_12_NARROWED_SCOPE` cho phát triển phương pháp trên hai cấu hình modular. PP-OCRv6 đạt 128/160 trên panel chính, so với 124/160 của RapidOCR Latin v5. Fallback Cyrillic thực hiện 15 lượt OCR bổ sung trên hai panel và khôi phục 0 trường. Vintern đã chạy đủ 100 ảnh, đạt tối đa 97/160 trên panel chính sau khi chiếu đầu ra JSON về các trường yêu cầu. Giữ Vintern làm đối chứng chẩn đoán. G13.12 cần khóa endpoint theo ID và so sánh ở cùng ngân sách review với confidence, quality, disagreement, evidence-only và fusion. Đánh giá xuyên kiến trúc cần thêm comparator end-to-end đạt chuẩn. [Quyết định](g13/SCIENTIFIC_READINESS.md) · [Checkpoint](g13/QUALIFICATION_CHECKPOINT.md)
+
 ## G13.11 · Independent audit, stats correction, lineage & MRZ ablation · 08/12/2026
 
 Đã hoàn tất G13.11-A/B/C/D và dừng đúng điểm bàn giao cho ChatGPT rà soát trước khi mở bước tiếp theo. (A) Khớp hash tuyệt đối (`40` + `60` ảnh, `160` checkpoint, `100/100` bất biến hoán vị token); cả `3/3` lỗi `wrong_value` đều nằm ở `fin_id` `id_number` do nhánh fallback khi `combined_strict` trả `missing`. (B) Sửa thống kê theo cụm ID (`DEFF = 1,69–1,76`; McNemar cấp ID `p = 0,0625`; Cochran CI `[-13,33; -1,67] pp`; `AURC = 0,187` so với `0,350` ngẫu nhiên; assurance Bayesian `96,3%` ở `N = 384` kịch bản bảo thủ). (C) Quét `314` tệp & `1.000` mẫu xác nhận đúng `192` đã phơi nhiễm / `30` dev (`0` trùng lặp) / `778` chưa chạm, duy nhất `1` mẫu `lva_passport` thiếu nhãn `number`. (D) `viz_only` vẫn đạt `73,1%` trên dev (`75,0%` cache) độc lập hoàn toàn với MRZ; cổng `viz_mrz_cross_check` nâng `combined` từ `8/60 (13,3%)` lên `14/60 (23,3%)` với `0/14` lỗi. Chưa chạy comparator mới hay confirmatory `G14`. [Tổng hợp G13.11](g13/G13_11_AUDIT_AND_ABLATIONS.md) · [Checkpoint](g13/HANDOFF.md)
