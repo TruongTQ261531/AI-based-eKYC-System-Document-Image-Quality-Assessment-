@@ -1,12 +1,14 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 from research.e2e_pipeline import to_source
 
-from .qualification import mapped_field, operational_gates, vlm_fields
-from .qualification_analysis import fixed_budget_risk
-from .qualification_evidence import auxiliary_support, capture_evidence, paired_evidence
+from research.evidence_contract.g13.qualification import mapped_field, operational_gates, vlm_fields
+from research.evidence_contract.g13.qualification_analysis import fixed_budget_risk, legacy_projection, requested_projection
+from research.evidence_contract.g13.qualification_cyrillic import fallback
+from research.evidence_contract.g13.qualification_evidence import auxiliary_support, capture_evidence, paired_evidence
 
 
 class QualificationTests(unittest.TestCase):
@@ -43,3 +45,21 @@ class QualificationTests(unittest.TestCase):
         self.assertIsNone(a["native_confidence"])
         self.assertIsNone(paired_evidence(a, b)["prediction_agreement"]["id_number"])
         self.assertEqual(auxiliary_support(a["fields"], [token]), {"assessed_values": 1, "literal_matches": 1})
+
+    def test_frozen_native_role_projection(self):
+        self.assertEqual(legacy_projection('```json\n{"id_number":"001","personal_number":"009"}\n```')["id_number"]["value"], "001")
+        self.assertEqual(legacy_projection('{"personal_number":"009"}')["id_number"]["status"], "missing")
+        self.assertEqual(legacy_projection('{"id_number":"001","unexpected":"001"}')["id_number"]["status"], "malformed")
+        self.assertEqual(legacy_projection('{"id_number":"001","id_number":"009"}')["id_number"]["status"], "malformed")
+        self.assertEqual(requested_projection('{"id_number":"001","unexpected":"009"}')["id_number"]["value"], "001")
+        self.assertEqual(requested_projection('{"unexpected":"009"}')["id_number"]["status"], "missing")
+
+    def test_cyrillic_fallback_preserves_supplied_values(self):
+        primary = vlm_fields('{"id_number":null,"dob":"2000-01-01"}')
+        candidate = vlm_fields('{"id_number":"0001","dob":"2001-01-01"}')
+        self.assertEqual(fallback(primary, [{"text": "English words"}]), (primary, False))
+        with patch("research.evidence_contract.g13.qualification_cyrillic.fields", return_value=candidate):
+            merged, allowed = fallback(primary, [{"text": "СЕРИЯ НОМЕР"}])
+        self.assertTrue(allowed)
+        self.assertEqual(merged["id_number"]["value"], "0001")
+        self.assertEqual(merged["dob"], primary["dob"])

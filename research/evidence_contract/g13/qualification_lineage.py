@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 
 from .acquire_dev_panel import DATA, DEV_ROOT, SEED, V4_DIR, annotations
-from .exposure_audit import audit_exposure
+from .exposure_audit import audit_exposure, extract_midv_ids
 from .qualification import records
 from .run_modular import LOCAL, digest
 from .verify_inputs import content_patch, correlation
@@ -87,6 +87,9 @@ def run():
             total_p += p_ok
             total_f += f_ok
             both += not p_ok and f_ok
+    adapter_data = json.loads((DATA.parent / "vlm_lora_v2_r2" / "samples.json").read_bytes())
+    training = extract_midv_ids([r for r in adapter_data if r["role"] == "train" and r["variant"] == "partial"])
+    original_ids = {r["physical_document_id"] for r in records("pilot20")}
     return dict(
         historical_exposure_count=exposures["known_exposed_or_cached_ids"],
         verified_selected_ids=len(expected), verified_archive_captures=len(data),
@@ -94,6 +97,7 @@ def run():
         manifest_sha256=digest(DEV_ROOT / "dev_captures.jsonl"),
         author_metadata_pairing=30, portrait_strict_wins=total_p, text_patch_strict_wins=total_f,
         text_patch_wins_among_portrait_failures=both, neither_content_check_won=30-total_p-both,
+        vlm_partial_training_overlap={"pilot20": len(original_ids & training), "dev30": len(observed & training)},
     )
 
 

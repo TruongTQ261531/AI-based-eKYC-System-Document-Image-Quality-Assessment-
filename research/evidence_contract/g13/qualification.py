@@ -39,7 +39,8 @@ PROMPT = (
     "Chỉ ghi thông tin nhìn thấy. Không đoán."
 )
 MAX_TOKENS = 128
-INITIAL_RUNNER_SHA = "676666a854ba68c151e32b0e46b7cca61d962ff63b1308f6db16b4b8b7099708"
+COMPATIBLE_RUNNER_SHA = "ad3d436c9be68fecb2897a16e57fbffe133314f1d004ec5685e57f3db6acbc9b"
+INITIAL_VLM_RUNNER_SHA = "676666a854ba68c151e32b0e46b7cca61d962ff63b1308f6db16b4b8b7099708"
 
 
 def records(panel):
@@ -88,22 +89,22 @@ def operational_gates(fields, quality):
     return dict(quality=bool(quality), schema=accepted, combined=accepted and bool(quality))
 
 
-def modular_reader():
+def modular_reader(weights=WEIGHTS, prefix="v6_rec"):
     import yaml
     from research.recovery_runtime import RecoveryEngine, make_view
     from research.e2e_pipeline import to_source
 
-    for name, sha in WEIGHTS.items():
+    for name, sha in weights.items():
         if digest(ASSETS / name) != sha:
             raise ValueError(f"Public asset hash mismatch: {name}")
-    package = yaml.safe_load((ASSETS / "v6_rec.yml").read_text(encoding="utf-8"))
-    keys = ASSETS / "v6_ctc_keys.txt"
+    package = yaml.safe_load((ASSETS / (prefix + ".yml")).read_text(encoding="utf-8"))
+    keys = ASSETS / (prefix + "_ctc_keys.txt")
     write_once(keys, "\n".join(package["PostProcess"]["character_dict"]) + "\n")
     engine = RecoveryEngine()
     from rapidocr_onnxruntime import RapidOCR
     engine.readers["v6"] = RapidOCR(
         intra_op_num_threads=2, inter_op_num_threads=1, det_limit_type="max",
-        det_limit_side_len=960, rec_model_path=str((ASSETS / "v6_rec.onnx").resolve()),
+        det_limit_side_len=960, rec_model_path=str((ASSETS / (prefix + ".onnx")).resolve()),
         rec_keys_path=str(keys.resolve()), rec_img_shape=[3, 48, 320], rec_batch_num=3,
     )
 
@@ -174,10 +175,13 @@ def inference(arm, panel_names):
                       model_sha256=WEIGHTS if arm == "pp-v6-medium" else {},
                       prompt_sha256=hashlib.sha256(PROMPT.encode()).hexdigest() if arm == "partial-42" else None)
         lock = out / "run.json"
-        if arm == "partial-42" and lock.exists():
+        if lock.exists():
             existing = json.loads(lock.read_bytes())
-            if existing["code_sha256"] == INITIAL_RUNNER_SHA:
-                config["code_sha256"] = INITIAL_RUNNER_SHA  # Only Windows CPU memory telemetry changed.
+            allowed = {COMPATIBLE_RUNNER_SHA}
+            if arm == "partial-42":
+                allowed.add(INITIAL_VLM_RUNNER_SHA)
+            if existing["code_sha256"] in allowed:
+                config["code_sha256"] = existing["code_sha256"]
         write_once(lock, json.dumps(config, sort_keys=True))
         for i, rec in enumerate(records(panel)):
             dest = out / f"{i:03d}.json"
@@ -215,7 +219,7 @@ def process_peak_rss():
     return int(counters[1]) if info(process(), ctypes.byref(counters), ctypes.sizeof(counters)) else None
 
 
-def observed_rows(arm, panel):
+def observed_rows(arm, panel, vlm_parser=vlm_fields):
     _, saved, _, _ = PANELS[panel]
     rows, seconds, memories, gpus = {}, [], [], []
     td3, output_counts = set(), Counter()
@@ -238,7 +242,7 @@ def observed_rows(arm, panel):
         tokens = raw.get("tokens")
         quality = old.get("base_gates", old.get("gates"))["quality"]
         if tokens is None:
-            outputs = vlm_fields(raw["text"])
+            outputs = vlm_parser(raw["text"])
             confidence = None
             output_counts["invalid_format_captures"] += strict_object(raw["text"]) is None
             output_counts["generation_cap_hits"] += raw["generated_tokens"] == MAX_TOKENS
@@ -305,13 +309,14 @@ def additional_metrics(rows):
                 document_discordance=dict(errors), ranking=rank_risk(rows))
 
 
-def aggregate(arms):
+def aggregate(arms, projections=None):
     report = {}
     for panel in PANELS:
         source, _, _ = observed_rows("rapid-v5", panel)
         configs = {}
         for arm in arms:
-            rows, subset, runtime = observed_rows(arm, panel)
+            parser = (projections or {}).get(arm)
+            rows, subset, runtime = observed_rows("partial-42" if parser else arm, panel, parser or vlm_fields)
             result = analyze(rows, subset)
             result.update(runtime=runtime, **additional_metrics(rows))
             if arm != "rapid-v5":
