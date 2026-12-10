@@ -1,0 +1,18 @@
+# G13.11-E modular qualification
+
+PP-OCRv6 medium with the frozen domain adapter is the strongest observed modular configuration by overall exact accuracy on both panels. Retain RapidOCR Latin v5 with the same adapter as a competitive reference and a cheaper configuration. These arms share detection, geometry and KIE, so the controlled comparison estimates the recognizer replacement and its native preprocessing under the common pipeline. The legacy printed-label KIE arm is a noncompetitive extractor control on the v6 tokens. [Run configuration](QUALIFICATION_PROTOCOL.md) · [Full modular aggregate](qualification_modular_aggregate.json)
+
+| Panel and configuration | Scan | Photo | Overall | Common gate coverage | Risk among accepted | Wrong-value fields |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 30-ID RapidOCR + domain adapter | 65/80 | 59/80 | 124/160 | 48/60 | 9/48 | 1/160 |
+| 30-ID PP-OCRv6 + domain adapter | 68/80 | 60/80 | 128/160 | 51/60 | 8/51 | 1/160 |
+| 30-ID PP-OCRv6 + legacy KIE | 4/80 | 0/80 | 4/160 | 4/60 | 4/4 | 8/160 |
+| 20-ID RapidOCR + domain adapter | 45/54 | 40/54 | 85/108 | 31/40 | 4/31 | 0/108 |
+| 20-ID PP-OCRv6 + domain adapter | 46/54 | 41/54 | 87/108 | 34/40 | 5/34 | 0/108 |
+| 20-ID PP-OCRv6 + legacy KIE | 0/54 | 0/54 | 0/108 | 3/40 | 3/3 | 7/108 |
+
+The primary-panel net change is +2.50 percentage points, with five existing errors corrected and one new error. Type-stratified physical-ID intervals for v6 minus RapidOCR are +3.75 points [0.06, 7.44] on scan and +1.25 [−3.27, 5.77] on photo. The unstratified scan sensitivity interval crosses zero. These are exploratory contrasts on 30 IDs with ten fixed types. All-correct capture rates on v6 were 24/30 scans and 19/30 photos. Both primary modular arms had five scan-correct/photo-wrong documents and zero reverse. In v6, eight of 68 initially correct scan fields regressed on photo and zero of 60 initially correct photo fields regressed on scan. Same-wrong pairs were absent for the two domain adapters in the 30-ID panel.
+
+The common gate on v6 accepted one capture with a wrong value and seven with omissions only. The incumbent accepted one with a wrong value and eight with omissions only. Conditional false-pass was 8/17 erroneous captures for v6 and 9/21 for the incumbent. Compared at a review budget that accepts 48 of 60, uniformly reviewing three surplus v6 accepts yields expected accepted risk 8/51, versus 9/48 for the incumbent at its natural coverage. The earlier panel showed more coverage and one more harmful accepted capture with v6. Native v6 confidence AURC was 0.152, versus 0.283 for random and 0.047 for a retrospective oracle. Incumbent AURC was 0.187, with base full-coverage risk 0.350. The native TD3 gate accepted 17/24 eligible captures with zero observed accepted errors on v6, compared with 2/24 and zero observed accepted errors on the incumbent. The legacy KIE control had errors on all 17 captures accepted by this same v6 TD3 gate. TD3 governs the emitted MRZ lines and can coexist with failed downstream binding.
+
+All 100 v6 captures completed with zero attrition. On the primary panel its observed median reader and geometry time was 8.21 s, with peak process working set about 0.99 GB. The incumbent archived median was 2.97 s and includes its quality and gate timing. The timing scopes and concurrent loads differ. The v6 archive contains native view and source coordinates and OCR confidence. A Windows process-memory call failed on the first preflight, after reader output and before a checkpoint. The corrected handle width allowed the complete run. Only the full versioned run supplies scores.
