@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G13.12 · EAC-MT empirical validation · 10/12/2026
+
+Hoàn tất graph GT-free và đánh giá 50 ID đã phơi nhiễm trên hai reader modular. So khớp 200 checkpoint, 200 bất biến hoán vị token và 100 kiểm tra đổi chiều cặp. Không phát sinh lượt OCR. Ở ngân sách 15/50, EAC-MT không tăng recall so với B9 ở cả hai cách chia cụm. Đối chứng chọn trong fold chính bắt nhiều hơn một cặp lỗi trên mỗi reader. Tương tác dương bằng 0, và ablation theo mô hình, nhãn vai trò và loại vùng MRZ không hỗ trợ kết luận ưu thế. `NO_GO_METHOD_INCREMENT` và `G14_HOLD`. [Quy trình](g13/EAC_MT_PROTOCOL.md) · [Kết quả](g13/EAC_MT_RESULTS.md)
+
 ## G13.12 · EAC-MT design & prototype · 10/12/2026
 
 Cloud design checkpoint `DESIGN_AND_SYNTHETIC_CORE_READY`: prior-art overlap (ExtractConf, ConfBench, FiReIQ, grounding, graph KIE, NIST) đã được ghi nhận; ứng viên đóng góp là incremental role-competitive pair interactions so với matched-budget strong fusion và role-aware controls. Prototype Python core commit 16d308e, synthetic self-test PASS và Git blob đã đối chiếu với file đã chạy. Chưa có graph integration trên raw cache, chưa train/evaluate risk ranking, chưa có kết quả vượt baseline. `GO_G13_12_PROTOTYPE_INTEGRATION`, `NOVELTY_UNESTABLISHED`, `SUPERIORITY_NOT_TESTED`, `G14_HOLD`. [Specification](g13/G13_12_EAC_MT_DESIGN.md) · [Core](g13/eac_mt_core.py).

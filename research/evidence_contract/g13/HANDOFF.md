@@ -1,6 +1,8 @@
 # G13 execution checkpoint
 
-**Current state · G13.11-E–G complete with `GO_G13_12_NARROWED_SCOPE`.** The two selected modular configurations are PP-OCRv6 medium and RapidOCR Latin v5 using the frozen domain KIE. The trained Vintern configuration is a diagnostic end-to-end arm. G13.12 starts with a fixed-budget method comparison design under the GT-free evidence interface. [Scientific decision](SCIENTIFIC_READINESS.md) · [Current replay commands](QUALIFICATION_CHECKPOINT.md)
+**Current state · G13.12 `NO_GO_METHOD_INCREMENT`.** The cached 50-ID validation tied Full EAC-MT with B9 on both readers. The measured role interactions had zero positive values and B6 conventional fusion retained the strongest observed primary recall. Use the G13.12 scientific result and replay commands as the current handoff. [Results and replay](EAC_MT_RESULTS.md)
+
+**G13.11-E–G checkpoint · `GO_G13_12_NARROWED_SCOPE`.** The two selected modular configurations are PP-OCRv6 medium and RapidOCR Latin v5 using the frozen domain KIE. The trained Vintern configuration is a diagnostic end-to-end arm. [Baseline decision](SCIENTIFIC_READINESS.md) · [Baseline replay](QUALIFICATION_CHECKPOINT.md)
 
 **Earlier checkpoint · G13.11-A–D independent audit, statistical correction, lineage audit, and MRZ ablations.** [G13.11 audit & ablations](G13_11_AUDIT_AND_ABLATIONS.md) · [G13.10 results](G13_10_RESULTS.md) · [Contribution matrix](CONTRIBUTIONS.md)
 

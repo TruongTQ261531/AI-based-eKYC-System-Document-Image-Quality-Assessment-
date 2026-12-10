@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G13.12 · Kiểm định EAC-MT · 10/12/2026
+
+`NO_GO_METHOD_INCREMENT`. Đã tái lập 200 đầu ra OCR đã lưu trên 50 ID và triển khai B0–B10, EAC-MT cùng các ablation ở ngân sách 15/50 lượt review cặp. Full và B9 cùng bắt 14/18 cặp lỗi trên PP-OCRv6 và 14/21 trên RapidOCR. B6 bắt 15 cặp lỗi trên mỗi reader. Ba tương tác căn chỉnh theo vai trò và giá trị đều có 0 kích hoạt dương. Giữ B6 làm đối chứng thực nghiệm và B9 làm đối chứng lồng. Một vòng phát triển mới cần chứng minh có đủ tín hiệu vai trò trước khi tính cỡ mẫu hoặc dùng roster xác nhận. [Kết quả và bàn giao](g13/EAC_MT_RESULTS.md)
+
 ## G13.12 · Thiết kế EAC-MT v0.1 · 10/12/2026
 
 `GO_G13_12_PROTOTYPE_INTEGRATION` / `NOVELTY_UNESTABLISHED` / `SUPERIORITY_NOT_TESTED` / `G14_HOLD`. ChatGPT đã đối chiếu closest prior art, thu hẹp claim vào role-competitive evidence trên cặp thu nhận vật lý, xác định đối chứng mạnh có spatial/context fusion và local role-aware evidence, endpoint recall cấp physical-ID tại review budget 30% (đề xuất), và tạo prototype tính pair features + fixed-budget metrics. Synthetic self-test chạy thành công; chưa có dữ liệu thực nghiệm EAC-MT. Antigravity tiếp tục graph builder, kiểm chứng GT-free và chạy cached feature pilot trên 50 ID đã dùng, sau đó thực nghiệm development theo specification. Không mở holdout, không thay manuscript, không vượt approval để tải model. [Thiết kế và handoff](g13/G13_12_EAC_MT_DESIGN.md) · [Core](g13/eac_mt_core.py).
