@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## EASE · Work Package 1B — scientific scope & prospective protocol · 11/12/2026
+
+`CONDITIONAL_GO_CONFIRMATORY_PREPARATION` / `RESEARCH_SUBMISSION_HOLD`. Đối chiếu prior art xác định đóng góp là empirical extension về gate requalification, không claim thuật toán mới. Recount trên cùng target output: chuyển ngưỡng source quantile-80 thay vì chọn riêng target tạo thêm 14/11 admissions, trong đó 6/5 có lỗi (hai cách chia development). Khóa thiết kế endpoint excess admitted-error prevalence trên cùng target output, margin nghiên cứu 2 pp, kế hoạch 360 physical IDs (36/type) dựa trên precision cấp cụm, chỉ chạy sau khi xác minh quyền, acquisition, roster, ngưỡng và hashes. Không tải model mới, không huấn luyện, không khảo sát, không mở lại EAC-MT. Gói 2: Codex preflight và một confirmatory run theo protocol nếu tất cả kiểm tra đạt; dừng nếu acquisition/lineage/rights blocker. Chưa có kết quả confirmatory, chưa thay manuscript. [Scientific decision and protocol](g13/EASE_GATE_CONFIRMATORY_PROTOCOL_20261211.md).
+
 ## EASE 2027 · Work Package 1 · 11/12/2026
 
 Đã bàn giao kết quả tái lập trên cache cho ChatGPT rà soát đóng góp, ý nghĩa thực tiễn và thiết kế xác nhận. `RESEARCH_SUBMISSION_HOLD` và `CONFIRMATORY_HOLD` tiếp tục áp dụng. [Kết quả và lệnh tái lập](g13/GATE_TRANSFER_RESULTS_20261211.md)
