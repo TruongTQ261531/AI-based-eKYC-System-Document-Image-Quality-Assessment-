@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## EASE · Work Package 1B — scientific scope & prospective protocol · 11/12/2026
+
+`CONDITIONAL_GO_CONFIRMATORY_PREPARATION` / `RESEARCH_SUBMISSION_HOLD`. Đối chiếu prior art xác định đóng góp là empirical extension về gate requalification, không claim thuật toán mới. Recount trên cùng target output: chuyển ngưỡng source quantile-80 thay vì chọn riêng target tạo thêm 14/11 admissions, trong đó 6/5 có lỗi (hai cách chia development). Khóa thiết kế endpoint excess admitted-error prevalence trên cùng target output, margin nghiên cứu 2 pp, kế hoạch 360 physical IDs (36/type) dựa trên precision cấp cụm, chỉ chạy sau khi xác minh quyền, acquisition, roster, ngưỡng và hashes. Không tải model mới, không huấn luyện, không khảo sát, không mở lại EAC-MT. Gói 2: Codex preflight và một confirmatory run theo protocol nếu tất cả kiểm tra đạt; dừng nếu acquisition/lineage/rights blocker. Chưa có kết quả confirmatory, chưa thay manuscript. [Scientific decision and protocol](g13/EASE_GATE_CONFIRMATORY_PROTOCOL_20261211.md).
+
 ## Work Package 1 · Gate requalification · 11/12/2026
 
 Đã tái lập 50 ID, 100 ảnh và 268 quan sát trường trên mỗi reader. Độ chính xác tăng từ 209/268 lên 215/268. Cổng quality và schema vẫn cho qua 13 ảnh có lỗi, gồm 2 ca mới và 2 ca được giải quyết. Đã lưu so sánh ngưỡng confidence và kiểm kê tài nguyên. [Bàn giao thực nghiệm](g13/GATE_TRANSFER_RESULTS_20261211.md)
