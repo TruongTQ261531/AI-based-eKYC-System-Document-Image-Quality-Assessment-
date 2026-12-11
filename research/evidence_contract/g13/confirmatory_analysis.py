@@ -17,11 +17,14 @@ from .score import rate
 def load(spec, lock_hash):
     arms = {name: {} for name in ARMS}
     failures, timing, modes = Counter(), defaultdict(list), Counter()
-    paired_seconds = 0.0
+    paired_seconds, shared_pixels = 0.0, 0
     for i, row in enumerate(validate_roster(spec)):
         p = PRIVATE / "observations" / f"{i:03d}.json"
         saved = checkpoint(p, expected_checkpoint(i, row, lock_hash))
         paired_seconds += saved["seconds"]
+        shared_pixels += saved["geometry"]["view_sha256"] is not None
+        if saved["quality_failure"]:
+            failures["shared_quality/" + saved["quality_failure"]] += 1
         modes[saved["geometry"]["mode"]] += 1
         fields = refs_for(row["document_type"], row["fields"])
         for name, out in saved["readers"].items():
@@ -41,7 +44,7 @@ def load(spec, lock_hash):
     if sum(len(r.fields) for r in cohort) != spec["enrollment"]["eligible_fields"]:
         raise ValueError("Field eligibility differs from the locked inventory")
     return cohort, {"failure_counts": dict(failures), "geometry_modes": dict(modes),
-                    "same_rectified_pixel_fingerprints": len(cohort), "paired_compute_wall_seconds": paired_seconds,
+                    "same_rectified_pixel_fingerprints": shared_pixels, "paired_compute_wall_seconds": paired_seconds,
                     "reader_wall_seconds": {k: {"sum": sum(v), "median": median(v)} for k, v in timing.items()}}
 
 

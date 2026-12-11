@@ -95,7 +95,16 @@ def lock():
                               "eligible_by_type": {k: len(v) for k, v in plan["ranked"].items()}, **lineage},
                "thresholds": plan["thresholds"], "configuration": CONFIG, "pins": fingerprints(),
                "primary": {"margin": 0.02, "bootstrap_draws": 10000, "bootstrap_seed": 20261211}}
-    validate_roster(summary)
+    roster = validate_roster(summary)
+    replacement_path = PRIVATE / "replacements.json"
+    if digest(replacement_path) != lineage["replacement_log_sha256"]:
+        raise ValueError("Private reserve replacement log differs from the lineage receipt")
+    excluded = {(r["type"], r["archive_name"]) for r in json.loads(replacement_path.read_bytes())}
+    selected = [(kind, name) for kind, ranked in plan["ranked"].items()
+                for name in [f for f in ranked if (kind, f) not in excluded][:36]]
+    observed = [(r["document_type"], Path(r["image_path"]).name) for r in roster if r["capture_modality"] == "scan"]
+    if selected != observed or any(digest(Path(r["image_path"])) != r["sha256"] for r in roster):
+        raise ValueError("Enrolled capture bytes or reserve order differ from the private plan")
     seal(LOCK_PATH, encode(summary))
     print(f"Locked 360 physical IDs and 720 captures: {digest(LOCK_PATH)}", flush=True)
 
@@ -144,28 +153,38 @@ def load_readers():
 
 def capture_observation(engine, quality_engine, img):
     started = perf_counter()
-    quality = bool(quality_engine.run(img)["passed"])
-    view, inverse, mode, _ = make_view(img, engine.locate(img), "completion")
-    geometry = {"view_sha256": hashlib.sha256(np.ascontiguousarray(view)).hexdigest(),
-                "shape": list(view.shape), "inverse_transform": inverse.tolist(), "mode": mode}
+    quality_failure = geometry_failure = None
+    try:
+        quality = bool(quality_engine.run(img)["passed"])
+    except (RuntimeError, ValueError, cv2.error) as exc:
+        quality, quality_failure = False, type(exc).__name__
+    try:
+        view, inverse, mode, _ = make_view(img, engine.locate(img), "completion")
+        geometry = {"view_sha256": hashlib.sha256(np.ascontiguousarray(view)).hexdigest(),
+                    "shape": list(view.shape), "inverse_transform": inverse.tolist(), "mode": mode}
+    except (RuntimeError, ValueError, cv2.error) as exc:
+        view = None
+        geometry_failure = "geometry/" + type(exc).__name__
+        geometry = {"view_sha256": None, "shape": None, "inverse_transform": None, "mode": "failed"}
     records = {}
     for arm, reader in zip(ARMS, (READER, "v6"), strict=True):
         before = perf_counter()
-        try:
-            tokens = engine.ocr(view, reader)["predictions"]
-            failure = None
-        except Exception as exc:
-            tokens = []
-            failure = type(exc).__name__
-        if hashlib.sha256(np.ascontiguousarray(view)).hexdigest() != geometry["view_sha256"]:
-            raise ValueError("Reader modified the shared rectified input")
-        values, states = extract_fields(tokens, mode=CONFIG["kie"])
+        tokens, values, states, failure = [], {}, {}, geometry_failure
+        if view is not None:
+            try:
+                tokens = engine.ocr(view, reader)["predictions"]
+                values, states = extract_fields(tokens, mode=CONFIG["kie"])
+            except Exception as exc:
+                tokens, failure = [], "reader/" + type(exc).__name__
+            if hashlib.sha256(np.ascontiguousarray(view)).hexdigest() != geometry["view_sha256"]:
+                raise ValueError("Reader modified the shared rectified input")
         outputs = {k: mapped_field(k, values.get(k), states.get(k, "missing")) for k in ROLES}
         records[arm] = {"tokens": tokens, "predictions": outputs, "failure": failure,
                         "confidence": None if failure else (mean(t["confidence"] for t in tokens) if tokens else 0.0),
                         "gates": operational_gates(outputs, quality), "seconds": perf_counter() - before,
                         "view_sha256": geometry["view_sha256"]}
-    return {"geometry": geometry, "readers": records, "seconds": perf_counter() - started}
+    return {"geometry": geometry, "quality_failure": quality_failure,
+            "readers": records, "seconds": perf_counter() - started}
 
 
 def checkpoint(path, expected):

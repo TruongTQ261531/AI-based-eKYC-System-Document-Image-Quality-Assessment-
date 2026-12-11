@@ -4,7 +4,7 @@ from pathlib import Path
 import tarfile
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 from PIL import Image
@@ -12,7 +12,7 @@ from PIL import Image
 from research.evidence_contract.g13 import confirmatory_indexed
 from research.evidence_contract.g13.confirmatory_acquire import encode
 from research.evidence_contract.g13.confirmatory_analysis import analyze, decision, primary
-from research.evidence_contract.g13.confirmatory_run import checkpoint
+from research.evidence_contract.g13.confirmatory_run import capture_observation, checkpoint
 from research.evidence_contract.g13.gate_transfer import ARMS, GATES, Bootstrap, Capture
 
 
@@ -100,6 +100,19 @@ class ConfirmatoryTests(unittest.TestCase):
                 self.assertEqual(confirmatory_indexed.fetch_member("scan", key, idx[key]), (data, (4, 5)))
                 with self.assertRaisesRegex(ValueError, "verified member header"):
                     confirmatory_indexed.fetch_member("scan", ("fixture", "02.jpg"), idx[key])
+
+    def test_shared_geometry_failure_keeps_capture_and_excludes_confidence_admission(self):
+        engine = Mock()
+        engine.locate.side_effect = RuntimeError("fixture")
+        quality = Mock()
+        quality.run.return_value = {"passed": True}
+        data = capture_observation(engine, quality, np.zeros((3, 3, 3), dtype=np.uint8))
+        self.assertEqual(data["geometry"]["mode"], "failed")
+        for record in data["readers"].values():
+            self.assertEqual(record["failure"], "geometry/RuntimeError")
+            self.assertIsNone(record["confidence"])
+            self.assertTrue(all(p["status"] == "missing" for p in record["predictions"].values()))
+        engine.ocr.assert_not_called()
 
 
 if __name__ == "__main__":
