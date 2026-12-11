@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G13 Extension · Đối chứng gán vai trò ngày · 11/12/2026
+
+`NO_GO_METHOD_CONVENTIONAL_SUFFICIENT`. Trên cache 50 ID, quy tắc ngày sớm nhất và muộn nhất điền đúng 22 trường ngày mục tiêu, khôi phục đủ 10 ảnh trên 6 ID và phát sinh 0 lượt nhận ảnh lỗi. Độ phủ tăng từ 73/100 lên 83/100. Đối chứng nhãn và hình học không điền được giá trị nào. [Kết quả đối chứng](g13/extension/role_assignment/ROLE_ASSIGNMENT_RESULTS.md)
+
 ## G13 Extension · Kiểm tra bỏ sót trường trên cache · 11/12/2026
 
 Khớp replay trên 50 ID, 100 ảnh và 268 trường đủ điều kiện mỗi reader. PP-OCRv6 bỏ sót 52 trường. Tập typed có giá trị đúng cho 36, trong đó 26 còn nhiều ứng viên. Overlay completeness giảm ảnh lỗi được nhận từ 13 xuống 1 ở mỗi reader và giữ toàn bộ lượt nhận đúng. Hai receipt local đã lưu. [Kết quả kiểm chứng](g13/extension/LOCAL_VALIDATION_RESULTS.md)

@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G13 Extension · Đóng đề xuất phương pháp gán vai trò ngày · 11/12/2026
+
+`NO_GO_METHOD_CONVENTIONAL_SUFFICIENT` sau khi đối chứng thông thường giải đủ 22 trường và 10 ảnh mục tiêu. Bàn giao kết quả development để xem xét cùng bằng chứng G13 đã khóa. `RESEARCH_SUBMISSION_HOLD` và G09 `RELEASE_PENDING` tiếp tục áp dụng. [Bàn giao khoa học](g13/extension/role_assignment/SCIENTIFIC_HANDOFF.md)
+
 ## G13 Extension · Handoff về gán vai trò ngày · 11/12/2026
 
 `GO_TARGETED_METHOD_DESIGN` ở phạm vi một cơ chế. Trong 52 trường bị bỏ sót có 22 trường ngày vừa có giá trị đúng vừa có nhiều ứng viên. ChatGPT rà soát bất định giữa ngày sinh và ngày hết hạn sau khi đối chiếu với cách gán vai trò theo nhãn và hình học thông thường. `RESEARCH_SUBMISSION_HOLD` và G09 `RELEASE_PENDING` tiếp tục áp dụng. [Bàn giao khoa học](g13/extension/SCIENTIFIC_HANDOFF.md)
