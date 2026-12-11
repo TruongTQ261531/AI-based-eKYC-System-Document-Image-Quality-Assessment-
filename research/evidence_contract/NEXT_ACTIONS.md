@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## EASE 2027 · Work Package 1 · 11/12/2026
+
+Đã bàn giao kết quả tái lập trên cache cho ChatGPT rà soát đóng góp, ý nghĩa thực tiễn và thiết kế xác nhận. `RESEARCH_SUBMISSION_HOLD` và `CONFIRMATORY_HOLD` tiếp tục áp dụng. [Kết quả và lệnh tái lập](g13/GATE_TRANSFER_RESULTS_20261211.md)
+
 ## G13.12 · Kiểm định EAC-MT · 10/12/2026
 
 `NO_GO_METHOD_INCREMENT`. Đã tái lập 200 đầu ra OCR đã lưu trên 50 ID và triển khai B0–B10, EAC-MT cùng các ablation ở ngân sách 15/50 lượt review cặp. Full và B9 cùng bắt 14/18 cặp lỗi trên PP-OCRv6 và 14/21 trên RapidOCR. B6 bắt 15 cặp lỗi trên mỗi reader. Ba tương tác căn chỉnh theo vai trò và giá trị đều có 0 kích hoạt dương. Giữ B6 làm đối chứng thực nghiệm và B9 làm đối chứng lồng. Một vòng phát triển mới cần chứng minh có đủ tín hiệu vai trò trước khi tính cỡ mẫu hoặc dùng roster xác nhận. [Kết quả và bàn giao](g13/EAC_MT_RESULTS.md)

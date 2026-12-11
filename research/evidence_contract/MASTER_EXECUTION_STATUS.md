@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## Work Package 1 · Gate requalification · 11/12/2026
+
+Đã tái lập 50 ID, 100 ảnh và 268 quan sát trường trên mỗi reader. Độ chính xác tăng từ 209/268 lên 215/268. Cổng quality và schema vẫn cho qua 13 ảnh có lỗi, gồm 2 ca mới và 2 ca được giải quyết. Đã lưu so sánh ngưỡng confidence và kiểm kê tài nguyên. [Bàn giao thực nghiệm](g13/GATE_TRANSFER_RESULTS_20261211.md)
+
 ## G13.12 · EAC-MT empirical validation · 10/12/2026
 
 Hoàn tất graph GT-free và đánh giá 50 ID đã phơi nhiễm trên hai reader modular. So khớp 200 checkpoint, 200 bất biến hoán vị token và 100 kiểm tra đổi chiều cặp. Không phát sinh lượt OCR. Ở ngân sách 15/50, EAC-MT không tăng recall so với B9 ở cả hai cách chia cụm. Đối chứng chọn trong fold chính bắt nhiều hơn một cặp lỗi trên mỗi reader. Tương tác dương bằng 0, và ablation theo mô hình, nhãn vai trò và loại vùng MRZ không hỗ trợ kết luận ưu thế. `NO_GO_METHOD_INCREMENT` và `G14_HOLD`. [Quy trình](g13/EAC_MT_PROTOCOL.md) · [Kết quả](g13/EAC_MT_RESULTS.md)
