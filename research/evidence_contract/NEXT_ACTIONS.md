@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G13 Extension · Handoff về gán vai trò ngày · 11/12/2026
+
+`GO_TARGETED_METHOD_DESIGN` ở phạm vi một cơ chế. Trong 52 trường bị bỏ sót có 22 trường ngày vừa có giá trị đúng vừa có nhiều ứng viên. ChatGPT rà soát bất định giữa ngày sinh và ngày hết hạn sau khi đối chiếu với cách gán vai trò theo nhãn và hình học thông thường. `RESEARCH_SUBMISSION_HOLD` và G09 `RELEASE_PENDING` tiếp tục áp dụng. [Bàn giao khoa học](g13/extension/SCIENTIFIC_HANDOFF.md)
+
 ## EASE 2027 · Work Package 2 · 11/12/2026
 
 Hoàn tất đánh giá xác nhận trên 360 ID và 720 ảnh. Trên cùng đầu ra PP-OCRv6, ngưỡng chuyển từ RapidOCR nhận thêm 30 ảnh lỗi và 34 ảnh đúng. Chênh lệch tần suất nhận ảnh lỗi là +4,17 điểm phần trăm, với khoảng 95% từ 2,89 đến 5,45, vượt mốc thực tiễn 2 điểm đã khóa trước. `RESEARCH_SUBMISSION_HOLD` tiếp tục áp dụng trong lúc ChatGPT rà soát khoa học độc lập. [Kết quả và bàn giao](g13/CONFIRMATORY_RESULTS_20261211.md)

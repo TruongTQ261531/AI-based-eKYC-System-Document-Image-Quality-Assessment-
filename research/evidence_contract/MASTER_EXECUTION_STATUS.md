@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G13 Extension · Kiểm tra bỏ sót trường trên cache · 11/12/2026
+
+Khớp replay trên 50 ID, 100 ảnh và 268 trường đủ điều kiện mỗi reader. PP-OCRv6 bỏ sót 52 trường. Tập typed có giá trị đúng cho 36, trong đó 26 còn nhiều ứng viên. Overlay completeness giảm ảnh lỗi được nhận từ 13 xuống 1 ở mỗi reader và giữ toàn bộ lượt nhận đúng. Hai receipt local đã lưu. [Kết quả kiểm chứng](g13/extension/LOCAL_VALIDATION_RESULTS.md)
+
 ## Work Package 2 · Confirmatory gate requalification · 11/12/2026
 
 Khóa cohort, ngưỡng và code tại `740859c` trước suy luận. Đóng đủ 720 checkpoint cặp, 1.944 quan sát trường trên mỗi reader, bảo toàn cùng ảnh chỉnh hình. Hai lượt chấm cho JSON tổng hợp giống hệt. Endpoint chính là +4,17 điểm phần trăm, với khoảng 95% từ 2,89 đến 5,45 trên cùng đầu ra PP-OCRv6. Đã bàn giao để rà soát độc lập. [Kết quả xác nhận](g13/CONFIRMATORY_RESULTS_20261211.md)
