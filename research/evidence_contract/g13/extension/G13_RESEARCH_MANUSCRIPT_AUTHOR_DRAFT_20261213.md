@@ -117,7 +117,7 @@ Component accuracy and downstream acceptance are distinct quantities. The contro
 [2] Guo et al. On Calibration of Modern Neural Networks. ICML 2017. https://proceedings.mlr.press/v70/guo17a.html
 [3] Geifman and El-Yaniv. Selective Classification for Deep Neural Networks. NeurIPS 2017. https://arxiv.org/abs/1705.08500
 [4] Angelopoulos et al. Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control. https://arxiv.org/abs/2110.01052
-[5] ConfBench. 2026 preprint. https://arxiv.org/html/2608.01792v1 (verify final metadata)
-[6] Bulatov et al. MIDV-2020: A Comprehensive Benchmark Dataset for Identity Document Analysis. https://arxiv.org/abs/2107.00396
-[7] Tata et al. Glean: Structured Extractions from Templatic Documents. PVLDB 2021. https://research.google/pubs/glean-structured-extractions-from-templatic-documents/
-[8] Lim and Tee. An Explainable AI Framework for Identity Document Authentication in AML/KYC Verification. Future Internet 2026. https://doi.org/10.3390/fi18090485 (indexed abstract only in this review)
+[5] Priyashree Roy et al. Can You Trust the Confidence? ConfBench for Vision-Language Models on Document Extraction. arXiv:2608.01792, 2026. https://arxiv.org/abs/2608.01792
+[6] Konstantin Bulatov et al. MIDV-2020: A Comprehensive Benchmark Dataset for Identity Document Analysis. Computer Optics 46(2), 2022. https://doi.org/10.18287/2412-6179-CO-1006
+[7] Sandeep Tata et al. Glean: Structured Extractions from Templatic Documents. PVLDB 14(6), 997–1005, 2021. https://doi.org/10.14778/3447689.3447703
+[8] Eldeena Huey Yinn Lim and Tee Connie. An Explainable AI Framework for Identity Document Authentication in AML/KYC Verification. Future Internet 18(9), 485, 2026. https://doi.org/10.3390/fi18090485 (publisher abstract checked; full method comparison not established)
