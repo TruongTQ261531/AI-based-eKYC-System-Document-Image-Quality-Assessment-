@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## SE testing · Composition baseline · 13/12/2026
+
+`GO_ORDINARY_CONTRACT_BASELINE / HOLD_NEW_CHANGE_AWARE_METHOD / NO_GO_GENERIC_NOVELTY_CLAIM`. Đã chạy thực tế 24 checkpoint fixtures: 3/19 lỗi được phát hiện bởi envelope/hash, 10/19 thêm local checks, 19/19 thêm relational checks thông thường, 0/5 false alarms. Chạy 96 combinations trên mã runner thật với upstream stubs (51 output signatures, 96 mock calls, 0 OCR), tất cả quyết định như kỳ vọng. Không phải 19 lỗi tự nhiên hoặc chứng minh novelty. Audit bảy file production/test chỉ thấy một commit baseline; SmartGear/Keeper trực tiếp liên quan, full reproduction cần cloud credentials/dependencies chưa đáp ứng. Dừng phát triển thuật toán chung chung trên fixture này, chỉ mở nếu có corpus lỗi/phiên bản thực thi và residual phân biệt prior art. [Kết quả](g13/extension/se_testing/SE_COMPOSITION_RESULTS_20261213.md) · [Aggregate](g13/extension/se_testing/se_composition_summary.json). Không mở holdout, không sửa production hoặc G13, không manuscript/presentation. G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
 ## G13 · Identifier contract · 13/12/2026
 
 `HOLD_RU_ID_V1 / NO_GO_LOCAL_RECOVERY`. Đã kiểm tra B0–B3 trên 100 ảnh đã phơi lộ. Cả 10 tham chiếu Nga đều có bốn dấu cách ở mỗi ranh giới nhóm số, ngoài ba dạng cho phép. Không tính accuracy chuẩn hóa trên toàn bộ tập. Kết quả nguyên văn giữ 237/268 trường đúng, 82 lượt nhận đúng và 1 lượt nhận sai. Không phát sinh số giấy tờ hay ảnh hoàn chỉnh mới. 90 ảnh ngoài phạm vi giữ nguyên. [Kết quả](g13/extension/independent_ocr/IDENTIFIER_CONTRACT_RESULTS.md) · [Aggregate](g13/extension/independent_ocr/identifier_contract_aggregate.json).
