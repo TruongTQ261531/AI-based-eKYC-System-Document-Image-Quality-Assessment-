@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G13 WP-D · WP-C.2 integration / current method closure · 13/12/2026
+
+`NO_GO_FURTHER_METHOD_INVESTMENT_ON_THIS_SIGNAL / RESEARCH_SUBMISSION_HOLD`. Xác minh ba1765d; đối chiếu aggregate cùng 7 loại giấy tờ / 70 captures: PP-OCRv6 + completeness 52 đúng/1 lỗi, +extrema 62/1, dual-reader B5 21/0. Đây là tổng mô tả, không phải kiểm chứng độc lập hoặc so sánh matched-workload đã đo. Không mở thêm phương pháp trên tín hiệu hiện tại. Đã tích hợp WP-C.2 vào manuscript và C8 claim ledger, kiểm metadata tài liệu gần nhất. Tiếp theo: ACM author-review build, kiểm tra trang/citation và red-team release-safe; không chạy OCR hay mở cache holdout. `G09 RELEASE_PENDING` giữ nguyên. [Integration](g13/extension/WP_C2_INTEGRATION_AND_METHOD_DECISION_20261213.md) · [Manuscript](g13/extension/G13_RESEARCH_MANUSCRIPT_AUTHOR_DRAFT_20261213.md) · [Claim ledger](g13/extension/WP_D_CLAIM_EVIDENCE_AND_RELEASE_CHECK_20261213.md).
+
 ## G13 WP-C.2 · 13/12/2026
 
 `NO_GO_FURTHER_METHOD_INVESTMENT_ON_THIS_SIGNAL`. Dừng đầu tư phương pháp mới trên tín hiệu này. B5 còn 0 ID lỗi trên dev30, dưới ngưỡng sàng lọc 5 ID. Chỉ ngân sách 10 ảnh khả thi cho mọi gate trên dev30, không có mức chung trên pilot20. Mục C8 của WP-D đã có [bàn giao WP-C.2](g13/extension/cross_architecture/SCIENTIFIC_HANDOFF.md). Không dùng Vintern để xác nhận độc lập hiệu ứng chuyển ngưỡng. Không mở thêm dữ liệu hay đổi kết quả G13 đã khóa. Giữ nguyên `G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD`.
