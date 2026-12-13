@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G13 WP-C.2 · 13/12/2026
+
+`NO_GO_FURTHER_METHOD_INVESTMENT_ON_THIS_SIGNAL`. WP-C.2 hoàn tất trên hai panel development đã phơi lộ. Đã tái tạo đầy đủ aggregate Vintern và xác minh biên nhận mới giống từng byte. Trên 7 loại giấy tờ dev30, B0/B1 nhận 20 ảnh đúng và 11 ảnh sai. B3 còn 4 ảnh sai trên 3 ID. B4/B5 nhận 13/42 ảnh, không còn ID lỗi và loại 7 ảnh đúng so với B0. Trên pilot20, B5 nhận 8/28 ảnh, không có lỗi quan sát được. Vintern chỉ dùng để chẩn đoán. [Kết quả WP-C.2](g13/extension/cross_architecture/WP_C2_RESULTS.md) · [Biên nhận](g13/extension/cross_architecture/cross_architecture_dev_receipt.json). Giữ nguyên `G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD`.
+
 ## G13 WP-C.1 / WP-D · 13/12/2026
 
 `NO_GO_COMPETITIVE_INDEPENDENT_CONFIRMATION_NOW / GO_BOUNDED_CACHED_ARCHITECTURE_DIAGNOSTIC / HOLD_NEW_METHOD_CLAIM`. Đã rà tài nguyên hiện hữu, ứng viên MIDV-SH chỉ ở mức catalog (chưa xác minh nguồn gốc), không tải model/data. Tái đếm VLM dev30: 15/27 wrong values có auxiliary literal support; 13 ảnh lỗi được nhận, ít nhất một có mọi wrong field được hỗ trợ, nhưng chưa biết residual sau full contract và literal/role checks. Vintern vẫn không đạt comparator cạnh tranh, không native confidence. WP-C.2 chỉ chạy diagnostic cache cũ B0–B5, không claim xác nhận ngoài. WP-D đã có bản thảo G13 author-review và claim ledger, xác minh CFP chính thức; chưa ACM build, chưa release hoặc nộp. `G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD` giữ nguyên. [WP-C.1](g13/extension/WP_C1_INDEPENDENT_FEASIBILITY_20261213.md) · [Manuscript](g13/extension/G13_RESEARCH_MANUSCRIPT_AUTHOR_DRAFT_20261213.md) · [Claim ledger](g13/extension/WP_D_CLAIM_EVIDENCE_AND_RELEASE_CHECK_20261213.md).

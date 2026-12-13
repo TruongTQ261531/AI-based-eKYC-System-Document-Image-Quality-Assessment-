@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G13 WP-C.2 · 13/12/2026
+
+`NO_GO_FURTHER_METHOD_INVESTMENT_ON_THIS_SIGNAL`. Dừng đầu tư phương pháp mới trên tín hiệu này. B5 còn 0 ID lỗi trên dev30, dưới ngưỡng sàng lọc 5 ID. Chỉ ngân sách 10 ảnh khả thi cho mọi gate trên dev30, không có mức chung trên pilot20. Mục C8 của WP-D đã có [bàn giao WP-C.2](g13/extension/cross_architecture/SCIENTIFIC_HANDOFF.md). Không dùng Vintern để xác nhận độc lập hiệu ứng chuyển ngưỡng. Không mở thêm dữ liệu hay đổi kết quả G13 đã khóa. Giữ nguyên `G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD`.
+
 ## G13 WP-C.1 / WP-D · 13/12/2026
 
 `NO_GO_COMPETITIVE_INDEPENDENT_CONFIRMATION_NOW / GO_BOUNDED_CACHED_ARCHITECTURE_DIAGNOSTIC / HOLD_NEW_METHOD_CLAIM`. Đã rà tài nguyên hiện hữu, ứng viên MIDV-SH chỉ ở mức catalog (chưa xác minh nguồn gốc), không tải model/data. Tái đếm VLM dev30: 15/27 wrong values có auxiliary literal support; 13 ảnh lỗi được nhận, ít nhất một có mọi wrong field được hỗ trợ, nhưng chưa biết residual sau full contract và literal/role checks. Vintern vẫn không đạt comparator cạnh tranh, không native confidence. WP-C.2 chỉ chạy diagnostic cache cũ B0–B5, không claim xác nhận ngoài. WP-D đã có bản thảo G13 author-review và claim ledger, xác minh CFP chính thức; chưa ACM build, chưa release hoặc nộp. `G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD` giữ nguyên. [WP-C.1](g13/extension/WP_C1_INDEPENDENT_FEASIBILITY_20261213.md) · [Manuscript](g13/extension/G13_RESEARCH_MANUSCRIPT_AUTHOR_DRAFT_20261213.md) · [Claim ledger](g13/extension/WP_D_CLAIM_EVIDENCE_AND_RELEASE_CHECK_20261213.md).
