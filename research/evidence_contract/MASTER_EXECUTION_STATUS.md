@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G13 · Identifier contract compatibility · 13/12/2026
+
+`KEEP_NO_GO_TESTED_OCR_FALLBACK / GO_BOUNDED_CONTRACT_REPAIR / NOVELTY_UNESTABLISHED`. Xác minh 28f2f8d: 0/15 exact number recovery; không lặp OCR sweep. Audit mã nguồn phát hiện combined-domain adapter loại khoảng trắng, schema cấm khoảng trắng nội bộ, scorer giữ nguyên khoảng trắng reference; do đó 10/10 số Russian có reference chứa khoảng trắng không thể vừa exact-correct vừa qua gate cũ. Kiểm thử mô hình audit 512 cách đặt dấu cách, 511 xung đột, 3 dạng canonical được chấp nhận; không phải kết quả OCR mới. Full-frame union 2 exact Albanian + 2 relaxed Russian; crop đặc quyền 3 + 6, không phải runtime recovery. Tiếp theo chỉ sửa contract có phạm vi loại giấy tờ trên cache development, giữ endpoint gốc, báo riêng literal/canonical và đánh giá cùng endpoint. Không mở thêm OCR, holdout, dữ liệu, khảo sát hoặc viết paper/presentation. [Audit](g13/extension/independent_ocr/IDENTIFIER_CONTRACT_AUDIT_20261213.md) · [Reproduce](g13/extension/independent_ocr/identifier_contract_audit.cjs). G13 confirmatory, G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
 ## G13 · Independent OCR · 13/12/2026 · Hoàn tất
 
 `NO_GO_TESTED_OCR_FALLBACK`. Đã gỡ blocker tài nguyên, chạy 260 lượt toàn ảnh (2 timeout) và 25 lượt crop oracle trên development. Không phục hồi đúng số nào trong 15 ảnh thuộc 10 ID. Đối chứng giữ 237/268 trường đúng, nhận 82 ảnh đúng và 1 ảnh sai. Một số cấu hình nhận thêm 1–2 ảnh sai. [Kết quả](g13/extension/independent_ocr/RECOVERY_RESULTS.md) · [Aggregate](g13/extension/independent_ocr/recovery_aggregate.json). Giữ G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD.
