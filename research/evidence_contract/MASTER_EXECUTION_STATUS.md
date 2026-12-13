@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G13 · Independent OCR · Kiểm tra kết quả local · 13/12/2026
+
+`BLOCKED_LOCAL_OCR_ASSETS / PENDING`. Đã đạt 12/12 kiểm tra hình học. Không tìm thấy Tesseract CLI, eng.traineddata và rus.traineddata trên máy. Chưa chạy OCR trên ảnh G13. Chưa đo khả năng phục hồi 15 số giấy tờ còn thiếu. [Kết quả](g13/extension/independent_ocr/LOCAL_RESULTS.md)
+
 ## G13 · Independent OCR & document-number recovery · 13/12/2026
 
 Theo yêu cầu owner: **DỪNG manuscript, presentation, ACM build và chuẩn bị nộp bài**; giữ tài liệu cũ, không giao tác vụ WP-D.2. Ưu tiên cải thiện kết quả thực nghiệm, năng lực hệ thống, novelty/gap có chứng cứ và external validity. Đã xác minh Tesseract có sẵn trong cloud, chạy 24 OCR calls trên 8 bảng chữ tổng hợp phi giấy tờ; 12 kiểm tra hình học đạt, 3/8→6/8 hỗ trợ hai literal khi dùng lựa chọn góc theo confidence (không phải accuracy G13). Hướng mới là kiểm tra 15 omission document number, tách nhận dạng/segmentation/orientation khỏi role binding bằng reader độc lập và đối chứng thông thường. Cần Codex vì ảnh development chỉ có local; chỉ dùng Tesseract đã có sẵn, không tải model hoặc dữ liệu mới, không mở holdout. [Protocol và kết quả preflight](g13/extension/independent_ocr/INDEPENDENT_OCR_RECOVERY_PROTOCOL.md) · [Code](g13/extension/independent_ocr/tesseract_preflight.py). Algorithmic novelty chưa xác lập; không tái mở hướng đã NO-GO. G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
