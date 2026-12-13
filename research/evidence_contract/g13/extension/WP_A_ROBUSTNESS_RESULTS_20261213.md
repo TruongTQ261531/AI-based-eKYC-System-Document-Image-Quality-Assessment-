@@ -1,0 +1,43 @@
+# G13 WP-A · Strong baseline and robustness · 2026-12-13
+
+**WP_A_AGGREGATE_COMPLETE / NO_GO_NEW_ALGORITHM_ON_CURRENT_SIGNAL / RESEARCH_SUBMISSION_HOLD.** Scope: two exposed 50-ID development splits (100 captures total), fixed target OCR confidence, published aggregates only. No new OCR, local cache reads, fresh holdout, data acquisition, training or manual annotation. G13 confirmation and G09 RELEASE_PENDING remain unchanged.
+
+## New exact result: composition and threshold interaction
+
+Inputs pinned at 3279241002c3181485e534753dffef5b4320f913: gate_transfer_aggregate.json (blob 2b469d09b85f0b61d7e0172c1c51c47dad79f60b), extension/role_assignment/role_assignment_dev_receipt.json (bec90f1cf041e83aabdf662a51bb5c54b6c6670a), extension/dev_omission_probe_local_receipt.json (1c8946916bec67a4340d8aedd5dba39b64e8688e). See [prior reviewer audit](EASE_REVIEWER_STRENGTHENING_20261213.md) for distinct post-confirmation bounds on the 720-capture cohort. The new calculations below are on development, not confirmation.
+
+The frozen target has 72 correct captures, 28 incorrect, exactly one wrong-value field, and the ordinary common gate admits the capture with that wrong value. The previously executed conditional completeness policy admits all 72 correct captures and one erroneous capture, the same wrong-value capture (Finnish ID). The chronological extrema policy preserves all prior values, inserts 22 correct date fields with no incorrect fill, recovers ten complete captures and admits 82 correct and the same one erroneous capture. These statements are reconciled against the receipts. In both cross-fitted quantile-80 comparisons (on identical target outputs), the unique wrong-value capture is in the transferred-only confidence band: transferred composition has one wrong-value capture; requalified composition has none. Thus intersecting each historical confidence policy with either stronger gate gives **one erroneous admission under transfer and zero under requalification**, exactly +1 pp on 100 captures, not the original +6/+5 pp. Confidence is held fixed; not a claim about thresholds recalibrated after repair.
+
+| Development seed | Original marginal errors | Original marginal correct | Completeness + transferred cutoff (accepted / error) | Completeness + requalified cutoff (accepted / error) | Residual excess error prevalence |
+|---|---:|---:|---:|---:|---:|
+| primary | 6 | 8 | 73 / 1 | 64 / 0 | 1 pp |
+| sensitivity | 5 | 6 | 71 / 1 | 64 / 0 | 1 pp |
+
+No cross-record join needed: all original fully correct captures pass the previously tested completeness gate; the unique surviving erroneous admission is identified by the disjoint wrong-value error class. This is exact logical composition of published results on the same cohort, not a fresh cache replay. Correct type applicability is conditional and not a validated runtime classifier.
+
+## After conventional chronological repair: identified quantities and ranges
+
+The aggregate does not identify the confidence bands of the ten repaired captures. Enumerate allocations x,y,z of those ten originally nonvalue-only erroneous captures into both-admitted, transfer-only and neither-admitted bins. Capacities are (14,5,8) primary and (14,4,9) sensitivity; x+y+z=10. All 10 recovered captures pass the repaired gate. There are 48 and 44 feasible integer allocations respectively. Counts are sharp with respect to these published band margins alone, not guaranteed sharp if additional unpublished cross-tabulations constrain them.
+
+| Seed | Transferred accepts | Requalified accepts | Correct admissions lost by requalification | Transferred / requalified erroneous accepts |
+|---|---:|---:|---:|---:|
+| primary | 75–83 | 64–74 | 8–13 | 1 / 0 |
+| sensitivity | 72–81 | 64–74 | 6–10 | 1 / 0 |
+
+No single exact coverage estimate is asserted for repaired+confidence policies. These ranges are deterministic, not confidence intervals. Under the two-term illustrative loss model from the prior report, requalification removes one error and sacrifices 8–13 or 6–10 correct admissions after repair. Benefit depends on cost weights, which have not been measured. Zero observed errors under the stricter policy is not a population safety guarantee.
+
+## Matched acceptance workload: ordinary policy headroom
+
+Chronological extrema + completeness admits 83 captures: 82 correct, one incorrect. At an exactly specified budget B no greater than 83, a policy selecting only from this eligible set can have between max(0,B-82) and min(B,1) erroneous admissions. A score-ranked subset of size B would satisfy that bound regardless of ordering; actual subset outcomes are not measured here. At budget 80 the bound is 0–1 errors (0–1.25% accepted risk), versus 13/80 and 15/80 on the raw target confidence rankings in the two splits. This is a conventional combined-policy opportunity, NOT a measured algorithmic superiority result: the predictions have changed with repair, and the historical rank policy lacks the same gate. At budget 70 even the un-repaired completeness set (73 admissible) yields at most one error. Budget 90 is infeasible with the repaired gate, and forcibly accepting 90 out of 100 with the repaired predictions would admit at least eight erroneous captures. Report infeasibility rather than silently override the gate or use truth to rank.
+
+## Residual signal and scientific decision
+
+After the date repair, 31 eligible field errors remain on 18 erroneous captures: 15 ID omissions, 15 date omissions, one pre-existing wrong value. Only four of the 15 ID omissions have correct typed candidate support. Ten remaining DOBs with correct singleton support co-occur with unsupported ID omissions; ordinary singleton fills alone cannot complete these captures. The relevant gate residual is one accepted wrong-value capture on one Finnish ID. It is not enough evidence for a new algorithmic claim; the two cross-fitted splits reuse the same IDs, and the ten recoveries are only six physical IDs. The date rule has a known synthetic issue/expiry ambiguity counterexample and must not be called generally safe. A future stronger runtime contract must be independently specified and validated, not derived from test annotations.
+
+The original +4.17 pp confirmatory result is retained exactly for its prespecified weak-policy contrast, but the prior audit shows an upper bound <=1.39 pp on that cohort with a seven-type independent completeness mask and <=0.42 pp with full independent presence applicability. This does not estimate the effect after repair or fresh recalibration. Do not claim robust threshold-transfer harm across strong pipelines. Instead make the condition-dependence explicit: component replacement qualification should distinguish extraction completeness, semantic correctness, score transfer, and workload. This is empirical/engineering guidance rather than a new general algorithm, and still needs independent validation.
+
+**Decision:** no new gate/ranking or semantic-recovery algorithm on this development signal. No further local cache replay needed merely to re-establish the exact harmful-count contrast. Exact post-repair confidence coverage can be recovered by a bounded local join if needed for a paper table, but it cannot change the one-error residual and is not a prerequisite for this investment decision. WP-A aggregate phase complete; do not describe the stronger pipeline as independently confirmed. Next: independently assess feasibility of one genuinely different architecture or rights-cleared existing annotated evaluation setting, with same strong ordinary contracts and a prelocked endpoint. No automatic download or opening new data; no broad dataset shopping. In parallel, integrate the negative baseline result and limitations into the G13 claim ledger and manuscript design, without changing original data or opening the submission gate. If no eligible independent evaluation or distinctive residual exists, stop algorithm development rather than invent a new stage.
+
+## Reproduction
+
+Run from the research repository root: `node research/evidence_contract/g13/extension/wp_a_robustness_audit.cjs`. Script reads only the three pinned public aggregate blobs using git show; checks Git blob SHA-1s and reconciles counts. The same calculation core was executed in the ChatGPT tool environment on the verified GitHub contents and passed all checks. The Node/git wrapper has not been run in the user's local environment. No per-record data, IDs or tokens are published.
