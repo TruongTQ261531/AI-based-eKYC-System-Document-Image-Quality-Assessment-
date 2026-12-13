@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G13 WP-A · Strong baseline & robustness · 13/12/2026
+
+`WP_A_AGGREGATE_COMPLETE / NO_GO_NEW_ALGORITHM_ON_CURRENT_SIGNAL`. Trên 100 captures development, phép ghép logic giữa các aggregate khóa cho thấy completeness hoặc completeness+extrema làm hiệu ứng chuyển ngưỡng cũ từ 6/5 pp xuống đúng 1 pp ở hai split (cùng một capture Finnish ID có giá trị sai). Với 83 captures qua gate sau extrema (82 đúng, 1 lỗi), ngân sách nhận 80 có cận 0–1 lỗi; 90 không khả thi nếu giữ gate. Các khoảng coverage sau repair+confidence là cận từ margins, không phải replay mới. Không mở holdout, không đổi G13 confirmatory. Tiếp theo: thẩm định khả thi một đánh giá độc lập đủ quyền và đủ mạnh, đồng thời cập nhật claim ledger/manuscript; không tự mở thuật toán mới. `G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD` giữ nguyên. [Kết quả WP-A](g13/extension/WP_A_ROBUSTNESS_RESULTS_20261213.md) · [Audit tái lập](g13/extension/wp_a_robustness_audit.cjs).
+
 ## G13 Extension · Đối chứng gán vai trò ngày · 11/12/2026
 
 `NO_GO_METHOD_CONVENTIONAL_SUFFICIENT`. Trên cache 50 ID, quy tắc ngày sớm nhất và muộn nhất điền đúng 22 trường ngày mục tiêu, khôi phục đủ 10 ảnh trên 6 ID và phát sinh 0 lượt nhận ảnh lỗi. Độ phủ tăng từ 73/100 lên 83/100. Đối chứng nhãn và hình học không điền được giá trị nào. [Kết quả đối chứng](g13/extension/role_assignment/ROLE_ASSIGNMENT_RESULTS.md)
