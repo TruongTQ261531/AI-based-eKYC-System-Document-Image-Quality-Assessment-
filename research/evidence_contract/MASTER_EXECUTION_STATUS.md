@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## G13 · Independent OCR · 13/12/2026 · Hoàn tất
+
+`NO_GO_TESTED_OCR_FALLBACK`. Đã gỡ blocker tài nguyên, chạy 260 lượt toàn ảnh (2 timeout) và 25 lượt crop oracle trên development. Không phục hồi đúng số nào trong 15 ảnh thuộc 10 ID. Đối chứng giữ 237/268 trường đúng, nhận 82 ảnh đúng và 1 ảnh sai. Một số cấu hình nhận thêm 1–2 ảnh sai. [Kết quả](g13/extension/independent_ocr/RECOVERY_RESULTS.md) · [Aggregate](g13/extension/independent_ocr/recovery_aggregate.json). Giữ G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD.
+
 ## G13 · Independent OCR · Kiểm tra kết quả local · 13/12/2026
 
 `BLOCKED_LOCAL_OCR_ASSETS / PENDING`. Đã đạt 12/12 kiểm tra hình học. Không tìm thấy Tesseract CLI, eng.traineddata và rus.traineddata trên máy. Chưa chạy OCR trên ảnh G13. Chưa đo khả năng phục hồi 15 số giấy tờ còn thiếu. [Kết quả](g13/extension/independent_ocr/LOCAL_RESULTS.md)

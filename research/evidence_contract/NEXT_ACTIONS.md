@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G13 · Independent OCR · 13/12/2026 · Dừng tại quyết định khoa học
+
+`NO_GO_TESTED_OCR_FALLBACK`. Không tích hợp fallback Tesseract. Chỉ 2 ID có số khớp chính xác trong OCR toàn ảnh mà bộ gán trường bỏ sót. Kết quả bỏ khoảng trắng trên crop Nga chỉ dùng chẩn đoán. Không mở rộng dữ liệu, không đổi scorer hoặc kết quả G13 đã khóa. [Bàn giao](g13/extension/independent_ocr/SCIENTIFIC_HANDOFF.md).
+
 ## G13 · Independent OCR · Kiểm tra kết quả local · 13/12/2026
 
 `BLOCKED_LOCAL_OCR_ASSETS / PENDING`. Tạm dừng tại bước kiểm tra tài nguyên. Chưa đủ bằng chứng để quyết định GO hoặc NO-GO. Giữ nguyên giao thức và các mốc đối chứng. [Bàn giao](g13/extension/independent_ocr/SCIENTIFIC_HANDOFF.md)
