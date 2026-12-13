@@ -81,7 +81,7 @@ def shape_valid(p):
     try:
         if not num(p['seconds']) or p['seconds']<0:return False
         if p['quality_failure'] is not None and not isinstance(p['quality_failure'],str):return False
-        g=p['geometry']; v=g['view_sha256']
+        g=p['geometry']; v=g['view_sha256'];
         if v is not None and not isinstance(v,str):return False
         if not isinstance(g['mode'],str):return False
         if g['shape'] is not None and (len(g['shape'])!=3 or any(type(x)!=int or x<=0 for x in g['shape'])):return False
