@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G13 WP-A · Strong baseline & robustness · 13/12/2026
+
+`WP_A_AGGREGATE_COMPLETE / NO_GO_NEW_ALGORITHM_ON_CURRENT_SIGNAL`. Trên 100 captures development, phép ghép logic giữa các aggregate khóa cho thấy completeness hoặc completeness+extrema làm hiệu ứng chuyển ngưỡng cũ từ 6/5 pp xuống đúng 1 pp ở hai split (cùng một capture Finnish ID có giá trị sai). Với 83 captures qua gate sau extrema (82 đúng, 1 lỗi), ngân sách nhận 80 có cận 0–1 lỗi; 90 không khả thi nếu giữ gate. Các khoảng coverage sau repair+confidence là cận từ margins, không phải replay mới. Không mở holdout, không đổi G13 confirmatory. Tiếp theo: thẩm định khả thi một đánh giá độc lập đủ quyền và đủ mạnh, đồng thời cập nhật claim ledger/manuscript; không tự mở thuật toán mới. `G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD` giữ nguyên. [Kết quả WP-A](g13/extension/WP_A_ROBUSTNESS_RESULTS_20261213.md) · [Audit tái lập](g13/extension/wp_a_robustness_audit.cjs).
+
 ## G13 Extension · Đóng đề xuất phương pháp gán vai trò ngày · 11/12/2026
 
 `NO_GO_METHOD_CONVENTIONAL_SUFFICIENT` sau khi đối chứng thông thường giải đủ 22 trường và 10 ảnh mục tiêu. Bàn giao kết quả development để xem xét cùng bằng chứng G13 đã khóa. `RESEARCH_SUBMISSION_HOLD` và G09 `RELEASE_PENDING` tiếp tục áp dụng. [Bàn giao khoa học](g13/extension/role_assignment/SCIENTIFIC_HANDOFF.md)
