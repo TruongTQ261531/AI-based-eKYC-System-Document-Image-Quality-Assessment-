@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## SE.08-R · Kết quả thực nghiệm · 14/12/2026
+
+`SE08R_LOCAL_COMPLETE / GO_SCOPED_EMPIRICAL_EVIDENCE / NO_GO_FURTHER_EXPANSION`. Đóng SE.08-R. Giữ đóng góp thực nghiệm trong phạm vi hai reader và bộ dữ liệu đã đánh giá. Không mở nghiên cứu thuật toán mới trên các ca đã phơi lộ. Chưa có cặp nâng cấp độc lập để kiểm tra khả năng khái quát. [Quyết định](g13/extension/se_testing/SE08R_RESULTS.md) · [Tái lập](g13/extension/se_testing/SE08R_REPLAY.md). G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
 ## SE.08-R · Scientific quality strengthening · 14/12/2026
 
 `CLOUD_BOUND_COMPLETE / LOCAL_EXACT_REPLAY_REQUIRED / MATERIAL_NOVELTY_RISK_REMAINS`. User ưu tiên chất lượng project, tạm dừng paper. Cận aggregate mới: 3–6/7 hidden common-gate regressions còn tồn tại dưới conditional complete presence; không replay/CI, khác RQ2. Confirmation đã exposed; không mở lại thuật toán. [Protocol + handoff](g13/extension/se_testing/SE08R_EMPIRICAL_ROBUSTNESS_20261214.md) · [Receipt](g13/extension/se_testing/se08r_hidden_presence_bounds.json) · [Local candidate](g13/extension/se_testing/se08r_cached_replay.py). Codex cần cache local cho exact stack, strong hidden, workload và original analysis replay/Node CLI. Không OCR, model, data mới, paper, human tasks hay release. G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.

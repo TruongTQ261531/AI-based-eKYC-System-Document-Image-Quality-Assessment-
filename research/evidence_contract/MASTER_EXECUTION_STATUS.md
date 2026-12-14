@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## SE.08-R · Kết quả thực nghiệm · 14/12/2026
+
+`SE08R_LOCAL_COMPLETE / GO_SCOPED_EMPIRICAL_EVIDENCE / NO_GO_FURTHER_EXPANSION`. Đã xác minh 720 checkpoint ghép cặp. Node CLI khớp kết quả kỳ vọng và replay RQ1–RQ3 khớp SHA-256 chuẩn hóa LF. Chuyển ngưỡng nhận thêm 30 ảnh sai khi chỉ xét confidence, 16 với gate chung và 1 khi yêu cầu đủ trường. Cả ba giữ thêm 34 ảnh đúng. Gate chung kết hợp đủ trường vẫn nhận 6 ảnh bị sai số giấy tờ sau nâng cấp, thuộc 4 ID. Cả 6 qua ngưỡng mới. [Kết quả](g13/extension/se_testing/SE08R_RESULTS.md) · [Xác minh](g13/extension/se_testing/se08r_validation.json). G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
 ## SE.08-R · Scientific quality strengthening · 14/12/2026
 
 `CLOUD_BOUND_COMPLETE / LOCAL_EXACT_REPLAY_REQUIRED / MATERIAL_NOVELTY_RISK_REMAINS`. User ưu tiên chất lượng project, tạm dừng paper. Cận aggregate mới: 3–6/7 hidden common-gate regressions còn tồn tại dưới conditional complete presence; không replay/CI, khác RQ2. Confirmation đã exposed; không mở lại thuật toán. [Protocol + handoff](g13/extension/se_testing/SE08R_EMPIRICAL_ROBUSTNESS_20261214.md) · [Receipt](g13/extension/se_testing/se08r_hidden_presence_bounds.json) · [Local candidate](g13/extension/se_testing/se08r_cached_replay.py). Codex cần cache local cho exact stack, strong hidden, workload và original analysis replay/Node CLI. Không OCR, model, data mới, paper, human tasks hay release. G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
