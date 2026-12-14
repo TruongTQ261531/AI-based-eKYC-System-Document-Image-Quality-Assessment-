@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## SE.08-R · Scientific quality strengthening · 14/12/2026
+
+`CLOUD_BOUND_COMPLETE / LOCAL_EXACT_REPLAY_REQUIRED / MATERIAL_NOVELTY_RISK_REMAINS`. User ưu tiên chất lượng project, tạm dừng paper. Cận aggregate mới: 3–6/7 hidden common-gate regressions còn tồn tại dưới conditional complete presence; không replay/CI, khác RQ2. Confirmation đã exposed; không mở lại thuật toán. [Protocol + handoff](g13/extension/se_testing/SE08R_EMPIRICAL_ROBUSTNESS_20261214.md) · [Receipt](g13/extension/se_testing/se08r_hidden_presence_bounds.json) · [Local candidate](g13/extension/se_testing/se08r_cached_replay.py). Codex cần cache local cho exact stack, strong hidden, workload và original analysis replay/Node CLI. Không OCR, model, data mới, paper, human tasks hay release. G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
 ## SE.07 · Final scientific integration / ACM author-review build · 14/12/2026
 
 `AUTHOR_REVIEW_ACM_BUILD_COMPLETE / FINAL_REVIEW_REQUIRED / MATERIAL_NOVELTY_RISK_REMAINS / RESEARCH_SUBMISSION_HOLD`. G13 source riêng [main.tex](paper/g13_20261214/main.tex), tích hợp RQ1–RQ3 + SE.03–06, 6 tables/9 refs; actual ACM build 5 pages tổng, refs từ trang 5, 0 undefined refs/cites và overfull; source blobs khớp bản build. Không kéo dài bài cho đủ 10 trang. [SE.07](paper/g13_20261214/SE07_INTEGRATION_REVIEW_20261214.md) · [build receipt](paper/g13_20261214/build_receipt.json). Tiếp theo một lượt final peer review & EASE compliance (novelty/significance, references, CFP, Data Availability, anonymous release/author verification); không mở nghiên cứu mới. G09 RELEASE_PENDING và HOLD giữ nguyên.
