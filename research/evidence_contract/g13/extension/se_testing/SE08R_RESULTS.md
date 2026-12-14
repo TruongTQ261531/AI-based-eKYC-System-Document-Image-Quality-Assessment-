@@ -6,7 +6,7 @@
 
 ## Scope and locked result
 
-The original [confirmatory analysis](../../CONFIRMATORY_RESULTS_20261211.md) reproduced byte-for-byte after LF normalization. On 360 identities, 36 per type, both modalities of each ID were kept together. Reader replacement increased correct fields from 1,517 to 1,582 of 1,944 with 78 recoveries and 13 regressions. Correct captures rose from 460 to 500 of 720 with 48 recoveries and eight regressions. Both captures were correct for 197 then 222 IDs.
+The original [confirmatory analysis](../../CONFIRMATORY_RESULTS_20261211.md) reproduced byte-for-byte after LF normalization. On 360 identities, 36 per type, both modalities of each ID were kept together. Reader replacement increased correct fields from 1,517 to 1,582 of 1,944 with 78 recoveries and 13 regressions. Correct captures rose from 460 to 500 of 720 with 48 recoveries and eight regressions. Both captures were correct for 202 then 222 IDs (197 were correct under both readers).
 
 The locked RQ2 contrast is **+30/720 erroneous admissions, +4.17 percentage points (stratified cluster t 95% interval 2.89 to 5.45)**. The bootstrap sensitivity was 2.92 to 5.42 pp. This exceeds the locked +2 pp practical margin. Transfer also admitted 34 additional correct captures. Keep that inference confined to the original confidence-only contrast.
 

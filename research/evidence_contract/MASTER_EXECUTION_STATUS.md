@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## SE.09 · Independent replication feasibility · 14/12/2026
+
+`FEASIBILITY_COMPLETE / CONDITIONAL_GO_ONE_LOCAL_PREFLIGHT / HOLD_INDEPENDENT_REPLICATION_EXECUTION`. Chọn EasyOCR Latin Gen1→Gen2 theo upstream v1.7.2, khác họ PP-OCR, cùng detector CRAFT; pinned official assets chưa tải/smoke. Project từng dùng EasyOCR English nên không claim family mới; cần fresh exposure inventory. 324 ID/648 captures dự kiến từ 9 type trong MIDV-2020, ceiling 418 toàn bộ còn ngoài roster G13 (không phải verified availability); 45 dev IDs cũ, 1476 reader executions dự kiến nếu được phép chạy. [Feasibility + preflight](g13/extension/se_testing/SE09_INDEPENDENT_REPLICATION_FEASIBILITY_20261214.md) · [Receipt](g13/extension/se_testing/se09_feasibility.json). Chỉ preflight local trước, không inference trên cohort mới, không paper, không G09 release. Sửa lỗi diễn giải SE08R 197→202 ID cũ, aggregate bất biến.
+
 ## SE.08-R · Kết quả thực nghiệm · 14/12/2026
 
 `SE08R_LOCAL_COMPLETE / GO_SCOPED_EMPIRICAL_EVIDENCE / NO_GO_FURTHER_EXPANSION`. Đã xác minh 720 checkpoint ghép cặp. Node CLI khớp kết quả kỳ vọng và replay RQ1–RQ3 khớp SHA-256 chuẩn hóa LF. Chuyển ngưỡng nhận thêm 30 ảnh sai khi chỉ xét confidence, 16 với gate chung và 1 khi yêu cầu đủ trường. Cả ba giữ thêm 34 ảnh đúng. Gate chung kết hợp đủ trường vẫn nhận 6 ảnh bị sai số giấy tờ sau nâng cấp, thuộc 4 ID. Cả 6 qua ngưỡng mới. [Kết quả](g13/extension/se_testing/SE08R_RESULTS.md) · [Xác minh](g13/extension/se_testing/se08r_validation.json). G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.

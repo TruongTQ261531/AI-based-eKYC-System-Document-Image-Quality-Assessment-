@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## SE.09 · Independent replication feasibility · 14/12/2026
+
+`FEASIBILITY_COMPLETE / CONDITIONAL_GO_ONE_LOCAL_PREFLIGHT / HOLD_INDEPENDENT_REPLICATION_EXECUTION`. Chọn EasyOCR Latin Gen1→Gen2 theo upstream v1.7.2, khác họ PP-OCR, cùng detector CRAFT; pinned official assets chưa tải/smoke. Project từng dùng EasyOCR English nên không claim family mới; cần fresh exposure inventory. 324 ID/648 captures dự kiến từ 9 type trong MIDV-2020, ceiling 418 toàn bộ còn ngoài roster G13 (không phải verified availability); 45 dev IDs cũ, 1476 reader executions dự kiến nếu được phép chạy. [Feasibility + preflight](g13/extension/se_testing/SE09_INDEPENDENT_REPLICATION_FEASIBILITY_20261214.md) · [Receipt](g13/extension/se_testing/se09_feasibility.json). Chỉ preflight local trước, không inference trên cohort mới, không paper, không G09 release. Sửa lỗi diễn giải SE08R 197→202 ID cũ, aggregate bất biến.
+
 ## SE.08-R · Kết quả thực nghiệm · 14/12/2026
 
 `SE08R_LOCAL_COMPLETE / GO_SCOPED_EMPIRICAL_EVIDENCE / NO_GO_FURTHER_EXPANSION`. Đóng SE.08-R. Giữ đóng góp thực nghiệm trong phạm vi hai reader và bộ dữ liệu đã đánh giá. Không mở nghiên cứu thuật toán mới trên các ca đã phơi lộ. Chưa có cặp nâng cấp độc lập để kiểm tra khả năng khái quát. [Quyết định](g13/extension/se_testing/SE08R_RESULTS.md) · [Tái lập](g13/extension/se_testing/SE08R_REPLAY.md). G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
