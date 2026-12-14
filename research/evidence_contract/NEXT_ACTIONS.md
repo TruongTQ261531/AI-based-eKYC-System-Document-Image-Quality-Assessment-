@@ -2,7 +2,7 @@
 
 ## SE.06 · Minimal artifact readiness · 14/12/2026
 
-`AGGREGATE_CANDIDATE_READY / FULL_REPLAY_NOT_VERIFIED / RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD`. G13-only candidate gồm input aggregate rút gọn, verifier offline, expected results, README/Data Availability dự thảo; tái tính RQ1–RQ3, CI primary từ histogram/type counts, SE.03/05 bounds. Không bootstrap/rerank từ raw scores, không inference, không phát hành ZIP hay dữ liệu. P1.5 giảm thiểu nhưng chưa đóng vì full replay và release/anonymity chưa xác minh. [SE.06](g13/extension/minimal_artifact/SE06_ARTIFACT_READINESS_20261214.md) · [Candidate](g13/extension/minimal_artifact/candidate/README.md). Tiếp theo một lượt tích hợp bài và ACM build; Codex nếu cần kiểm tra cache/pins local. G09 và HOLD giữ nguyên.
+`AGGREGATE_CANDIDATE_READY / FULL_REPLAY_NOT_VERIFIED / RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD`. G13-only candidate gồm input aggregate rút gọn, verifier offline, expected results, README/Data Availability dự thảo; tái tính RQ1–RQ3, CI primary từ histogram/type counts, SE.03/05 bounds. Không bootstrap/rerank từ raw scores, không inference, không phát hành ZIP hay dữ liệu. Fresh harness: đúng 4 file allowlist, kết quả lặp lại giống nhau, 8/8 mutation bị từ chối, 0 pattern hits; [receipt nội bộ](g13/extension/minimal_artifact/internal_validation_receipt.json). Chưa chạy Node CLI thật. P1.5 giảm thiểu nhưng chưa đóng vì full replay và release/anonymity chưa xác minh. [SE.06](g13/extension/minimal_artifact/SE06_ARTIFACT_READINESS_20261214.md) · [Candidate](g13/extension/minimal_artifact/candidate/README.md). Tiếp theo một lượt tích hợp bài và ACM build; Codex nếu cần kiểm tra cache/pins local. G09 và HOLD giữ nguyên.
 
 ## SE.05 · EASE reviewer risk resolution · 13/12/2026
 
