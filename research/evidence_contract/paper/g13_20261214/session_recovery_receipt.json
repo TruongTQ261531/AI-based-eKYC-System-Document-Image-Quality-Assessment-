@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-14",
+  "scope": "Interrupted-session recovery only; no manuscript or scientific content changes",
+  "verified_prior_head": "9713e4b5f905e194c1a6aa4fa18dc3c99d58708b",
+  "original_source_commit": "295c34994f4ae70d4ad216fa4aedf10f0a64a255",
+  "source_git_blobs": {
+    "main_tex": "4088543691b13bd354056f5d68538347722b2d76",
+    "references_bib": "fd032125283e0b41d3b0419ac50f476bffcf0969"
+  },
+  "original_build_receipt_preserved": true,
+  "interrupted_local_pdf": {
+    "sha256": "c9729dcc111287ef2a43f9afc6a30e139a0dbf8628176afa947db3df0a2b3205",
+    "matches_original_receipt": false,
+    "pdfinfo_warning": "Invalid XRef entry 0",
+    "cause": "not established; do not infer cause from interruption"
+  },
+  "recovery": {
+    "command": "latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex",
+    "environment": "fresh output directory in same container; existing BibTeX PATH shim",
+    "result": "PASS",
+    "pdf_sha256": "f9809e1588e6f3327fdd8d609dfc7a7ec88a4ae721c3379c305e0b075fc48cf7",
+    "pdf_bytes": 433370,
+    "pages": 5,
+    "pdfinfo_xref_warning": false,
+    "extracted_layout_text_exactly_matches_prior_saved_text": true,
+    "overfull_boxes": 0,
+    "undefined_citations_or_references": 0,
+    "all_five_pages_rendered_and_montage_inspected": true,
+    "remaining_warning": "ACM reference format is mandatory; printacmref=false author-review setting still requires final CFP check"
+  },
+  "pdf_committed": false,
+  "new_research": false,
+  "release_approved": false,
+  "submission_status": "RESEARCH_SUBMISSION_HOLD",
+  "next": "Final Peer Review & EASE Compliance; do not rerun SE.07 scientific integration"
+}
