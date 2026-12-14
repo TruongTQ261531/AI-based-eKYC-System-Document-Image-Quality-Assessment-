@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## SE.07 · Final scientific integration / ACM author-review build · 14/12/2026
+
+`AUTHOR_REVIEW_ACM_BUILD_COMPLETE / FINAL_REVIEW_REQUIRED / MATERIAL_NOVELTY_RISK_REMAINS / RESEARCH_SUBMISSION_HOLD`. G13 source riêng [main.tex](paper/g13_20261214/main.tex), tích hợp RQ1–RQ3 + SE.03–06, 6 tables/9 refs; actual ACM build 5 pages tổng, refs từ trang 5, 0 undefined refs/cites và overfull; source blobs khớp bản build. Không kéo dài bài cho đủ 10 trang. [SE.07](paper/g13_20261214/SE07_INTEGRATION_REVIEW_20261214.md) · [build receipt](paper/g13_20261214/build_receipt.json). Tiếp theo một lượt final peer review & EASE compliance (novelty/significance, references, CFP, Data Availability, anonymous release/author verification); không mở nghiên cứu mới. G09 RELEASE_PENDING và HOLD giữ nguyên.
+
 ## SE.06 · Minimal artifact readiness · 14/12/2026
 
 `AGGREGATE_CANDIDATE_READY / FULL_REPLAY_NOT_VERIFIED / RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD`. G13-only candidate gồm input aggregate rút gọn, verifier offline, expected results, README/Data Availability dự thảo; tái tính RQ1–RQ3, CI primary từ histogram/type counts, SE.03/05 bounds. Không bootstrap/rerank từ raw scores, không inference, không phát hành ZIP hay dữ liệu. Fresh harness: đúng 4 file allowlist, kết quả lặp lại giống nhau, 8/8 mutation bị từ chối, 0 pattern hits; [receipt nội bộ](g13/extension/minimal_artifact/internal_validation_receipt.json). Chưa chạy Node CLI thật. P1.5 giảm thiểu nhưng chưa đóng vì full replay và release/anonymity chưa xác minh. [SE.06](g13/extension/minimal_artifact/SE06_ARTIFACT_READINESS_20261214.md) · [Candidate](g13/extension/minimal_artifact/candidate/README.md). Tiếp theo một lượt tích hợp bài và ACM build; Codex nếu cần kiểm tra cache/pins local. G09 và HOLD giữ nguyên.
