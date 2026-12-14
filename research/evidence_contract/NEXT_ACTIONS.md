@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## SE.06 · Minimal artifact readiness · 14/12/2026
+
+`AGGREGATE_CANDIDATE_READY / FULL_REPLAY_NOT_VERIFIED / RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD`. G13-only candidate gồm input aggregate rút gọn, verifier offline, expected results, README/Data Availability dự thảo; tái tính RQ1–RQ3, CI primary từ histogram/type counts, SE.03/05 bounds. Không bootstrap/rerank từ raw scores, không inference, không phát hành ZIP hay dữ liệu. P1.5 giảm thiểu nhưng chưa đóng vì full replay và release/anonymity chưa xác minh. [SE.06](g13/extension/minimal_artifact/SE06_ARTIFACT_READINESS_20261214.md) · [Candidate](g13/extension/minimal_artifact/candidate/README.md). Tiếp theo một lượt tích hợp bài và ACM build; Codex nếu cần kiểm tra cache/pins local. G09 và HOLD giữ nguyên.
+
 ## SE.05 · EASE reviewer risk resolution · 13/12/2026
 
 `COMPLETE_BOUNDED_SCIENTIFIC_REVIEW / GO_SCOPED_EMPIRICAL_PAPER_PREPARATION / MATERIAL_NOVELTY_RISK_REMAINS / RESEARCH_SUBMISSION_HOLD`. Đối chiếu SIGSOFT General/Benchmarking và claim ledger. Phân tích aggregate mới: confidence-only 30 lỗi marginal; nếu giao với common quality/schema gate, 11–22 lỗi và 33–34 correct marginal (cận xác định, không CI/replay); full presence upper 3. Không khẳng định vượt 2 pp với stack. Giữ 3 đóng góp thực nghiệm, giải quyết giới hạn claim, novelty/significance còn rủi ro; dừng mở rộng nghiên cứu không phục vụ RQ. [Báo cáo](g13/extension/se_testing/SE05_EASE_REVIEWER_RISK_RESOLUTION_20261213.md) · [Receipt](g13/extension/se_testing/se05_stacked_gate_bounds.json). Tiếp theo tối thiểu artifact readiness ẩn danh và một lượt tích hợp/build bài; Codex chỉ nếu phụ thuộc local. Không phát hành ZIP/G09, không sửa manuscript ở milestone này, không OCR/holdout/human task.
