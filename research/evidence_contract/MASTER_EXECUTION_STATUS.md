@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## SE.09.1 · Kiểm tra cục bộ · 14/12/2026
+
+`HOLD_PREFLIGHT_ONLY`. EasyOCR 1.7.2 và CRAFT khớp nguồn. Thiếu cả hai trọng số Latin và cả hai cấu hình đều lỗi khi nạp `fi_char.txt`. Còn 367 ứng viên theo metadata, chưa xác minh được 324 cặp độc lập. Nếu loại cả ảnh đã cache thì Latvia chỉ đủ 2/36 ID, tối đa 290/324. Dừng trước smoke OCR và khóa giao thức. Không thay model, đổi ngôn ngữ hay phân bổ lại mẫu. [Quyết định](g13/extension/se_testing/SE091_DECISION.md) · [Biên nhận](g13/extension/se_testing/se091_receipt.json). G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
 ## SE.09 · Independent replication feasibility · 14/12/2026
 
 `FEASIBILITY_COMPLETE / CONDITIONAL_GO_ONE_LOCAL_PREFLIGHT / HOLD_INDEPENDENT_REPLICATION_EXECUTION`. Chọn EasyOCR Latin Gen1→Gen2 theo upstream v1.7.2, khác họ PP-OCR, cùng detector CRAFT; pinned official assets chưa tải/smoke. Project từng dùng EasyOCR English nên không claim family mới; cần fresh exposure inventory. 324 ID/648 captures dự kiến từ 9 type trong MIDV-2020, ceiling 418 toàn bộ còn ngoài roster G13 (không phải verified availability); 45 dev IDs cũ, 1476 reader executions dự kiến nếu được phép chạy. [Feasibility + preflight](g13/extension/se_testing/SE09_INDEPENDENT_REPLICATION_FEASIBILITY_20261214.md) · [Receipt](g13/extension/se_testing/se09_feasibility.json). Chỉ preflight local trước, không inference trên cohort mới, không paper, không G09 release. Sửa lỗi diễn giải SE08R 197→202 ID cũ, aggregate bất biến.
