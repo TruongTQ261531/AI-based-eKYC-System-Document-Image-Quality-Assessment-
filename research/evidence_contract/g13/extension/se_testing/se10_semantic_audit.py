@@ -34,7 +34,7 @@ def relation(truth, value):
         return "case_and_separator_only"
     # No O/0, I/1, zero stripping, digit reorder, or fuzzy matching.
     da, db = (re.sub(r"[^0-9]", "", x) for x in (u, v))
-    return "different_digit_sequence" if da != db else "different_letter_sequence"
+    return "different_digit_sequence" if da != db else "different_alphanumeric_sequence_same_digits"
 
 def literal_support(tokens, literal):
     # Exact bounded same-token span only; no cross-token joins or oracle geometry.
@@ -51,7 +51,8 @@ def self_test():
         ("AB 0123", "ab0123", "case_and_separator_only"),
         ("AB0123", "AB123", "different_digit_sequence"),
         ("AB0123", "ABO123", "different_digit_sequence"),
-        ("AB0123", "AC0123", "different_letter_sequence"),
+        ("AB0123", "AC0123", "different_alphanumeric_sequence_same_digits"),
+        ("AB12", "A1B2", "different_alphanumeric_sequence_same_digits"),
         ("AB0123", "AB012.3", "unsupported_representation"),
     ]
     for a,b,c in pairs:
@@ -59,7 +60,7 @@ def self_test():
     require(literal_support([{"text":"NO: AB0123"}],"AB0123"), "Expected literal support")
     require(not literal_support([{"text":"XAB0123"}],"AB0123"), "Boundary mismatch")
     require(not literal_support([{"text":"AB"},{"text":"0123"}],"AB0123"), "Cross-token join")
-    return {"synthetic_checks_passed": 11}
+    return {"synthetic_checks_passed": 12}
 
 def audit():
     from ... import confirmatory_run as locked
