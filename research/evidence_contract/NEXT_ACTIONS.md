@@ -1,5 +1,9 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G14 · Hoàn tất mở rộng tính mới khoa học (EASE 2027) · 16/12/2026
+
+`ACCEPTED — MINIMUM TARGET / ALL_15_DELIVERABLES_COMPLETE / OWNER_SUBMISSION_REVIEW_READY`. Toàn bộ thí nghiệm có thể chạy hợp lệ trên tập dữ liệu được cấp quyền (`MIDV-2020`, `MIDV-500/2019`) và 5 bộ OCR cục bộ đã hoàn tất (`10/10` + `49/49` unit tests PASS; 3 vòng phản biện đối kháng đóng sạch 100% lỗi; bản thảo ACM 9 trang đã biên dịch sạch tại [build_receipt.json](paper/g14_novelty_20261215/build_receipt.json)). Bước tiếp theo thuộc thẩm quyền chủ sở hữu: (1) rà soát bản thảo [main.tex](paper/g14_novelty_20261215/main.tex) và tuyên bố AI Use / Data Availability theo CFP EASE 2027 trước khi gỡ `RESEARCH_SUBMISSION_HOLD`; (2) đóng gói bản xác minh ẩn danh (loại trừ ảnh giấy tờ và cache cục bộ) nếu dự kiến nộp artifact; (3) tùy chọn mở rộng hướng `8.5–9.0+` ở giai đoạn sau bằng VLM trích xuất tài liệu không có confidence hoặc tập giấy tờ thực tế ngoài MIDV nếu được cấp quyền tài nguyên mới. [Master Report](novelty_expansion/NOVELTY_EXPANSION_MASTER_REPORT.md) · [Checkpoint](novelty_expansion/CONTINUATION_CHECKPOINT.md).
+
 ## SE.10 · Kiểm tra sai khác số giấy tờ · 15/12/2026
 
 `SE10_COMPLETE / SCOPED_CONTENT_CLAIM / CAUSE_UNKNOWN`. Cả 6 ảnh hồi quy ẩn trên 4 giấy tờ đều sai theo tiêu chí khớp chính xác. Trong đó 3 ảnh khác dãy số, 1 ảnh khác chuỗi chữ và số dù giữ nguyên dãy số, 2 ảnh chỉ khác hoa/thường. Chưa có căn cứ coi hai cách viết là tương đương. Ảnh sai riêng do chuyển ngưỡng cũng khác chuỗi chữ và số dù giữ nguyên dãy số. Cả 7 chỉ có token khớp dự đoán theo phép kiểm đã định. Hai lượt chạy khớp từng byte, 12/12 kiểm thử đạt. [Kết luận](g13/extension/se_testing/SE10_RESULTS.md) · [Số liệu](g13/extension/se_testing/se10_validation.json). Dừng tại đây. Giữ SE.09 HOLD, G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD.
