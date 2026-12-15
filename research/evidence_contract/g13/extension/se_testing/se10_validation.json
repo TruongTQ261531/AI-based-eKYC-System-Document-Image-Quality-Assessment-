@@ -1,0 +1,35 @@
+{
+  "adapter_replays": 14,
+  "checked_captures": 720,
+  "checkpoint_chain": "837a93f678036a809ed1d892c490700809ac26867843868e04ef9b77ba3a8de6",
+  "events": {
+    "hidden": {
+      "captures": 6,
+      "lexical_relation": {
+        "case_only": 2,
+        "different_alphanumeric_sequence_same_digits": 1,
+        "different_digit_sequence": 3
+      },
+      "physical_ids": 4,
+      "target_token_literal_support": {
+        "prediction_only": 6
+      }
+    },
+    "marginal": {
+      "captures": 1,
+      "lexical_relation": {
+        "different_alphanumeric_sequence_same_digits": 1
+      },
+      "physical_ids": 1,
+      "target_token_literal_support": {
+        "prediction_only": 1
+      }
+    }
+  },
+  "hidden_both_cutoffs": 5,
+  "hidden_still_target_requalified": 6,
+  "lock_sha256": "e6945488679400b6ae1725fb83a0e09e8a2ae40965e99332ab804f0882fc332e",
+  "new_inference_calls": 0,
+  "scope": "posthoc lexical and cached-token diagnostic; not semantic equivalence or causal attribution",
+  "verified_matrices": 3
+}

@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## SE.10 · Kiểm tra sai khác số giấy tờ · 15/12/2026
+
+`SE10_COMPLETE / SCOPED_CONTENT_CLAIM / CAUSE_UNKNOWN`. Cả 6 ảnh hồi quy ẩn trên 4 giấy tờ đều sai theo tiêu chí khớp chính xác. Trong đó 3 ảnh khác dãy số, 1 ảnh khác chuỗi chữ và số dù giữ nguyên dãy số, 2 ảnh chỉ khác hoa/thường. Chưa có căn cứ coi hai cách viết là tương đương. Ảnh sai riêng do chuyển ngưỡng cũng khác chuỗi chữ và số dù giữ nguyên dãy số. Cả 7 chỉ có token khớp dự đoán theo phép kiểm đã định. Hai lượt chạy khớp từng byte, 12/12 kiểm thử đạt. [Kết luận](g13/extension/se_testing/SE10_RESULTS.md) · [Số liệu](g13/extension/se_testing/se10_validation.json). Dừng tại đây. Giữ SE.09 HOLD, G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD.
+
 ## SE.10 + External Artifact · 15/12/2026
 
 `CLOUD_SCOPE_AND_RUNNER_READY / LOCAL_CHECKPOINT_AUDIT_REQUIRED / AGGREGATE_V2_SE08R_CLI_VERIFIED / EXTERNAL_RELEASE_PENDING`. SE10 candidate kiểm đúng 6 hidden + 1 marginal, 720 matrices reconciliation, frozen adapter replay 14 lượt, phân biệt literal content/format và token support, không claim causal binding, không OCR. [Protocol](g13/extension/se_testing/SE10_SEMANTIC_VALIDITY_20261215.md) · [Runner](g13/extension/se_testing/se10_semantic_audit.py). Artifact v2 7 file, 20 fixed + 9 feasible matched tables, 11 infeasible, JS harness 2 lượt/8 mutation rejects; Node CLI v2 cloud thật 2 lượt khớp byte và Git blobs, không public release. [Readiness](g13/extension/minimal_artifact/EXTERNAL_ARTIFACT_USABILITY_20261215.md) · [Candidate](g13/extension/minimal_artifact/candidate_v2/README.md). Chỉ Codex chạy audit local và chốt claim; Node smoke đã xác minh phần mới, không cần lặp nếu không đổi package; giữ SE09 HOLD, G09 RELEASE_PENDING, RESEARCH_SUBMISSION_HOLD. Không paper hoặc nghiên cứu mới.
