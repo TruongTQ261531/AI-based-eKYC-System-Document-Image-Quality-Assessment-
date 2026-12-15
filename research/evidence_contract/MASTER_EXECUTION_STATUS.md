@@ -1,5 +1,9 @@
 # EASE 2027 · Master execution
 
+## SE.10 + External Artifact · 15/12/2026
+
+`CLOUD_SCOPE_AND_RUNNER_READY / LOCAL_CHECKPOINT_AUDIT_REQUIRED / AGGREGATE_V2_CANDIDATE_READY / EXTERNAL_RELEASE_PENDING`. SE10 candidate kiểm đúng 6 hidden + 1 marginal, 720 matrices reconciliation, frozen adapter replay 14 lượt, phân biệt literal content/format và token support, không claim causal binding, không OCR. [Protocol](g13/extension/se_testing/SE10_SEMANTIC_VALIDITY_20261215.md) · [Runner](g13/extension/se_testing/se10_semantic_audit.py). Artifact v2 7 file, 20 fixed + 9 feasible matched tables, 11 infeasible, JS harness 2 lượt/8 mutation rejects; Node CLI v2 chờ local smoke, không public release. [Readiness](g13/extension/minimal_artifact/EXTERNAL_ARTIFACT_USABILITY_20261215.md) · [Candidate](g13/extension/minimal_artifact/candidate_v2/README.md). Chỉ Codex chạy audit và Node smoke, chốt claim; giữ SE09 HOLD, G09 RELEASE_PENDING, RESEARCH_SUBMISSION_HOLD. Không paper hoặc nghiên cứu mới.
+
 ## SE.09.1 · Kiểm tra cục bộ · 14/12/2026
 
 `HOLD_PREFLIGHT_ONLY`. EasyOCR 1.7.2 và CRAFT khớp nguồn. Thiếu cả hai trọng số Latin và cả hai cấu hình đều lỗi khi nạp `fi_char.txt`. Còn 367 ứng viên theo metadata, chưa xác minh được 324 cặp độc lập. Nếu loại cả ảnh đã cache thì Latvia chỉ đủ 2/36 ID, tối đa 290/324. Dừng trước smoke OCR và khóa giao thức. Không thay model, đổi ngôn ngữ hay phân bổ lại mẫu. [Quyết định](g13/extension/se_testing/SE091_DECISION.md) · [Biên nhận](g13/extension/se_testing/se091_receipt.json). G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
