@@ -1,0 +1,33 @@
+{
+  "experiment_id": "ws4_stage_d_confirmation_oneshot_v2",
+  "primary_pair": "T1_pp_v4_to_v5",
+  "n_samples": 1143,
+  "n_docs_dis": 233,
+  "n_reg": 102,
+  "baselines_evaluated": [
+    "random",
+    "raw_conf_diff",
+    "maxp",
+    "deepgini",
+    "token_entropy",
+    "word_t_scaling",
+    "naive_perturbation_jcodh",
+    "ecdf_only",
+    "v1_asymmetric_s_bp",
+    "riskblend_supervised_dev",
+    "aux_ocr_proxy"
+  ],
+  "ap_proposed": 0.42814728733526525,
+  "ap_baseline": 0.12355943605112739,
+  "delta_ap": 0.30458785128413784,
+  "ci95_low": 0.212259,
+  "ci95_high": 0.412338,
+  "p_holm": 0.005997,
+  "std_ap_proposed_pi20": 0.622988,
+  "std_ap_baseline_pi20": 0.263477,
+  "delta_std_ap_pi20": 0.359511,
+  "p_holm_std_ap": 0.005997,
+  "auroc_proposed": 0.859793,
+  "auroc_baseline": 0.637085,
+  "false_safe_rate": 0.0
+}
