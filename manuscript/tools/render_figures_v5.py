@@ -8,7 +8,7 @@ from matplotlib.lines import Line2D
 P=Path(__file__).resolve().parent.parent
 R=P.parent
 agg=R/"research/evidence_contract/novelty_expansion/confirmatory_novelty_aggregate.json"
-boot=R/"rene_upgrade_out/fixed_budget_bootstrap_results_v2.json"
+boot=R/"replication/fixed_budget_bootstrap_results_v2.json"
 expected={agg:"4f66d4c6dc6b02c101a994fb060ed0a4e5c0f32e35d19448b4066e68c96c346a",boot:"e28c1c2b97df49499db6f9aabac7559b8fa7b5858642df4d7ba382d3cb987bb5"}
 for p,h in expected.items():
     assert hashlib.sha256(p.read_bytes()).hexdigest()==h,p.name

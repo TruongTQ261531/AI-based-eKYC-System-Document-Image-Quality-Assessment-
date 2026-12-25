@@ -1,0 +1,372 @@
+{
+  "date": "2026-12-25",
+  "purpose": "Organizational directory refactoring without a scientific revision",
+  "previous_main": "452e466567888bae9dd17c6b4257241c7cc47b52",
+  "unchanged_branch": {
+    "name": "research/application-algorithm-feasibility",
+    "head": "0601ac242cf8cc0b040087b13440ce3ed3289f5e"
+  },
+  "directory_mapping": {
+    "paper_ease2027_rene_v5/": "manuscript/",
+    "paper_ease2027_rene_v4/": "manuscript/audit/reference_snapshot/",
+    "rene_upgrade_out/": "replication/"
+  },
+  "files_before": 134,
+  "files_after": 135,
+  "moved_paths": 53,
+  "existing_files_byte_identical": 129,
+  "modified_files": [
+    "README.md",
+    ".gitattributes",
+    "manuscript/tools/audit_v5.py",
+    "manuscript/tools/render_figures_v5.py",
+    "manuscript/audit/LOCK_AND_EXPORT_RECEIPT.json"
+  ],
+  "added_files": [
+    "replication/REPOSITORY_LAYOUT_20261225.json"
+  ],
+  "verification": {
+    "status": "PASS",
+    "author_audit": "LOCK_AND_EXPORT_PASS",
+    "locked_files": 9,
+    "fixed_budget_csv_cells": 621,
+    "reference_snapshot_csvs": 11,
+    "supplementary_table_blocks": 12,
+    "reference_inputs": 14,
+    "g13_aggregate_node_check": "PASS",
+    "se08r_aggregate_node_check": "PASS",
+    "readme_relative_links_checked": 13,
+    "readme_missing_relative_paths": 0,
+    "latex_build_disposable_copy": "PASS",
+    "main_pages": 8,
+    "supplementary_pages": 6,
+    "original_manuscript_sha256": "17290c7da6020091d5040de01ebe766fdd1f06e0ce20069a7cb36038a00e4580",
+    "original_supplement_sha256": "70cabe1e709c76607e8652668089a6b83d8a070f672787762de361b97f3bdbce",
+    "original_author_source_zip_sha256": "e05f740db5c71a00354650a8eb492aa9a0fa8d48c878dc98ab44c9f4df0f5d88",
+    "original_reviewer_zip_sha256": "64e3c76eec2abad0a430fed929ea7a27f38d952cf64b4c5a91ab20c0e49a06d9",
+    "new_OCR_inference_calls": 0,
+    "new_bootstrap_runs": 0,
+    "manuscript_content_changed": false
+  },
+  "historical_receipt_policy": "The prior repository cleanup receipt and original author/reviewer archives remain byte-identical; they refer to historical paths. The author-side lock-and-export receipt was regenerated from the relocated files; only the four artifact path keys changed. The current reviewer artifact and source PDF files were not replaced by the disposable recompiled outputs.",
+  "moved_files": [
+    {
+      "from": "paper_ease2027_rene_v4/generated/numbers.tex",
+      "to": "manuscript/audit/reference_snapshot/generated/numbers.tex",
+      "previous_git_blob": "0c37d7676b3ed5375a8ad7c644490ceb12eb584b",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/references.bib",
+      "to": "manuscript/audit/reference_snapshot/references.bib",
+      "previous_git_blob": "640b7ce47c8578788b015df3c9fc950fc9f389c4",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/supplementary/csv/S1_baseline_m20_cap.csv",
+      "to": "manuscript/audit/reference_snapshot/supplementary/csv/S1_baseline_m20_cap.csv",
+      "previous_git_blob": "ae4241a2110e0b66afb23a5528a7eb5788f67bd0",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/supplementary/csv/S2_null_fixed_points.csv",
+      "to": "manuscript/audit/reference_snapshot/supplementary/csv/S2_null_fixed_points.csv",
+      "previous_git_blob": "2800aff15afb8b55f0c3a60a75bfe1114c85c0fa",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/supplementary/csv/S3_m519_prosp_all_signals.csv",
+      "to": "manuscript/audit/reference_snapshot/supplementary/csv/S3_m519_prosp_all_signals.csv",
+      "previous_git_blob": "1a0c2a3748871ef168cb2a7f867624865e93ff47",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/supplementary/csv/S4_m20_studio_and_taxonomy.csv",
+      "to": "manuscript/audit/reference_snapshot/supplementary/csv/S4_m20_studio_and_taxonomy.csv",
+      "previous_git_blob": "30cd634fdc63e53284ee199644a879fcb4933c6e",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/supplementary/csv/S5a_cutoff_transfer_full.csv",
+      "to": "manuscript/audit/reference_snapshot/supplementary/csv/S5a_cutoff_transfer_full.csv",
+      "previous_git_blob": "94d4b11cf5cc9c43975fffcdf685a8e956312b6d",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/supplementary/csv/S5b_cross_dataset_transfer.csv",
+      "to": "manuscript/audit/reference_snapshot/supplementary/csv/S5b_cross_dataset_transfer.csv",
+      "previous_git_blob": "c248309e9dbde6d68b36c0563a41907c3ea54f4f",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/supplementary/csv/S6_triage_39_pairs.csv",
+      "to": "manuscript/audit/reference_snapshot/supplementary/csv/S6_triage_39_pairs.csv",
+      "previous_git_blob": "27378584e92ab874976f2b43756be998507a41d7",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/supplementary/csv/S7a_bootci_23_supported_10_20_30.csv",
+      "to": "manuscript/audit/reference_snapshot/supplementary/csv/S7a_bootci_23_supported_10_20_30.csv",
+      "previous_git_blob": "74b282e1cb668d85e58fe261598770db5a42148a",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/supplementary/csv/S7b_17_suppressed_pairs.csv",
+      "to": "manuscript/audit/reference_snapshot/supplementary/csv/S7b_17_suppressed_pairs.csv",
+      "previous_git_blob": "73d4bedd3dbf07d186a6305b4ffe646bb8564b27",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/supplementary/csv/S8_forensic_6_plus_1.csv",
+      "to": "manuscript/audit/reference_snapshot/supplementary/csv/S8_forensic_6_plus_1.csv",
+      "previous_git_blob": "2b0726bc19cb87285295edb241f7696602b06199",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/supplementary/csv/S9_latency_breakdown.csv",
+      "to": "manuscript/audit/reference_snapshot/supplementary/csv/S9_latency_breakdown.csv",
+      "previous_git_blob": "8841fab852382a8b1f2337ba51f77c7696457986",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v4/supplementary/supplementary_results.tex",
+      "to": "manuscript/audit/reference_snapshot/supplementary/supplementary_results.tex",
+      "previous_git_blob": "8bc41d4fdb326ff3af6a11ac142adc7601ea6f19",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/GATE_RECEIPT.json",
+      "to": "manuscript/GATE_RECEIPT.json",
+      "previous_git_blob": "8b2b8522c1703dfe34d431fd9006ed19acda9e3a",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/audit/LOCK_AND_EXPORT_RECEIPT.json",
+      "to": "manuscript/audit/LOCK_AND_EXPORT_RECEIPT.json",
+      "previous_git_blob": "d76bff96876988a01543646b77308f959e1657ff",
+      "content_unchanged": false
+    },
+    {
+      "from": "paper_ease2027_rene_v5/audit/V4_CLAIM_PROVENANCE_MAP.csv",
+      "to": "manuscript/audit/V4_CLAIM_PROVENANCE_MAP.csv",
+      "previous_git_blob": "525ec9a6ec5b7ef8c0d7c44674abf8241a1e7ac4",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/audit/V4_REFERENCE_PROVENANCE.csv",
+      "to": "manuscript/audit/V4_REFERENCE_PROVENANCE.csv",
+      "previous_git_blob": "1fbb1f4f324d86eff5c9c0c7bf61eff6a4821e4f",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/audit/V4_TABLE_RELOCATION_MAP.csv",
+      "to": "manuscript/audit/V4_TABLE_RELOCATION_MAP.csv",
+      "previous_git_blob": "5e85ea8a52aa77d55bd435e259a187518a3f1bff",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/figures/asset_manifest.json",
+      "to": "manuscript/figures/asset_manifest.json",
+      "previous_git_blob": "281aec32aaa10b92ab3148a8e7b86762af4fee25",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/figures/fig1_regime_association.pdf",
+      "to": "manuscript/figures/fig1_regime_association.pdf",
+      "previous_git_blob": "e043ddf32e9ddb22e4c42b4164cbc6d01894237e",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/figures/fig2_fixed_budget_forest.pdf",
+      "to": "manuscript/figures/fig2_fixed_budget_forest.pdf",
+      "previous_git_blob": "18c0a0f4bd005e36baaf63a03baec8362b5e7a51",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/generated/numbers.tex",
+      "to": "manuscript/generated/numbers.tex",
+      "previous_git_blob": "0c37d7676b3ed5375a8ad7c644490ceb12eb584b",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/generated/tab1_suites.tex",
+      "to": "manuscript/generated/tab1_suites.tex",
+      "previous_git_blob": "f72bd5fa65e4cfa1c04b22d3905a71c97914eec6",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/generated/tab2_transfer.tex",
+      "to": "manuscript/generated/tab2_transfer.tex",
+      "previous_git_blob": "a66f3a9e2ee711e7d5598a41514190c72b2bd669",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/generated/tab3_latency.tex",
+      "to": "manuscript/generated/tab3_latency.tex",
+      "previous_git_blob": "7b75de26214f88225a53320f94c31eb46a24b025",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/macros_pending.tex",
+      "to": "manuscript/macros_pending.tex",
+      "previous_git_blob": "bf0d36e0b4b6f3e0b85fe0a7ed729a34d7107f0d",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/main.bbl",
+      "to": "manuscript/main.bbl",
+      "previous_git_blob": "cdee28fbe2723e29cdf1978d14cc6f951e255370",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/main.pdf",
+      "to": "manuscript/main.pdf",
+      "previous_git_blob": "be69f64f4da3b1b48abf33d78e046f0b682168e6",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/main.tex",
+      "to": "manuscript/main.tex",
+      "previous_git_blob": "ec1a62a149a7d5fcf5b91e479e543cd926206603",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/references.bib",
+      "to": "manuscript/references.bib",
+      "previous_git_blob": "640b7ce47c8578788b015df3c9fc950fc9f389c4",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/csv/S1_baseline_m20_cap.csv",
+      "to": "manuscript/supplementary/csv/S1_baseline_m20_cap.csv",
+      "previous_git_blob": "ae4241a2110e0b66afb23a5528a7eb5788f67bd0",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/csv/S2_null_fixed_points.csv",
+      "to": "manuscript/supplementary/csv/S2_null_fixed_points.csv",
+      "previous_git_blob": "2800aff15afb8b55f0c3a60a75bfe1114c85c0fa",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/csv/S3_m519_prosp_all_signals.csv",
+      "to": "manuscript/supplementary/csv/S3_m519_prosp_all_signals.csv",
+      "previous_git_blob": "1a0c2a3748871ef168cb2a7f867624865e93ff47",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/csv/S4_m20_studio_and_taxonomy.csv",
+      "to": "manuscript/supplementary/csv/S4_m20_studio_and_taxonomy.csv",
+      "previous_git_blob": "30cd634fdc63e53284ee199644a879fcb4933c6e",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/csv/S5a_cutoff_transfer_full.csv",
+      "to": "manuscript/supplementary/csv/S5a_cutoff_transfer_full.csv",
+      "previous_git_blob": "94d4b11cf5cc9c43975fffcdf685a8e956312b6d",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/csv/S5b_cross_dataset_transfer.csv",
+      "to": "manuscript/supplementary/csv/S5b_cross_dataset_transfer.csv",
+      "previous_git_blob": "c248309e9dbde6d68b36c0563a41907c3ea54f4f",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/csv/S6_triage_39_pairs.csv",
+      "to": "manuscript/supplementary/csv/S6_triage_39_pairs.csv",
+      "previous_git_blob": "27378584e92ab874976f2b43756be998507a41d7",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/csv/S7a_bootci_23_supported_10_20_30.csv",
+      "to": "manuscript/supplementary/csv/S7a_bootci_23_supported_10_20_30.csv",
+      "previous_git_blob": "74b282e1cb668d85e58fe261598770db5a42148a",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/csv/S7b_17_suppressed_pairs.csv",
+      "to": "manuscript/supplementary/csv/S7b_17_suppressed_pairs.csv",
+      "previous_git_blob": "73d4bedd3dbf07d186a6305b4ffe646bb8564b27",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/csv/S8_forensic_6_plus_1.csv",
+      "to": "manuscript/supplementary/csv/S8_forensic_6_plus_1.csv",
+      "previous_git_blob": "2b0726bc19cb87285295edb241f7696602b06199",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/csv/S9_latency_breakdown.csv",
+      "to": "manuscript/supplementary/csv/S9_latency_breakdown.csv",
+      "previous_git_blob": "8841fab852382a8b1f2337ba51f77c7696457986",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/supplementary_results.pdf",
+      "to": "manuscript/supplementary/supplementary_results.pdf",
+      "previous_git_blob": "907eeb080cf553891cbe776e769a5bb8af040946",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/supplementary/supplementary_results.tex",
+      "to": "manuscript/supplementary/supplementary_results.tex",
+      "previous_git_blob": "6d2e84c0c825493a8b2d7c5db378044d31b55b89",
+      "content_unchanged": true
+    },
+    {
+      "from": "paper_ease2027_rene_v5/tools/audit_v5.py",
+      "to": "manuscript/tools/audit_v5.py",
+      "previous_git_blob": "3cb7023578b667f12e3300a8dfe2b09b477d0b05",
+      "content_unchanged": false
+    },
+    {
+      "from": "paper_ease2027_rene_v5/tools/render_figures_v5.py",
+      "to": "manuscript/tools/render_figures_v5.py",
+      "previous_git_blob": "8fc401af8d548b00a6f54f22ce65b8ce6b64116c",
+      "content_unchanged": false
+    },
+    {
+      "from": "rene_upgrade_out/ARTIFACT_VERIFICATION_20261225.json",
+      "to": "replication/ARTIFACT_VERIFICATION_20261225.json",
+      "previous_git_blob": "5a1bad41fa52540c9e3f1234ff38597c0168191f",
+      "content_unchanged": true
+    },
+    {
+      "from": "rene_upgrade_out/EASE2027_RENE_v5_author_source.zip",
+      "to": "replication/EASE2027_RENE_v5_author_source.zip",
+      "previous_git_blob": "81970b80c97653965950b58b14fdc174b4152941",
+      "content_unchanged": true
+    },
+    {
+      "from": "rene_upgrade_out/REPOSITORY_CLEANUP_20261225.json",
+      "to": "replication/REPOSITORY_CLEANUP_20261225.json",
+      "previous_git_blob": "c53a8ff6cd063b577813e641c4da1f8d888f4caa",
+      "content_unchanged": true
+    },
+    {
+      "from": "rene_upgrade_out/clean_room_receipt.json",
+      "to": "replication/clean_room_receipt.json",
+      "previous_git_blob": "588eb232a0bf3ba4bc3c0c3678ec6f054e3db0e2",
+      "content_unchanged": true
+    },
+    {
+      "from": "rene_upgrade_out/deidentified_field_scores_v2.jsonl.gz",
+      "to": "replication/deidentified_field_scores_v2.jsonl.gz",
+      "previous_git_blob": "de9355f19c5935a32babd89a772397156dade4a8",
+      "content_unchanged": true
+    },
+    {
+      "from": "rene_upgrade_out/ease2027_rene_artifact_v2.zip",
+      "to": "replication/ease2027_rene_artifact_v2.zip",
+      "previous_git_blob": "f216776ccdbe561be7dcd59ca0bd7a90f0454ae1",
+      "content_unchanged": true
+    },
+    {
+      "from": "rene_upgrade_out/fixed_budget_bootstrap_results_v2.json",
+      "to": "replication/fixed_budget_bootstrap_results_v2.json",
+      "previous_git_blob": "21e3a886e216c61fde1df780b91653aafb2d969a",
+      "content_unchanged": true
+    }
+  ]
+}

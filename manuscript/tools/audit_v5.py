@@ -2,20 +2,21 @@
 from pathlib import Path
 import csv, hashlib, json, gzip, zipfile, math, re
 R=Path(__file__).resolve().parent.parent.parent
-P=R/"paper_ease2027_rene_v5"; OLD=R/"paper_ease2027_rene_v4"
-A=R/"rene_upgrade_out"
+P=Path(__file__).resolve().parent.parent; OLD=P/"audit/reference_snapshot"
+A=R/"replication"
 hashes={
 "research/evidence_contract/novelty_expansion/confirmatory_novelty_aggregate.json":"4f66d4c6dc6b02c101a994fb060ed0a4e5c0f32e35d19448b4066e68c96c346a",
 "research/evidence_contract/g13/confirmatory_aggregate.json":"b868c96cbf09c9e4373b512c21be1722fe7ccb8c964b2ad8645c5d5b54eb6838",
 "research/evidence_contract/g13/confirmatory_lock.json":"e6945488679400b6ae1725fb83a0e09e8a2ae40965e99332ab804f0882fc332e",
 "research/evidence_contract/g13/extension/se_testing/se05_stacked_gate_bounds.json":"3a2b1a97318314609db9fde37bb0a08fc67b9642002b5e1eeca64a45558934b2",
 "research/evidence_contract/g13/extension/se_testing/se10_validation.json":"ae15b7cb06fbc935e6bbae6c26d669416035870cd88fbe9e7441c4ea597e2800",
-"rene_upgrade_out/fixed_budget_bootstrap_results_v2.json":"e28c1c2b97df49499db6f9aabac7559b8fa7b5858642df4d7ba382d3cb987bb5",
-"rene_upgrade_out/deidentified_field_scores_v2.jsonl.gz":"e14348e2659d5083ffa7368dc206bac9f78e30458e86ce9c4202b14ac60f81cc",
-"rene_upgrade_out/ease2027_rene_artifact_v2.zip":"64e3c76eec2abad0a430fed929ea7a27f38d952cf64b4c5a91ab20c0e49a06d9",
-"rene_upgrade_out/clean_room_receipt.json":"7d8270adbd4828c942d32436072b6c70797cd34787edfc937dbcfac5d8e8cfeb"}
+"replication/fixed_budget_bootstrap_results_v2.json":"e28c1c2b97df49499db6f9aabac7559b8fa7b5858642df4d7ba382d3cb987bb5",
+"replication/deidentified_field_scores_v2.jsonl.gz":"e14348e2659d5083ffa7368dc206bac9f78e30458e86ce9c4202b14ac60f81cc",
+"replication/ease2027_rene_artifact_v2.zip":"64e3c76eec2abad0a430fed929ea7a27f38d952cf64b4c5a91ab20c0e49a06d9",
+"replication/clean_room_receipt.json":"7d8270adbd4828c942d32436072b6c70797cd34787edfc937dbcfac5d8e8cfeb"}
 for f,h in hashes.items():assert hashlib.sha256((R/f).read_bytes()).hexdigest()==h,f
-csvpaths=list((OLD/"supplementary/csv").glob("*.csv"))
+csvpaths=sorted((OLD/"supplementary/csv").glob("*.csv"))
+assert len(csvpaths)==11, "Reference snapshot must contain exactly 11 companion CSVs"
 for f in csvpaths+[OLD/"generated/numbers.tex",OLD/"references.bib"]:
     assert f.read_bytes()==(P/f.relative_to(OLD)).read_bytes(),f.name
 oldtex=(OLD/"supplementary/supplementary_results.tex").read_text()

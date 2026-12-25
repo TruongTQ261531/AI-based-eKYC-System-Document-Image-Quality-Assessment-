@@ -23,11 +23,11 @@ The evaluation uses five conventional OCR engines across MIDV-500/2019 mobile cr
 
 | Material | Download / inspect |
 | --- | --- |
-| Current manuscript | [PDF](paper_ease2027_rene_v5/main.pdf) · [LaTeX](paper_ease2027_rene_v5/main.tex) |
-| Supplementary results | [PDF](paper_ease2027_rene_v5/supplementary/supplementary_results.pdf) · [CSV tables](paper_ease2027_rene_v5/supplementary/csv/) |
-| Author source package | [Original v5 ZIP](rene_upgrade_out/EASE2027_RENE_v5_author_source.zip) |
-| Anonymous reviewer package | [Original artifact v2 ZIP](rene_upgrade_out/ease2027_rene_artifact_v2.zip) · [Clean-room receipt](rene_upgrade_out/clean_room_receipt.json) |
-| Evidence and audit | [Frozen aggregates](research/evidence_contract/novelty_expansion/confirmatory_novelty_aggregate.json) · [G13 lock](research/evidence_contract/g13/confirmatory_lock.json) · [Verification receipt](rene_upgrade_out/ARTIFACT_VERIFICATION_20261225.json) · [v5 gate receipt](paper_ease2027_rene_v5/GATE_RECEIPT.json) |
+| Current manuscript | [PDF](manuscript/main.pdf) · [LaTeX](manuscript/main.tex) |
+| Supplementary results | [PDF](manuscript/supplementary/supplementary_results.pdf) · [CSV tables](manuscript/supplementary/csv/) |
+| Author source package | [Original v5 ZIP](replication/EASE2027_RENE_v5_author_source.zip) |
+| Anonymous reviewer package | [Original artifact v2 ZIP](replication/ease2027_rene_artifact_v2.zip) · [Clean-room receipt](replication/clean_room_receipt.json) |
+| Evidence and audit | [Frozen aggregates](research/evidence_contract/novelty_expansion/confirmatory_novelty_aggregate.json) · [G13 lock](research/evidence_contract/g13/confirmatory_lock.json) · [Verification receipt](replication/ARTIFACT_VERIFICATION_20261225.json) · [v5 gate receipt](manuscript/GATE_RECEIPT.json) |
 
 The v5 PDF and replication ZIP are the original byte-locked files, not new builds. The author source ZIP retains the original editorial audit and build records. The reviewer ZIP is separate from this private repository and contains no author-side records.
 
@@ -36,7 +36,7 @@ The v5 PDF and replication ZIP are the original byte-locked files, not new build
 The original artifact was clean-room tested on CPython 3.11.4 (Windows 64-bit). It contains a pinned analysis environment, ten synthetic unit tests, an aggregate verifier and a field-level fixed-budget reanalysis script.
 
 ```sh
-python -m zipfile -e rene_upgrade_out/ease2027_rene_artifact_v2.zip reviewer_artifact
+python -m zipfile -e replication/ease2027_rene_artifact_v2.zip reviewer_artifact
 cd reviewer_artifact
 python -m venv .venv
 # Activate the environment: .venv/bin/activate (POSIX) or .venv\Scripts\activate (Windows)
@@ -63,15 +63,15 @@ These checks reproduce documented aggregate calculations, not original OCR infer
 From the repository root, verify locked inputs and exported numbers with Python (standard library only):
 
 ```sh
-python paper_ease2027_rene_v5/tools/audit_v5.py
+python manuscript/tools/audit_v5.py
 ```
 
-This audit checks 9 locked inputs, 621 fixed-budget CSV cells, 11 unchanged companion CSVs and 12 supplementary table blocks. It writes its own receipt; run it in a disposable checkout if preserving every working-tree byte. The `paper_ease2027_rene_v4/` directory contains only the 14 historical comparison inputs required by this audit, not a competing manuscript.
+This audit checks 9 locked inputs, 621 fixed-budget CSV cells, 11 unchanged companion CSVs and 12 supplementary table blocks. It writes its own receipt; run it in a disposable checkout if preserving every working-tree byte. The `manuscript/audit/reference_snapshot/` directory contains only the 14 frozen inputs from the previous review revision used to demonstrate that companion tables, numeric macros, and bibliography were preserved. It is not a second manuscript. The current full paper is `manuscript/main.pdf`.
 
 The manuscript was built using Tectonic 0.17.0 and `acmart[sigconf,review,anonymous]`. To build copies with a compatible ACM bundle:
 
 ```sh
-cd paper_ease2027_rene_v5
+cd manuscript
 tectonic --keep-logs --keep-intermediates main.tex
 cd supplementary
 tectonic --keep-logs --keep-intermediates supplementary_results.tex
@@ -82,11 +82,13 @@ Existing figures are supplied as vector PDFs. The optional figure-generation scr
 ## Repository layout
 
 ```text
-paper_ease2027_rene_v5/        Current manuscript, figures, tables and audit
-paper_ease2027_rene_v4/        Minimal audit-only comparison inputs
-rene_upgrade_out/            Original author/reviewer ZIPs, locked export and receipts
-research/evidence_contract/   RENE method, G13/SE evidence and historical source
-ekyc/                        Only the quality/configuration source pinned by G13
+manuscript/                        Current paper, LaTeX, figures and supporting tables
+  audit/reference_snapshot/        Frozen audit reference inputs (not another paper)
+  supplementary/                   Supplementary PDF, source and CSV results
+  tools/                           Author-side audit and figure rendering
+replication/                       Original author/reviewer archives, export and receipts
+research/evidence_contract/        RENE method, G13/SE evidence and historical source
+ekyc/                              Quality/configuration source pinned by G13
 ```
 
 The historic inference runners are retained as source evidence, not advertised as a runnable full OCR environment in this streamlined checkout. The full application, long-running experiments, dependency trees, preliminary papers, planning notes and failed alternative methods are intentionally outside the current tree. They remain reachable in the [complete pre-cleanup snapshot](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/566d802e9af4a440015ae030f2d5a6a148528537); nothing has been rewritten or erased from Git history. If full historical replay is required, use a detached worktree at that commit, obtain authorized data, model assets, dependencies and private checkpoints, and follow the original locked protocol.
@@ -115,4 +117,4 @@ The Figshare link was confirmed accessible by the owner on 25 December 2026; an 
 | Final manuscript / bibliography / author sign-off | HOLD |
 | Submission readiness | **HOLD** |
 
-Repository cleanup is organizational only. No new OCR inference, bootstrap, manuscript change or submission was performed.
+Repository cleanup and directory refactoring are organizational only. The original manuscript PDFs, LaTeX, frozen data and reviewer/author archives remain byte-identical. Historical receipts and archived ZIPs may refer to their original paths and revision labels; the layout mapping is recorded in [REPOSITORY_LAYOUT_20261225.json](replication/REPOSITORY_LAYOUT_20261225.json). No new OCR inference, bootstrap, manuscript change or submission was performed.
