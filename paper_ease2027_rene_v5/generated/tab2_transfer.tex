@@ -1,0 +1,25 @@
+\begin{table}[t]
+\caption{Cutoff transfer at 5\% target risk (ten swaps per population). Coverage is mean coverage; max excess is the worst risk violation in pp.}
+\label{tab:transfer}
+\centering
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Population & Policy & Halt/col. & Cov.\ (\%) & Max pp \\
+\midrule
+M519-PROSP & Guarded & 7/10 & 10.4 & 0.00 \\
+ & Native & 5/10 & 12.4 & 2.72 \\
+\addlinespace
+M519-TEST & Guarded & 7/10 & 10.7 & 2.63 \\
+ & Native & 5/10 & 12.6 & 4.14 \\
+\addlinespace
+M20-SHARED & Guarded & 6/10 & 27.2 & 0.00 \\
+ & Native & 3/10 & 69.1 & 17.32 \\
+\addlinespace
+M20-ALL1644 & Guarded & 6/10 & 26.8 & 0.00 \\
+ & Native & 3/10 & 68.8 & 20.00 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\footnotesize Guarded: T4 + UAHA. Native: raw confidence transfer; no circuit breaker. Zero violation under low coverage is not a safety guarantee.
+\end{table}

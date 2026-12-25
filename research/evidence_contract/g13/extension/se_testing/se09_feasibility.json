@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-14",
+  "source_commit": "8c51860fcd46e2b56c8d67dec44305cf2ab55847",
+  "source_blobs": {
+    "lock": "430329252e394d357d15468a61f53857cc909eed",
+    "aggregate": "ae48ff25b78b60a4bd34d5129e28a102faa7c6f8"
+  },
+  "upstream": {
+    "repo": "JaidedAI/EasyOCR",
+    "runtime_tag": "v1.7.2",
+    "runtime_commit": "c4f3cd7225efd4f85451bd8b4a7646ae9a092420",
+    "config_blob": "a46d286a3a3bc48dc30c6198cffc3ff12d964d86",
+    "reader_blob": "c08fe0388ddcfdd7d027ad68a16fb9079b5e9267",
+    "assets": [
+      {
+        "name": "latin.pth",
+        "zip": "latin.zip",
+        "tag": "pre-v1.1.6",
+        "zip_bytes": 199830468,
+        "upstream_model_md5": "fb91b9abf65aeeac95a172291b4a6176"
+      },
+      {
+        "name": "latin_g2.pth",
+        "zip": "latin_g2.zip",
+        "tag": "v1.3",
+        "zip_bytes": 14284936,
+        "upstream_model_md5": "469869130aad1a34e8f9086f4262bc59"
+      },
+      {
+        "name": "craft_mlt_25k.pth",
+        "zip": "craft_mlt_25k.zip",
+        "tag": "pre-v1.1.6",
+        "zip_bytes": 77251756,
+        "upstream_model_md5": "2f8227d2def4037cdb3b34389dcf9ec1"
+      }
+    ],
+    "source_license": "Apache-2.0; model asset terms must be verified locally before use; no redistribution",
+    "actual_downloads": 0,
+    "actual_model_smoke": false
+  },
+  "planning": {
+    "scope": "arithmetic planning only, no fresh roster or inference; historical frame minus locked selection is an optimistic ceiling, not availability",
+    "types": [
+      {
+        "type": "alb_id",
+        "old_frame": 78,
+        "used_locked": 36,
+        "remaining_ceiling": 42,
+        "included": true,
+        "planned": 36
+      },
+      {
+        "type": "aze_passport",
+        "old_frame": 79,
+        "used_locked": 36,
+        "remaining_ceiling": 43,
+        "included": true,
+        "planned": 36
+      },
+      {
+        "type": "esp_id",
+        "old_frame": 78,
+        "used_locked": 36,
+        "remaining_ceiling": 42,
+        "included": true,
+        "planned": 36
+      },
+      {
+        "type": "est_id",
+        "old_frame": 79,
+        "used_locked": 36,
+        "remaining_ceiling": 43,
+        "included": true,
+        "planned": 36
+      },
+      {
+        "type": "fin_id",
+        "old_frame": 78,
+        "used_locked": 36,
+        "remaining_ceiling": 42,
+        "included": true,
+        "planned": 36
+      },
+      {
+        "type": "grc_passport",
+        "old_frame": 77,
+        "used_locked": 36,
+        "remaining_ceiling": 41,
+        "included": true,
+        "planned": 36
+      },
+      {
+        "type": "lva_passport",
+        "old_frame": 76,
+        "used_locked": 36,
+        "remaining_ceiling": 40,
+        "included": true,
+        "planned": 36
+      },
+      {
+        "type": "rus_internalpassport",
+        "old_frame": 77,
+        "used_locked": 36,
+        "remaining_ceiling": 41,
+        "included": false,
+        "planned": 0
+      },
+      {
+        "type": "srb_passport",
+        "old_frame": 78,
+        "used_locked": 36,
+        "remaining_ceiling": 42,
+        "included": true,
+        "planned": 36
+      },
+      {
+        "type": "svk_id",
+        "old_frame": 78,
+        "used_locked": 36,
+        "remaining_ceiling": 42,
+        "included": true,
+        "planned": 36
+      }
+    ],
+    "remaining_ceiling": 418,
+    "included_ceiling": 377,
+    "planned_ids": 324,
+    "planned_captures": 648,
+    "planned_dev_ids": 45,
+    "planned_dev_captures": 90,
+    "planned_reader_calls": 1476,
+    "planned_shared_detection_calls": 738,
+    "probability_sensitivity": [
+      {
+        "assumed_id_event_rate": 0.0025,
+        "expected": 0.81,
+        "probability_at_least_one": 0.5555928759681342,
+        "probability_at_least_two": 0.19472092562646875
+      },
+      {
+        "assumed_id_event_rate": 0.005,
+        "expected": 1.62,
+        "probability_at_least_one": 0.8029038406541434,
+        "probability_at_least_two": 0.48200356111616594
+      },
+      {
+        "assumed_id_event_rate": 0.01,
+        "expected": 3.24,
+        "probability_at_least_one": 0.9614696415225484,
+        "probability_at_least_two": 0.8353702865054343
+      },
+      {
+        "assumed_id_event_rate": 0.02,
+        "expected": 6.48,
+        "probability_at_least_one": 0.9985636888748796,
+        "probability_at_least_two": 0.9890664479659198
+      },
+      {
+        "assumed_id_event_rate": 0.011111111111111112,
+        "expected": 3.6,
+        "probability_at_least_one": 0.9732213243741182,
+        "probability_at_least_two": 0.8757349097360767
+      }
+    ],
+    "zero_event_upper_one_sided_95_iid": 0.009203473636780313,
+    "rate_for_95pct_detection": 0.009203473636780313,
+    "old_id_correct": 202,
+    "new_id_correct": 222,
+    "both_correct_both_readers": 197,
+    "asset_zip_bytes": 291367160
+  },
+  "status": "FEASIBILITY_CONDITIONAL_GO / NO_NEW_INFERENCE / INDEPENDENT_COHORT_UNVERIFIED"
+}

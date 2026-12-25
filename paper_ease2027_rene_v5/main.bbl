@@ -1,0 +1,498 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{30}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Ahmad(2026)]%
+        {ahmad2026shift}
+\bibfield{author}{\bibinfo{person}{Shayam Ahmad}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Selective Prediction Under Distribution Shift: The
+  Failure of Threshold Transfer}.
+\newblock \bibinfo{howpublished}{Research Square Preprint}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.21203/rs.3.rs-11212470/v1}
+\showDOI{\tempurl}
+
+
+\bibitem[Al-Ghadi et~al\mbox{.}(2025)]%
+        {alghadi2025idtrust}
+\bibfield{author}{\bibinfo{person}{Musab Al-Ghadi}, \bibinfo{person}{Joris
+  Voerman}, \bibinfo{person}{Mickael Coustaty}, \bibinfo{person}{Olivier
+  Lessard}, {and} \bibinfo{person}{Nicolas Sidere}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{IDTrust}: Deep Identity Document Quality Detection
+  with Bandpass Filtering}. In \bibinfo{booktitle}{\emph{{IEEE/CVF} Winter
+  Conference on Applications of Computer Vision Workshops ({WACVW})}}.
+  \bibinfo{pages}{716--723}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1109/WACVW65960.2025.00081}
+\showDOI{\tempurl}
+
+
+\bibitem[Alaei et~al\mbox{.}(2024)]%
+        {alaei2024survey}
+\bibfield{author}{\bibinfo{person}{Alireza Alaei}, \bibinfo{person}{Vinh Bui},
+  \bibinfo{person}{David Doermann}, {and} \bibinfo{person}{Umapada Pal}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Document Image Quality Assessment: A Survey}.
+\newblock \bibinfo{journal}{\emph{Comput. Surveys}} \bibinfo{volume}{56},
+  \bibinfo{number}{2}, Article \bibinfo{articleno}{39} (\bibinfo{year}{2024}),
+  \bibinfo{numpages}{36}~pages.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3606692}
+\showDOI{\tempurl}
+
+
+\bibitem[Angelopoulos et~al\mbox{.}(2024)]%
+        {angelopoulos2024crc}
+\bibfield{author}{\bibinfo{person}{Anastasios~N. Angelopoulos},
+  \bibinfo{person}{Stephen Bates}, \bibinfo{person}{Adam Fisch},
+  \bibinfo{person}{Lihua Lei}, {and} \bibinfo{person}{Tal Schuster}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Conformal Risk Control}. In
+  \bibinfo{booktitle}{\emph{International Conference on Learning
+  Representations ({ICLR})}}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.48550/arXiv.2208.02814}
+\showDOI{\tempurl}
+
+
+\bibitem[Archibald and Martinez(2025)]%
+        {archibald2025tta}
+\bibfield{author}{\bibinfo{person}{Taylor Archibald} {and}
+  \bibinfo{person}{Tony Martinez}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Improving {MLLM} Historical Record Extraction with
+  Test-Time Image Augmentations}.
+\newblock \bibinfo{howpublished}{arXiv:2509.09722 (preprint)}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2509.09722}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Arlazarov et~al\mbox{.}(2019)]%
+        {arlazarov2019midv500}
+\bibfield{author}{\bibinfo{person}{Vladimir~V. Arlazarov},
+  \bibinfo{person}{Konstantin Bulatov}, \bibinfo{person}{Timur Chernov}, {and}
+  \bibinfo{person}{Vladimir~L. Arlazarov}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{{MIDV-500}: A Dataset for Identity Document
+  Analysis and Recognition on Mobile Devices in Video Stream}.
+\newblock \bibinfo{journal}{\emph{Computer Optics}} \bibinfo{volume}{43},
+  \bibinfo{number}{5} (\bibinfo{year}{2019}), \bibinfo{pages}{818--824}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.18287/2412-6179-2019-43-5-818-824}
+\showDOI{\tempurl}
+
+
+\bibitem[Baek et~al\mbox{.}(2022)]%
+        {baek2022agl}
+\bibfield{author}{\bibinfo{person}{Christina Baek}, \bibinfo{person}{Yiding
+  Jiang}, \bibinfo{person}{Aditi Raghunathan}, {and} \bibinfo{person}{J.~Zico
+  Kolter}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Agreement-on-the-Line: Predicting the Performance
+  of Neural Networks under Distribution Shift}. In
+  \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems
+  ({NeurIPS})}}, Vol.~\bibinfo{volume}{35}. \bibinfo{pages}{19274--19289}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2206.13089}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Balachandran(2026)]%
+        {balachandran2026discern}
+\bibfield{author}{\bibinfo{person}{Vishnu~Bindu Balachandran}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Pay Only for Disagreement: Certified No-Regression
+  Verdicts for Model Updates with Matching Label-Complexity Bounds}.
+\newblock \bibinfo{howpublished}{arXiv:2609.17560 (preprint)}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2609.17560}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Bulatov et~al\mbox{.}(2020)]%
+        {bulatov2020midv2019}
+\bibfield{author}{\bibinfo{person}{Konstantin Bulatov}, \bibinfo{person}{Daniil
+  Matalov}, {and} \bibinfo{person}{Vladimir~V. Arlazarov}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{MIDV-2019}: Challenges of the Modern Mobile-Based
+  Document {OCR}}. In \bibinfo{booktitle}{\emph{Twelfth International
+  Conference on Machine Vision ({ICMV} 2019), Proc. {SPIE} 11433}}.
+  \bibinfo{pages}{114332N}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1117/12.2558438}
+\showDOI{\tempurl}
+
+
+\bibitem[Bulatov et~al\mbox{.}(2022)]%
+        {bulatov2022midv2020}
+\bibfield{author}{\bibinfo{person}{Konstantin~B. Bulatov},
+  \bibinfo{person}{Ekaterina~V. Emelianova}, \bibinfo{person}{Daniil~V.
+  Tropin}, \bibinfo{person}{Natalya~S. Skoryukina}, \bibinfo{person}{Yulia~S.
+  Chernyshova}, \bibinfo{person}{Alexander~V. Sheshkus},
+  \bibinfo{person}{Sergey~A. Usilin}, \bibinfo{person}{Zuheng Ming},
+  \bibinfo{person}{Jean-Christophe Burie}, \bibinfo{person}{Muhammad~Muzzamil
+  Luqman}, {and} \bibinfo{person}{Vladimir~V. Arlazarov}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{MIDV-2020}: A Comprehensive Benchmark Dataset for
+  Identity Document Analysis}.
+\newblock \bibinfo{journal}{\emph{Computer Optics}} \bibinfo{volume}{46},
+  \bibinfo{number}{2} (\bibinfo{year}{2022}), \bibinfo{pages}{252--270}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.18287/2412-6179-CO-1006}
+\showDOI{\tempurl}
+
+
+\bibitem[Bulatov et~al\mbox{.}(2019)]%
+        {bulatov2019stopping}
+\bibfield{author}{\bibinfo{person}{Konstantin~B. Bulatov},
+  \bibinfo{person}{Nikita Razumnyi}, {and} \bibinfo{person}{Vladimir~V.
+  Arlazarov}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{On Optimal Stopping Strategies for Text Recognition
+  in a Video Stream as an Application of a Monotone Sequential Decision Model}.
+\newblock \bibinfo{journal}{\emph{International Journal on Document Analysis
+  and Recognition ({IJDAR})}} \bibinfo{volume}{22}, \bibinfo{number}{3}
+  (\bibinfo{year}{2019}), \bibinfo{pages}{303--314}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1007/s10032-019-00333-0}
+\showDOI{\tempurl}
+
+
+\bibitem[Cenacchi et~al\mbox{.}(2026)]%
+        {cenacchi2026cfc}
+\bibfield{author}{\bibinfo{person}{Filippo Cenacchi}, \bibinfo{person}{Longbing
+  Cao}, {and} \bibinfo{person}{Runze Yang}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Counterfactual Fragility Certificates: Exposing
+  High-Confidence Brittleness under Structured Evidence Failure}.
+\newblock \bibinfo{howpublished}{arXiv:2609.00366 (preprint)}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2609.00366}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Geifman and El-Yaniv(2017)]%
+        {geifman2017}
+\bibfield{author}{\bibinfo{person}{Yonatan Geifman} {and} \bibinfo{person}{Ran
+  El-Yaniv}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Selective Classification for Deep Neural Networks}.
+  In \bibinfo{booktitle}{\emph{Advances in Neural Information Processing
+  Systems ({NeurIPS})}}, Vol.~\bibinfo{volume}{30}.
+  \bibinfo{pages}{4878--4887}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/1705.08500}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Guo et~al\mbox{.}(2017)]%
+        {guo2017}
+\bibfield{author}{\bibinfo{person}{Chuan Guo}, \bibinfo{person}{Geoff Pleiss},
+  \bibinfo{person}{Yu Sun}, {and} \bibinfo{person}{Kilian~Q. Weinberger}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{On Calibration of Modern Neural Networks}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 34th International Conference on
+  Machine Learning ({ICML})}} \emph{(\bibinfo{series}{PMLR},
+  Vol.~\bibinfo{volume}{70})}. \bibinfo{pages}{1321--1330}.
+\newblock
+\urldef\tempurl%
+\url{https://proceedings.mlr.press/v70/guo17a.html}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Gurram(2026)]%
+        {gurram2026risk}
+\bibfield{author}{\bibinfo{person}{Bhaskar Gurram}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Valid Per-Field Selective Risk Control for Document
+  Extraction: Three Failure Modes, a Validity Ladder, and When Conditioning
+  Pays}.
+\newblock \bibinfo{howpublished}{arXiv:2608.14639 (preprint)}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2608.14639}
+\showURL{%
+\tempurl}
+
+
+\bibitem[He et~al\mbox{.}(2025)]%
+        {he2025kiehvqa}
+\bibfield{author}{\bibinfo{person}{Zhentao He}, \bibinfo{person}{Can Zhang},
+  \bibinfo{person}{Ziheng Wu}, \bibinfo{person}{Zhenghao Chen},
+  \bibinfo{person}{Yufei Zhan}, \bibinfo{person}{Yifan Li},
+  \bibinfo{person}{Zhao Zhang}, \bibinfo{person}{Xian Wang}, {and}
+  \bibinfo{person}{Minghui Qiu}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Seeing is Believing? Mitigating {OCR}
+  Hallucinations in Multimodal Large Language Models}. In
+  \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems
+  ({NeurIPS})}}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2506.20168}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Holm(1979)]%
+        {holm1979}
+\bibfield{author}{\bibinfo{person}{Sture Holm}.}
+  \bibinfo{year}{1979}\natexlab{}.
+\newblock \showarticletitle{A Simple Sequentially Rejective Multiple Test
+  Procedure}.
+\newblock \bibinfo{journal}{\emph{Scandinavian Journal of Statistics}}
+  \bibinfo{volume}{6}, \bibinfo{number}{2} (\bibinfo{year}{1979}),
+  \bibinfo{pages}{65--70}.
+\newblock
+
+
+\bibitem[Kalita and Singh(2026)]%
+        {kalita2026dcf}
+\bibfield{author}{\bibinfo{person}{Amit Kalita} {and}
+  \bibinfo{person}{Moirangthem~Tiken Singh}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{When Does Perturbation Consistency Add Information
+  Beyond Softmax Confidence? Theory and Evidence for the Decision Consistency
+  Framework}.
+\newblock \bibinfo{howpublished}{arXiv:2610.36640 (preprint)}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2610.36640}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Khanmohammadi et~al\mbox{.}(2026)]%
+        {khanmohammadi2026bicr}
+\bibfield{author}{\bibinfo{person}{Reza Khanmohammadi}, \bibinfo{person}{Erfan
+  Miahi}, \bibinfo{person}{Simerjot Kaur}, \bibinfo{person}{Charese~H. Smiley},
+  \bibinfo{person}{Ivan Brugere}, \bibinfo{person}{Kundan~S. Thind}, {and}
+  \bibinfo{person}{Mohammad~M. Ghassemi}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Grounded or Guessing? {LVLM} Confidence Estimation
+  via Blind-Image Contrastive Ranking}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 15th International Joint
+  Conference on Natural Language Processing and the 5th Conference of the
+  Asia-Pacific Chapter of the Association for Computational Linguistics
+  ({IJCNLP-AACL})}}.
+\newblock
+\urldef\tempurl%
+\url{https://aclanthology.org/2026.aacl-long.210/}
+\showURL{%
+\tempurl}
+
+
+\bibitem[K{\H{o}}v{\'a}ri(2026)]%
+        {kovari2026}
+\bibfield{author}{\bibinfo{person}{Attila K{\H{o}}v{\'a}ri}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Stable Discrimination Can Hide Reliability Failures
+  in {AI} Decision Support Under Distribution Shift and Changing Target
+  Definitions}.
+\newblock \bibinfo{journal}{\emph{Computers}} \bibinfo{volume}{15},
+  \bibinfo{number}{9} (\bibinfo{year}{2026}), \bibinfo{pages}{560}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.3390/computers15090560}
+\showDOI{\tempurl}
+
+
+\bibitem[Leng et~al\mbox{.}(2024)]%
+        {leng2024vcd}
+\bibfield{author}{\bibinfo{person}{Sicong Leng}, \bibinfo{person}{Hang Zhang},
+  \bibinfo{person}{Guanzheng Chen}, \bibinfo{person}{Xin Li},
+  \bibinfo{person}{Shijian Lu}, \bibinfo{person}{Chunyan Miao}, {and}
+  \bibinfo{person}{Lidong Bing}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Mitigating Object Hallucinations in Large
+  Vision-Language Models through Visual Contrastive Decoding}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the {IEEE/CVF} Conference on
+  Computer Vision and Pattern Recognition ({CVPR})}}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2311.16922}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Li et~al\mbox{.}(2018)]%
+        {li2018cgdiqa}
+\bibfield{author}{\bibinfo{person}{Hongyu Li}, \bibinfo{person}{Fan Zhu}, {and}
+  \bibinfo{person}{Junhua Qiu}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{{CG-DIQA}: No-Reference Document Image Quality
+  Assessment Based on Character Gradient}. In \bibinfo{booktitle}{\emph{24th
+  International Conference on Pattern Recognition ({ICPR})}}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1109/ICPR.2018.8545433}
+\showDOI{\tempurl}
+
+
+\bibitem[Phipson and Smyth(2010)]%
+        {phipson2010}
+\bibfield{author}{\bibinfo{person}{Belinda Phipson} {and}
+  \bibinfo{person}{Gordon~K. Smyth}.} \bibinfo{year}{2010}\natexlab{}.
+\newblock \showarticletitle{Permutation {P}-values Should Never Be Zero:
+  Calculating Exact {P}-values When Permutations Are Randomly Drawn}.
+\newblock \bibinfo{journal}{\emph{Statistical Applications in Genetics and
+  Molecular Biology}} \bibinfo{volume}{9}, \bibinfo{number}{1}
+  (\bibinfo{year}{2010}).
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.2202/1544-6115.1585}
+\showDOI{\tempurl}
+
+
+\bibitem[Schulz et~al\mbox{.}(2022)]%
+        {schulz2022idqa}
+\bibfield{author}{\bibinfo{person}{Daniel Schulz}, \bibinfo{person}{Jose
+  Maureira}, \bibinfo{person}{Juan Tapia}, {and} \bibinfo{person}{Christoph
+  Busch}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Identity Documents Image Quality Assessment}. In
+  \bibinfo{booktitle}{\emph{30th European Signal Processing Conference
+  ({EUSIPCO})}}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.23919/EUSIPCO55093.2022.9909773}
+\showDOI{\tempurl}
+
+
+\bibitem[Slossberg et~al\mbox{.}(2023)]%
+        {slossberg2022str}
+\bibfield{author}{\bibinfo{person}{Ron Slossberg}, \bibinfo{person}{Oron
+  Anschel}, \bibinfo{person}{Amir Markovitz}, \bibinfo{person}{Ron Litman},
+  \bibinfo{person}{Aviad Aberdam}, \bibinfo{person}{Shahar Tsiper},
+  \bibinfo{person}{Shai Mazor}, \bibinfo{person}{Jon Wu}, {and}
+  \bibinfo{person}{R. Manmatha}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{On Calibration of Scene-Text Recognition Models}.
+  In \bibinfo{booktitle}{\emph{Computer Vision -- {ECCV} 2022 Workshops}}
+  \emph{(\bibinfo{series}{Lecture Notes in Computer Science},
+  Vol.~\bibinfo{volume}{13804})}. \bibinfo{publisher}{Springer},
+  \bibinfo{pages}{263--279}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1007/978-3-031-25069-9_18}
+\showDOI{\tempurl}
+
+
+\bibitem[Srivastava et~al\mbox{.}(2020)]%
+        {srivastava2020}
+\bibfield{author}{\bibinfo{person}{Megha Srivastava}, \bibinfo{person}{Besmira
+  Nushi}, \bibinfo{person}{Ece Kamar}, \bibinfo{person}{Shital Shah}, {and}
+  \bibinfo{person}{Eric Horvitz}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{An Empirical Analysis of Backward Compatibility in
+  Machine Learning Systems}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  26th ACM SIGKDD International Conference on Knowledge Discovery and Data
+  Mining}}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3394486.3403379}
+\showDOI{\tempurl}
+
+
+\bibitem[Xu(2026a)]%
+        {xu2026clinical}
+\bibfield{author}{\bibinfo{person}{Xinrui Xu}.}
+  \bibinfo{year}{2026}\natexlab{a}.
+\newblock \showarticletitle{Decision disagreement when threshold-based clinical
+  prediction models are updated}.
+\newblock \bibinfo{journal}{\emph{Frontiers in Medicine}}  \bibinfo{volume}{13}
+  (\bibinfo{year}{2026}), \bibinfo{pages}{1969081}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.3389/fmed.2026.1969081}
+\showDOI{\tempurl}
+
+
+\bibitem[Xu(2026b)]%
+        {xu2026msce}
+\bibfield{author}{\bibinfo{person}{Zhangjin Xu}.}
+  \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{Knowing When Document {AI} Is Wrong: Multi-Signal
+  Confidence Calibration for Business Document Field Extraction}.
+\newblock \bibinfo{howpublished}{Research Square Preprint}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.21203/rs.3.rs-10721490/v1}
+\showDOI{\tempurl}
+
+
+\bibitem[Yan and Weng(2025)]%
+        {yan2025rat}
+\bibfield{author}{\bibinfo{person}{Ge Yan} {and} \bibinfo{person}{Tsui-Wei
+  Weng}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{RAT}: Boosting Misclassification Detection Ability
+  without Extra Data}.
+\newblock \bibinfo{howpublished}{arXiv:2503.14783 (preprint)}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2503.14783}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Yan et~al\mbox{.}(2021)]%
+        {yan2021pct}
+\bibfield{author}{\bibinfo{person}{Sijie Yan}, \bibinfo{person}{Yuanjun Xiong},
+  \bibinfo{person}{Kaustav Kundu}, \bibinfo{person}{Shuo Yang},
+  \bibinfo{person}{Siqi Deng}, \bibinfo{person}{Meng Wang},
+  \bibinfo{person}{Wei Xia}, {and} \bibinfo{person}{Stefano Soatto}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Positive-Congruent Training: Towards
+  Regression-Free Model Updates}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  ({CVPR})}}. \bibinfo{pages}{14294--14303}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1109/CVPR46437.2021.01407}
+\showDOI{\tempurl}
+
+
+\end{thebibliography}

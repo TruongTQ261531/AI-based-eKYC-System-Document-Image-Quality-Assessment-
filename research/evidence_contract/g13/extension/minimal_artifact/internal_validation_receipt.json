@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-14",
+  "scope": "internal organizer receipt; not part of reviewer candidate",
+  "candidate_commit": "c4ca17a433539a86eb7fdf36cb4b2ceca8744e0c",
+  "source_commit": "b98d3e95b88c0d90a602f8b7635123702cf26a16",
+  "allowlist": [
+    {
+      "path": "README.md",
+      "git_blob_sha1": "9d338b2308df77d81c16990a35f25329feae4518",
+      "characters": 2764
+    },
+    {
+      "path": "aggregate_input.json",
+      "git_blob_sha1": "c7a0a757b46cd62592c80c2228159602aa4ed6f2",
+      "characters": 6221
+    },
+    {
+      "path": "verify.cjs",
+      "git_blob_sha1": "8b04436f11026058cb989b65d8afd1a6dc59b101",
+      "characters": 5146
+    },
+    {
+      "path": "expected_results.json",
+      "git_blob_sha1": "17de39d79561f9635bf8728adcddff53781bfa72",
+      "characters": 2528
+    }
+  ],
+  "allowlist_tree_exact": true,
+  "execution": {
+    "environment": "fresh isolated JavaScript tool runtime; actual committed verifier executed with an in-memory read-only fs/path shim, not real Node CLI",
+    "deterministic_two_runs": true,
+    "expected_results_match": true,
+    "tests": [
+      {
+        "name": "field_count",
+        "rejected": true,
+        "reason": "binary denominator"
+      },
+      {
+        "name": "primary_count",
+        "rejected": true,
+        "reason": "RQ2 nested"
+      },
+      {
+        "name": "cluster_count",
+        "rejected": true,
+        "reason": "one event per ID"
+      },
+      {
+        "name": "gate_joint",
+        "rejected": true,
+        "reason": "RQ3 common"
+      },
+      {
+        "name": "type_margin",
+        "rejected": true,
+        "reason": "type margins"
+      },
+      {
+        "name": "budget",
+        "rejected": true,
+        "reason": "budget"
+      },
+      {
+        "name": "dev_harm",
+        "rejected": true,
+        "reason": "development"
+      },
+      {
+        "name": "expected_results",
+        "rejected": true,
+        "reason": "expected result mismatch"
+      }
+    ]
+  },
+  "privacy_scan": {
+    "patterns": [
+      "repo",
+      "email",
+      "absolutePath",
+      "privateKey",
+      "token",
+      "reviewer"
+    ],
+    "findings": [],
+    "limitations": "pattern scan + explicit projection/allowlist; not an anonymity certification; no license/owner release decision"
+  },
+  "original_inference_run": false,
+  "raw_bootstrap_recomputed": false,
+  "anonymous_host_created": false,
+  "release_approved": false,
+  "status": "AGGREGATE_CANDIDATE_VERIFIED / FULL_REPLAY_NOT_VERIFIED / RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD"
+}

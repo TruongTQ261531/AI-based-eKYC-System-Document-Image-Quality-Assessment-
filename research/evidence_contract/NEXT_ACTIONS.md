@@ -1,5 +1,141 @@
 # Các bước tiếp theo sau IFV cá nhân
 
+## G14 · Hoàn tất mở rộng tính mới khoa học (EASE 2027) · 16/12/2026
+
+`ACCEPTED — MINIMUM TARGET / ALL_15_DELIVERABLES_COMPLETE / OWNER_SUBMISSION_REVIEW_READY`. Toàn bộ thí nghiệm có thể chạy hợp lệ trên tập dữ liệu được cấp quyền (`MIDV-2020`, `MIDV-500/2019`) và 5 bộ OCR cục bộ đã hoàn tất (`10/10` + `49/49` unit tests PASS; 3 vòng phản biện đối kháng đóng sạch 100% lỗi; bản thảo ACM 9 trang đã biên dịch sạch tại [build_receipt.json](paper/g14_novelty_20261215/build_receipt.json)). Bước tiếp theo thuộc thẩm quyền chủ sở hữu: (1) rà soát bản thảo [main.tex](paper/g14_novelty_20261215/main.tex) và tuyên bố AI Use / Data Availability theo CFP EASE 2027 trước khi gỡ `RESEARCH_SUBMISSION_HOLD`; (2) đóng gói bản xác minh ẩn danh (loại trừ ảnh giấy tờ và cache cục bộ) nếu dự kiến nộp artifact; (3) tùy chọn mở rộng hướng `8.5–9.0+` ở giai đoạn sau bằng VLM trích xuất tài liệu không có confidence hoặc tập giấy tờ thực tế ngoài MIDV nếu được cấp quyền tài nguyên mới. [Master Report](novelty_expansion/NOVELTY_EXPANSION_MASTER_REPORT.md) · [Checkpoint](novelty_expansion/CONTINUATION_CHECKPOINT.md).
+
+## SE.10 · Kiểm tra sai khác số giấy tờ · 15/12/2026
+
+`SE10_COMPLETE / SCOPED_CONTENT_CLAIM / CAUSE_UNKNOWN`. Cả 6 ảnh hồi quy ẩn trên 4 giấy tờ đều sai theo tiêu chí khớp chính xác. Trong đó 3 ảnh khác dãy số, 1 ảnh khác chuỗi chữ và số dù giữ nguyên dãy số, 2 ảnh chỉ khác hoa/thường. Chưa có căn cứ coi hai cách viết là tương đương. Ảnh sai riêng do chuyển ngưỡng cũng khác chuỗi chữ và số dù giữ nguyên dãy số. Cả 7 chỉ có token khớp dự đoán theo phép kiểm đã định. Hai lượt chạy khớp từng byte, 12/12 kiểm thử đạt. [Kết luận](g13/extension/se_testing/SE10_RESULTS.md) · [Số liệu](g13/extension/se_testing/se10_validation.json). Dừng tại đây. Giữ SE.09 HOLD, G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD.
+
+## SE.10 + External Artifact · 15/12/2026
+
+`CLOUD_SCOPE_AND_RUNNER_READY / LOCAL_CHECKPOINT_AUDIT_REQUIRED / AGGREGATE_V2_SE08R_CLI_VERIFIED / EXTERNAL_RELEASE_PENDING`. SE10 candidate kiểm đúng 6 hidden + 1 marginal, 720 matrices reconciliation, frozen adapter replay 14 lượt, phân biệt literal content/format và token support, không claim causal binding, không OCR. [Protocol](g13/extension/se_testing/SE10_SEMANTIC_VALIDITY_20261215.md) · [Runner](g13/extension/se_testing/se10_semantic_audit.py). Artifact v2 7 file, 20 fixed + 9 feasible matched tables, 11 infeasible, JS harness 2 lượt/8 mutation rejects; Node CLI v2 cloud thật 2 lượt khớp byte và Git blobs, không public release. [Readiness](g13/extension/minimal_artifact/EXTERNAL_ARTIFACT_USABILITY_20261215.md) · [Candidate](g13/extension/minimal_artifact/candidate_v2/README.md). Chỉ Codex chạy audit local và chốt claim; Node smoke đã xác minh phần mới, không cần lặp nếu không đổi package; giữ SE09 HOLD, G09 RELEASE_PENDING, RESEARCH_SUBMISSION_HOLD. Không paper hoặc nghiên cứu mới.
+
+## SE.09.1 · Kiểm tra cục bộ · 14/12/2026
+
+`HOLD_PREFLIGHT_ONLY`. EasyOCR 1.7.2 và CRAFT khớp nguồn. Thiếu cả hai trọng số Latin và cả hai cấu hình đều lỗi khi nạp `fi_char.txt`. Còn 367 ứng viên theo metadata, chưa xác minh được 324 cặp độc lập. Nếu loại cả ảnh đã cache thì Latvia chỉ đủ 2/36 ID, tối đa 290/324. Dừng trước smoke OCR và khóa giao thức. Không thay model, đổi ngôn ngữ hay phân bổ lại mẫu. [Quyết định](g13/extension/se_testing/SE091_DECISION.md) · [Biên nhận](g13/extension/se_testing/se091_receipt.json). G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
+## SE.09 · Independent replication feasibility · 14/12/2026
+
+`FEASIBILITY_COMPLETE / CONDITIONAL_GO_ONE_LOCAL_PREFLIGHT / HOLD_INDEPENDENT_REPLICATION_EXECUTION`. Chọn EasyOCR Latin Gen1→Gen2 theo upstream v1.7.2, khác họ PP-OCR, cùng detector CRAFT; pinned official assets chưa tải/smoke. Project từng dùng EasyOCR English nên không claim family mới; cần fresh exposure inventory. 324 ID/648 captures dự kiến từ 9 type trong MIDV-2020, ceiling 418 toàn bộ còn ngoài roster G13 (không phải verified availability); 45 dev IDs cũ, 1476 reader executions dự kiến nếu được phép chạy. [Feasibility + preflight](g13/extension/se_testing/SE09_INDEPENDENT_REPLICATION_FEASIBILITY_20261214.md) · [Receipt](g13/extension/se_testing/se09_feasibility.json). Chỉ preflight local trước, không inference trên cohort mới, không paper, không G09 release. Sửa lỗi diễn giải SE08R 197→202 ID cũ, aggregate bất biến.
+
+## SE.08-R · Kết quả thực nghiệm · 14/12/2026
+
+`SE08R_LOCAL_COMPLETE / GO_SCOPED_EMPIRICAL_EVIDENCE / NO_GO_FURTHER_EXPANSION`. Đóng SE.08-R. Giữ đóng góp thực nghiệm trong phạm vi hai reader và bộ dữ liệu đã đánh giá. Không mở nghiên cứu thuật toán mới trên các ca đã phơi lộ. Chưa có cặp nâng cấp độc lập để kiểm tra khả năng khái quát. [Quyết định](g13/extension/se_testing/SE08R_RESULTS.md) · [Tái lập](g13/extension/se_testing/SE08R_REPLAY.md). G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
+## SE.08-R · Scientific quality strengthening · 14/12/2026
+
+`CLOUD_BOUND_COMPLETE / LOCAL_EXACT_REPLAY_REQUIRED / MATERIAL_NOVELTY_RISK_REMAINS`. User ưu tiên chất lượng project, tạm dừng paper. Cận aggregate mới: 3–6/7 hidden common-gate regressions còn tồn tại dưới conditional complete presence; không replay/CI, khác RQ2. Confirmation đã exposed; không mở lại thuật toán. [Protocol + handoff](g13/extension/se_testing/SE08R_EMPIRICAL_ROBUSTNESS_20261214.md) · [Receipt](g13/extension/se_testing/se08r_hidden_presence_bounds.json) · [Local candidate](g13/extension/se_testing/se08r_cached_replay.py). Codex cần cache local cho exact stack, strong hidden, workload và original analysis replay/Node CLI. Không OCR, model, data mới, paper, human tasks hay release. G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
+## SE.07 · Final scientific integration / ACM author-review build · 14/12/2026
+
+`AUTHOR_REVIEW_ACM_BUILD_COMPLETE / FINAL_REVIEW_REQUIRED / MATERIAL_NOVELTY_RISK_REMAINS / RESEARCH_SUBMISSION_HOLD`. G13 source riêng [main.tex](paper/g13_20261214/main.tex), tích hợp RQ1–RQ3 + SE.03–06, 6 tables/9 refs; actual ACM build 5 pages tổng, refs từ trang 5, 0 undefined refs/cites và overfull; source blobs khớp bản build. Không kéo dài bài cho đủ 10 trang. [SE.07](paper/g13_20261214/SE07_INTEGRATION_REVIEW_20261214.md) · [build receipt](paper/g13_20261214/build_receipt.json). Tiếp theo một lượt final peer review & EASE compliance (novelty/significance, references, CFP, Data Availability, anonymous release/author verification); không mở nghiên cứu mới. G09 RELEASE_PENDING và HOLD giữ nguyên.
+
+## SE.06 · Minimal artifact readiness · 14/12/2026
+
+`AGGREGATE_CANDIDATE_READY / FULL_REPLAY_NOT_VERIFIED / RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD`. G13-only candidate gồm input aggregate rút gọn, verifier offline, expected results, README/Data Availability dự thảo; tái tính RQ1–RQ3, CI primary từ histogram/type counts, SE.03/05 bounds. Không bootstrap/rerank từ raw scores, không inference, không phát hành ZIP hay dữ liệu. Fresh harness: đúng 4 file allowlist, kết quả lặp lại giống nhau, 8/8 mutation bị từ chối, 0 pattern hits; [receipt nội bộ](g13/extension/minimal_artifact/internal_validation_receipt.json). Chưa chạy Node CLI thật. P1.5 giảm thiểu nhưng chưa đóng vì full replay và release/anonymity chưa xác minh. [SE.06](g13/extension/minimal_artifact/SE06_ARTIFACT_READINESS_20261214.md) · [Candidate](g13/extension/minimal_artifact/candidate/README.md). Tiếp theo một lượt tích hợp bài và ACM build; Codex nếu cần kiểm tra cache/pins local. G09 và HOLD giữ nguyên.
+
+## SE.05 · EASE reviewer risk resolution · 13/12/2026
+
+`COMPLETE_BOUNDED_SCIENTIFIC_REVIEW / GO_SCOPED_EMPIRICAL_PAPER_PREPARATION / MATERIAL_NOVELTY_RISK_REMAINS / RESEARCH_SUBMISSION_HOLD`. Đối chiếu SIGSOFT General/Benchmarking và claim ledger. Phân tích aggregate mới: confidence-only 30 lỗi marginal; nếu giao với common quality/schema gate, 11–22 lỗi và 33–34 correct marginal (cận xác định, không CI/replay); full presence upper 3. Không khẳng định vượt 2 pp với stack. Giữ 3 đóng góp thực nghiệm, giải quyết giới hạn claim, novelty/significance còn rủi ro; dừng mở rộng nghiên cứu không phục vụ RQ. [Báo cáo](g13/extension/se_testing/SE05_EASE_REVIEWER_RISK_RESOLUTION_20261213.md) · [Receipt](g13/extension/se_testing/se05_stacked_gate_bounds.json). Tiếp theo tối thiểu artifact readiness ẩn danh và một lượt tích hợp/build bài; Codex chỉ nếu phụ thuộc local. Không phát hành ZIP/G09, không sửa manuscript ở milestone này, không OCR/holdout/human task.
+
+## SE.04 · Semantic regression selector feasibility · 13/12/2026
+
+`COMPLETE_FEASIBILITY_AUDIT / NO_GO_NEW_SELECTOR_ON_CURRENT_EVIDENCE / GO_SCOPED_EMPIRICAL_CONTRIBUTION / RESEARCH_SUBMISSION_HOLD`. Tái đếm development 100 captures: 2 correct→missing, 0 correct→wrong-value, 0 capture correct→error; một wrong-value tồn tại cả hai reader. Weak gate: 6 decision flips bắt 2/2 newly harmful, random cùng ngân sách kỳ vọng 0,141/2; strong hidden endpoint 0 positives. Abstract enumeration 10.000 tổ hợp xác nhận semantic-diff + decision-change union là necessary-condition filter thông thường, không phải thuật toán mới hay real OCR benchmark. RiskBlend trực tiếp trùng hướng cross-version fusion. Dừng đầu tư selector nếu chưa có independent version pairs và semantic residual; không tự mở SE.05/Codex. [Báo cáo](g13/extension/se_testing/SE04_SEMANTIC_SELECTION_FEASIBILITY_20261213.md) · [Receipt](g13/extension/se_testing/se04_feasibility_audit.json). G13, holdout, G09 RELEASE_PENDING giữ nguyên; không manuscript/presentation.
+
+## SE.03 · Decision-policy requalification · 13/12/2026
+
+`GO_SCOPED_EMPIRICAL_CONTRIBUTION / HOLD_ALGORITHMIC_NOVELTY / RESEARCH_SUBMISSION_HOLD`. Đối chiếu Xu 11/12/2026 và hướng dẫn UiPath cho thấy threshold requalification/decision churn đã có prior art. Tái đếm ma trận khóa G13: 6/6 policy có newly harmful admission khi quyết định không đổi; combined gate 7/13 bị bỏ sót nếu chỉ chọn 45 decision flips (6/13 phát hiện với oracle giả định). Sampling tham chiếu 193/555 stable accepts có xác suất >=95% thấy ít nhất một trong 7 lỗi đã biết, không phải bảo đảm prospective. Chỉ là phân tích aggregate hậu nghiệm, không claim thuật toán. Tiếp theo chỉ thẩm định khả thi selector độc lập với ground truth dưới baseline mạnh và ngân sách oracle bằng nhau; dừng đầu tư nếu thiếu version pairs/residual. [Báo cáo](g13/extension/se_testing/SE03_DECISION_POLICY_REQUALIFICATION_20261213.md) · [Receipt](g13/extension/se_testing/se03_decision_audit.json). Không OCR, holdout, manuscript, production; G09 RELEASE_PENDING giữ nguyên.
+
+## SE testing · External historical fault evidence · 13/12/2026
+
+`GO_BOUNDED_EMPIRICAL_SE / HOLD_ALGORITHMIC_NOVELTY / NO_GO_GENERIC_CONTRACT_METHOD`. Đã xác minh Docling PR #5031 trước/sau và chạy 8 cấu hình source-slice bằng Pillow: PNG hợp lệ 8/8, DPI thiếu 4/4 trước bản vá, đúng 4/4 sau; local contract bắt đủ, relational không tăng detection. Không chạy OCR hay toàn hệ thống Docling. #3030 chỉ báo cáo; #3839 có test xfail upstream, chưa xác nhận fixed pair. AIFaultBench index 771 IDs, 653 reproducible flags, 83 vừa reproducible vừa has_fix; chưa đủ subset OCR trực tiếp. Không phát triển thuật toán chung; tiếp theo đối chiếu research gap về requalification của decision policy khi AI component thay đổi, tận dụng G13 đã khóa. [Kết quả](g13/extension/se_testing/SE_HISTORICAL_FAULT_GATE_20261213.md). Không manuscript, holdout, production edits; G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
+## SE testing · Composition baseline · 13/12/2026
+
+`GO_ORDINARY_CONTRACT_BASELINE / HOLD_NEW_CHANGE_AWARE_METHOD / NO_GO_GENERIC_NOVELTY_CLAIM`. Đã chạy thực tế 24 checkpoint fixtures: 3/19 lỗi được phát hiện bởi envelope/hash, 10/19 thêm local checks, 19/19 thêm relational checks thông thường, 0/5 false alarms. Chạy 96 combinations trên mã runner thật với upstream stubs (51 output signatures, 96 mock calls, 0 OCR), tất cả quyết định như kỳ vọng. Không phải 19 lỗi tự nhiên hoặc chứng minh novelty. Audit bảy file production/test chỉ thấy một commit baseline; SmartGear/Keeper trực tiếp liên quan, full reproduction cần cloud credentials/dependencies chưa đáp ứng. Dừng phát triển thuật toán chung chung trên fixture này, chỉ mở nếu có corpus lỗi/phiên bản thực thi và residual phân biệt prior art. [Kết quả](g13/extension/se_testing/SE_COMPOSITION_RESULTS_20261213.md) · [Aggregate](g13/extension/se_testing/se_composition_summary.json). Không mở holdout, không sửa production hoặc G13, không manuscript/presentation. G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
+## G13 · Identifier contract · 13/12/2026
+
+`HOLD_RU_ID_V1 / NO_GO_LOCAL_RECOVERY`. Đóng thử nghiệm cục bộ. Không áp dụng RU-ID-v1 hoặc nới quy tắc sau khi xem tham chiếu. Không mở rộng OCR. Giữ nguyên kết quả G13 đã khóa, G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD. [Kết quả](g13/extension/independent_ocr/IDENTIFIER_CONTRACT_RESULTS.md) · [Aggregate](g13/extension/independent_ocr/identifier_contract_aggregate.json).
+
+## G13 · Identifier contract compatibility · 13/12/2026
+
+`KEEP_NO_GO_TESTED_OCR_FALLBACK / GO_BOUNDED_CONTRACT_REPAIR / NOVELTY_UNESTABLISHED`. Xác minh 28f2f8d: 0/15 exact number recovery; không lặp OCR sweep. Audit mã nguồn phát hiện combined-domain adapter loại khoảng trắng, schema cấm khoảng trắng nội bộ, scorer giữ nguyên khoảng trắng reference; do đó 10/10 số Russian có reference chứa khoảng trắng không thể vừa exact-correct vừa qua gate cũ. Kiểm thử mô hình audit 512 cách đặt dấu cách, 511 xung đột, 3 dạng canonical được chấp nhận; không phải kết quả OCR mới. Full-frame union 2 exact Albanian + 2 relaxed Russian; crop đặc quyền 3 + 6, không phải runtime recovery. Tiếp theo chỉ sửa contract có phạm vi loại giấy tờ trên cache development, giữ endpoint gốc, báo riêng literal/canonical và đánh giá cùng endpoint. Không mở thêm OCR, holdout, dữ liệu, khảo sát hoặc viết paper/presentation. [Audit](g13/extension/independent_ocr/IDENTIFIER_CONTRACT_AUDIT_20261213.md) · [Reproduce](g13/extension/independent_ocr/identifier_contract_audit.cjs). G13 confirmatory, G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
+## G13 · Independent OCR · 13/12/2026 · Dừng tại quyết định khoa học
+
+`NO_GO_TESTED_OCR_FALLBACK`. Không tích hợp fallback Tesseract. Chỉ 2 ID có số khớp chính xác trong OCR toàn ảnh mà bộ gán trường bỏ sót. Kết quả bỏ khoảng trắng trên crop Nga chỉ dùng chẩn đoán. Không mở rộng dữ liệu, không đổi scorer hoặc kết quả G13 đã khóa. [Bàn giao](g13/extension/independent_ocr/SCIENTIFIC_HANDOFF.md).
+
+## G13 · Independent OCR · Kiểm tra kết quả local · 13/12/2026
+
+`BLOCKED_LOCAL_OCR_ASSETS / PENDING`. Tạm dừng tại bước kiểm tra tài nguyên. Chưa đủ bằng chứng để quyết định GO hoặc NO-GO. Giữ nguyên giao thức và các mốc đối chứng. [Bàn giao](g13/extension/independent_ocr/SCIENTIFIC_HANDOFF.md)
+
+## G13 · Independent OCR & document-number recovery · 13/12/2026
+
+Theo yêu cầu owner: **DỪNG manuscript, presentation, ACM build và chuẩn bị nộp bài**; giữ tài liệu cũ, không giao tác vụ WP-D.2. Ưu tiên cải thiện kết quả thực nghiệm, năng lực hệ thống, novelty/gap có chứng cứ và external validity. Đã xác minh Tesseract có sẵn trong cloud, chạy 24 OCR calls trên 8 bảng chữ tổng hợp phi giấy tờ; 12 kiểm tra hình học đạt, 3/8→6/8 hỗ trợ hai literal khi dùng lựa chọn góc theo confidence (không phải accuracy G13). Hướng mới là kiểm tra 15 omission document number, tách nhận dạng/segmentation/orientation khỏi role binding bằng reader độc lập và đối chứng thông thường. Cần Codex vì ảnh development chỉ có local; chỉ dùng Tesseract đã có sẵn, không tải model hoặc dữ liệu mới, không mở holdout. [Protocol và kết quả preflight](g13/extension/independent_ocr/INDEPENDENT_OCR_RECOVERY_PROTOCOL.md) · [Code](g13/extension/independent_ocr/tesseract_preflight.py). Algorithmic novelty chưa xác lập; không tái mở hướng đã NO-GO. G09 RELEASE_PENDING và RESEARCH_SUBMISSION_HOLD giữ nguyên.
+
+## G13 WP-D · WP-C.2 integration / current method closure · 13/12/2026
+
+`NO_GO_FURTHER_METHOD_INVESTMENT_ON_THIS_SIGNAL / RESEARCH_SUBMISSION_HOLD`. Xác minh ba1765d; đối chiếu aggregate cùng 7 loại giấy tờ / 70 captures: PP-OCRv6 + completeness 52 đúng/1 lỗi, +extrema 62/1, dual-reader B5 21/0. Đây là tổng mô tả, không phải kiểm chứng độc lập hoặc so sánh matched-workload đã đo. Không mở thêm phương pháp trên tín hiệu hiện tại. Đã tích hợp WP-C.2 vào manuscript và C8 claim ledger, kiểm metadata tài liệu gần nhất. Tiếp theo: ACM author-review build, kiểm tra trang/citation và red-team release-safe; không chạy OCR hay mở cache holdout. `G09 RELEASE_PENDING` giữ nguyên. [Integration](g13/extension/WP_C2_INTEGRATION_AND_METHOD_DECISION_20261213.md) · [Manuscript](g13/extension/G13_RESEARCH_MANUSCRIPT_AUTHOR_DRAFT_20261213.md) · [Claim ledger](g13/extension/WP_D_CLAIM_EVIDENCE_AND_RELEASE_CHECK_20261213.md).
+
+## G13 WP-C.2 · 13/12/2026
+
+`NO_GO_FURTHER_METHOD_INVESTMENT_ON_THIS_SIGNAL`. Dừng đầu tư phương pháp mới trên tín hiệu này. B5 còn 0 ID lỗi trên dev30, dưới ngưỡng sàng lọc 5 ID. Chỉ ngân sách 10 ảnh khả thi cho mọi gate trên dev30, không có mức chung trên pilot20. Mục C8 của WP-D đã có [bàn giao WP-C.2](g13/extension/cross_architecture/SCIENTIFIC_HANDOFF.md). Không dùng Vintern để xác nhận độc lập hiệu ứng chuyển ngưỡng. Không mở thêm dữ liệu hay đổi kết quả G13 đã khóa. Giữ nguyên `G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD`.
+
+## G13 WP-C.1 / WP-D · 13/12/2026
+
+`NO_GO_COMPETITIVE_INDEPENDENT_CONFIRMATION_NOW / GO_BOUNDED_CACHED_ARCHITECTURE_DIAGNOSTIC / HOLD_NEW_METHOD_CLAIM`. Đã rà tài nguyên hiện hữu, ứng viên MIDV-SH chỉ ở mức catalog (chưa xác minh nguồn gốc), không tải model/data. Tái đếm VLM dev30: 15/27 wrong values có auxiliary literal support; 13 ảnh lỗi được nhận, ít nhất một có mọi wrong field được hỗ trợ, nhưng chưa biết residual sau full contract và literal/role checks. Vintern vẫn không đạt comparator cạnh tranh, không native confidence. WP-C.2 chỉ chạy diagnostic cache cũ B0–B5, không claim xác nhận ngoài. WP-D đã có bản thảo G13 author-review và claim ledger, xác minh CFP chính thức; chưa ACM build, chưa release hoặc nộp. `G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD` giữ nguyên. [WP-C.1](g13/extension/WP_C1_INDEPENDENT_FEASIBILITY_20261213.md) · [Manuscript](g13/extension/G13_RESEARCH_MANUSCRIPT_AUTHOR_DRAFT_20261213.md) · [Claim ledger](g13/extension/WP_D_CLAIM_EVIDENCE_AND_RELEASE_CHECK_20261213.md).
+
+## G13 WP-A · Strong baseline & robustness · 13/12/2026
+
+`WP_A_AGGREGATE_COMPLETE / NO_GO_NEW_ALGORITHM_ON_CURRENT_SIGNAL`. Trên 100 captures development, phép ghép logic giữa các aggregate khóa cho thấy completeness hoặc completeness+extrema làm hiệu ứng chuyển ngưỡng cũ từ 6/5 pp xuống đúng 1 pp ở hai split (cùng một capture Finnish ID có giá trị sai). Với 83 captures qua gate sau extrema (82 đúng, 1 lỗi), ngân sách nhận 80 có cận 0–1 lỗi; 90 không khả thi nếu giữ gate. Các khoảng coverage sau repair+confidence là cận từ margins, không phải replay mới. Không mở holdout, không đổi G13 confirmatory. Tiếp theo: thẩm định khả thi một đánh giá độc lập đủ quyền và đủ mạnh, đồng thời cập nhật claim ledger/manuscript; không tự mở thuật toán mới. `G09 RELEASE_PENDING / RESEARCH_SUBMISSION_HOLD` giữ nguyên. [Kết quả WP-A](g13/extension/WP_A_ROBUSTNESS_RESULTS_20261213.md) · [Audit tái lập](g13/extension/wp_a_robustness_audit.cjs).
+
+## G13 Extension · Đóng đề xuất phương pháp gán vai trò ngày · 11/12/2026
+
+`NO_GO_METHOD_CONVENTIONAL_SUFFICIENT` sau khi đối chứng thông thường giải đủ 22 trường và 10 ảnh mục tiêu. Bàn giao kết quả development để xem xét cùng bằng chứng G13 đã khóa. `RESEARCH_SUBMISSION_HOLD` và G09 `RELEASE_PENDING` tiếp tục áp dụng. [Bàn giao khoa học](g13/extension/role_assignment/SCIENTIFIC_HANDOFF.md)
+
+## G13 Extension · Handoff về gán vai trò ngày · 11/12/2026
+
+`GO_TARGETED_METHOD_DESIGN` ở phạm vi một cơ chế. Trong 52 trường bị bỏ sót có 22 trường ngày vừa có giá trị đúng vừa có nhiều ứng viên. ChatGPT rà soát bất định giữa ngày sinh và ngày hết hạn sau khi đối chiếu với cách gán vai trò theo nhãn và hình học thông thường. `RESEARCH_SUBMISSION_HOLD` và G09 `RELEASE_PENDING` tiếp tục áp dụng. [Bàn giao khoa học](g13/extension/SCIENTIFIC_HANDOFF.md)
+
+## EASE 2027 · Work Package 2 · 11/12/2026
+
+Hoàn tất đánh giá xác nhận trên 360 ID và 720 ảnh. Trên cùng đầu ra PP-OCRv6, ngưỡng chuyển từ RapidOCR nhận thêm 30 ảnh lỗi và 34 ảnh đúng. Chênh lệch tần suất nhận ảnh lỗi là +4,17 điểm phần trăm, với khoảng 95% từ 2,89 đến 5,45, vượt mốc thực tiễn 2 điểm đã khóa trước. `RESEARCH_SUBMISSION_HOLD` tiếp tục áp dụng trong lúc ChatGPT rà soát khoa học độc lập. [Kết quả và bàn giao](g13/CONFIRMATORY_RESULTS_20261211.md)
+
+## EASE · Work Package 1B — scientific scope & prospective protocol · 11/12/2026
+
+`CONDITIONAL_GO_CONFIRMATORY_PREPARATION` / `RESEARCH_SUBMISSION_HOLD`. Đối chiếu prior art xác định đóng góp là empirical extension về gate requalification, không claim thuật toán mới. Recount trên cùng target output: chuyển ngưỡng source quantile-80 thay vì chọn riêng target tạo thêm 14/11 admissions, trong đó 6/5 có lỗi (hai cách chia development). Khóa thiết kế endpoint excess admitted-error prevalence trên cùng target output, margin nghiên cứu 2 pp, kế hoạch 360 physical IDs (36/type) dựa trên precision cấp cụm, chỉ chạy sau khi xác minh quyền, acquisition, roster, ngưỡng và hashes. Không tải model mới, không huấn luyện, không khảo sát, không mở lại EAC-MT. Gói 2: Codex preflight và một confirmatory run theo protocol nếu tất cả kiểm tra đạt; dừng nếu acquisition/lineage/rights blocker. Chưa có kết quả confirmatory, chưa thay manuscript. [Scientific decision and protocol](g13/EASE_GATE_CONFIRMATORY_PROTOCOL_20261211.md).
+
+## EASE 2027 · Work Package 1 · 11/12/2026
+
+Đã bàn giao kết quả tái lập trên cache cho ChatGPT rà soát đóng góp, ý nghĩa thực tiễn và thiết kế xác nhận. `RESEARCH_SUBMISSION_HOLD` và `CONFIRMATORY_HOLD` tiếp tục áp dụng. [Kết quả và lệnh tái lập](g13/GATE_TRANSFER_RESULTS_20261211.md)
+
+## G13.12 · Kiểm định EAC-MT · 10/12/2026
+
+`NO_GO_METHOD_INCREMENT`. Đã tái lập 200 đầu ra OCR đã lưu trên 50 ID và triển khai B0–B10, EAC-MT cùng các ablation ở ngân sách 15/50 lượt review cặp. Full và B9 cùng bắt 14/18 cặp lỗi trên PP-OCRv6 và 14/21 trên RapidOCR. B6 bắt 15 cặp lỗi trên mỗi reader. Ba tương tác căn chỉnh theo vai trò và giá trị đều có 0 kích hoạt dương. Giữ B6 làm đối chứng thực nghiệm và B9 làm đối chứng lồng. Một vòng phát triển mới cần chứng minh có đủ tín hiệu vai trò trước khi tính cỡ mẫu hoặc dùng roster xác nhận. [Kết quả và bàn giao](g13/EAC_MT_RESULTS.md)
+
+## G13.12 · Thiết kế EAC-MT v0.1 · 10/12/2026
+
+`GO_G13_12_PROTOTYPE_INTEGRATION` / `NOVELTY_UNESTABLISHED` / `SUPERIORITY_NOT_TESTED` / `G14_HOLD`. ChatGPT đã đối chiếu closest prior art, thu hẹp claim vào role-competitive evidence trên cặp thu nhận vật lý, xác định đối chứng mạnh có spatial/context fusion và local role-aware evidence, endpoint recall cấp physical-ID tại review budget 30% (đề xuất), và tạo prototype tính pair features + fixed-budget metrics. Synthetic self-test chạy thành công; chưa có dữ liệu thực nghiệm EAC-MT. Antigravity tiếp tục graph builder, kiểm chứng GT-free và chạy cached feature pilot trên 50 ID đã dùng, sau đó thực nghiệm development theo specification. Không mở holdout, không thay manuscript, không vượt approval để tải model. [Thiết kế và handoff](g13/G13_12_EAC_MT_DESIGN.md) · [Core](g13/eac_mt_core.py).
+
+## G13.11-E–G · Chốt baseline nghiên cứu · 10/12/2026
+
+`GO_G13_12_NARROWED_SCOPE` cho phát triển phương pháp trên hai cấu hình modular. PP-OCRv6 đạt 128/160 trên panel chính, so với 124/160 của RapidOCR Latin v5. Fallback Cyrillic thực hiện 15 lượt OCR bổ sung trên hai panel và khôi phục 0 trường. Vintern đã chạy đủ 100 ảnh, đạt tối đa 97/160 trên panel chính sau khi chiếu đầu ra JSON về các trường yêu cầu. Giữ Vintern làm đối chứng chẩn đoán. G13.12 cần khóa endpoint theo ID và so sánh ở cùng ngân sách review với confidence, quality, disagreement, evidence-only và fusion. Đánh giá xuyên kiến trúc cần thêm comparator end-to-end đạt chuẩn. [Quyết định](g13/SCIENTIFIC_READINESS.md) · [Checkpoint](g13/QUALIFICATION_CHECKPOINT.md)
+
+## G13.11 · Independent audit, stats correction, lineage & MRZ ablation · 08/12/2026
+
+Đã hoàn tất G13.11-A/B/C/D và dừng đúng điểm bàn giao cho ChatGPT rà soát trước khi mở bước tiếp theo. (A) Khớp hash tuyệt đối (`40` + `60` ảnh, `160` checkpoint, `100/100` bất biến hoán vị token); cả `3/3` lỗi `wrong_value` đều nằm ở `fin_id` `id_number` do nhánh fallback khi `combined_strict` trả `missing`. (B) Sửa thống kê theo cụm ID (`DEFF = 1,69–1,76`; McNemar cấp ID `p = 0,0625`; Cochran CI `[-13,33; -1,67] pp`; `AURC = 0,187` so với `0,350` ngẫu nhiên; assurance Bayesian `96,3%` ở `N = 384` kịch bản bảo thủ). (C) Quét `314` tệp & `1.000` mẫu xác nhận đúng `192` đã phơi nhiễm / `30` dev (`0` trùng lặp) / `778` chưa chạm, duy nhất `1` mẫu `lva_passport` thiếu nhãn `number`. (D) `viz_only` vẫn đạt `73,1%` trên dev (`75,0%` cache) độc lập hoàn toàn với MRZ; cổng `viz_mrz_cross_check` nâng `combined` từ `8/60 (13,3%)` lên `14/60 (23,3%)` với `0/14` lỗi. Chưa chạy comparator mới hay confirmatory `G14`. [Tổng hợp G13.11](g13/G13_11_AUDIT_AND_ABLATIONS.md) · [Checkpoint](g13/HANDOFF.md)
+
+## G13.10 · Signal recovery & independent dev validation · 07/12/2026
+
+`CONDITIONAL_GO` (`GO_CORE_ONLY` technical path; chưa tích hợp manuscript). Adapter cô lập (`field_adapter.py`, đã khóa hash trước G13.10-D) nâng độ chính xác trên cache 20 ID từ `0/108` lên `85/108 (78,7%)` và khái quát hóa trên `30` ID độc lập chưa phơi nhiễm (`60` ảnh thật, `0` trùng lặp với `192` ID đã audit; còn `778` ID chưa chạm) đạt `124/160 (77,5%)` so với `1/160 (0,6%)` bản gốc (`+76,875 pp`, `6/65` hồi quy scan→photo, `5/30` ID bất đối xứng scan-đúng/photo-sai). Cổng đơn cho thấy blind spot rõ (`quality` `20/59 = 33,9%`, `confidence` `2/19 = 10,5%`, `AURC = 0,187`, `schema` `1/40 = 2,5%`), nhưng `combined` chỉ đạt `8/60 (13,3%)` (dưới mức mục tiêu `15,0%`), `same_wrong = 0/80` và thiếu comparator kiến trúc thứ hai (`C3 = UNSUPPORTED`). Oracle GT-quad cho chuyển trạng thái hai chiều `+2 / -5` và `1` ca harmful `combined` mới (`1/12`). Bước tiếp theo trước `G14`: chủ dự án chốt (1) chấp nhận phạm vi `GO_CORE_ONLY` bỏ `C3` hay bổ sung một reader đa ngôn ngữ tương thích trên cùng panel `30` ID, (2) khóa operating point cho `combined`/`schema`/`confidence`, rồi (3) khóa split `N >= 384` từ `778` ID chưa chạm trước mọi lượt suy luận holdout. [Kết quả G13.10](g13/G13_10_RESULTS.md) · [Checkpoint](g13/HANDOFF.md)
+
+## G13 · Paired capture pilot · 07/12/2026
+
+`NO_GO_INSUFFICIENT_SIGNAL` cho đánh giá xác nhận với cấu hình đã thử. Pilot MIDV-2020 có 20 ID, 40 ảnh và 54 cặp trường. Modular đạt 0/54 ở cả hai phương thức và combined coverage 0/40. Vintern đạt 1/54 trên scan và 0/54 trên photo với matched schema coverage 0/40. Bước phát triển có căn cứ là kiểm khả năng gán trường của parser tương thích với tài liệu trước khi dùng số đếm mới để thiết kế confirmatory study. [Kết quả G13](g13/RESULTS.md) · [Checkpoint](g13/HANDOFF.md)
+
 ## G11 · Bàn giao bản author-review v01 · 07/12/2026
 
 Tác giả có thể rà PDF local v01 dựa vào báo cáo 10 trang và receipt gắn revision. Bản tái lập synthetic-only đã có kiểm kê. Việc gửi supplement cần quyết định đúng phiên bản, phạm vi phát hành và cách giữ thông báo quyền trong luồng ẩn danh. `G09 RELEASE_PENDING`; các cổng khoa học hiện hành giữ nguyên. Nhánh G12 đã đóng. [PDF và giới hạn](paper/g11_author_review_20261207/VERIFICATION_VI.md) · [Phụ thuộc tái lập và quyền](paper/g11_author_review_20261207/REPRODUCIBILITY_INVENTORY_VI.md)

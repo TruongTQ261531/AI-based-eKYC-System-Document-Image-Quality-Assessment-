@@ -1,5 +1,20 @@
 # eKYC cục bộ: camera → giấy tờ → xác nhận thông tin → selfie
 
+## Trạng thái hiện hành — EASE 2027 RENE (25/12/2026)
+
+**Private author-side repository.** Bản RENE v5 đã biên dịch, artifact v2 đã kiểm hash. Chưa có phê duyệt manuscript hoặc nộp bài. Không công bố repository này như artifact ẩn danh.
+
+| Hồ sơ | Đường dẫn |
+| --- | --- |
+| Manuscript v5 | [PDF](paper_ease2027_rene_v5/main.pdf) · [LaTeX](paper_ease2027_rene_v5/main.tex) · [Supplementary](paper_ease2027_rene_v5/supplementary/supplementary_results.pdf) · [Author source ZIP](rene_upgrade_out/EASE2027_RENE_v5_author_source.zip) |
+| Artifact v2 | [Reviewer ZIP gốc](rene_upgrade_out/ease2027_rene_artifact_v2.zip) · [Clean-room receipt](rene_upgrade_out/clean_room_receipt.json) · [Kiểm tra 25/12](rene_upgrade_out/ARTIFACT_VERIFICATION_20261225.json) |
+| Bằng chứng nghiên cứu | [Novelty expansion](research/evidence_contract/novelty_expansion/) · [G13](research/evidence_contract/g13/) · [G14 Gate 0 NO_GO](research/evidence_contract/g14/PRIOR_ART_REDUCTION.md) |
+| Quản trị nhánh | [Biên nhận hợp nhất & phạm vi](research/evidence_contract/RENE_SYNC_20261225.md). G17/application feasibility giữ nhánh riêng để nghiên cứu tiếp, không tính là bằng chứng RENE. |
+
+`TECHNICAL_READY=PASS` · `REVIEW_BUILD=PASS` · `FIGSHARE_LINK=OWNER_CONFIRMED` · `SUBMISSION_READY=HOLD`. Không thay đổi kết quả khóa hay bài báo v5. Hướng nghiên cứu, trạng thái và README cũ bên dưới là lịch sử; không đồng nhất G11/G13/G14/BASS/G17 với tình trạng nộp RENE.
+
+---
+
 ## Điểm bắt đầu hiện hành — EASE 2027 (06/12/2026)
 
 Repository này giữ cả ứng dụng eKYC mentor, các nghiên cứu tiền nhiệm và nghiên cứu **Paper B / Research Track** hiện hành. Các báo cáo cũ là snapshot lịch sử, không phải trạng thái nộp bài mới nhất. Khi có khác biệt về tiến độ, dùng hai tài liệu trạng thái bên dưới và receipt có phiên bản tương ứng.

@@ -1,0 +1,143 @@
+{
+  "snapshot": "4cbb7bcba29f59f080d165fe9f32f4d19e45343d",
+  "mode": "source-faithful embedded functions and transcribed aggregate fixture",
+  "synthetic": {
+    "states": 250,
+    "old_accept": 9,
+    "overlay_accept": 1,
+    "removed_admissions": 8,
+    "invalid_to_nonvalue_mutations": 400,
+    "old_reject_to_accept": 24,
+    "overlay_reject_to_accept": 0,
+    "valid_to_nonvalue_from_complete": 4,
+    "old_retains_accept": 4,
+    "overlay_retains_accept": 0
+  },
+  "aggregate_calculations": {
+    "full_three_field_types": [
+      "alb_id",
+      "aze_passport",
+      "esp_id",
+      "est_id",
+      "fin_id",
+      "srb_passport",
+      "svk_id"
+    ],
+    "captures": 100,
+    "conditional_overlay": {
+      "source": {
+        "before": {
+          "accepted": 79,
+          "harmful": 13,
+          "correct": 66
+        },
+        "after_conditional": {
+          "accepted": 67,
+          "harmful": 1,
+          "correct": 66
+        },
+        "removed": 12,
+        "coverage": 0.67,
+        "accepted_risk": 0.014925373134328358
+      },
+      "target": {
+        "before": {
+          "accepted": 85,
+          "harmful": 13,
+          "correct": 72
+        },
+        "after_conditional": {
+          "accepted": 73,
+          "harmful": 1,
+          "correct": 72
+        },
+        "removed": 12,
+        "coverage": 0.73,
+        "accepted_risk": 0.0136986301369863
+      }
+    },
+    "target_complete_eligible_capture_upper_bound": 73,
+    "budgets": {
+      "primary": [
+        {
+          "accept": 50,
+          "harm": 5,
+          "oracle_floor": 0,
+          "remaining_headroom": 5,
+          "minimum_incomplete_admissions": 0
+        },
+        {
+          "accept": 70,
+          "harm": 10,
+          "oracle_floor": 0,
+          "remaining_headroom": 10,
+          "minimum_incomplete_admissions": 0
+        },
+        {
+          "accept": 80,
+          "harm": 13,
+          "oracle_floor": 8,
+          "remaining_headroom": 5,
+          "minimum_incomplete_admissions": 7
+        },
+        {
+          "accept": 90,
+          "harm": 18,
+          "oracle_floor": 18,
+          "remaining_headroom": 0,
+          "minimum_incomplete_admissions": 17
+        }
+      ],
+      "sensitivity": [
+        {
+          "accept": 50,
+          "harm": 4,
+          "oracle_floor": 0,
+          "remaining_headroom": 4,
+          "minimum_incomplete_admissions": 0
+        },
+        {
+          "accept": 70,
+          "harm": 10,
+          "oracle_floor": 0,
+          "remaining_headroom": 10,
+          "minimum_incomplete_admissions": 0
+        },
+        {
+          "accept": 80,
+          "harm": 15,
+          "oracle_floor": 8,
+          "remaining_headroom": 7,
+          "minimum_incomplete_admissions": 7
+        },
+        {
+          "accept": 90,
+          "harm": 20,
+          "oracle_floor": 18,
+          "remaining_headroom": 2,
+          "minimum_incomplete_admissions": 17
+        }
+      ]
+    },
+    "source_literal_opportunity": {
+      "pilot20": {
+        "eligible": 108,
+        "exact_token": 98,
+        "correct": 85,
+        "errors": 23,
+        "failed_with_exact_token_lower_bound": 13
+      },
+      "dev30": {
+        "eligible": 160,
+        "exact_token": 139,
+        "correct": 124,
+        "errors": 36,
+        "failed_with_exact_token_lower_bound": 15
+      }
+    },
+    "total_literal_supported_error_lower_bound": 28,
+    "source_total_errors": 59
+  },
+  "fresh_holdout_access": false,
+  "reader_calls": 0
+}

@@ -1,0 +1,131 @@
+{
+  "scope": "posthoc deterministic bounds for hidden common-gate correct-to-error captures surviving fixed complete valid-value presence; no exact policy replay or population interval",
+  "whole": {
+    "stratum": "all",
+    "hidden": 7,
+    "wrong_field_regressions": 6,
+    "nonvalue_field_regressions": 7,
+    "lower_complete": 0,
+    "upper_complete": 6
+  },
+  "types": [
+    {
+      "stratum": "type/alb_id",
+      "hidden": 0,
+      "wrong_field_regressions": 0,
+      "nonvalue_field_regressions": 0,
+      "lower_complete": 0,
+      "upper_complete": 0
+    },
+    {
+      "stratum": "type/aze_passport",
+      "hidden": 1,
+      "wrong_field_regressions": 0,
+      "nonvalue_field_regressions": 2,
+      "lower_complete": 0,
+      "upper_complete": 0
+    },
+    {
+      "stratum": "type/esp_id",
+      "hidden": 5,
+      "wrong_field_regressions": 5,
+      "nonvalue_field_regressions": 3,
+      "lower_complete": 2,
+      "upper_complete": 5
+    },
+    {
+      "stratum": "type/est_id",
+      "hidden": 0,
+      "wrong_field_regressions": 0,
+      "nonvalue_field_regressions": 2,
+      "lower_complete": 0,
+      "upper_complete": 0
+    },
+    {
+      "stratum": "type/fin_id",
+      "hidden": 1,
+      "wrong_field_regressions": 1,
+      "nonvalue_field_regressions": 0,
+      "lower_complete": 1,
+      "upper_complete": 1
+    },
+    {
+      "stratum": "type/grc_passport",
+      "hidden": 0,
+      "wrong_field_regressions": 0,
+      "nonvalue_field_regressions": 0,
+      "lower_complete": 0,
+      "upper_complete": 0
+    },
+    {
+      "stratum": "type/lva_passport",
+      "hidden": 0,
+      "wrong_field_regressions": 0,
+      "nonvalue_field_regressions": 0,
+      "lower_complete": 0,
+      "upper_complete": 0
+    },
+    {
+      "stratum": "type/rus_internalpassport",
+      "hidden": 0,
+      "wrong_field_regressions": 0,
+      "nonvalue_field_regressions": 0,
+      "lower_complete": 0,
+      "upper_complete": 0
+    },
+    {
+      "stratum": "type/srb_passport",
+      "hidden": 0,
+      "wrong_field_regressions": 0,
+      "nonvalue_field_regressions": 0,
+      "lower_complete": 0,
+      "upper_complete": 0
+    },
+    {
+      "stratum": "type/svk_id",
+      "hidden": 0,
+      "wrong_field_regressions": 0,
+      "nonvalue_field_regressions": 0,
+      "lower_complete": 0,
+      "upper_complete": 0
+    }
+  ],
+  "modalities": [
+    {
+      "stratum": "modality/photo",
+      "hidden": 5,
+      "wrong_field_regressions": 4,
+      "nonvalue_field_regressions": 6,
+      "lower_complete": 0,
+      "upper_complete": 4
+    },
+    {
+      "stratum": "modality/scan",
+      "hidden": 2,
+      "wrong_field_regressions": 2,
+      "nonvalue_field_regressions": 1,
+      "lower_complete": 1,
+      "upper_complete": 2
+    }
+  ],
+  "type_bounds": [
+    3,
+    6
+  ],
+  "modality_bounds": [
+    1,
+    6
+  ],
+  "intersection_bounds": [
+    3,
+    6
+  ],
+  "share_of_hidden_bounds": [
+    0.42857142857142855,
+    0.8571428571428571
+  ],
+  "per_720_capture_bounds": [
+    0.004166666666666667,
+    0.008333333333333333
+  ]
+}

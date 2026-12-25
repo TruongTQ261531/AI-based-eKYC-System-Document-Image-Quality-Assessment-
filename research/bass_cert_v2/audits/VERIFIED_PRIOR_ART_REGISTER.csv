@@ -1,0 +1,39 @@
+citation_id,authors_year,venue_or_source,inspected_depth,overlap_v1,overlap_v2,verified_wedge_or_action
+arXiv:2609.17560,Balachandran 2026 (DISCERN),arXiv/JMLR sub,full_text_live_verified,DIRECT_COLLISION,MODERATE,Drop plain stratified CS claim (DISCERN Sec 5.4); invent Document-Clustered CP-AVU (00) pruning without IPW inflation + exact document-level eta_GT upper bound + Dev gate
+arXiv:2608.14639,Gurram 2026,arXiv,full_text_live_verified,HIGH,LOW,Explicitly credited for document-clustering diagnosis; demote Mode B CRC/LTT to non-novel auxiliary fixed-grid Document-PAC rigor wrapper
+arXiv:2609.37873v2,Hait 2026,arXiv,full_text_live_verified,HIGH,LOW,Acknowledge sqrt(J) additive-width penalty; CP-AVU achieves savings via deterministic (00) pruning rather than plain stratification
+10.1109/cvpr52733.2024.01316,Leng et al. 2024 (VCD),CVPR 2024,full_text_live_verified,HIGH,LOW_MODERATE,F-SD-VGS is pure black-box output-string contrast across paired f->g without decoding logit access
+10.1109/cvpr52733.2024.01356,Favero et al. 2024 (M3ID),CVPR 2024,full_text_live_verified,MODERATE_HIGH,LOW,Black-box paired OCR upgrade triage vs white-box single-LVLM visual masking
+arXiv:2612.16828v1,Chandler et al. 2026 (CaL-VCD),arXiv Dec 2026,abstract_live_verified,MODERATE,LOW_MODERATE,Localized white-box next-token VCD on single LVLM vs black-box paired OCR output-string contrast
+arXiv:2606.02742v2,Bhat & Yamasaki 2026 (Consistent Yet Wrong),arXiv Jun 2026,abstract_live_verified,MODERATE,LOW_MODERATE,Spatial VLM view-invariance evidence insensitivity motivates SD-VGS; single-VLM spatial vs paired OCR upgrade + V_nec
+arXiv:2611.29416,Zhou Xie & Liu 2026 (SOLD),arXiv Nov 2026,full_text_live_verified,MODERATE,LOW,No LLM text judge; visual-grounding + structural contracts for OCR crops
+arXiv:2609.32267,Mondal et al. 2026 (Portfolio Vigilance),arXiv Sep 2026,full_text_live_verified,LOW_MODERATE,LOW,Single-model evaluator drift vs paired f->g upgrade auditing
+arXiv:2608.27704,Srinivasan & Raphael 2026 (RiskBlend),CASCON 2026,full_text_live_verified,MODERATE,LOW_MODERATE,Zero-label black-box OCR sequence vs validation-fault-labeled tabular classifiers; linear L2 proxy included as Dev-supervised baseline
+arXiv:2607.05461,Shen et al. 2026 (AdaStop),SMC 2026,full_text_live_verified,LOW,NONE_IDENTIFIED,Single-model Wilson early stopping vs paired anytime-valid CP-AVU
+arXiv:2612.17853v1,Hamdan & Cheriet 2026 (CaliDoc),arXiv Dec 2026 / WACV 2027,abstract_and_cards_live_verified,MODERATE,LOW,OCR swap voids CaliDoc span calibration; V2 audits the OCR upgrade itself
+JIIP2026-LOCUS,Dubey & Saxena 2026 (LOCUS),JIIP 2026,full_text_verified,MODERATE_HIGH,MODERATE,Self-probing on (f g) without extra OCR engines or printed font rendering; single-engine Tesseract proxy included as baseline
+arXiv:2607.16203,Xu et al. 2026 (DocOCR-Eval),arXiv Jul 2026,full_text_live_verified,LOW,NONE_IDENTIFIED,Corpus-level MLLM tool ranking vs instance-level negative-flip triage
+arXiv:2611.17400,Doulcet et al. 2026 (ParseBench-2),arXiv Nov 2026,full_text_live_verified,LOW,NONE_IDENTIFIED,Offline annotated severity scoring vs online unlabeled upgrade gating
+arXiv:2609.35583,Wei et al. 2026,arXiv Sep 2026,full_text_live_verified,MODERATE,LOW,Single image-classifier recapture ranking vs paired OCR upgrade regression
+arXiv:2503.14783,Yan & Weng 2025 (RAT),arXiv Mar 2025,full_text_live_verified,LOW_MODERATE,LOW,White-box gradient L_inf radius vs black-box sequence NED probing
+10.1145/3715693,Hu et al. 2025,ACM TOSEM 34(7),full_text_live_verified,LOW,NONE_IDENTIFIED,Diagnostic Type-1/2 taxonomy used directly as independent natural stress benchmark
+10.1007/978-3-031-19815-1_16,Slossberg et al. 2022,ECCV 2022,full_text_live_verified,LOW,NONE_IDENTIFIED,Adopted as mandatory Word-Level T-Scaling OCR calibration baseline
+arXiv:2607.08347,Ashouritaklimi et al. 2026 (PPAT),NeurIPS 2026,full_text_live_verified,MODERATE,LOW,Single-model asymptotic risk estimation vs finite-sample paired upgrade certification
+OpenReview:t5Mpf9m52N,Anonymous 2026 (Pair-Freeze-Correct),ACL ARR Oct 2026,full_text_verified,MODERATE,LOW_MODERATE,Fixed-budget LLM-proxy RMSE audit vs anytime-valid OCR upgrade gating
+10.1093/jrsssb/qkad009,Waudby-Smith & Ramdas 2024,JRSS-B 86(1),full_text_live_verified,NONE_IDENTIFIED,NONE_IDENTIFIED,Foundational betting CS engine used in CP-AVU
+arXiv:2611.39541v1,Panda 2026 (GateAudit),arXiv Nov 2026,abstract_live_verified,LOW,MODERATE,MODERATE conceptual parallel (causal envelopes skipping redundant evaluations + online hypergeometric spot-checks); MIDV-2020 code shift motivates hybrid spot-checks
+arXiv:2611.37108v1,Kuang & Xia 2026 (PACE),arXiv Nov 2026,abstract_live_verified,LOW,LOW,Anytime-valid multi-model Top-K identification vs paired f->g contract-pruned upgrade gating
+arXiv:2611.35595v1,ACTIS 2026,arXiv Nov 2026,abstract_live_verified,LOW,NONE_IDENTIFIED,Adaptive LLM cascade tuning for semantic database filters vs OCR upgrade certification
+arXiv:2611.18865v1,Liu et al. 2026 (FiReIQ),arXiv Nov 2026,abstract_live_verified,MODERATE,LOW_MODERATE,Single-VLM reasoning+IQA field confidence estimation vs black-box paired upgrade regression triage
+arXiv:2611.14311v1,Zhang 2026 (ReFrain),arXiv Nov 2026,abstract_live_verified,LOW,LOW,White-box first-token logit abstention repair vs black-box paired optical contrast triage
+10.1145/3395363.3397357,Feng et al. 2020 (DeepGini),ISSTA 2020,full_text_live_verified,LOW,NONE_IDENTIFIED,Adopted as mandatory ranking baseline
+10.1145/3394486.3403379,Srivastava et al. 2020,KDD 2020,full_text_live_verified,LOW,NONE_IDENTIFIED,Foundational ML backward compatibility / negative flip problem formulation
+10.1109/cvpr46437.2021.01407,Yan et al. 2021 (PCT),CVPR 2021,full_text_live_verified,LOW,NONE_IDENTIFIED,Training-time positive-congruent regularization vs black-box post-training audit
+10.18653/v1/2024.eacl-long.174,Schumann et al. 2024 (BCWI),EACL 2024,full_text_live_verified,LOW,NONE_IDENTIFIED,Training/weight interpolation for backward compatibility vs black-box upgrade audit
+10.1214/24-aoas1998,Angelopoulos et al. 2025 (LTT),AoAS 2025,full_text_live_verified,LOW,NONE_IDENTIFIED,Fixed-grid Learn-Then-Test framework used in auxiliary Mode B FOR control
+10.1098/rsta.2025.0068,Angelopoulos 2026,Phil Trans R Soc A 384(2327),abstract_live_verified,LOW,NONE_IDENTIFIED,Sole-authored non-monotonic conformal risk control reference supporting MRR/FOR separation
+10.1007/978-3-031-19815-1_11,Bautista & Atienza 2022 (PARSeq),ECCV 2022,full_text_live_verified,NONE_IDENTIFIED,NONE_IDENTIFIED,Target T2/T4 scene-text recognition model family
+10.1609/aaai.v37i11.26538,Li et al. 2023 (TrOCR),AAAI 2023,full_text_live_verified,NONE_IDENTIFIED,NONE_IDENTIFIED,Target T2/T4 Transformer OCR model family
+10.18287/2412-6179-2019-43-5-818-824,Arlazarov et al. 2019 (MIDV-500),Computer Optics 2019,full_text_live_verified,NONE_IDENTIFIED,NONE_IDENTIFIED,Primary eKYC dataset benchmark
+10.1117/12.2558438,Bulatov et al. 2020 (MIDV-2019),ICMV 2019/2020,full_text_live_verified,NONE_IDENTIFIED,NONE_IDENTIFIED,Primary hard-capture eKYC dataset benchmark
+10.18287/2412-6179-co-1006,Bulatov et al. 2022 (MIDV-2020),Computer Optics 2022,full_text_live_verified,NONE_IDENTIFIED,NONE_IDENTIFIED,Primary multi-instance eKYC dataset benchmark with exogenous field keys

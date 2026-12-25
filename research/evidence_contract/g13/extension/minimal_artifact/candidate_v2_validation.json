@@ -1,0 +1,63 @@
+{
+  "source_commit": "497385b2004fc3a9c2565bd35ad8278b04f6580b",
+  "status": "AGGREGATE_V2_SE08R_CLI_VERIFIED / EXTERNAL_RELEASE_PENDING",
+  "candidate_allowlist": [
+    {
+      "path": "verify.cjs",
+      "git_blob_sha1": "8b04436f11026058cb989b65d8afd1a6dc59b101"
+    },
+    {
+      "path": "aggregate_input.json",
+      "git_blob_sha1": "c7a0a757b46cd62592c80c2228159602aa4ed6f2"
+    },
+    {
+      "path": "expected_results.json",
+      "git_blob_sha1": "17de39d79561f9635bf8728adcddff53781bfa72"
+    },
+    {
+      "path": "verify_se08r.cjs",
+      "git_blob_sha1": "3ccfafb1d6877c325db07d070fdc58feb25b4521"
+    },
+    {
+      "path": "se08r_input.json",
+      "git_blob_sha1": "03cdcb1a87670b7e3ce1a63a8f273dd6b65c5c0c"
+    },
+    {
+      "path": "se08r_expected.json",
+      "git_blob_sha1": "5b059df2852a9a132d13d77ba06a7fc820a4da60"
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha1": "1cff946399d5bb2a086c1ad8278cfbe79c3a5bb8"
+    }
+  ],
+  "original_three_blobs_unchanged": true,
+  "historical_original_node_cli_verified": true,
+  "cloud_js_harness": {
+    "runs_per_verifier": 2,
+    "mutation_rejected": 8,
+    "mutation_cases": 8,
+    "limited_pattern_categories": 6,
+    "pattern_hits": 0
+  },
+  "new_cli": {
+    "node": "v22.16.0",
+    "reconstructed_exact_git_blobs_verified": true,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "byte_identical": true,
+    "expected_file_byte_match": true,
+    "stdout_sha256": "05f310a912e6eb8e4911d00684b92b486b77d1b2e6cc859a358b40198445b86f",
+    "file_bytes": {
+      "verify_se08r.cjs": 4169,
+      "se08r_input.json": 14438,
+      "se08r_expected.json": 12987
+    }
+  },
+  "full_seven_file_external_reproduction": false,
+  "private_inputs": false,
+  "new_inference_calls": 0,
+  "release_approved": false
+}

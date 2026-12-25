@@ -1,0 +1,83 @@
+{
+  "aggregate_verification": {
+    "aggregate_backed_sections": 25,
+    "aggregate_bytes_unchanged": true,
+    "aggregate_sha256": "4f66d4c6dc6b02c101a994fb060ed0a4e5c0f32e35d19448b4066e68c96c346a",
+    "nonfinite_sentinels": {
+      "Infinity": 103,
+      "NaN": 1552
+    },
+    "reconstructed_numeric_cells": 40841,
+    "status": "PASS",
+    "unsupported": "Point-level plots requiring individual predictions/raw field values are not encoded; B7 pre-null raw_ab_codh components cannot be reconstructed."
+  },
+  "archive": {
+    "entries": 11,
+    "entry_comments_empty": true,
+    "entry_extra_fields_empty": true,
+    "gzip_extra_fields_absent": true,
+    "gzip_fname_absent": true,
+    "manifest_extra": 0,
+    "manifest_missing": 0,
+    "manifest_sha256": "0e210e3f0609a5bc90ac3e2931d82f0acb1d712b2cd0cdbb8c0de405a0e85c8e",
+    "payload_files": 10,
+    "zip_comment_empty": true
+  },
+  "artifact": "rene_upgrade_out/ease2027_rene_artifact_v2.zip",
+  "constraints": {
+    "cord_v2": "SKIPPED_CORD_NOT_FRESH_HOLDOUT_NO_DETECTOR",
+    "inference_calls": 0,
+    "locked_data_bytes_modified": false
+  },
+  "environment": {
+    "clean_temp_extraction": true,
+    "isolated_venv": true,
+    "network_after_dependency_install": "not used",
+    "numpy": "2.4.6",
+    "opencv_python_headless": "5.0.0.93",
+    "python": "3.11.4",
+    "repo_on_pythonpath": false,
+    "scipy": "1.17.1",
+    "wheel_source": "locally cached wheels staged in an offline wheelhouse"
+  },
+  "field_level_reanalysis": {
+    "bootstrap_draws": 5000,
+    "computed_before_expected_json_read": true,
+    "export_sha256": "e14348e2659d5083ffa7368dc206bac9f78e30458e86ce9c4202b14ac60f81cc",
+    "inference_calls": 0,
+    "key_coverage": "exact",
+    "keys_checked": 5276,
+    "max_abs_difference": 0.0,
+    "numeric_cells_checked": 2640,
+    "panels": 4,
+    "reader_pairs": 40,
+    "rows": 15720,
+    "seed": 20261215,
+    "status": "PASS",
+    "suppression_and_ci_reconciled": true,
+    "tolerance": 1e-12
+  },
+  "locked_input_sha256": {
+    "data/confirmatory_novelty_aggregate.json": "4f66d4c6dc6b02c101a994fb060ed0a4e5c0f32e35d19448b4066e68c96c346a",
+    "data/deidentified_field_scores_v2.jsonl.gz": "e14348e2659d5083ffa7368dc206bac9f78e30458e86ce9c4202b14ac60f81cc",
+    "data/fixed_budget_bootstrap_results_v2.json": "e28c1c2b97df49499db6f9aabac7559b8fa7b5858642df4d7ba382d3cb987bb5"
+  },
+  "privacy_and_schema": {
+    "all_numeric_values_finite": true,
+    "allowlist_columns": 12,
+    "author_path_secret_and_internal_branch_scan_matches": 0,
+    "field_rows": 15720,
+    "raw_ocr_columns": 0,
+    "restricted_artifacts": 0,
+    "status": "PASS"
+  },
+  "status": "CLEAN_ROOM_PASS",
+  "unit_tests": {
+    "failed": 0,
+    "passed": 10,
+    "status": "PASS"
+  },
+  "zip_sha256_after_test": "64e3c76eec2abad0a430fed929ea7a27f38d952cf64b4c5a91ab20c0e49a06d9",
+  "zip_sha256_before_test": "64e3c76eec2abad0a430fed929ea7a27f38d952cf64b4c5a91ab20c0e49a06d9",
+  "zip_unchanged_during_test": true
+}

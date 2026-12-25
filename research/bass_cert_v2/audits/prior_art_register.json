@@ -1,0 +1,347 @@
+{
+  "generated_utc": "2026-12-16T09:58:00Z",
+  "live_verified_count": 38,
+  "unresolved_high_or_direct_collisions": 0,
+  "papers": [
+    {
+      "citation_id": "arXiv:2609.17560",
+      "title": "Pay Only for Disagreement: Certified No-Regression Verdicts for Model Updates (DISCERN)",
+      "overlap_class": "MODERATE",
+      "verified_separation": true,
+      "authors_year": "Balachandran 2026 (DISCERN)",
+      "overlap_v2": "MODERATE",
+      "verified_wedge_or_action": "Drop plain stratified CS claim (DISCERN Sec 5.4); invent Document-Clustered CP-AVU (00) pruning without IPW inflation + exact document-level eta_GT upper bound + Dev gate"
+    },
+    {
+      "citation_id": "arXiv:2608.14639",
+      "title": "Valid Per-Field Selective Risk Control for Document Extraction (Gurram 2026)",
+      "overlap_class": "LOW",
+      "verified_separation": true,
+      "authors_year": "Gurram 2026",
+      "overlap_v2": "LOW",
+      "verified_wedge_or_action": "Explicitly credited for document-clustering diagnosis; demote Mode B CRC/LTT to non-novel auxiliary fixed-grid Document-PAC rigor wrapper"
+    },
+    {
+      "citation_id": "arXiv:2609.37873v2",
+      "title": "Target-Aware Sequential Inference: Pooled versus Stratified Anytime-Valid Designs (Hait 2026)",
+      "overlap_class": "LOW",
+      "verified_separation": true,
+      "authors_year": "Hait 2026",
+      "overlap_v2": "LOW",
+      "verified_wedge_or_action": "Acknowledge sqrt(J) additive-width penalty; CP-AVU achieves savings via deterministic (00) pruning rather than plain stratification"
+    },
+    {
+      "citation_id": "10.1109/cvpr52733.2024.01316",
+      "title": "Mitigating Object Hallucinations in Large Vision-Language Models through Visual Contrastive Decoding (VCD)",
+      "overlap_class": "LOW_MODERATE",
+      "verified_separation": true,
+      "authors_year": "Leng et al. 2024 (VCD)",
+      "overlap_v2": "LOW_MODERATE",
+      "verified_wedge_or_action": "F-SD-VGS is pure black-box output-string contrast across paired f->g without decoding logit access"
+    },
+    {
+      "citation_id": "10.1109/cvpr52733.2024.01356",
+      "title": "Multi-Modal Hallucination Control by Visual Information Grounding (M3ID)",
+      "overlap_class": "LOW",
+      "verified_separation": true,
+      "authors_year": "Favero et al. 2024 (M3ID)",
+      "overlap_v2": "LOW",
+      "verified_wedge_or_action": "Black-box paired OCR upgrade triage vs white-box single-LVLM visual masking"
+    },
+    {
+      "citation_id": "arXiv:2612.16828v1",
+      "title": "CaL-VCD: Candidate-Aware Localized Visual Contrastive Decoding for Hallucination Mitigation",
+      "overlap_class": "LOW_MODERATE",
+      "verified_separation": true,
+      "authors_year": "Chandler et al. 2026 (CaL-VCD)",
+      "overlap_v2": "LOW_MODERATE",
+      "verified_wedge_or_action": "Localized white-box next-token VCD on single LVLM vs black-box paired OCR output-string contrast"
+    },
+    {
+      "citation_id": "arXiv:2606.02742v2",
+      "title": "Consistent Yet Wrong: Evidence Insensitivity in Spatial Vision-Language Models",
+      "overlap_class": "LOW_MODERATE",
+      "verified_separation": true,
+      "authors_year": "Bhat & Yamasaki 2026 (Consistent Yet Wrong)",
+      "overlap_v2": "LOW_MODERATE",
+      "verified_wedge_or_action": "Spatial VLM view-invariance evidence insensitivity motivates SD-VGS; single-VLM spatial vs paired OCR upgrade + V_nec"
+    },
+    {
+      "citation_id": "arXiv:2611.29416",
+      "title": "Optimal Labelling Designs for Sequential Decisions on Language Model Updates (SOLD)",
+      "overlap_class": "LOW",
+      "verified_separation": true,
+      "authors_year": "Zhou Xie & Liu 2026 (SOLD)",
+      "overlap_v2": "LOW",
+      "verified_wedge_or_action": "No LLM text judge; visual-grounding + structural contracts for OCR crops"
+    },
+    {
+      "citation_id": "arXiv:2609.32267",
+      "title": "When Can Old Evaluations Certify a New Model? (Portfolio Vigilance)",
+      "overlap_class": "LOW",
+      "verified_separation": true,
+      "authors_year": "Mondal et al. 2026 (Portfolio Vigilance)",
+      "overlap_v2": "LOW",
+      "verified_wedge_or_action": "Single-model evaluator drift vs paired f->g upgrade auditing"
+    },
+    {
+      "citation_id": "arXiv:2608.27704",
+      "title": "RiskBlend: A Multi-Signal Framework for Test Input Prioritization in ML Regression",
+      "overlap_class": "LOW_MODERATE",
+      "verified_separation": true,
+      "authors_year": "Srinivasan & Raphael 2026 (RiskBlend)",
+      "overlap_v2": "LOW_MODERATE",
+      "verified_wedge_or_action": "Zero-label black-box OCR sequence vs validation-fault-labeled tabular classifiers; linear L2 proxy included as Dev-supervised baseline"
+    },
+    {
+      "citation_id": "arXiv:2607.05461",
+      "title": "AdaStop: Cost-Aware Early Stopping for DNN Test Selection",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Shen et al. 2026 (AdaStop)",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Single-model Wilson early stopping vs paired anytime-valid CP-AVU"
+    },
+    {
+      "citation_id": "arXiv:2612.17853v1",
+      "title": "CaliDoc: Calibrated Field-Level Risk and Annotation Auditing for Document Information Extraction",
+      "overlap_class": "LOW",
+      "verified_separation": true,
+      "authors_year": "Hamdan & Cheriet 2026 (CaliDoc)",
+      "overlap_v2": "LOW",
+      "verified_wedge_or_action": "OCR swap voids CaliDoc span calibration; V2 audits the OCR upgrade itself"
+    },
+    {
+      "citation_id": "JIIP2026-LOCUS",
+      "title": "Verifying OCR by Local Optimality over Counterfactual String Graphs (LOCUS)",
+      "overlap_class": "MODERATE",
+      "verified_separation": true,
+      "authors_year": "Dubey & Saxena 2026 (LOCUS)",
+      "overlap_v2": "MODERATE",
+      "verified_wedge_or_action": "Self-probing on (f g) without extra OCR engines or printed font rendering; single-engine Tesseract proxy included as baseline"
+    },
+    {
+      "citation_id": "arXiv:2607.16203",
+      "title": "DocOCR-Eval: A Correction-Based Framework for OCR Tool Selection Without Ground Truth",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Xu et al. 2026 (DocOCR-Eval)",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Corpus-level MLLM tool ranking vs instance-level negative-flip triage"
+    },
+    {
+      "citation_id": "arXiv:2611.17400",
+      "title": "ParseBench-2: Severity-Aware Evaluation of Document Parsing",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Doulcet et al. 2026 (ParseBench-2)",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Offline annotated severity scoring vs online unlabeled upgrade gating"
+    },
+    {
+      "citation_id": "arXiv:2609.35583",
+      "title": "What Paired Evaluations Reveal under Visual Perturbations",
+      "overlap_class": "LOW",
+      "verified_separation": true,
+      "authors_year": "Wei et al. 2026",
+      "overlap_v2": "LOW",
+      "verified_wedge_or_action": "Single image-classifier recapture ranking vs paired OCR upgrade regression"
+    },
+    {
+      "citation_id": "arXiv:2503.14783",
+      "title": "RAT: Boosting Misclassification Detection Ability without Extra Data",
+      "overlap_class": "LOW",
+      "verified_separation": true,
+      "authors_year": "Yan & Weng 2025 (RAT)",
+      "overlap_v2": "LOW",
+      "verified_wedge_or_action": "White-box gradient L_inf radius vs black-box sequence NED probing"
+    },
+    {
+      "citation_id": "10.1145/3715693",
+      "title": "Assessing the Robustness of Test Selection Methods for Deep Neural Networks (Hu et al., TOSEM 2025)",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Hu et al. 2025",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Diagnostic Type-1/2 taxonomy used directly as independent natural stress benchmark"
+    },
+    {
+      "citation_id": "arXiv:2012.12643",
+      "title": "On Calibration of Scene-Text Recognition Models (Slossberg et al. 2022)",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true
+    },
+    {
+      "citation_id": "arXiv:2607.08347",
+      "title": "Prediction-Powered Active Testing (PPAT, NeurIPS 2026)",
+      "overlap_class": "LOW",
+      "verified_separation": true,
+      "authors_year": "Ashouritaklimi et al. 2026 (PPAT)",
+      "overlap_v2": "LOW",
+      "verified_wedge_or_action": "Single-model asymptotic risk estimation vs finite-sample paired upgrade certification"
+    },
+    {
+      "citation_id": "OpenReview:t5Mpf9m52N",
+      "title": "Pair, Freeze, Correct: Auditing Model Updates with Few Reference Labels",
+      "overlap_class": "LOW_MODERATE",
+      "verified_separation": true,
+      "authors_year": "Anonymous 2026 (Pair-Freeze-Correct)",
+      "overlap_v2": "LOW_MODERATE",
+      "verified_wedge_or_action": "Fixed-budget LLM-proxy RMSE audit vs anytime-valid OCR upgrade gating"
+    },
+    {
+      "citation_id": "10.1093/jrsssb/qkad009",
+      "title": "Estimating means of bounded random variables by betting (Waudby-Smith & Ramdas 2024)",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Waudby-Smith & Ramdas 2024",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Foundational betting CS engine used in CP-AVU"
+    },
+    {
+      "citation_id": "arXiv:2611.39541v1",
+      "title": "GateAudit: Exact-Rational Risk-Limiting Audits with Causal Envelopes",
+      "overlap_class": "LOW",
+      "verified_separation": true,
+      "authors_year": "Panda 2026 (GateAudit)",
+      "overlap_v2": "MODERATE",
+      "verified_wedge_or_action": "MODERATE conceptual parallel (causal envelopes skipping redundant evaluations + online hypergeometric spot-checks); MIDV-2020 code shift motivates hybrid spot-checks"
+    },
+    {
+      "citation_id": "arXiv:2611.37108v1",
+      "title": "Anytime-Valid Model Evaluation with Selective Queries (PACE)",
+      "overlap_class": "LOW",
+      "verified_separation": true,
+      "authors_year": "Kuang & Xia 2026 (PACE)",
+      "overlap_v2": "LOW",
+      "verified_wedge_or_action": "Anytime-valid multi-model Top-K identification vs paired f->g contract-pruned upgrade gating"
+    },
+    {
+      "citation_id": "arXiv:2611.35595v1",
+      "title": "ACTIS: Adaptive Cascade Tuning for Semantic Filters with Statistical Guarantees",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "ACTIS 2026",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Adaptive LLM cascade tuning for semantic database filters vs OCR upgrade certification"
+    },
+    {
+      "citation_id": "arXiv:2611.18865v1",
+      "title": "FiReIQ: Field-Level Confidence Estimation with Reasoning and Image Quality in Document Extraction",
+      "overlap_class": "LOW_MODERATE",
+      "verified_separation": true,
+      "authors_year": "Liu et al. 2026 (FiReIQ)",
+      "overlap_v2": "LOW_MODERATE",
+      "verified_wedge_or_action": "Single-VLM reasoning+IQA field confidence estimation vs black-box paired upgrade regression triage"
+    },
+    {
+      "citation_id": "arXiv:2611.14311v1",
+      "title": "Multimodal Abstention That Preserves Acquired Correct Answers (ReFrain)",
+      "overlap_class": "LOW",
+      "verified_separation": true,
+      "authors_year": "Zhang 2026 (ReFrain)",
+      "overlap_v2": "LOW",
+      "verified_wedge_or_action": "White-box first-token logit abstention repair vs black-box paired optical contrast triage"
+    },
+    {
+      "citation_id": "10.1145/3395363.3397357",
+      "title": "DeepGini: Prioritizing Massive Tests to Enhance the Robustness of Deep Neural Networks",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Feng et al. 2020 (DeepGini)",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Adopted as mandatory ranking baseline"
+    },
+    {
+      "citation_id": "10.1145/3394486.3403379",
+      "title": "An Empirical Analysis of Backward Compatibility in Machine Learning Systems",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Srivastava et al. 2020",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Foundational ML backward compatibility / negative flip problem formulation"
+    },
+    {
+      "citation_id": "10.1109/cvpr46437.2021.01407",
+      "title": "Positive-Congruent Training: Towards Regression-Free Model Updates",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Yan et al. 2021 (PCT)",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Training-time positive-congruent regularization vs black-box post-training audit"
+    },
+    {
+      "citation_id": "10.18653/v1/2024.eacl-long.174",
+      "title": "Backward Compatibility During Data Updates by Weight Interpolation",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Schumann et al. 2024 (BCWI)",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Training/weight interpolation for backward compatibility vs black-box upgrade audit"
+    },
+    {
+      "citation_id": "10.1214/24-aoas1998",
+      "title": "Learn then test: Calibrating predictive algorithms to achieve risk control",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Angelopoulos et al. 2025 (LTT)",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Fixed-grid Learn-Then-Test framework used in auxiliary Mode B FOR control"
+    },
+    {
+      "citation_id": "10.1098/rsta.2025.0068",
+      "title": "Conformal risk control for non-monotonic losses",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Angelopoulos 2026",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Sole-authored non-monotonic conformal risk control reference supporting MRR/FOR separation"
+    },
+    {
+      "citation_id": "10.1007/978-3-031-19815-1_11",
+      "title": "Scene Text Recognition with Permuted Autoregressive Sequence Models (PARSeq)",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Bautista & Atienza 2022 (PARSeq)",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Target T2/T4 scene-text recognition model family"
+    },
+    {
+      "citation_id": "10.1609/aaai.v37i11.26538",
+      "title": "TrOCR: Transformer-Based Optical Character Recognition with Pre-trained Models",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Li et al. 2023 (TrOCR)",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Target T2/T4 Transformer OCR model family"
+    },
+    {
+      "citation_id": "10.18287/2412-6179-2019-43-5-818-824",
+      "title": "MIDV-500: a dataset for identity document analysis and recognition on mobile devices",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Arlazarov et al. 2019 (MIDV-500)",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Primary eKYC dataset benchmark"
+    },
+    {
+      "citation_id": "10.1117/12.2558438",
+      "title": "MIDV-2019: challenges of the modern mobile-based document OCR",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Bulatov et al. 2020 (MIDV-2019)",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Primary hard-capture eKYC dataset benchmark"
+    },
+    {
+      "citation_id": "10.18287/2412-6179-co-1006",
+      "title": "MIDV-2020: a comprehensive benchmark dataset for identity document analysis",
+      "overlap_class": "NONE_IDENTIFIED",
+      "verified_separation": true,
+      "authors_year": "Bulatov et al. 2022 (MIDV-2020)",
+      "overlap_v2": "NONE_IDENTIFIED",
+      "verified_wedge_or_action": "Primary multi-instance eKYC dataset benchmark with exogenous field keys"
+    }
+  ],
+  "synced_with_csv_iter3": true
+}

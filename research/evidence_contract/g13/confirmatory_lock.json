@@ -1,0 +1,253 @@
+{
+  "configuration": {
+    "det_limit_side_len": 960,
+    "det_limit_type": "max",
+    "geometry": "shared FastViT completion",
+    "inter_op_num_threads": 1,
+    "intra_op_num_threads": 2,
+    "kie": "combined_domain",
+    "reader_order": [
+      "rapid-v5",
+      "pp-v6-medium"
+    ],
+    "v6_rec_batch_num": 3,
+    "v6_rec_img_shape": [
+      3,
+      48,
+      320
+    ]
+  },
+  "eligible_frame_sha256": "a1249231c48b29b74ba677b59e6b4b1350a173f2a3a5328fe2a1efe897a26c09",
+  "enrollment": {
+    "archive_verification": {
+      "archive_payload_checks": {
+        "photo": 360,
+        "scan": 360,
+        "templates": 360
+      },
+      "metadata_prefix_sha256": {
+        "photo": "890af18896149074d82d70d371297bb35d8c928cd80ddc0036bb14d7b8f13a67",
+        "scan": "43452475d09f9b82038d056ad9cfb1d45698df280acd423a27d67adb4ca986e6",
+        "templates": "75dd3432dc70ced7642db64bedf5f8e7385664425f62dc80ef7b289a135133ad"
+      },
+      "method": "bounded author TAR reads checked against per-member header, size and metadata"
+    },
+    "capture_hash_chain_sha256": "588f7a390ef12a48f2df831a35935e33ec4036717f13f1a5f92449100ae2c03f",
+    "captures": 720,
+    "development_additional": 30,
+    "eligible_by_type": {
+      "alb_id": 78,
+      "aze_passport": 79,
+      "esp_id": 78,
+      "est_id": 79,
+      "fin_id": 78,
+      "grc_passport": 77,
+      "lva_passport": 76,
+      "rus_internalpassport": 77,
+      "srb_passport": 78,
+      "svk_id": 78
+    },
+    "eligible_fields": 1944,
+    "historical_exposed": 192,
+    "ids_by_type": {
+      "alb_id": 36,
+      "aze_passport": 36,
+      "esp_id": 36,
+      "est_id": 36,
+      "fin_id": 36,
+      "grc_passport": 36,
+      "lva_passport": 36,
+      "rus_internalpassport": 36,
+      "srb_passport": 36,
+      "svk_id": 36
+    },
+    "metadata_exclusions": {},
+    "physical_ids": 360,
+    "preinference_pair_replacements": {
+      "alb_id": {},
+      "aze_passport": {},
+      "esp_id": {
+        "quad_outside_exif_frame": 2
+      },
+      "est_id": {},
+      "fin_id": {},
+      "grc_passport": {
+        "quad_outside_exif_frame": 2
+      },
+      "lva_passport": {
+        "quad_outside_exif_frame": 1
+      },
+      "rus_internalpassport": {
+        "quad_outside_exif_frame": 1
+      },
+      "srb_passport": {
+        "quad_outside_exif_frame": 2
+      },
+      "svk_id": {}
+    },
+    "rank_seed": "ease-gate-confirm-v1",
+    "replacement_log_sha256": "2d09ff397b24c045660873347ff3bdca160495436c54e2f8eee973750dade5e0",
+    "retrospective_td3_captures": 288,
+    "roster_sha256": "fc3866422a909e119847bc03f3955efbcf97743a6ced3dc29cd6396b43c416ae",
+    "scan_photo_content_corroboration": {
+      "alb_id": {
+        "at_least_one_unique_top_match": 36,
+        "field_patch_unique_top_match": 36,
+        "neither_unique_top_match": 0,
+        "portrait_unique_top_match": 35
+      },
+      "aze_passport": {
+        "at_least_one_unique_top_match": 34,
+        "field_patch_unique_top_match": 33,
+        "neither_unique_top_match": 2,
+        "portrait_unique_top_match": 34
+      },
+      "esp_id": {
+        "at_least_one_unique_top_match": 36,
+        "field_patch_unique_top_match": 36,
+        "neither_unique_top_match": 0,
+        "portrait_unique_top_match": 35
+      },
+      "est_id": {
+        "at_least_one_unique_top_match": 36,
+        "field_patch_unique_top_match": 33,
+        "neither_unique_top_match": 0,
+        "portrait_unique_top_match": 35
+      },
+      "fin_id": {
+        "at_least_one_unique_top_match": 36,
+        "field_patch_unique_top_match": 36,
+        "neither_unique_top_match": 0,
+        "portrait_unique_top_match": 36
+      },
+      "grc_passport": {
+        "at_least_one_unique_top_match": 35,
+        "field_patch_unique_top_match": 35,
+        "neither_unique_top_match": 1,
+        "portrait_unique_top_match": 35
+      },
+      "lva_passport": {
+        "at_least_one_unique_top_match": 34,
+        "field_patch_unique_top_match": 32,
+        "neither_unique_top_match": 2,
+        "portrait_unique_top_match": 33
+      },
+      "rus_internalpassport": {
+        "at_least_one_unique_top_match": 36,
+        "field_patch_unique_top_match": 34,
+        "neither_unique_top_match": 0,
+        "portrait_unique_top_match": 36
+      },
+      "srb_passport": {
+        "at_least_one_unique_top_match": 36,
+        "field_patch_unique_top_match": 31,
+        "neither_unique_top_match": 0,
+        "portrait_unique_top_match": 35
+      },
+      "svk_id": {
+        "at_least_one_unique_top_match": 36,
+        "field_patch_unique_top_match": 36,
+        "neither_unique_top_match": 0,
+        "portrait_unique_top_match": 36
+      }
+    },
+    "selected_ids_sha256": "14b1ef8864827f44c5831ae301a35f714c31931c1a49942e11a621469f52533d",
+    "selected_image_bytes": 1830803308
+  },
+  "pins": {
+    "assets_sha256": {
+      "fastvit_sa24.onnx": "7f9f5a8935b2eb22b3ee0245d34996063f54562df390d34714af2d76928695bc",
+      "latin_PP-OCRv5_rec_mobile.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a",
+      "lcnet100.onnx": "f4117b786e3a18470f3865c93f3c2bd69d9b998edd60f385574a5c665e79594e",
+      "quality_original_transfer.pth": "b364dd329c472ca104602a7cc09d1b4e5454d3ee6cdf89313144704232a98d8f",
+      "rapidocr-1.4.4.whl": "971d7d5f223a7a808662229df1ef69893809d8457d834e6373d3854bc1782cbf",
+      "v6_rec.onnx": "9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba",
+      "v6_rec.yml": "991b700facf5b50a7de193468207d5f4255b538dde0d312ae3b7c7a9b6873129"
+    },
+    "mrz_tree_sha256": "79892c7fba9652b273471a6937a276364f52c1f5e9559c7ff1b4fd614c9ff858",
+    "runtime_versions": {
+      "mrz": "5.0.2",
+      "node": "v26.13.1",
+      "numpy": "2.4.6",
+      "onnxruntime": "1.24.4",
+      "opencv": "5.0.0",
+      "pillow": "13.0.0",
+      "python": "3.11.4",
+      "pyyaml": "6.0.3",
+      "scipy": "1.17.1",
+      "torch": "2.14.1"
+    },
+    "source_lf_sha256": {
+      "EASE_GATE_CONFIRMATORY_PROTOCOL_20261211.md": "2eb988c3773221211db84c1465f4467c4de2ce687fbb9f36fe5a3de5059e1405",
+      "acquire_dev_panel.py": "80027986f77e67e06ed4d2707b96ee4234079aaff17d2c96cbb423af5b93b0c5",
+      "config.py": "b896186d1bd991c3eb5781f9c53b6a43c344fd850b86c57537d6e165ef238e2e",
+      "confirmatory_acquire.py": "161ad979c0f7e383fcc6433634c70881a616b9b82d96fe4df82f486fe5db4900",
+      "confirmatory_analysis.py": "2bb2f4c4e05456a62739385f6808753081e1bb32539fb1062fe2220728a83f5d",
+      "confirmatory_indexed.py": "e80a9979b66cf017d1ed207574c4b78075139f2c8b04cb71dd14e4469456d1d8",
+      "confirmatory_run.py": "d88cda08cbacee97c8b7b03c9cdcc004c0f91a2879c87d6698f5e23af2349caf",
+      "e2e_pipeline.py": "086d352ebaa8c31214c2e0c4a9b326ede75bb790e79b819eaacf6e95cdc5e056",
+      "external_midv2020.py": "ae56a52e0a4c3cc814c41c16e4e2c0bb61a9adfb8025e946b92907b779039799",
+      "field_adapter.py": "5b7f5293e14f9cfd582aa220ca14953282601e09e47f59225e82ef490eace7c6",
+      "gate_transfer.py": "f172213e421858d3cee2745c1914892ff37fc9c1a2f694d581ca0dd784a21506",
+      "module1_quality.py": "aa612fed328634cefb8eac21eaf68e160deb68e6fad0393a08d01b0e185b0910",
+      "pilot.py": "6008193ee8f2367341a6001e75f55e8be6b5251cef26b10e0d923c2d9253b636",
+      "qualification.py": "a10653c0a3753aaa499d10fcf022d13b0b26418ee7df6b10f16f1464f47ec980",
+      "recovery_acquire.py": "0b8f45f09a0eb5e52f8ea655de154a69f165d8e7c6ccf41ccbb572ddf034950b",
+      "recovery_assets.py": "d1ff144397bbe2cedd436221f462cb51fc5e52311b9712452679ec75943f4dd5",
+      "recovery_runtime.py": "6574ee1dd4b72d993936688836c09a9c2335cfb28d90f4a789df4091c63c7e01",
+      "run_dev_pilot.py": "6977c0351a7173a474e55b017144b635c9ecab493abc848642ca6d92d0cb097c",
+      "run_modular.py": "8cb7dde957be27d5d7d5f39305eb2cc654b8a4d69a396e6cc6a9e88f8e3d4013",
+      "score.py": "1cd590342fc701b8cbbd2b8c74f8d2063ebd8b7ef8bd2fd64be7f317b956808c",
+      "selector_models.json": "87ec0296fef6578c3f99cff386b11fe955da08670a863d10551fe40cddcf1984",
+      "v2_acquire.py": "1f801d19c5aa9e383aaed1074d7344fe55bda231853a93a977ee9e3f0763b63f"
+    }
+  },
+  "preflight_sha256": "3783c1e36321452308a1fab493864ee0f1bb0719d3196173760dbb4e3f0c7e5b",
+  "primary": {
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20261211,
+    "margin": 0.02
+  },
+  "private_plan_sha256": "165be29f058f3ea5509fa9f89a91244a62190e2c60b7921d01499dfe9552b545",
+  "resource_check": {
+    "author_receipts_match_prior_pins": {
+      "license": true,
+      "readme": true
+    },
+    "free_disk_bytes_at_lock": 22719590400,
+    "source_receipt_sha256": "1706093320626d8418c978aff3098014851926aa9804b07ef14d42636edea00b"
+  },
+  "thresholds": {
+    "archived_source_cutoff": 0.9410130461465116,
+    "calibration": {
+      "dev30": {
+        "captures": 60,
+        "manifest_sha256": "25783f2bbe3cc4f254ec43d8f022e3930b3ca648328fa10a86e28b2c3e84aeef",
+        "raw_chains": {
+          "pp-v6-medium": "bb8a360cf4f5d95378b7a43427d0374176c1b285507376cb20b8c0589e4759d1",
+          "rapid-v5": "2816e251937b82b5ea7d1988c14299406d095032eb2c843fde648bd9238decc5"
+        }
+      },
+      "pilot20": {
+        "captures": 40,
+        "manifest_sha256": "5d97d06079d9f1dae9d14ebc10b78cf1a98057da4c154c8f8cf59026bb89f349",
+        "raw_chains": {
+          "pp-v6-medium": "45d0c010ea36ed2dbda1a295a53c59f6d80cfd2c10c4a8295cae89203d3fb93b",
+          "rapid-v5": "b8cc9cd0414e382f240ef890b7fdd3072228bd0adb28a8a26028e36f34c2e032"
+        }
+      }
+    },
+    "pp-v6-medium": {
+      "accepted": 80,
+      "available": 100,
+      "cutoff": 0.9018063934947688,
+      "errors": null
+    },
+    "rapid-v5": {
+      "accepted": 80,
+      "available": 100,
+      "cutoff": 0.8693748584397717,
+      "errors": null
+    }
+  }
+}

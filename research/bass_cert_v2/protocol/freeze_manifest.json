@@ -1,0 +1,33 @@
+{
+  "protocol_version": "v2.0",
+  "sealed_utc": "2026-12-16T10:48:46.434631+00:00",
+  "alpha": 0.05,
+  "delta": 0.05,
+  "frozen_config_sha256": "205a585f950eb8b2c704afd0f24b2af2780045e62179744bb68aa0381cfa7568",
+  "gt_sha256": "b48e9d01fdd48c208de217d37d8cad5004978a07864fee480344fbfdbd6edf63",
+  "splits_sha256": "18de63309d0bd495396ab698ce6f0b1bc8c7daf013106018fb671cecb9bfece8",
+  "model_checkpoints": {
+    "rapid_v4": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+    "rapid_v5": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a",
+    "pp_v6": "9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba",
+    "easyocr_en_g2": "e2272681d9d67a04e2dff396b6e95077bc19001f8f6d3593c307b9852e1c29e8",
+    "tesseract_v5": "ccd044d6cf16eaaad151260e1fcc5e3e1504cd1b8644e940b4f7ae3e315dd0d3"
+  },
+  "required_baselines": [
+    "random",
+    "raw_conf_diff",
+    "maxp",
+    "deepgini",
+    "token_entropy",
+    "word_t_scaling",
+    "naive_perturbation_jcodh",
+    "ecdf_only",
+    "v1_asymmetric_s_bp",
+    "riskblend_supervised_dev",
+    "aux_ocr_proxy"
+  ],
+  "mpies_std_ap": 0.08,
+  "n_confirmation_fields": 2370,
+  "n_confirmation_docs": 240,
+  "n_confirmation_templates": 24
+}

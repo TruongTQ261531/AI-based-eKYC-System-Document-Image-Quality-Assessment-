@@ -1,0 +1,95 @@
+{
+  "acquisition_reuse": [
+    "acquire_dev_panel.py",
+    "../../g13_acquire.py"
+  ],
+  "annotation_prefix_bytes": {
+    "photo": 1048576,
+    "scan": 1048576,
+    "template": 5242880
+  },
+  "assets": {
+    "fastvit_sa24.onnx": {
+      "bytes": 83084930,
+      "pinned_sha256": "7f9f5a8935b2eb22b3ee0245d34996063f54562df390d34714af2d76928695bc",
+      "verified": true
+    },
+    "latin_PP-OCRv5_rec_mobile.onnx": {
+      "bytes": 7904513,
+      "pinned_sha256": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a",
+      "verified": true
+    },
+    "quality_original_transfer.pth": {
+      "bytes": 6212951,
+      "pinned_sha256": "b364dd329c472ca104602a7cc09d1b4e5454d3ee6cdf89313144704232a98d8f",
+      "verified": true
+    },
+    "rapidocr-1.4.4.whl": {
+      "bytes": 14915192,
+      "pinned_sha256": "971d7d5f223a7a808662229df1ef69893809d8457d834e6373d3854bc1782cbf",
+      "verified": true
+    },
+    "v6_rec.onnx": {
+      "bytes": 76554979,
+      "pinned_sha256": "9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba",
+      "verified": true
+    },
+    "v6_rec.yml": {
+      "bytes": 150580,
+      "pinned_sha256": "991b700facf5b50a7de193468207d5f4255b538dde0d312ae3b7c7a9b6873129",
+      "verified": true
+    }
+  },
+  "author_archive_sizes_bytes_previously_verified": {
+    "photo.tar": 4002467840,
+    "scan_upright.tar": 1149143040,
+    "templates.tar": 863293440
+  },
+  "cached_panels": {
+    "dev30": {
+      "image_bytes": 159507921,
+      "image_files": 60,
+      "paired_reader_cache_count": 60,
+      "physical_ids": 30
+    },
+    "pilot20": {
+      "image_bytes": 100592121,
+      "image_files": 40,
+      "paired_reader_cache_count": 40,
+      "physical_ids": 20
+    }
+  },
+  "development_capture_bytes": 260100042,
+  "free_disk_bytes_at_check": 25508610048,
+  "ftp_control_metadata": {
+    "archive_payload_bytes": 0,
+    "host": "smartengines.com",
+    "restart_accepted": true,
+    "sizes_bytes": {
+      "photo.tar": 4002467840,
+      "scan_upright.tar": 1149143040,
+      "templates.tar": 863293440
+    },
+    "status": "VERIFIED"
+  },
+  "full_archives_in_checked_cache_roots": {
+    "photo.tar": 0,
+    "scan_upright.tar": 0,
+    "templates.tar": 0
+  },
+  "installed_versions": {
+    "mrz": "5.0.2",
+    "numpy": "2.4.6",
+    "onnxruntime": "1.24.4",
+    "rapidocr_archive": "1.4.4",
+    "scipy": "1.17.1"
+  },
+  "prior_exposed_ids": 192,
+  "prospective_ids": 778,
+  "prospective_ids_roster_hash": "a1249231c48b29b74ba677b59e6b4b1350a173f2a3a5328fe2a1efe897a26c09",
+  "prospective_presence_note": "Full prospective image availability is unverified. Development images are local.",
+  "source_entitlement_receipts_match_pins": {
+    "license": true,
+    "readme": true
+  }
+}

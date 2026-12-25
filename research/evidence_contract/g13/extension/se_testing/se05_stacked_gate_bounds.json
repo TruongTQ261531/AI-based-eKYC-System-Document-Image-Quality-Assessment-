@@ -1,0 +1,352 @@
+{
+  "scope": "post-confirmation aggregate sensitivity; no raw join or new inference",
+  "types": [
+    {
+      "stratum": "type/alb_id",
+      "n": 72,
+      "err": 28,
+      "marginal_error": 0,
+      "marginal_correct": 0,
+      "marginal_wrong_value": 0,
+      "common_error": 1,
+      "common_correct": 44,
+      "stacked_error": [
+        0,
+        0
+      ],
+      "stacked_correct": [
+        0,
+        0
+      ],
+      "hidden": 0,
+      "hidden_wrong_value": [
+        0,
+        0
+      ],
+      "wrong_value_stacked_upper": 0
+    },
+    {
+      "stratum": "type/aze_passport",
+      "n": 72,
+      "err": 4,
+      "marginal_error": 0,
+      "marginal_correct": 0,
+      "marginal_wrong_value": 0,
+      "common_error": 3,
+      "common_correct": 67,
+      "stacked_error": [
+        0,
+        0
+      ],
+      "stacked_correct": [
+        0,
+        0
+      ],
+      "hidden": 1,
+      "hidden_wrong_value": [
+        0,
+        1
+      ],
+      "wrong_value_stacked_upper": 0
+    },
+    {
+      "stratum": "type/esp_id",
+      "n": 72,
+      "err": 17,
+      "marginal_error": 0,
+      "marginal_correct": 0,
+      "marginal_wrong_value": 0,
+      "common_error": 15,
+      "common_correct": 55,
+      "stacked_error": [
+        0,
+        0
+      ],
+      "stacked_correct": [
+        0,
+        0
+      ],
+      "hidden": 5,
+      "hidden_wrong_value": [
+        0,
+        5
+      ],
+      "wrong_value_stacked_upper": 0
+    },
+    {
+      "stratum": "type/est_id",
+      "n": 72,
+      "err": 72,
+      "marginal_error": 14,
+      "marginal_correct": 0,
+      "marginal_wrong_value": 0,
+      "common_error": 69,
+      "common_correct": 0,
+      "stacked_error": [
+        11,
+        14
+      ],
+      "stacked_correct": [
+        0,
+        0
+      ],
+      "hidden": 0,
+      "hidden_wrong_value": [
+        0,
+        0
+      ],
+      "wrong_value_stacked_upper": 0
+    },
+    {
+      "stratum": "type/fin_id",
+      "n": 72,
+      "err": 18,
+      "marginal_error": 7,
+      "marginal_correct": 3,
+      "marginal_wrong_value": 1,
+      "common_error": 4,
+      "common_correct": 54,
+      "stacked_error": [
+        0,
+        4
+      ],
+      "stacked_correct": [
+        3,
+        3
+      ],
+      "hidden": 1,
+      "hidden_wrong_value": [
+        0,
+        1
+      ],
+      "wrong_value_stacked_upper": 1
+    },
+    {
+      "stratum": "type/grc_passport",
+      "n": 72,
+      "err": 5,
+      "marginal_error": 1,
+      "marginal_correct": 0,
+      "marginal_wrong_value": 0,
+      "common_error": 0,
+      "common_correct": 66,
+      "stacked_error": [
+        0,
+        0
+      ],
+      "stacked_correct": [
+        0,
+        0
+      ],
+      "hidden": 0,
+      "hidden_wrong_value": [
+        0,
+        0
+      ],
+      "wrong_value_stacked_upper": 0
+    },
+    {
+      "stratum": "type/lva_passport",
+      "n": 72,
+      "err": 0,
+      "marginal_error": 0,
+      "marginal_correct": 2,
+      "marginal_wrong_value": 0,
+      "common_error": 0,
+      "common_correct": 72,
+      "stacked_error": [
+        0,
+        0
+      ],
+      "stacked_correct": [
+        2,
+        2
+      ],
+      "hidden": 0,
+      "hidden_wrong_value": [
+        0,
+        0
+      ],
+      "wrong_value_stacked_upper": 0
+    },
+    {
+      "stratum": "type/rus_internalpassport",
+      "n": 72,
+      "err": 72,
+      "marginal_error": 8,
+      "marginal_correct": 0,
+      "marginal_wrong_value": 2,
+      "common_error": 4,
+      "common_correct": 0,
+      "stacked_error": [
+        0,
+        4
+      ],
+      "stacked_correct": [
+        0,
+        0
+      ],
+      "hidden": 0,
+      "hidden_wrong_value": [
+        0,
+        0
+      ],
+      "wrong_value_stacked_upper": 2
+    },
+    {
+      "stratum": "type/srb_passport",
+      "n": 72,
+      "err": 2,
+      "marginal_error": 0,
+      "marginal_correct": 21,
+      "marginal_wrong_value": 0,
+      "common_error": 2,
+      "common_correct": 70,
+      "stacked_error": [
+        0,
+        0
+      ],
+      "stacked_correct": [
+        21,
+        21
+      ],
+      "hidden": 0,
+      "hidden_wrong_value": [
+        0,
+        0
+      ],
+      "wrong_value_stacked_upper": 0
+    },
+    {
+      "stratum": "type/svk_id",
+      "n": 72,
+      "err": 2,
+      "marginal_error": 0,
+      "marginal_correct": 8,
+      "marginal_wrong_value": 0,
+      "common_error": 2,
+      "common_correct": 69,
+      "stacked_error": [
+        0,
+        0
+      ],
+      "stacked_correct": [
+        7,
+        8
+      ],
+      "hidden": 0,
+      "hidden_wrong_value": [
+        0,
+        0
+      ],
+      "wrong_value_stacked_upper": 0
+    }
+  ],
+  "modalities": [
+    {
+      "stratum": "modality/photo",
+      "n": 360,
+      "err": 138,
+      "marginal_error": 17,
+      "marginal_correct": 25,
+      "marginal_wrong_value": 3,
+      "common_error": 60,
+      "common_correct": 219,
+      "stacked_error": [
+        0,
+        17
+      ],
+      "stacked_correct": [
+        22,
+        25
+      ],
+      "hidden": 5,
+      "hidden_wrong_value": [
+        0,
+        5
+      ],
+      "wrong_value_stacked_upper": 3
+    },
+    {
+      "stratum": "modality/scan",
+      "n": 360,
+      "err": 82,
+      "marginal_error": 13,
+      "marginal_correct": 9,
+      "marginal_wrong_value": 0,
+      "common_error": 40,
+      "common_correct": 278,
+      "stacked_error": [
+        0,
+        13
+      ],
+      "stacked_correct": [
+        9,
+        9
+      ],
+      "hidden": 2,
+      "hidden_wrong_value": [
+        0,
+        2
+      ],
+      "wrong_value_stacked_upper": 0
+    }
+  ],
+  "type_bounds": {
+    "stacked_error": [
+      11,
+      22
+    ],
+    "stacked_correct": [
+      33,
+      34
+    ],
+    "hidden_wrong_value": [
+      0,
+      7
+    ],
+    "stacked_presence_error_upper": 3
+  },
+  "modality_bounds": {
+    "stacked_error": [
+      0,
+      30
+    ],
+    "stacked_correct": [
+      31,
+      34
+    ],
+    "hidden_wrong_value": [
+      0,
+      7
+    ],
+    "stacked_presence_error_upper": 3
+  },
+  "intersection_bounds": {
+    "stacked_error": [
+      11,
+      22
+    ],
+    "stacked_correct": [
+      33,
+      34
+    ],
+    "hidden_wrong_value": [
+      0,
+      7
+    ],
+    "stacked_presence_error_upper": 3
+  },
+  "stacked_error_pp": [
+    1.5277777777777777,
+    3.0555555555555554
+  ],
+  "stacked_correct_pp": [
+    4.583333333333333,
+    4.722222222222222
+  ],
+  "illustrative_break_even_outer_bounds": [
+    1.5,
+    3.090909090909091
+  ]
+}

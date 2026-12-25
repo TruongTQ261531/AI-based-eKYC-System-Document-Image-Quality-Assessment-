@@ -1,0 +1,2614 @@
+{
+  "full_coverage_accepted_capture_risk": {
+    "oracle": 40,
+    "predicted": 40,
+    "vlm": 40
+  },
+  "full_coverage_captures": 40,
+  "input_audit": {
+    "attrition": 0,
+    "audited_exposure_inventory_counts": {
+      "hard_pairs_v1/sources.json": 24,
+      "recovery_v4/midv_samples.json": 60,
+      "source_visibility_v3/samples.json": 64,
+      "vlm_lora_v2/sources.json": 64
+    },
+    "author_metadata_candidate_ids": 1000,
+    "candidate_ids_without_overlap_in_checked_inventories": 864,
+    "captured_image_bytes": {
+      "photo": 77412400,
+      "scan": 23179721
+    },
+    "confirmed_unexposed_ids": 0,
+    "content_check_matched_beats_same_type_other": 20,
+    "content_check_total": 20,
+    "known_previously_used_or_cached_ids": 136,
+    "manifest_sha256": "5d97d06079d9f1dae9d14ebc10b78cf1a98057da4c154c8f8cf59026bb89f349",
+    "metadata_ids_by_type": {
+      "alb_id": 100,
+      "aze_passport": 100,
+      "esp_id": 100,
+      "est_id": 100,
+      "fin_id": 100,
+      "grc_passport": 100,
+      "lva_passport": 100,
+      "rus_internalpassport": 100,
+      "srb_passport": 100,
+      "svk_id": 100
+    },
+    "pilot_capture_field_counts": {
+      "dob": 36,
+      "expiry_date": 32,
+      "id_number": 40,
+      "td3_captures": 16
+    },
+    "pilot_captures": 40,
+    "pilot_ids": 20,
+    "same_input_checks": 120,
+    "source_metadata_sha256": {
+      "head.bin": "890af18896149074d82d70d371297bb35d8c928cd80ddc0036bb14d7b8f13a67",
+      "scan_head.bin": "43452475d09f9b82038d056ad9cfb1d45698df280acd423a27d67adb4ca986e6",
+      "template_head.bin": "75dd3432dc70ced7642db64bedf5f8e7385664425f62dc80ef7b289a135133ad"
+    }
+  },
+  "modular_run": {
+    "files": {
+      "captures.jsonl": "5d97d06079d9f1dae9d14ebc10b78cf1a98057da4c154c8f8cf59026bb89f349",
+      "e2e_pipeline.py": "086d352ebaa8c31214c2e0c4a9b326ede75bb790e79b819eaacf6e95cdc5e056",
+      "fastvit_sa24.onnx": "7f9f5a8935b2eb22b3ee0245d34996063f54562df390d34714af2d76928695bc",
+      "latin_PP-OCRv5_rec_mobile.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a",
+      "layout_kie.py": "20f14035b7e047efb52c78a81da823864e3001750f4e801baeeeec4c0359744a",
+      "package-lock.json": "3f708d434a23a4387436b5cde1378106d28c85fc6fd033f333c336f3cc385a87",
+      "pilot.py": "ae0f6793d3da60a29f3c7115114574d4c4c95e26ce723b5745ca19d8cdf37ba4",
+      "quality_original_transfer.pth": "b364dd329c472ca104602a7cc09d1b4e5454d3ee6cdf89313144704232a98d8f",
+      "rapidocr-1.4.4.whl": "971d7d5f223a7a808662229df1ef69893809d8457d834e6373d3854bc1782cbf",
+      "recovery_runtime.py": "6574ee1dd4b72d993936688836c09a9c2335cfb28d90f4a789df4091c63c7e01",
+      "run_modular.py": "f66db46291ffedf9b9f068a404137afeabd3acb368f33df1a36d9e19d5959502",
+      "score.py": "1cd590342fc701b8cbbd2b8c74f8d2063ebd8b7ef8bd2fd64be7f317b956808c",
+      "selector_models.json": "3ddcba3532ff6f62b42b38e90b6e105896e80a7a513b80947f16ee27574f51a5"
+    },
+    "reader": "rapid_latin_v5",
+    "signature": "2079243aed8ea1878e0c8ce0213ded7bd7ff8a968c4c123556076d420e5a5cf5"
+  },
+  "oracle": {
+    "capture_gates": {
+      "combined": {
+        "accepted_capture_error_risk": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "accepted_field_error_risk": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 40,
+          "n": 1,
+          "rate": 0.025
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 40,
+          "n": 1,
+          "rate": 0.025
+        },
+        "coverage": {
+          "d": 40,
+          "n": 1,
+          "rate": 0.025
+        },
+        "eligible_captures": 40,
+        "field_error_conditioned_false_pass": {
+          "d": 108,
+          "n": 1,
+          "rate": 0.009259259259259259
+        }
+      },
+      "confidence": {
+        "accepted_capture_error_risk": {
+          "d": 17,
+          "n": 17,
+          "rate": 1.0
+        },
+        "accepted_field_error_risk": {
+          "d": 42,
+          "n": 42,
+          "rate": 1.0
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 40,
+          "n": 17,
+          "rate": 0.425
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 40,
+          "n": 17,
+          "rate": 0.425
+        },
+        "coverage": {
+          "d": 40,
+          "n": 17,
+          "rate": 0.425
+        },
+        "eligible_captures": 40,
+        "field_error_conditioned_false_pass": {
+          "d": 108,
+          "n": 42,
+          "rate": 0.3888888888888889
+        }
+      },
+      "mrz": {
+        "accepted_capture_error_risk": {
+          "d": 3,
+          "n": 3,
+          "rate": 1.0
+        },
+        "accepted_field_error_risk": {
+          "d": 5,
+          "n": 5,
+          "rate": 1.0
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 16,
+          "n": 3,
+          "rate": 0.1875
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 16,
+          "n": 3,
+          "rate": 0.1875
+        },
+        "coverage": {
+          "d": 16,
+          "n": 3,
+          "rate": 0.1875
+        },
+        "eligible_captures": 16,
+        "field_error_conditioned_false_pass": {
+          "d": 40,
+          "n": 5,
+          "rate": 0.125
+        }
+      },
+      "quality": {
+        "accepted_capture_error_risk": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "accepted_field_error_risk": {
+          "d": 108,
+          "n": 108,
+          "rate": 1.0
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "coverage": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "eligible_captures": 40,
+        "field_error_conditioned_false_pass": {
+          "d": 108,
+          "n": 108,
+          "rate": 1.0
+        }
+      },
+      "schema": {
+        "accepted_capture_error_risk": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "accepted_field_error_risk": {
+          "d": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 40,
+          "n": 1,
+          "rate": 0.025
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 40,
+          "n": 1,
+          "rate": 0.025
+        },
+        "coverage": {
+          "d": 40,
+          "n": 1,
+          "rate": 0.025
+        },
+        "eligible_captures": 40,
+        "field_error_conditioned_false_pass": {
+          "d": 108,
+          "n": 1,
+          "rate": 0.009259259259259259
+        }
+      }
+    },
+    "capture_risk_coverage": [
+      {
+        "accepted": 1,
+        "coverage": 0.025,
+        "harmful": 1,
+        "risk": 1.0
+      },
+      {
+        "accepted": 2,
+        "coverage": 0.05,
+        "harmful": 2,
+        "risk": 1.0
+      },
+      {
+        "accepted": 3,
+        "coverage": 0.075,
+        "harmful": 3,
+        "risk": 1.0
+      },
+      {
+        "accepted": 4,
+        "coverage": 0.1,
+        "harmful": 4,
+        "risk": 1.0
+      },
+      {
+        "accepted": 5,
+        "coverage": 0.125,
+        "harmful": 5,
+        "risk": 1.0
+      },
+      {
+        "accepted": 6,
+        "coverage": 0.15,
+        "harmful": 6,
+        "risk": 1.0
+      },
+      {
+        "accepted": 7,
+        "coverage": 0.175,
+        "harmful": 7,
+        "risk": 1.0
+      },
+      {
+        "accepted": 8,
+        "coverage": 0.2,
+        "harmful": 8,
+        "risk": 1.0
+      },
+      {
+        "accepted": 9,
+        "coverage": 0.225,
+        "harmful": 9,
+        "risk": 1.0
+      },
+      {
+        "accepted": 10,
+        "coverage": 0.25,
+        "harmful": 10,
+        "risk": 1.0
+      },
+      {
+        "accepted": 11,
+        "coverage": 0.275,
+        "harmful": 11,
+        "risk": 1.0
+      },
+      {
+        "accepted": 12,
+        "coverage": 0.3,
+        "harmful": 12,
+        "risk": 1.0
+      },
+      {
+        "accepted": 13,
+        "coverage": 0.325,
+        "harmful": 13,
+        "risk": 1.0
+      },
+      {
+        "accepted": 14,
+        "coverage": 0.35,
+        "harmful": 14,
+        "risk": 1.0
+      },
+      {
+        "accepted": 15,
+        "coverage": 0.375,
+        "harmful": 15,
+        "risk": 1.0
+      },
+      {
+        "accepted": 16,
+        "coverage": 0.4,
+        "harmful": 16,
+        "risk": 1.0
+      },
+      {
+        "accepted": 17,
+        "coverage": 0.425,
+        "harmful": 17,
+        "risk": 1.0
+      },
+      {
+        "accepted": 18,
+        "coverage": 0.45,
+        "harmful": 18,
+        "risk": 1.0
+      },
+      {
+        "accepted": 19,
+        "coverage": 0.475,
+        "harmful": 19,
+        "risk": 1.0
+      },
+      {
+        "accepted": 20,
+        "coverage": 0.5,
+        "harmful": 20,
+        "risk": 1.0
+      },
+      {
+        "accepted": 21,
+        "coverage": 0.525,
+        "harmful": 21,
+        "risk": 1.0
+      },
+      {
+        "accepted": 22,
+        "coverage": 0.55,
+        "harmful": 22,
+        "risk": 1.0
+      },
+      {
+        "accepted": 23,
+        "coverage": 0.575,
+        "harmful": 23,
+        "risk": 1.0
+      },
+      {
+        "accepted": 24,
+        "coverage": 0.6,
+        "harmful": 24,
+        "risk": 1.0
+      },
+      {
+        "accepted": 25,
+        "coverage": 0.625,
+        "harmful": 25,
+        "risk": 1.0
+      },
+      {
+        "accepted": 26,
+        "coverage": 0.65,
+        "harmful": 26,
+        "risk": 1.0
+      },
+      {
+        "accepted": 27,
+        "coverage": 0.675,
+        "harmful": 27,
+        "risk": 1.0
+      },
+      {
+        "accepted": 28,
+        "coverage": 0.7,
+        "harmful": 28,
+        "risk": 1.0
+      },
+      {
+        "accepted": 29,
+        "coverage": 0.725,
+        "harmful": 29,
+        "risk": 1.0
+      },
+      {
+        "accepted": 30,
+        "coverage": 0.75,
+        "harmful": 30,
+        "risk": 1.0
+      },
+      {
+        "accepted": 31,
+        "coverage": 0.775,
+        "harmful": 31,
+        "risk": 1.0
+      },
+      {
+        "accepted": 32,
+        "coverage": 0.8,
+        "harmful": 32,
+        "risk": 1.0
+      },
+      {
+        "accepted": 33,
+        "coverage": 0.825,
+        "harmful": 33,
+        "risk": 1.0
+      },
+      {
+        "accepted": 34,
+        "coverage": 0.85,
+        "harmful": 34,
+        "risk": 1.0
+      },
+      {
+        "accepted": 35,
+        "coverage": 0.875,
+        "harmful": 35,
+        "risk": 1.0
+      },
+      {
+        "accepted": 36,
+        "coverage": 0.9,
+        "harmful": 36,
+        "risk": 1.0
+      },
+      {
+        "accepted": 37,
+        "coverage": 0.925,
+        "harmful": 37,
+        "risk": 1.0
+      },
+      {
+        "accepted": 38,
+        "coverage": 0.95,
+        "harmful": 38,
+        "risk": 1.0
+      },
+      {
+        "accepted": 39,
+        "coverage": 0.975,
+        "harmful": 39,
+        "risk": 1.0
+      },
+      {
+        "accepted": 40,
+        "coverage": 1.0,
+        "harmful": 40,
+        "risk": 1.0
+      }
+    ],
+    "combined_harmful_pass_prevalence_either_capture_per_id": {
+      "d": 20,
+      "n": 1,
+      "rate": 0.05
+    },
+    "combined_missed_regressions_by_destination": {
+      "photo": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "scan": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      }
+    },
+    "confidence_availability": {
+      "d": 40,
+      "n": 40,
+      "rate": 1.0
+    },
+    "critical_failure_prevalence_either_capture_per_id": {
+      "d": 20,
+      "n": 20,
+      "rate": 1.0
+    },
+    "critical_field_accuracy": {
+      "photo": {
+        "d": 54,
+        "n": 0,
+        "rate": 0.0
+      },
+      "scan": {
+        "d": 54,
+        "n": 0,
+        "rate": 0.0
+      }
+    },
+    "descriptive_iid_binomial_95": [
+      0.0012650894979560337,
+      0.24873276277202772
+    ],
+    "field_output_states": {
+      "photo": {
+        "missing": 52,
+        "wrong_value": 2
+      },
+      "scan": {
+        "missing": 52,
+        "wrong_value": 2
+      }
+    },
+    "field_pairs": 54,
+    "paired_field_accuracy_effect": {
+      "exploratory_cluster_percentile_95_pp": [
+        0.0,
+        0.0
+      ],
+      "photo_minus_scan_pp": 0.0
+    },
+    "photo_to_scan_given_correct_photo": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "physical_ids": 20,
+    "runtime_and_token_diagnostic": {
+      "exact_label_free_standalone_tokens": {
+        "photo": 46,
+        "scan": 50
+      },
+      "geometry_modes": {
+        "gt_quad": 40
+      },
+      "observed_seconds_median": 2.75377805007156,
+      "observed_seconds_sum": 136.2777540003881
+    },
+    "same_wrong_per_field_pair": {
+      "d": 54,
+      "n": 0,
+      "rate": 0.0
+    },
+    "scan_to_photo_given_correct_scan": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "split": "pilot",
+    "strata": {
+      "field/dob": {
+        "photo": {
+          "d": 18,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 18,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "field/expiry_date": {
+        "photo": {
+          "d": 16,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 16,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "field/id_number": {
+        "photo": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "mrz/inapplicable": {
+        "photo": {
+          "d": 34,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 34,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "mrz/td3": {
+        "photo": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/alb_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/aze_passport": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/esp_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/est_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/fin_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/grc_passport": {
+        "photo": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/lva_passport": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/rus_internalpassport": {
+        "photo": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/srb_passport": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/svk_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "taxonomy": {
+      "both_correct": 0,
+      "both_wrong_different_values": 1,
+      "both_wrong_no_comparable_values": 53,
+      "both_wrong_same_value": 0,
+      "scan_correct_photo_wrong": 0,
+      "scan_wrong_photo_correct": 0
+    }
+  },
+  "oracle_author_order_sensitivity": {
+    "config": {
+      "oracle.jsonl": "79d35803eddacc10afbfa1ac7d2803097d3523a6cfcc807e41a3a96a7d58de0f",
+      "oracle_order.py": "c343dc9027558caab627e88a43dd7613c6257d1a5a4c4351a478f62ce23a52a2",
+      "run_modular.py": "b32de5fe38efd535a9d1a592eca23dc8db8070a83a08c8022aeb822519c4c70d",
+      "selector_models.json": "3ddcba3532ff6f62b42b38e90b6e105896e80a7a513b80947f16ee27574f51a5"
+    },
+    "outcomes": {
+      "capture_gates": {
+        "combined": {
+          "accepted_capture_error_risk": {
+            "d": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "accepted_field_error_risk": {
+            "d": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "capture_error_conditioned_false_pass": {
+            "d": 40,
+            "n": 1,
+            "rate": 0.025
+          },
+          "capture_harmful_pass_prevalence": {
+            "d": 40,
+            "n": 1,
+            "rate": 0.025
+          },
+          "coverage": {
+            "d": 40,
+            "n": 1,
+            "rate": 0.025
+          },
+          "eligible_captures": 40,
+          "field_error_conditioned_false_pass": {
+            "d": 108,
+            "n": 1,
+            "rate": 0.009259259259259259
+          }
+        },
+        "confidence": {
+          "accepted_capture_error_risk": {
+            "d": 17,
+            "n": 17,
+            "rate": 1.0
+          },
+          "accepted_field_error_risk": {
+            "d": 42,
+            "n": 42,
+            "rate": 1.0
+          },
+          "capture_error_conditioned_false_pass": {
+            "d": 40,
+            "n": 17,
+            "rate": 0.425
+          },
+          "capture_harmful_pass_prevalence": {
+            "d": 40,
+            "n": 17,
+            "rate": 0.425
+          },
+          "coverage": {
+            "d": 40,
+            "n": 17,
+            "rate": 0.425
+          },
+          "eligible_captures": 40,
+          "field_error_conditioned_false_pass": {
+            "d": 108,
+            "n": 42,
+            "rate": 0.3888888888888889
+          }
+        },
+        "mrz": {
+          "accepted_capture_error_risk": {
+            "d": 3,
+            "n": 3,
+            "rate": 1.0
+          },
+          "accepted_field_error_risk": {
+            "d": 5,
+            "n": 5,
+            "rate": 1.0
+          },
+          "capture_error_conditioned_false_pass": {
+            "d": 16,
+            "n": 3,
+            "rate": 0.1875
+          },
+          "capture_harmful_pass_prevalence": {
+            "d": 16,
+            "n": 3,
+            "rate": 0.1875
+          },
+          "coverage": {
+            "d": 16,
+            "n": 3,
+            "rate": 0.1875
+          },
+          "eligible_captures": 16,
+          "field_error_conditioned_false_pass": {
+            "d": 40,
+            "n": 5,
+            "rate": 0.125
+          }
+        },
+        "quality": {
+          "accepted_capture_error_risk": {
+            "d": 40,
+            "n": 40,
+            "rate": 1.0
+          },
+          "accepted_field_error_risk": {
+            "d": 108,
+            "n": 108,
+            "rate": 1.0
+          },
+          "capture_error_conditioned_false_pass": {
+            "d": 40,
+            "n": 40,
+            "rate": 1.0
+          },
+          "capture_harmful_pass_prevalence": {
+            "d": 40,
+            "n": 40,
+            "rate": 1.0
+          },
+          "coverage": {
+            "d": 40,
+            "n": 40,
+            "rate": 1.0
+          },
+          "eligible_captures": 40,
+          "field_error_conditioned_false_pass": {
+            "d": 108,
+            "n": 108,
+            "rate": 1.0
+          }
+        },
+        "schema": {
+          "accepted_capture_error_risk": {
+            "d": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "accepted_field_error_risk": {
+            "d": 1,
+            "n": 1,
+            "rate": 1.0
+          },
+          "capture_error_conditioned_false_pass": {
+            "d": 40,
+            "n": 1,
+            "rate": 0.025
+          },
+          "capture_harmful_pass_prevalence": {
+            "d": 40,
+            "n": 1,
+            "rate": 0.025
+          },
+          "coverage": {
+            "d": 40,
+            "n": 1,
+            "rate": 0.025
+          },
+          "eligible_captures": 40,
+          "field_error_conditioned_false_pass": {
+            "d": 108,
+            "n": 1,
+            "rate": 0.009259259259259259
+          }
+        }
+      },
+      "capture_risk_coverage": [
+        {
+          "accepted": 1,
+          "coverage": 0.025,
+          "harmful": 1,
+          "risk": 1.0
+        },
+        {
+          "accepted": 2,
+          "coverage": 0.05,
+          "harmful": 2,
+          "risk": 1.0
+        },
+        {
+          "accepted": 3,
+          "coverage": 0.075,
+          "harmful": 3,
+          "risk": 1.0
+        },
+        {
+          "accepted": 4,
+          "coverage": 0.1,
+          "harmful": 4,
+          "risk": 1.0
+        },
+        {
+          "accepted": 5,
+          "coverage": 0.125,
+          "harmful": 5,
+          "risk": 1.0
+        },
+        {
+          "accepted": 6,
+          "coverage": 0.15,
+          "harmful": 6,
+          "risk": 1.0
+        },
+        {
+          "accepted": 7,
+          "coverage": 0.175,
+          "harmful": 7,
+          "risk": 1.0
+        },
+        {
+          "accepted": 8,
+          "coverage": 0.2,
+          "harmful": 8,
+          "risk": 1.0
+        },
+        {
+          "accepted": 9,
+          "coverage": 0.225,
+          "harmful": 9,
+          "risk": 1.0
+        },
+        {
+          "accepted": 10,
+          "coverage": 0.25,
+          "harmful": 10,
+          "risk": 1.0
+        },
+        {
+          "accepted": 11,
+          "coverage": 0.275,
+          "harmful": 11,
+          "risk": 1.0
+        },
+        {
+          "accepted": 12,
+          "coverage": 0.3,
+          "harmful": 12,
+          "risk": 1.0
+        },
+        {
+          "accepted": 13,
+          "coverage": 0.325,
+          "harmful": 13,
+          "risk": 1.0
+        },
+        {
+          "accepted": 14,
+          "coverage": 0.35,
+          "harmful": 14,
+          "risk": 1.0
+        },
+        {
+          "accepted": 15,
+          "coverage": 0.375,
+          "harmful": 15,
+          "risk": 1.0
+        },
+        {
+          "accepted": 16,
+          "coverage": 0.4,
+          "harmful": 16,
+          "risk": 1.0
+        },
+        {
+          "accepted": 17,
+          "coverage": 0.425,
+          "harmful": 17,
+          "risk": 1.0
+        },
+        {
+          "accepted": 18,
+          "coverage": 0.45,
+          "harmful": 18,
+          "risk": 1.0
+        },
+        {
+          "accepted": 19,
+          "coverage": 0.475,
+          "harmful": 19,
+          "risk": 1.0
+        },
+        {
+          "accepted": 20,
+          "coverage": 0.5,
+          "harmful": 20,
+          "risk": 1.0
+        },
+        {
+          "accepted": 21,
+          "coverage": 0.525,
+          "harmful": 21,
+          "risk": 1.0
+        },
+        {
+          "accepted": 22,
+          "coverage": 0.55,
+          "harmful": 22,
+          "risk": 1.0
+        },
+        {
+          "accepted": 23,
+          "coverage": 0.575,
+          "harmful": 23,
+          "risk": 1.0
+        },
+        {
+          "accepted": 24,
+          "coverage": 0.6,
+          "harmful": 24,
+          "risk": 1.0
+        },
+        {
+          "accepted": 25,
+          "coverage": 0.625,
+          "harmful": 25,
+          "risk": 1.0
+        },
+        {
+          "accepted": 26,
+          "coverage": 0.65,
+          "harmful": 26,
+          "risk": 1.0
+        },
+        {
+          "accepted": 27,
+          "coverage": 0.675,
+          "harmful": 27,
+          "risk": 1.0
+        },
+        {
+          "accepted": 28,
+          "coverage": 0.7,
+          "harmful": 28,
+          "risk": 1.0
+        },
+        {
+          "accepted": 29,
+          "coverage": 0.725,
+          "harmful": 29,
+          "risk": 1.0
+        },
+        {
+          "accepted": 30,
+          "coverage": 0.75,
+          "harmful": 30,
+          "risk": 1.0
+        },
+        {
+          "accepted": 31,
+          "coverage": 0.775,
+          "harmful": 31,
+          "risk": 1.0
+        },
+        {
+          "accepted": 32,
+          "coverage": 0.8,
+          "harmful": 32,
+          "risk": 1.0
+        },
+        {
+          "accepted": 33,
+          "coverage": 0.825,
+          "harmful": 33,
+          "risk": 1.0
+        },
+        {
+          "accepted": 34,
+          "coverage": 0.85,
+          "harmful": 34,
+          "risk": 1.0
+        },
+        {
+          "accepted": 35,
+          "coverage": 0.875,
+          "harmful": 35,
+          "risk": 1.0
+        },
+        {
+          "accepted": 36,
+          "coverage": 0.9,
+          "harmful": 36,
+          "risk": 1.0
+        },
+        {
+          "accepted": 37,
+          "coverage": 0.925,
+          "harmful": 37,
+          "risk": 1.0
+        },
+        {
+          "accepted": 38,
+          "coverage": 0.95,
+          "harmful": 38,
+          "risk": 1.0
+        },
+        {
+          "accepted": 39,
+          "coverage": 0.975,
+          "harmful": 39,
+          "risk": 1.0
+        },
+        {
+          "accepted": 40,
+          "coverage": 1.0,
+          "harmful": 40,
+          "risk": 1.0
+        }
+      ],
+      "combined_harmful_pass_prevalence_either_capture_per_id": {
+        "d": 20,
+        "n": 1,
+        "rate": 0.05
+      },
+      "combined_missed_regressions_by_destination": {
+        "photo": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "scan": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "confidence_availability": {
+        "d": 40,
+        "n": 40,
+        "rate": 1.0
+      },
+      "critical_failure_prevalence_either_capture_per_id": {
+        "d": 20,
+        "n": 20,
+        "rate": 1.0
+      },
+      "critical_field_accuracy": {
+        "photo": {
+          "d": 54,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 54,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "descriptive_iid_binomial_95": [
+        0.0012650894979560337,
+        0.24873276277202772
+      ],
+      "field_output_states": {
+        "photo": {
+          "missing": 52,
+          "wrong_value": 2
+        },
+        "scan": {
+          "missing": 52,
+          "wrong_value": 2
+        }
+      },
+      "field_pairs": 54,
+      "paired_field_accuracy_effect": {
+        "exploratory_cluster_percentile_95_pp": [
+          0.0,
+          0.0
+        ],
+        "photo_minus_scan_pp": 0.0
+      },
+      "photo_to_scan_given_correct_photo": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "physical_ids": 20,
+      "same_wrong_per_field_pair": {
+        "d": 54,
+        "n": 0,
+        "rate": 0.0
+      },
+      "scan_to_photo_given_correct_scan": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "split": "pilot",
+      "strata": {
+        "field/dob": {
+          "photo": {
+            "d": 18,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 18,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "field/expiry_date": {
+          "photo": {
+            "d": 16,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 16,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "field/id_number": {
+          "photo": {
+            "d": 20,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 20,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "mrz/inapplicable": {
+          "photo": {
+            "d": 34,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 34,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "mrz/td3": {
+          "photo": {
+            "d": 20,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 20,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "type/alb_id": {
+          "photo": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "type/aze_passport": {
+          "photo": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "type/esp_id": {
+          "photo": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "type/est_id": {
+          "photo": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "type/fin_id": {
+          "photo": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "type/grc_passport": {
+          "photo": {
+            "d": 2,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 2,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "type/lva_passport": {
+          "photo": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "type/rus_internalpassport": {
+          "photo": {
+            "d": 4,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 4,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "type/srb_passport": {
+          "photo": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          }
+        },
+        "type/svk_id": {
+          "photo": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          },
+          "scan": {
+            "d": 6,
+            "n": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "taxonomy": {
+        "both_correct": 0,
+        "both_wrong_different_values": 1,
+        "both_wrong_no_comparable_values": 53,
+        "both_wrong_same_value": 0,
+        "scan_correct_photo_wrong": 0,
+        "scan_wrong_photo_correct": 0
+      }
+    },
+    "predicted_to_corrected_transitions": {
+      "correct_to_error": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "error_to_correct": {
+        "d": 108,
+        "n": 0,
+        "rate": 0.0
+      },
+      "net_field_accuracy_change_pp": 0.0,
+      "newly_harmful_captures": 1,
+      "resolved_harmful_captures": 0
+    },
+    "reprocessed_captures": 1,
+    "scored_rows_sha256": "feda98785472b66ba10a2c451a161de27e5a06f5f4abb6f59a0d7fdb8d35b24d"
+  },
+  "oracle_transitions": {
+    "correct_to_error": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "error_to_correct": {
+      "d": 108,
+      "n": 0,
+      "rate": 0.0
+    },
+    "net_field_accuracy_change_pp": 0.0,
+    "newly_harmful_captures": 1,
+    "resolved_harmful_captures": 0
+  },
+  "predicted": {
+    "capture_gates": {
+      "combined": {
+        "accepted_capture_error_risk": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "accepted_field_error_risk": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 40,
+          "n": 0,
+          "rate": 0.0
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 40,
+          "n": 0,
+          "rate": 0.0
+        },
+        "coverage": {
+          "d": 40,
+          "n": 0,
+          "rate": 0.0
+        },
+        "eligible_captures": 40,
+        "field_error_conditioned_false_pass": {
+          "d": 108,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "confidence": {
+        "accepted_capture_error_risk": {
+          "d": 16,
+          "n": 16,
+          "rate": 1.0
+        },
+        "accepted_field_error_risk": {
+          "d": 42,
+          "n": 42,
+          "rate": 1.0
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 40,
+          "n": 16,
+          "rate": 0.4
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 40,
+          "n": 16,
+          "rate": 0.4
+        },
+        "coverage": {
+          "d": 40,
+          "n": 16,
+          "rate": 0.4
+        },
+        "eligible_captures": 40,
+        "field_error_conditioned_false_pass": {
+          "d": 108,
+          "n": 42,
+          "rate": 0.3888888888888889
+        }
+      },
+      "mrz": {
+        "accepted_capture_error_risk": {
+          "d": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "accepted_field_error_risk": {
+          "d": 6,
+          "n": 6,
+          "rate": 1.0
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 16,
+          "n": 4,
+          "rate": 0.25
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 16,
+          "n": 4,
+          "rate": 0.25
+        },
+        "coverage": {
+          "d": 16,
+          "n": 4,
+          "rate": 0.25
+        },
+        "eligible_captures": 16,
+        "field_error_conditioned_false_pass": {
+          "d": 40,
+          "n": 6,
+          "rate": 0.15
+        }
+      },
+      "quality": {
+        "accepted_capture_error_risk": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "accepted_field_error_risk": {
+          "d": 108,
+          "n": 108,
+          "rate": 1.0
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "coverage": {
+          "d": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "eligible_captures": 40,
+        "field_error_conditioned_false_pass": {
+          "d": 108,
+          "n": 108,
+          "rate": 1.0
+        }
+      },
+      "schema": {
+        "accepted_capture_error_risk": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "accepted_field_error_risk": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 40,
+          "n": 0,
+          "rate": 0.0
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 40,
+          "n": 0,
+          "rate": 0.0
+        },
+        "coverage": {
+          "d": 40,
+          "n": 0,
+          "rate": 0.0
+        },
+        "eligible_captures": 40,
+        "field_error_conditioned_false_pass": {
+          "d": 108,
+          "n": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "capture_risk_coverage": [
+      {
+        "accepted": 1,
+        "coverage": 0.025,
+        "harmful": 1,
+        "risk": 1.0
+      },
+      {
+        "accepted": 2,
+        "coverage": 0.05,
+        "harmful": 2,
+        "risk": 1.0
+      },
+      {
+        "accepted": 3,
+        "coverage": 0.075,
+        "harmful": 3,
+        "risk": 1.0
+      },
+      {
+        "accepted": 4,
+        "coverage": 0.1,
+        "harmful": 4,
+        "risk": 1.0
+      },
+      {
+        "accepted": 5,
+        "coverage": 0.125,
+        "harmful": 5,
+        "risk": 1.0
+      },
+      {
+        "accepted": 6,
+        "coverage": 0.15,
+        "harmful": 6,
+        "risk": 1.0
+      },
+      {
+        "accepted": 7,
+        "coverage": 0.175,
+        "harmful": 7,
+        "risk": 1.0
+      },
+      {
+        "accepted": 8,
+        "coverage": 0.2,
+        "harmful": 8,
+        "risk": 1.0
+      },
+      {
+        "accepted": 9,
+        "coverage": 0.225,
+        "harmful": 9,
+        "risk": 1.0
+      },
+      {
+        "accepted": 10,
+        "coverage": 0.25,
+        "harmful": 10,
+        "risk": 1.0
+      },
+      {
+        "accepted": 11,
+        "coverage": 0.275,
+        "harmful": 11,
+        "risk": 1.0
+      },
+      {
+        "accepted": 12,
+        "coverage": 0.3,
+        "harmful": 12,
+        "risk": 1.0
+      },
+      {
+        "accepted": 13,
+        "coverage": 0.325,
+        "harmful": 13,
+        "risk": 1.0
+      },
+      {
+        "accepted": 14,
+        "coverage": 0.35,
+        "harmful": 14,
+        "risk": 1.0
+      },
+      {
+        "accepted": 15,
+        "coverage": 0.375,
+        "harmful": 15,
+        "risk": 1.0
+      },
+      {
+        "accepted": 16,
+        "coverage": 0.4,
+        "harmful": 16,
+        "risk": 1.0
+      },
+      {
+        "accepted": 17,
+        "coverage": 0.425,
+        "harmful": 17,
+        "risk": 1.0
+      },
+      {
+        "accepted": 18,
+        "coverage": 0.45,
+        "harmful": 18,
+        "risk": 1.0
+      },
+      {
+        "accepted": 19,
+        "coverage": 0.475,
+        "harmful": 19,
+        "risk": 1.0
+      },
+      {
+        "accepted": 20,
+        "coverage": 0.5,
+        "harmful": 20,
+        "risk": 1.0
+      },
+      {
+        "accepted": 21,
+        "coverage": 0.525,
+        "harmful": 21,
+        "risk": 1.0
+      },
+      {
+        "accepted": 22,
+        "coverage": 0.55,
+        "harmful": 22,
+        "risk": 1.0
+      },
+      {
+        "accepted": 23,
+        "coverage": 0.575,
+        "harmful": 23,
+        "risk": 1.0
+      },
+      {
+        "accepted": 24,
+        "coverage": 0.6,
+        "harmful": 24,
+        "risk": 1.0
+      },
+      {
+        "accepted": 25,
+        "coverage": 0.625,
+        "harmful": 25,
+        "risk": 1.0
+      },
+      {
+        "accepted": 26,
+        "coverage": 0.65,
+        "harmful": 26,
+        "risk": 1.0
+      },
+      {
+        "accepted": 27,
+        "coverage": 0.675,
+        "harmful": 27,
+        "risk": 1.0
+      },
+      {
+        "accepted": 28,
+        "coverage": 0.7,
+        "harmful": 28,
+        "risk": 1.0
+      },
+      {
+        "accepted": 29,
+        "coverage": 0.725,
+        "harmful": 29,
+        "risk": 1.0
+      },
+      {
+        "accepted": 30,
+        "coverage": 0.75,
+        "harmful": 30,
+        "risk": 1.0
+      },
+      {
+        "accepted": 31,
+        "coverage": 0.775,
+        "harmful": 31,
+        "risk": 1.0
+      },
+      {
+        "accepted": 32,
+        "coverage": 0.8,
+        "harmful": 32,
+        "risk": 1.0
+      },
+      {
+        "accepted": 33,
+        "coverage": 0.825,
+        "harmful": 33,
+        "risk": 1.0
+      },
+      {
+        "accepted": 34,
+        "coverage": 0.85,
+        "harmful": 34,
+        "risk": 1.0
+      },
+      {
+        "accepted": 35,
+        "coverage": 0.875,
+        "harmful": 35,
+        "risk": 1.0
+      },
+      {
+        "accepted": 36,
+        "coverage": 0.9,
+        "harmful": 36,
+        "risk": 1.0
+      },
+      {
+        "accepted": 37,
+        "coverage": 0.925,
+        "harmful": 37,
+        "risk": 1.0
+      },
+      {
+        "accepted": 38,
+        "coverage": 0.95,
+        "harmful": 38,
+        "risk": 1.0
+      },
+      {
+        "accepted": 39,
+        "coverage": 0.975,
+        "harmful": 39,
+        "risk": 1.0
+      },
+      {
+        "accepted": 40,
+        "coverage": 1.0,
+        "harmful": 40,
+        "risk": 1.0
+      }
+    ],
+    "combined_harmful_pass_prevalence_either_capture_per_id": {
+      "d": 20,
+      "n": 0,
+      "rate": 0.0
+    },
+    "combined_missed_regressions_by_destination": {
+      "photo": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      "scan": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      }
+    },
+    "confidence_availability": {
+      "d": 40,
+      "n": 40,
+      "rate": 1.0
+    },
+    "critical_failure_prevalence_either_capture_per_id": {
+      "d": 20,
+      "n": 20,
+      "rate": 1.0
+    },
+    "critical_field_accuracy": {
+      "photo": {
+        "d": 54,
+        "n": 0,
+        "rate": 0.0
+      },
+      "scan": {
+        "d": 54,
+        "n": 0,
+        "rate": 0.0
+      }
+    },
+    "descriptive_iid_binomial_95": [
+      0.0,
+      0.1684334709830855
+    ],
+    "field_output_states": {
+      "photo": {
+        "missing": 53,
+        "wrong_value": 1
+      },
+      "scan": {
+        "missing": 51,
+        "wrong_value": 3
+      }
+    },
+    "field_pairs": 54,
+    "paired_field_accuracy_effect": {
+      "exploratory_cluster_percentile_95_pp": [
+        0.0,
+        0.0
+      ],
+      "photo_minus_scan_pp": 0.0
+    },
+    "photo_to_scan_given_correct_photo": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "physical_ids": 20,
+    "runtime_and_token_diagnostic": {
+      "exact_label_free_standalone_tokens": {
+        "photo": 48,
+        "scan": 50
+      },
+      "geometry_modes": {
+        "completed_expanded_warp": 1,
+        "four_corner_warp": 38,
+        "raw_fallback": 1
+      },
+      "observed_seconds_median": 3.776495949947275,
+      "observed_seconds_sum": 170.3032540003769
+    },
+    "same_wrong_per_field_pair": {
+      "d": 54,
+      "n": 1,
+      "rate": 0.018518518518518517
+    },
+    "scan_to_photo_given_correct_scan": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "split": "pilot",
+    "strata": {
+      "field/dob": {
+        "photo": {
+          "d": 18,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 18,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "field/expiry_date": {
+        "photo": {
+          "d": 16,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 16,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "field/id_number": {
+        "photo": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "mrz/inapplicable": {
+        "photo": {
+          "d": 34,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 34,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "mrz/td3": {
+        "photo": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/alb_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/aze_passport": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/esp_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/est_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/fin_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/grc_passport": {
+        "photo": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/lva_passport": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/rus_internalpassport": {
+        "photo": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/srb_passport": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/svk_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "taxonomy": {
+      "both_correct": 0,
+      "both_wrong_different_values": 0,
+      "both_wrong_no_comparable_values": 53,
+      "both_wrong_same_value": 1,
+      "scan_correct_photo_wrong": 0,
+      "scan_wrong_photo_correct": 0
+    }
+  },
+  "replay_environment": {
+    "opencv": "5.0.0",
+    "torch": "2.14.1+cpu"
+  },
+  "saved_scored_rows_sha256": {
+    "oracle": "79d35803eddacc10afbfa1ac7d2803097d3523a6cfcc807e41a3a96a7d58de0f",
+    "predicted": "a8da66867bbd3503e4ac709e2a1dca2e6cd2dbe9bef07eb3c4d60dd15844711f",
+    "vlm": "02c1331602b0d35b9093e62e23f67f6653c1307e5df0b7d746930957a9d3c7c8"
+  },
+  "vlm": {
+    "capture_gates": {
+      "combined": {
+        "accepted_capture_error_risk": {
+          "d": 13,
+          "n": 13,
+          "rate": 1.0
+        },
+        "accepted_field_error_risk": {
+          "d": 38,
+          "n": 38,
+          "rate": 1.0
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 40,
+          "n": 13,
+          "rate": 0.325
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 40,
+          "n": 13,
+          "rate": 0.325
+        },
+        "coverage": {
+          "d": 40,
+          "n": 13,
+          "rate": 0.325
+        },
+        "eligible_captures": 40,
+        "field_error_conditioned_false_pass": {
+          "d": 107,
+          "n": 38,
+          "rate": 0.35514018691588783
+        }
+      },
+      "mrz": {
+        "accepted_capture_error_risk": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "accepted_field_error_risk": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "coverage": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        },
+        "eligible_captures": 0,
+        "field_error_conditioned_false_pass": {
+          "d": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "schema": {
+        "accepted_capture_error_risk": {
+          "d": 13,
+          "n": 13,
+          "rate": 1.0
+        },
+        "accepted_field_error_risk": {
+          "d": 38,
+          "n": 38,
+          "rate": 1.0
+        },
+        "capture_error_conditioned_false_pass": {
+          "d": 40,
+          "n": 13,
+          "rate": 0.325
+        },
+        "capture_harmful_pass_prevalence": {
+          "d": 40,
+          "n": 13,
+          "rate": 0.325
+        },
+        "coverage": {
+          "d": 40,
+          "n": 13,
+          "rate": 0.325
+        },
+        "eligible_captures": 40,
+        "field_error_conditioned_false_pass": {
+          "d": 107,
+          "n": 38,
+          "rate": 0.35514018691588783
+        }
+      }
+    },
+    "capture_risk_coverage": null,
+    "combined_harmful_pass_prevalence_either_capture_per_id": {
+      "d": 20,
+      "n": 10,
+      "rate": 0.5
+    },
+    "combined_missed_regressions_by_destination": {
+      "photo": {
+        "d": 1,
+        "n": 0,
+        "rate": 0.0
+      },
+      "scan": {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      }
+    },
+    "confidence_availability": {
+      "d": 40,
+      "n": 0,
+      "rate": 0.0
+    },
+    "critical_failure_prevalence_either_capture_per_id": {
+      "d": 20,
+      "n": 20,
+      "rate": 1.0
+    },
+    "critical_field_accuracy": {
+      "photo": {
+        "d": 54,
+        "n": 0,
+        "rate": 0.0
+      },
+      "scan": {
+        "d": 54,
+        "n": 1,
+        "rate": 0.018518518518518517
+      }
+    },
+    "descriptive_iid_binomial_95": [
+      0.27195784956079133,
+      0.7280421504392087
+    ],
+    "field_output_states": {
+      "photo": {
+        "malformed": 39,
+        "wrong_value": 15
+      },
+      "scan": {
+        "correct": 1,
+        "malformed": 25,
+        "wrong_value": 28
+      }
+    },
+    "field_pairs": 54,
+    "paired_field_accuracy_effect": {
+      "exploratory_cluster_percentile_95_pp": [
+        -3.7037037037037037,
+        0.0
+      ],
+      "photo_minus_scan_pp": -1.8518518518518519
+    },
+    "photo_to_scan_given_correct_photo": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "physical_ids": 20,
+    "runtime": {
+      "cold_load_seconds": 46.438661799998954,
+      "cuda_device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "generation_seconds_median": 26.51936529984232,
+      "generation_seconds_sum": 1135.759792599827,
+      "max_process_rss_bytes": 1669734400,
+      "max_token_hits": 3,
+      "peak_allocated_bytes": 2083851776,
+      "torch_version": "2.7.1+cu126"
+    },
+    "same_wrong_per_field_pair": {
+      "d": 54,
+      "n": 5,
+      "rate": 0.09259259259259259
+    },
+    "scan_to_photo_given_correct_scan": {
+      "d": 1,
+      "n": 1,
+      "rate": 1.0
+    },
+    "split": "pilot",
+    "strata": {
+      "field/dob": {
+        "photo": {
+          "d": 18,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 18,
+          "n": 1,
+          "rate": 0.05555555555555555
+        }
+      },
+      "field/expiry_date": {
+        "photo": {
+          "d": 16,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 16,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "field/id_number": {
+        "photo": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "mrz/inapplicable": {
+        "photo": {
+          "d": 34,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 34,
+          "n": 1,
+          "rate": 0.029411764705882353
+        }
+      },
+      "mrz/td3": {
+        "photo": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 20,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/alb_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/aze_passport": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/esp_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/est_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/fin_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/grc_passport": {
+        "photo": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 2,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/lva_passport": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/rus_internalpassport": {
+        "photo": {
+          "d": 4,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 4,
+          "n": 1,
+          "rate": 0.25
+        }
+      },
+      "type/srb_passport": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      },
+      "type/svk_id": {
+        "photo": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        },
+        "scan": {
+          "d": 6,
+          "n": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "taxonomy": {
+      "both_correct": 0,
+      "both_wrong_different_values": 5,
+      "both_wrong_no_comparable_values": 43,
+      "both_wrong_same_value": 5,
+      "scan_correct_photo_wrong": 1,
+      "scan_wrong_photo_correct": 0
+    }
+  },
+  "vlm_matched_common_schema": {
+    "accepted_counts": [
+      0,
+      13
+    ],
+    "common_eligible_captures": 40,
+    "expected_accepted_capture_risks": [
+      {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      },
+      {
+        "d": 0,
+        "n": 0,
+        "rate": null
+      }
+    ],
+    "matched_coverage": {
+      "d": 40,
+      "n": 0,
+      "rate": 0.0
+    }
+  },
+  "vlm_run": {
+    "adapter": null,
+    "asset_manifest": "0236a9655f492f022e8a9a32fbf7d5bb92996941d3d5235849eaedff47b6fff5",
+    "checkpoint": "5CD-AI/Vintern-1B-v3_5",
+    "code": {
+      "v2_common.py": "e9ac90d6eec374fc7372e39deac53f0a42b44b2a734f667a6bccc4cb73eceaac",
+      "v2_inputs.py": "20f60cdaa8dbec1f13f57f1b22529330e84f72789a8938a8889bec2ecf204382",
+      "v2_runtime.py": "34a02274c8077e7e4ee8bdb24ad08ad173f82f4989b4a9ac7e9521703e85f18a",
+      "vlm_runtime.py": "aeffa994a393ae16de5c541237c7fff89eb46ecf725fc8b3a642d5e95ecc8b7b",
+      "vlm_setup.py": "35f025b4b24792f5e65ee9ae5ad74fdd15e9d914b66c841014538be7a31103ba"
+    },
+    "do_sample": false,
+    "eligibility_and_common_gate_sha256": "ae0f6793d3da60a29f3c7115114574d4c4c95e26ce723b5745ca19d8cdf37ba4",
+    "max_new_tokens": 384,
+    "profile": "raw2",
+    "prompt_sha256": "f05846fcc47b7aef4044739d679fab4284db7728145ad9579b81475767b5690d",
+    "protocol_sha256": "2c7dad62a374b9396c8939d2a4c54a5da38877b4299eefa503ff768f12a70fab",
+    "retries": 0,
+    "revision": "b98f263eab246eb5269ade64edbdca8a887dc44d",
+    "roster_sha256": "5d97d06079d9f1dae9d14ebc10b78cf1a98057da4c154c8f8cf59026bb89f349",
+    "runner_sha256": "7d9ff12b0b4f76480c2362d79e7a41820f5110b12391bf28fd59a7f17eb37dd3",
+    "scorer_sha256": "1cd590342fc701b8cbbd2b8c74f8d2063ebd8b7ef8bd2fd64be7f317b956808c",
+    "seed": 42
+  }
+}

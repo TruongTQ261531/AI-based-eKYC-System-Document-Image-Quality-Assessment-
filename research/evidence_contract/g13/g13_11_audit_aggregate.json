@@ -1,0 +1,191 @@
+﻿{
+  "capture_conditions_photo": {
+    "cached_pilot_20ids": {
+      "projective_distortions": 10,
+      "table": 10
+    },
+    "independent_dev_30ids": {
+      "cloth": 6,
+      "highlight": 2,
+      "low_lighting": 10,
+      "projective_distortions": 9,
+      "table": 3
+    }
+  },
+  "dev_quad_upright_turns": {
+    "photo_turns_0": 30,
+    "scan_turns_0": 30
+  },
+  "frozen_hash_checks": {
+    "field_adapter.py": {
+      "actual": "5b7f5293e14f9cfd582aa220ca14953282601e09e47f59225e82ef490eace7c6",
+      "expected": "5b7f5293e14f9cfd582aa220ca14953282601e09e47f59225e82ef490eace7c6",
+      "match": true
+    },
+    "pilot.py": {
+      "actual": "ae0f6793d3da60a29f3c7115114574d4c4c95e26ce723b5745ca19d8cdf37ba4",
+      "expected": "ae0f6793d3da60a29f3c7115114574d4c4c95e26ce723b5745ca19d8cdf37ba4",
+      "match": true
+    },
+    "pilot_analysis.py": {
+      "actual": "30b88a6659727fe7fc9d72bbf9fd80ae14366ad64c1de2d6b3eae40128cbb705",
+      "expected": "30b88a6659727fe7fc9d72bbf9fd80ae14366ad64c1de2d6b3eae40128cbb705",
+      "match": true
+    },
+    "score.py": {
+      "actual": "1cd590342fc701b8cbbd2b8c74f8d2063ebd8b7ef8bd2fd64be7f317b956808c",
+      "expected": "1cd590342fc701b8cbbd2b8c74f8d2063ebd8b7ef8bd2fd64be7f317b956808c",
+      "match": true
+    }
+  },
+  "integrity": {
+    "cached_aggregate_exact_parity": true,
+    "cached_checkpoints_verified": 40,
+    "cached_images_verified": 40,
+    "cached_manifest_sha256": "5d97d06079d9f1dae9d14ebc10b78cf1a98057da4c154c8f8cf59026bb89f349",
+    "dev_aggregate_exact_parity": true,
+    "dev_checkpoints_verified": 120,
+    "dev_images_verified": 60,
+    "dev_manifest_sha256": "25783f2bbe3cc4f254ec43d8f022e3930b3ca648328fa10a86e28b2c3e84aeef"
+  },
+  "leakage_and_determinism": {
+    "extract_fields_params": [
+      "tokens",
+      "mode"
+    ],
+    "token_order_invariance": {
+      "matched": 100,
+      "total": 100
+    }
+  },
+  "oracle_vs_predicted_field_transitions": [
+    {
+      "condition": "upright_flatbed",
+      "modality": "scan",
+      "oracle_has_standalone_tok": true,
+      "oracle_status": "abstained",
+      "pred_has_standalone_tok": true,
+      "predicted_status": "correct",
+      "quad_turns": 0,
+      "role": "id_number",
+      "type": "alb_id"
+    },
+    {
+      "condition": "upright_flatbed",
+      "modality": "scan",
+      "oracle_has_standalone_tok": true,
+      "oracle_status": "correct",
+      "pred_has_standalone_tok": true,
+      "predicted_status": "abstained",
+      "quad_turns": 0,
+      "role": "id_number",
+      "type": "alb_id"
+    },
+    {
+      "condition": "cloth",
+      "modality": "photo",
+      "oracle_has_standalone_tok": true,
+      "oracle_status": "missing",
+      "pred_has_standalone_tok": true,
+      "predicted_status": "correct",
+      "quad_turns": 0,
+      "role": "expiry_date",
+      "type": "est_id"
+    },
+    {
+      "condition": "upright_flatbed",
+      "modality": "scan",
+      "oracle_has_standalone_tok": true,
+      "oracle_status": "correct",
+      "pred_has_standalone_tok": true,
+      "predicted_status": "missing",
+      "quad_turns": 0,
+      "role": "dob",
+      "type": "est_id"
+    },
+    {
+      "condition": "highlight",
+      "modality": "photo",
+      "oracle_has_standalone_tok": false,
+      "oracle_status": "missing",
+      "pred_has_standalone_tok": true,
+      "predicted_status": "correct",
+      "quad_turns": 0,
+      "role": "dob",
+      "type": "fin_id"
+    },
+    {
+      "condition": "highlight",
+      "modality": "photo",
+      "oracle_has_standalone_tok": true,
+      "oracle_status": "missing",
+      "pred_has_standalone_tok": true,
+      "predicted_status": "correct",
+      "quad_turns": 0,
+      "role": "expiry_date",
+      "type": "fin_id"
+    },
+    {
+      "condition": "upright_flatbed",
+      "modality": "scan",
+      "oracle_has_standalone_tok": false,
+      "oracle_status": "wrong_value",
+      "pred_has_standalone_tok": true,
+      "predicted_status": "correct",
+      "quad_turns": 0,
+      "role": "id_number",
+      "type": "fin_id"
+    }
+  ],
+  "scope": "G13.11-A independent empirical audit",
+  "wrong_value_anatomy": [
+    {
+      "arm": "predicted",
+      "condition": "highlight",
+      "gates": {
+        "combined": false,
+        "confidence": false,
+        "mrz": null,
+        "quality": true,
+        "schema": true
+      },
+      "modality": "photo",
+      "role": "id_number",
+      "same_type_token_exact_present": false,
+      "strict_mode_status": "missing",
+      "type": "fin_id"
+    },
+    {
+      "arm": "oracle",
+      "condition": "highlight",
+      "gates": {
+        "combined": false,
+        "confidence": false,
+        "mrz": null,
+        "quality": true,
+        "schema": false
+      },
+      "modality": "photo",
+      "role": "id_number",
+      "same_type_token_exact_present": false,
+      "strict_mode_status": "missing",
+      "type": "fin_id"
+    },
+    {
+      "arm": "oracle",
+      "condition": "upright_flatbed",
+      "gates": {
+        "combined": true,
+        "confidence": true,
+        "mrz": null,
+        "quality": true,
+        "schema": true
+      },
+      "modality": "scan",
+      "role": "id_number",
+      "same_type_token_exact_present": false,
+      "strict_mode_status": "missing",
+      "type": "fin_id"
+    }
+  ]
+}

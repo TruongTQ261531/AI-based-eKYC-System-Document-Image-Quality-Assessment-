@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "design": {
+    "physical_ids": 360,
+    "captures": 720,
+    "fields": 1944,
+    "ids_per_type": 36,
+    "margin": 0.02,
+    "source_cutoff": {
+      "accepted": 80,
+      "available": 100,
+      "cutoff": 0.8693748584397717,
+      "errors": null
+    },
+    "target_cutoff": {
+      "accepted": 80,
+      "available": 100,
+      "cutoff": 0.9018063934947688,
+      "errors": null
+    }
+  },
+  "rq1": {
+    "field": {
+      "correct_to_correct": 1504,
+      "correct_to_error": 13,
+      "error_to_correct": 78,
+      "error_to_error": 349
+    },
+    "capture": {
+      "correct_to_correct": 452,
+      "correct_to_error": 8,
+      "error_to_correct": 48,
+      "error_to_error": 212
+    },
+    "document": {
+      "correct_to_correct": 197,
+      "correct_to_error": 5,
+      "error_to_correct": 25,
+      "error_to_error": 133
+    },
+    "field_states": {
+      "abstained_to_abstained": 35,
+      "abstained_to_correct": 38,
+      "correct_to_abstained": 1,
+      "correct_to_correct": 1504,
+      "correct_to_missing": 6,
+      "correct_to_wrong_value": 6,
+      "missing_to_correct": 33,
+      "missing_to_missing": 299,
+      "missing_to_wrong_value": 4,
+      "wrong_value_to_abstained": 1,
+      "wrong_value_to_correct": 7,
+      "wrong_value_to_missing": 1,
+      "wrong_value_to_wrong_value": 9
+    }
+  },
+  "rq2": {
+    "source": [
+      644,
+      145,
+      499
+    ],
+    "target": [
+      580,
+      115,
+      465
+    ],
+    "only_transfer": [
+      64,
+      30,
+      34
+    ],
+    "only_requalified": 0,
+    "cluster_distribution": {
+      "0.0": 330,
+      "0.5": 30
+    },
+    "archived_t95": [
+      0.028854242270415484,
+      0.054479091062917845
+    ],
+    "archived_bootstrap95": [
+      0.029166666666666667,
+      0.05416666666666667
+    ],
+    "archived_se": 0.006514466333088098,
+    "df": 350,
+    "nonvalue": [
+      127,
+      100
+    ],
+    "wrong": [
+      18,
+      15
+    ]
+  },
+  "common_joint": {
+    "accept_correct_to_accept_correct": 449,
+    "accept_correct_to_accept_error": 7,
+    "accept_error_to_accept_correct": 12,
+    "accept_error_to_accept_error": 87,
+    "accept_error_to_reject_error": 3,
+    "reject_correct_to_reject_correct": 3,
+    "reject_correct_to_reject_error": 1,
+    "reject_error_to_accept_correct": 36,
+    "reject_error_to_accept_error": 6,
+    "reject_error_to_reject_error": 116
+  },
+  "matched": [
+    {
+      "budget": 50,
+      "accepted": 360,
+      "before_accepted": 360,
+      "before_errors": 83,
+      "after_errors": 59,
+      "archived_ci": [
+        -0.10277777777777777,
+        -0.033333333333333354
+      ]
+    },
+    {
+      "budget": 70,
+      "accepted": 504,
+      "before_accepted": 504,
+      "before_errors": 141,
+      "after_errors": 92,
+      "archived_ci": [
+        -0.13095238095238096,
+        -0.06944444444444445
+      ]
+    },
+    {
+      "budget": 80,
+      "accepted": 576,
+      "before_accepted": 576,
+      "before_errors": 171,
+      "after_errors": 114,
+      "archived_ci": [
+        -0.12500000000000003,
+        -0.07118055555555558
+      ]
+    },
+    {
+      "budget": 90,
+      "accepted": 648,
+      "before_accepted": 648,
+      "before_errors": 209,
+      "after_errors": 148,
+      "archived_ci": [
+        -0.11419753086419757,
+        -0.06944444444444442
+      ]
+    }
+  ],
+  "types": [
+    {
+      "type": "alb_id",
+      "n": 72,
+      "errors": 28,
+      "marginal_errors": 0,
+      "marginal_correct": 0,
+      "marginal_wrong": 0,
+      "common_errors": 1,
+      "common_correct": 44
+    },
+    {
+      "type": "aze_passport",
+      "n": 72,
+      "errors": 4,
+      "marginal_errors": 0,
+      "marginal_correct": 0,
+      "marginal_wrong": 0,
+      "common_errors": 3,
+      "common_correct": 67
+    },
+    {
+      "type": "esp_id",
+      "n": 72,
+      "errors": 17,
+      "marginal_errors": 0,
+      "marginal_correct": 0,
+      "marginal_wrong": 0,
+      "common_errors": 15,
+      "common_correct": 55
+    },
+    {
+      "type": "est_id",
+      "n": 72,
+      "errors": 72,
+      "marginal_errors": 14,
+      "marginal_correct": 0,
+      "marginal_wrong": 0,
+      "common_errors": 69,
+      "common_correct": 0
+    },
+    {
+      "type": "fin_id",
+      "n": 72,
+      "errors": 18,
+      "marginal_errors": 7,
+      "marginal_correct": 3,
+      "marginal_wrong": 1,
+      "common_errors": 4,
+      "common_correct": 54
+    },
+    {
+      "type": "grc_passport",
+      "n": 72,
+      "errors": 5,
+      "marginal_errors": 1,
+      "marginal_correct": 0,
+      "marginal_wrong": 0,
+      "common_errors": 0,
+      "common_correct": 66
+    },
+    {
+      "type": "lva_passport",
+      "n": 72,
+      "errors": 0,
+      "marginal_errors": 0,
+      "marginal_correct": 2,
+      "marginal_wrong": 0,
+      "common_errors": 0,
+      "common_correct": 72
+    },
+    {
+      "type": "rus_internalpassport",
+      "n": 72,
+      "errors": 72,
+      "marginal_errors": 8,
+      "marginal_correct": 0,
+      "marginal_wrong": 2,
+      "common_errors": 4,
+      "common_correct": 0
+    },
+    {
+      "type": "srb_passport",
+      "n": 72,
+      "errors": 2,
+      "marginal_errors": 0,
+      "marginal_correct": 21,
+      "marginal_wrong": 0,
+      "common_errors": 2,
+      "common_correct": 70
+    },
+    {
+      "type": "svk_id",
+      "n": 72,
+      "errors": 2,
+      "marginal_errors": 0,
+      "marginal_correct": 8,
+      "marginal_wrong": 0,
+      "common_errors": 2,
+      "common_correct": 69
+    }
+  ],
+  "dev": [
+    {
+      "policy": "frozen",
+      "captures": 100,
+      "correct_fields": 215,
+      "eligible_fields": 268,
+      "accepted": 73,
+      "harmful": 1,
+      "correct_admissions": 72,
+      "new_harmful": 0,
+      "recovered_capture": 0
+    },
+    {
+      "policy": "extrema",
+      "captures": 100,
+      "correct_fields": 237,
+      "eligible_fields": 268,
+      "accepted": 83,
+      "harmful": 1,
+      "correct_admissions": 82,
+      "new_harmful": 0,
+      "recovered_capture": 10
+    },
+    {
+      "policy": "singleton",
+      "captures": 100,
+      "correct_fields": 225,
+      "eligible_fields": 268,
+      "accepted": 74,
+      "harmful": 2,
+      "correct_admissions": 72,
+      "new_harmful": 1,
+      "recovered_capture": 0
+    }
+  ]
+}

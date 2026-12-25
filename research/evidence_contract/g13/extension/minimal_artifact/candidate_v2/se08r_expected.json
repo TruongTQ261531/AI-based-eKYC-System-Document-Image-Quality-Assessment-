@@ -1,0 +1,604 @@
+{
+  "scope": "posthoc aggregate arithmetic only; no record-level overlap, bootstrap, ranking or inference replay",
+  "policies": [
+    {
+      "name": "none",
+      "extra_errors": 30,
+      "extra_correct": 34,
+      "excess_pp": 4.166666666666667,
+      "hidden": 8,
+      "hidden_ids": 6,
+      "hidden_type": {
+        "aze_passport": 2,
+        "esp_id": 5,
+        "fin_id": 1
+      },
+      "hidden_modality": {
+        "photo": 6,
+        "scan": 2
+      },
+      "fixed": [
+        {
+          "name": "gate_only",
+          "before": [
+            720,
+            260
+          ],
+          "after": [
+            720,
+            220
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 8,
+          "resolved_errors": 48,
+          "persistent_errors": 212,
+          "hidden": 8,
+          "flips": 0
+        },
+        {
+          "name": "same_target_cutoff_transfer_vs_requalified",
+          "before": [
+            644,
+            145
+          ],
+          "after": [
+            580,
+            115
+          ],
+          "correct_before": 500,
+          "correct_after": 500,
+          "new_errors": 0,
+          "resolved_errors": 30,
+          "persistent_errors": 115,
+          "hidden": 0,
+          "flips": 64
+        },
+        {
+          "name": "reader_swap_fixed_source_cutoff",
+          "before": [
+            593,
+            177
+          ],
+          "after": [
+            644,
+            145
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 34,
+          "resolved_errors": 66,
+          "persistent_errors": 111,
+          "hidden": 7,
+          "flips": 99
+        },
+        {
+          "name": "reader_swap_reader_specific_cutoff",
+          "before": [
+            593,
+            177
+          ],
+          "after": [
+            580,
+            115
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 18,
+          "resolved_errors": 80,
+          "persistent_errors": 97,
+          "hidden": 7,
+          "flips": 107
+        }
+      ],
+      "matched": [
+        {
+          "budget": 50,
+          "feasible": true,
+          "errors": [
+            83,
+            59
+          ],
+          "risk_delta_pp": -6.666666666666667
+        },
+        {
+          "budget": 70,
+          "feasible": true,
+          "errors": [
+            141,
+            92
+          ],
+          "risk_delta_pp": -9.722222222222221
+        },
+        {
+          "budget": 80,
+          "feasible": true,
+          "errors": [
+            171,
+            114
+          ],
+          "risk_delta_pp": -9.895833333333334
+        },
+        {
+          "budget": 90,
+          "feasible": true,
+          "errors": [
+            209,
+            148
+          ],
+          "risk_delta_pp": -9.41358024691358
+        }
+      ]
+    },
+    {
+      "name": "common",
+      "extra_errors": 16,
+      "extra_correct": 34,
+      "excess_pp": 2.2222222222222223,
+      "hidden": 7,
+      "hidden_ids": 5,
+      "hidden_type": {
+        "aze_passport": 1,
+        "esp_id": 5,
+        "fin_id": 1
+      },
+      "hidden_modality": {
+        "photo": 5,
+        "scan": 2
+      },
+      "fixed": [
+        {
+          "name": "gate_only",
+          "before": [
+            558,
+            102
+          ],
+          "after": [
+            597,
+            100
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 13,
+          "resolved_errors": 15,
+          "persistent_errors": 87,
+          "hidden": 7,
+          "flips": 45
+        },
+        {
+          "name": "same_target_cutoff_transfer_vs_requalified",
+          "before": [
+            582,
+            86
+          ],
+          "after": [
+            532,
+            70
+          ],
+          "correct_before": 500,
+          "correct_after": 500,
+          "new_errors": 0,
+          "resolved_errors": 16,
+          "persistent_errors": 70,
+          "hidden": 0,
+          "flips": 50
+        },
+        {
+          "name": "reader_swap_fixed_source_cutoff",
+          "before": [
+            503,
+            91
+          ],
+          "after": [
+            582,
+            86
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 15,
+          "resolved_errors": 20,
+          "persistent_errors": 71,
+          "hidden": 6,
+          "flips": 99
+        },
+        {
+          "name": "reader_swap_reader_specific_cutoff",
+          "before": [
+            503,
+            91
+          ],
+          "after": [
+            532,
+            70
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 10,
+          "resolved_errors": 31,
+          "persistent_errors": 60,
+          "hidden": 6,
+          "flips": 115
+        }
+      ],
+      "matched": [
+        {
+          "budget": 50,
+          "feasible": true,
+          "errors": [
+            56,
+            41
+          ],
+          "risk_delta_pp": -4.166666666666667
+        },
+        {
+          "budget": 70,
+          "feasible": true,
+          "errors": [
+            92,
+            64
+          ],
+          "risk_delta_pp": -5.555555555555555
+        },
+        {
+          "budget": 80,
+          "feasible": false
+        },
+        {
+          "budget": 90,
+          "feasible": false
+        }
+      ]
+    },
+    {
+      "name": "presence",
+      "extra_errors": 1,
+      "extra_correct": 34,
+      "excess_pp": 0.1388888888888889,
+      "hidden": 6,
+      "hidden_ids": 4,
+      "hidden_type": {
+        "esp_id": 5,
+        "fin_id": 1
+      },
+      "hidden_modality": {
+        "photo": 4,
+        "scan": 2
+      },
+      "fixed": [
+        {
+          "name": "gate_only",
+          "before": [
+            472,
+            12
+          ],
+          "after": [
+            514,
+            14
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 9,
+          "resolved_errors": 7,
+          "persistent_errors": 5,
+          "hidden": 6,
+          "flips": 48
+        },
+        {
+          "name": "same_target_cutoff_transfer_vs_requalified",
+          "before": [
+            513,
+            14
+          ],
+          "after": [
+            478,
+            13
+          ],
+          "correct_before": 500,
+          "correct_after": 500,
+          "new_errors": 0,
+          "resolved_errors": 1,
+          "persistent_errors": 13,
+          "hidden": 0,
+          "flips": 35
+        },
+        {
+          "name": "reader_swap_fixed_source_cutoff",
+          "before": [
+            427,
+            11
+          ],
+          "after": [
+            513,
+            14
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 9,
+          "resolved_errors": 6,
+          "persistent_errors": 5,
+          "hidden": 5,
+          "flips": 94
+        },
+        {
+          "name": "reader_swap_reader_specific_cutoff",
+          "before": [
+            427,
+            11
+          ],
+          "after": [
+            478,
+            13
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 8,
+          "resolved_errors": 6,
+          "persistent_errors": 5,
+          "hidden": 5,
+          "flips": 103
+        }
+      ],
+      "matched": [
+        {
+          "budget": 50,
+          "feasible": true,
+          "errors": [
+            9,
+            10
+          ],
+          "risk_delta_pp": 0.2777777777777778
+        },
+        {
+          "budget": 70,
+          "feasible": false
+        },
+        {
+          "budget": 80,
+          "feasible": false
+        },
+        {
+          "budget": 90,
+          "feasible": false
+        }
+      ]
+    },
+    {
+      "name": "common_presence",
+      "extra_errors": 1,
+      "extra_correct": 34,
+      "excess_pp": 0.1388888888888889,
+      "hidden": 6,
+      "hidden_ids": 4,
+      "hidden_type": {
+        "esp_id": 5,
+        "fin_id": 1
+      },
+      "hidden_modality": {
+        "photo": 4,
+        "scan": 2
+      },
+      "fixed": [
+        {
+          "name": "gate_only",
+          "before": [
+            468,
+            12
+          ],
+          "after": [
+            511,
+            14
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 9,
+          "resolved_errors": 7,
+          "persistent_errors": 5,
+          "hidden": 6,
+          "flips": 47
+        },
+        {
+          "name": "same_target_cutoff_transfer_vs_requalified",
+          "before": [
+            510,
+            14
+          ],
+          "after": [
+            475,
+            13
+          ],
+          "correct_before": 500,
+          "correct_after": 500,
+          "new_errors": 0,
+          "resolved_errors": 1,
+          "persistent_errors": 13,
+          "hidden": 0,
+          "flips": 35
+        },
+        {
+          "name": "reader_swap_fixed_source_cutoff",
+          "before": [
+            423,
+            11
+          ],
+          "after": [
+            510,
+            14
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 9,
+          "resolved_errors": 6,
+          "persistent_errors": 5,
+          "hidden": 5,
+          "flips": 93
+        },
+        {
+          "name": "reader_swap_reader_specific_cutoff",
+          "before": [
+            423,
+            11
+          ],
+          "after": [
+            475,
+            13
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 8,
+          "resolved_errors": 6,
+          "persistent_errors": 5,
+          "hidden": 5,
+          "flips": 102
+        }
+      ],
+      "matched": [
+        {
+          "budget": 50,
+          "feasible": true,
+          "errors": [
+            9,
+            10
+          ],
+          "risk_delta_pp": 0.2777777777777778
+        },
+        {
+          "budget": 70,
+          "feasible": false
+        },
+        {
+          "budget": 80,
+          "feasible": false
+        },
+        {
+          "budget": 90,
+          "feasible": false
+        }
+      ]
+    },
+    {
+      "name": "common_presence_seven",
+      "extra_errors": 3,
+      "extra_correct": 34,
+      "excess_pp": 0.4166666666666667,
+      "hidden": 6,
+      "hidden_ids": 4,
+      "hidden_type": {
+        "esp_id": 5,
+        "fin_id": 1
+      },
+      "hidden_modality": {
+        "photo": 4,
+        "scan": 2
+      },
+      "fixed": [
+        {
+          "name": "gate_only",
+          "before": [
+            471,
+            15
+          ],
+          "after": [
+            515,
+            18
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 10,
+          "resolved_errors": 7,
+          "persistent_errors": 8,
+          "hidden": 6,
+          "flips": 48
+        },
+        {
+          "name": "same_target_cutoff_transfer_vs_requalified",
+          "before": [
+            513,
+            17
+          ],
+          "after": [
+            476,
+            14
+          ],
+          "correct_before": 500,
+          "correct_after": 500,
+          "new_errors": 0,
+          "resolved_errors": 3,
+          "persistent_errors": 14,
+          "hidden": 0,
+          "flips": 37
+        },
+        {
+          "name": "reader_swap_fixed_source_cutoff",
+          "before": [
+            426,
+            14
+          ],
+          "after": [
+            513,
+            17
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 9,
+          "resolved_errors": 6,
+          "persistent_errors": 8,
+          "hidden": 5,
+          "flips": 93
+        },
+        {
+          "name": "reader_swap_reader_specific_cutoff",
+          "before": [
+            426,
+            14
+          ],
+          "after": [
+            476,
+            14
+          ],
+          "correct_before": 460,
+          "correct_after": 500,
+          "new_errors": 8,
+          "resolved_errors": 8,
+          "persistent_errors": 6,
+          "hidden": 5,
+          "flips": 104
+        }
+      ],
+      "matched": [
+        {
+          "budget": 50,
+          "feasible": true,
+          "errors": [
+            10,
+            10
+          ],
+          "risk_delta_pp": 0
+        },
+        {
+          "budget": 70,
+          "feasible": false
+        },
+        {
+          "budget": 80,
+          "feasible": false
+        },
+        {
+          "budget": 90,
+          "feasible": false
+        }
+      ]
+    }
+  ],
+  "feasible": 9,
+  "infeasible": 11,
+  "archived_overlap": {
+    "strong_hidden_target_requalified": 6,
+    "strong_hidden_marginal_overlap": 0,
+    "strong_hidden_field_roles": {
+      "id_number": 6
+    },
+    "strong_marginal_field_roles": {
+      "id_number": 1
+    }
+  }
+}

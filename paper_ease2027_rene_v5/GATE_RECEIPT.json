@@ -1,0 +1,68 @@
+{
+  "version": "v5",
+  "status": {
+    "REVIEW_BUILD": "PASS",
+    "SUBMISSION_READY": "HOLD"
+  },
+  "G0": {
+    "status": "PASS",
+    "locked_files": 9,
+    "artifact_archive_sha256": "64e3c76eec2abad0a430fed929ea7a27f38d952cf64b4c5a91ab20c0e49a06d9"
+  },
+  "G1": {
+    "status": "PASS_LOCK_AND_EXPORT_CHECKS",
+    "verified_fixed_budget_csv_cells": 621,
+    "table2_numeric_cells_checked": 24,
+    "table3_numeric_cells_checked": 15,
+    "supplementary_tabular_blocks": 12,
+    "unchanged_bibliography": true,
+    "new_ocr_calls": 0,
+    "new_bootstrap_runs": 0,
+    "note": "Author review of all prose and interpretations remains required; no new clean-room execution."
+  },
+  "G2": {
+    "status": "HOLD_AUTHOR_SIGNOFF",
+    "cited_bibliography_entries": 30,
+    "max_detected_numeric_citation_group": 2,
+    "prior_reference_audit_preserved": true
+  },
+  "G3": {
+    "status": "PASS",
+    "format": "acmart sigconf review anonymous",
+    "main_pages": 8,
+    "pages_containing_main_content": 7,
+    "references_only_pages": 1,
+    "main_tables": 3,
+    "main_figures": 2,
+    "supplement_pages": 6,
+    "main_log": {
+      "overfull_hbox": 0,
+      "overfull_vbox_pt": [
+        1.138
+      ],
+      "undefined_ref_cite": 0,
+      "fatal_errors": 0
+    },
+    "supplement_log": {
+      "overfull_hbox": 0,
+      "overfull_vbox_pt": [],
+      "undefined_ref_cite": 0,
+      "fatal_errors": 0
+    },
+    "all_fonts_embedded": true,
+    "rendered_every_page": true,
+    "visual_inspection": "Main and supplement contact sheets inspected; main first page, figures and key tables inspected in detail.",
+    "text_private_identifier_hits": 0,
+    "main_sha256": "17290c7da6020091d5040de01ebe766fdd1f06e0ce20069a7cb36038a00e4580",
+    "supplement_sha256": "70cabe1e709c76607e8652668089a6b83d8a070f672787762de361b97f3bdbce"
+  },
+  "G4": {
+    "status": "HOLD",
+    "reason": "Author reports normal access, but signed-out archive download and matching SHA-256 not independently evidenced.",
+    "url": "https://figshare.com/s/b390ba15b1eb5ce78a17"
+  },
+  "G5": {
+    "status": "HOLD",
+    "reason": "Human author approval of final paper, supplement, AI-use wording and concurrent-submission compliance outstanding."
+  }
+}

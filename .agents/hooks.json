@@ -1,0 +1,31 @@
+{
+  "bass-cert-v2-pretool-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|write_to_file|edit_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ../scripts/guard_pre_tool_v2.py || echo {\"decision\":\"deny\",\"reason\":\"PreToolUse guard failed; fail-closed.\"}",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "bass-cert-v2-stop-gate": {
+    "enabled": true,
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ../scripts/verify_acceptance_gates_v2.py --mode fast --hook-mode || echo {}",
+            "timeout": 25
+          }
+        ]
+      }
+    ]
+  }
+}

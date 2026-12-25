@@ -1,0 +1,166 @@
+\documentclass[sigconf,anonymous,review]{acmart}
+\setcopyright{none}
+\acmConference[EASE 2027]{Evaluation and Assessment in Software Engineering}{June 15--18, 2027}{Hanoi, Vietnam}
+\acmYear{2027}
+\acmDOI{}
+\settopmatter{printacmref=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\title{When Better OCR Changes Acceptance Decisions: A Paired Study of Component Upgrades in Identity-Document Processing}
+\author{Anonymous Author(s)}
+\begin{document}
+\begin{abstract}
+Replacing an AI component can improve extraction accuracy without preserving downstream acceptance behavior. We study two OCR recognizers in a fixed identity-document processing pipeline, using 50 mock physical identities for development and a prospectively locked cohort of 360 additional project-unexposed identities (720 paired scan/photo captures). Critical-field correctness improves from 1,517/1,944 to 1,582/1,944, yet 13 fields regress. On identical target outputs, transferring the incumbent's numeric confidence cutoff rather than using a target-specific cutoff adds 30 erroneous and 34 correct admissions: an excess erroneous-admission prevalence of 4.17 percentage points (clustered 95\% interval 2.89--5.45). A fixed quality/schema gate hides seven newly erroneous admissions among unchanged acceptance decisions. Post-confirmation aggregate bounds show that intersecting the confidence policies with this gate yields an excess of 1.53--3.06 points; independently specified complete required-field presence bounds the excess to 0--0.42 points. These are conditional bounds, not new policy measurements. The findings quantify how component qualification depends on downstream field validation, paired regressions and workload, rather than establish a new algorithm or universal threshold-transfer effect.
+\end{abstract}
+\ccsdesc[500]{Software and its engineering~Software testing and debugging}
+\ccsdesc[300]{Software and its engineering~Software verification and validation}
+\keywords{empirical software engineering, AI component replacement, regression testing, document processing, acceptance policies}
+\maketitle
+\section{Introduction}
+AI-enabled software evolves through changes to models as well as conventional components. In identity-document processing, a recognizer supplies text and confidence to an adapter that binds values to semantic roles. An acceptance policy determines which outputs proceed. A better recognizer can still change the meaning of a confidence cutoff or cause a previously correct field to become erroneous while the admission decision remains unchanged. These are concerns of software integration and regression qualification, rather than recognition accuracy alone.
+
+Backward compatibility research already demonstrates instance-level regressions despite aggregate improvement, including downstream consequences of OCR updates \cite{srivastava2020}. Decision disagreement is also studied explicitly in threshold-based clinical prediction \cite{xu2026}. Our question is not whether these phenomena exist in general. Instead, we quantify the behavior of an installed recognizer replacement within a fixed role-based extraction pipeline, isolate numeric cutoff transport on identical target outputs, and examine how ordinary downstream validation limits the observed effect. A permissive policy can make an apparent threshold problem larger than it would be under an independently specified required-field contract.
+
+The contributions are a controlled paired empirical characterization of field and admission regressions; a prospectively specified same-output comparison of cutoff transport, with correct-admission and workload trade-offs; and an exploratory boundary analysis of that effect under conventional validation. We use a public benchmark, not a new dataset, and make no algorithmic superiority claim. This is a bounded replication-extension of prior compatibility and selective prediction research, not a claim of first discovery.
+\section{Related work}
+Srivastava et al. \cite{srivastava2020} examine backwards compatibility of ML updates, including OCR classifiers and a downstream receipt example. We measure actual role-assigned fields and admission decisions on paired physical captures while retaining common software components. Xu \cite{xu2026} examines directional disagreement of threshold-based clinical prediction updates, including fixed-capacity comparisons. In that setting the observed outcome is common across models; here extraction correctness can change with the recognizer. We therefore track joint correctness and admission transitions. Neither paired transitions nor changed-decision analysis is new.
+
+Confidence calibration \cite{guo2017}, selective classification \cite{geifman2017}, and risk-control calibration \cite{angelopoulos2021} distinguish probability accuracy, ranking and guarantees. ConfBench \cite{roy2026} studies document-extraction confidence under degradations and review budgets. Vendor guidance already recommends reassessing confidence thresholds following architecture updates \cite{uipath}. Our design isolates the consequences of transporting a particular raw cutoff rather than proposing a calibrated probability or a risk guarantee. A monotone rescaling cannot improve a fixed-budget ranking when ties are unchanged. The two-reader comparison and the same-target cutoff contrast consequently address different questions.
+
+MIDV-2020 \cite{bulatov2022} provides annotated mock identity documents, permitting matched capture evaluation with field-level references. Typed extraction constraints are also established in templatic document processing \cite{tata2021}. We examine completeness as an ordinary competing mechanism that can reduce the apparent cutoff effect, not as an innovation. Our endpoint is extraction correctness and admission, not document authenticity or identity verification.
+\section{Study design}
+\subsection{Research questions}
+\noindent\textbf{RQ1:} How does replacement of the recognizer change correctness at field, capture and physical-ID levels?
+
+\noindent\textbf{RQ2 (primary):} On identical target outputs, what excess erroneous-admission prevalence results from transporting the incumbent's numeric confidence cutoff rather than using the target-specific cutoff?
+
+\noindent\textbf{RQ3:} How do fixed gate decisions and erroneous admissions change after replacement, including at identical acceptance workloads?
+
+The primary estimand, practical margin, roster, software and thresholds were locked before inference on the prospective cohort. Subsequent validation-contract analyses are exploratory, not new prespecified hypotheses.
+\subsection{Benchmark and workload}
+Development uses 50 physical IDs (100 captures, 268 eligible fields per reader). The prospective cohort was drawn from a 778-ID candidate frame after excluding 192 historical and 30 additional development identities from the original 1,000. We ranked candidates by SHA-256 within each type and selected 36 per type for ten document types, with one author photo and upright scan per physical ID. Eight candidates with incompatible author quadrilateral/decoded EXIF geometry were replaced by the next same-type reserve before locking. Archive members and annotation joins established pair lineage; content checks corroborated 355/360 pairs uniquely, with the other five retaining archive/template joins. The final cohort has 360 physical IDs, 720 captures and 1,944 eligible fields per recognizer. The sample size was chosen before inference for precision: at an anticipated excess of 6 pp and maximally correlated paired captures, 360 IDs give a planning half-width of about 2.46 pp using a stratified $t$ approximation. This is not a power guarantee for every type or endpoint. The balanced workload supports paired comparison and type-level analysis, not estimates for real applicant traffic. Project exposure checks do not establish absence from vendor pretraining.
+\subsection{Controlled component replacement}
+RapidOCR Latin v5 is the incumbent and PP-OCRv6 Medium the target. Both receive identical rectified pixels from shared FastViT completion geometry; the detector and domain key-information extraction (KIE) adapter are shared. Recognizer-specific preprocessing is retained. The detector uses a maximum side length of 960; ONNX intra/inter-operation threads are 2/1. The target recognition shape is $3\times48\times320$ and batch size is three. The frozen quality model is evaluated once per capture. Execution failures would yield missing fields and no confidence acceptance, rather than exclusions. The adapter assigns identifier, date of birth and expiry when applicable. The scorer uses author-annotated eligibility, compares normalized values (canonical Unicode, outer ASCII whitespace and explicit date formats), and distinguishes missing, abstained, malformed and wrong-value outputs. All eligible fields must be correct for a capture to be correct. Reference values do not enter the readers or acceptance policies.
+
+The common gate combines image quality and a prediction-dependent schema requiring an identifier and validating supplied dates. It does not require absent dates. This is a deliberately retained historical baseline, not a complete field contract. Confidence is the mean emitted OCR-token score (zero for an empty list), not a probability of capture correctness. Both readers' whole-tie 80\% quantile cutoffs were derived on the same 100 development captures: 0.8693748584397717 (incumbent) and 0.9018063934947688 (target), each accepting 80. The rule chooses the attainable whole-tie coverage nearest 80\%, preferring lower coverage on ties. In RQ2 both numeric cutoffs apply to the target score alone, without the common gate. In RQ3 we compare common gate decisions and confidence rankings at exact budgets separately. This design isolates a component swap; it does not compare separately optimized vendor pipelines.
+\subsection{Outcomes and statistical analysis}
+Let $Y$ denote all-eligible-field correctness and $A$ denote acceptance, both binary at capture level. Erroneous admission is $H=A(1-Y)$ and correct admission is $C=AY$. We report coverage $\overline A$, erroneous-admission prevalence $\overline H$, correct-admission prevalence $\overline C$, accepted risk $\sum H/\sum A$ and error-conditioned false pass $\sum H/\sum(1-Y)$ when denominators are positive. These endpoints measure benchmark extraction errors, not fraud, onboarding or operational harm.
+
+For RQ2 define $d_{hi}$ as the mean of two paired $H$ differences (transferred minus requalified) for physical ID $i$ in type $h$. With $n_h=36$, $N=360$ and ten types, the estimate is $\hat\Delta=\sum_h(n_h/N)\bar d_h$. The primary standard error is $[\sum_h(n_h/N)^2 s_h^2/n_h]^{1/2}$, where $s_h^2$ is sample variance among ID means. The locked two-sided 95\% interval uses a $t$ quantile with 350 degrees of freedom. The prespecified practical margin is +0.02 in prevalence; this is a study design tolerance, not a regulatory or deployment target. A 10,000-draw stratified paired bootstrap is a sensitivity check. RQ1 and RQ3 intervals are descriptive; fixed-budget bootstrap draws re-rank each reader, retaining both captures per ID. The reader-specific rankings change both outcomes and order, whereas RQ2 changes only cutoff. We retain all ten strata and do not tune on the prospective outcomes.
+\section{Results}
+\subsection{RQ1: Improvements and regressions coexist}
+\begin{table}[t]
+\caption{Paired correctness transitions. C: correct; E: error.}
+\label{tab:rq1}
+\centering
+\begin{tabular}{lrrrrr}\toprule
+Unit & C--C & C--E & E--C & E--E & Total\\\midrule
+Field &1504&13&78&349&1944\\
+Capture &452&8&48&212&720\\
+Physical ID &197&5&25&133&360\\\bottomrule
+\end{tabular}
+\end{table}
+Field accuracy increases from 1517/1944 to 1582/1944 (+3.34 pp, descriptive 95\% interval 2.47--4.22). Fully correct captures increase from 460/720 to 500/720 (+5.56 pp, 3.75--7.36); both captures correct increases from 202/360 to 222/360. Table~\ref{tab:rq1} distinguishes regressions from recoveries. Six of the 13 field regressions are missing values, six wrong values and one abstention; ten occur on photos. Identifier, birth and expiry contribute seven, four and two regressions. The Russian internal-passport stratum remains at zero correct fields out of 144 under both readers. Spanish IDs contribute eight of 13 field regressions. Aggregate accuracy alone conceals these transitions.
+\subsection{RQ2: Numeric cutoff portability}
+\begin{table}[t]
+\caption{Two confidence-only policies on identical target outputs.}
+\label{tab:rq2}
+\centering
+\begin{tabular}{lrrrr}\toprule
+Policy & Accepted & Correct & Error & Risk\\\midrule
+Transfer &644&499&145&22.52\%\\
+Requalify &580&465&115&19.83\%\\\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:rq2} shows the locked primary contrast. Transfer admits 64 additional captures: 30 erroneous and 34 correct. Each extra erroneous admission comes from a distinct physical ID. The excess prevalence is 30/720=4.17 pp (clustered 95\% interval 2.89--5.45; bootstrap 2.92--5.42), exceeding the locked +2 pp margin for this contrast. The marginal error fraction is 46.88\% (bootstrap 35.85--58.21). Coverage is 89.44\% versus 80.56\%; the higher cutoff sacrifices correct admissions as well as removing erroneous ones. This is not a comparison at equal coverage. Seventeen marginal errors occur on photos and 13 on scans.
+\begin{table}[t]
+\caption{Type-level outcomes (72 captures/type). Hidden: new erroneous common-gate admissions with stable acceptance. Extra: marginal RQ2 errors.}
+\label{tab:types}
+\centering
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}\toprule
+Type & Old C & New C & Hidden & Extra\\\midrule
+Albanian ID&13&44&0&0\\
+Azerbaijani passport&69&68&1&0\\
+Spanish ID&53&55&5&0\\
+Estonian ID&0&0&0&14\\
+Finnish ID&51&54&1&7\\
+Greek passport&67&67&0&1\\
+Latvian passport&71&72&0&0\\
+Russian int. passport&0&0&0&8\\
+Serbian passport&69&70&0&0\\
+Slovak ID&67&70&0&0\\\midrule
+Total&460&500&7&30\\\bottomrule
+\end{tabular}
+\end{table}
+\subsection{RQ3: Admission churn and matched workload}
+The fixed common gate accepts 558 incumbent captures (102 erroneous) and 597 target captures (100 erroneous). Thirteen newly erroneous admissions and 15 resolutions yield a net decrease of two. Seven of the 13 newly erroneous admissions remain accepted in both configurations; reviewing only the 45 changed decisions would miss these seven under a hypothetical perfect oracle. This is a posthoc count, not a test-prioritization benchmark. Seven of eight capture regressions pass the common gate in both configurations. Erroneous-admission prevalence changes by $-0.28$ pp (descriptive interval $-1.81$ to $+1.25$), but error-conditioned false pass rises by 6.22 pp (2.50--10.05) because the denominator changes. Table~\ref{tab:types} exposes the concentration rather than removing weak strata. Table~\ref{tab:gates} reports the other fixed policies, distinguishing erroneous admissions from total accepts. The retrospective TD3 applicability comes from author metadata; it is not an operational type classifier and a checksum does not establish correct field binding.
+\begin{table}[t]
+\caption{Fixed gate results: accepted/error before and after. TD3 is retrospective.}
+\label{tab:gates}
+\centering
+\begin{tabular}{lrrr}\toprule
+Gate & Eligible & Old & New\\\midrule
+Quality &720&713/257&713/216\\
+Schema &720&562/102&601/101\\
+Quality + schema &720&558/102&597/100\\
+Archived confidence &720&231/38&393/65\\
+Native TD3 &288&39/0&220/1\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\caption{Matched acceptance budgets; risk differences in pp (descriptive 95\% intervals).}
+\label{tab:budget}
+\centering
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrl}\toprule
+Budget & $n$ & Old E & New E & Difference [CI]\\\midrule
+50\%&360&83&59&$-6.67$ [$-10.28,-3.33$]\\
+70\%&504&141&92&$-9.72$ [$-13.10,-6.94$]\\
+80\%&576&171&114&$-9.90$ [$-12.50,-7.12$]\\
+90\%&648&209&148&$-9.41$ [$-11.42,-6.94$]\\\bottomrule
+\end{tabular}
+\end{table}
+At matched 80\% acceptance, the target has 57 fewer erroneous admissions (Table~\ref{tab:budget}). The result concerns reader replacement and ranking, not a gain from recalibrating the same scores. At every budget shown, the observed target ranking has lower accepted risk, but this does not validate an operational policy or guarantee population risk.
+\section{Exploratory boundary analysis}
+\subsection{Validation contract sensitivity}
+RQ2 is confidence-only. A reviewer may ask whether the observed effect persists when the historical quality/schema gate is also required. We use existing aggregate margins, without tuning or rescoring the locked cohort. Let $S$ denote captures admitted only by transfer and $G$ denote target common-gate accepts. Within each type, separately for erroneous and correct captures, the intersection size is bounded by $\max(0,a+b-n)\leq |S\cap G|\leq\min(a,b)$, where $a=|S|$, $b=|G|$ and $n$ is the respective subpopulation size. Summing these bounds over types yields 11--22 additional erroneous and 33--34 additional correct admissions. The modality partition does not tighten these intervals. They are valid outer bounds, not confidence intervals or a row-level composed-policy measurement.
+\begin{table}[t]
+\caption{Fixed-target sensitivity. Bounds are posthoc and conditional; pp uses all 720 captures.}
+\label{tab:bounds}
+\centering
+\begin{tabular}{lrr}\toprule
+Policy intersection & Extra errors & Excess pp\\\midrule
+Confidence only (observed)&30&4.17\\
+Quality/schema + confidence&11--22&1.53--3.06\\
+Required presence (seven types)&0--10&0--1.39\\
+Required presence (all types)&0--3&0--0.42\\\bottomrule
+\end{tabular}
+\end{table}
+Twenty-seven of the 30 marginal errors contain only non-value errors; three contain at least one wrong value and may also have omissions. If every applicable required role is independently and correctly specified, a complete presence mask removes the non-value-only errors. Restricting both confidence policies by this mask preserves nesting and bounds the excess by three errors (Table~\ref{tab:bounds}). The seven-type scope has an upper bound of ten. Adding the common gate cannot increase the full-presence upper bound. We do not have a validated runtime applicability classifier or a fresh strong-contract evaluation. The +2 pp margin lies inside the common-gate bound and above the full-presence bound; the original primary inference cannot be extended to either as a population claim.
+
+Table~\ref{tab:types} shows that 22/30 marginal errors come from two strata with no fully correct target captures. Removing these strata descriptively leaves 8/576=1.39 pp, but changes the estimand. The concentration and error composition explain why the original result is sensitive to validation scope. Aggregate margins do not identify how many of the seven hidden common-gate regressions contain wrong values (0--7); we cannot claim hidden regressions survive strong completeness.
+\subsection{Conventional controls on development}
+On exposed development data, the target common gate accepts 85/100 captures including 13 erroneous. A type-conditional presence overlay retains all 72 correct admissions and removes 12 erroneous ones. A conventional earliest/latest date rule fills 22 dates correctly and recovers ten complete captures on six IDs, yielding 83 accepts with one persistent erroneous admission. A singleton alternative introduces one new erroneous admission. The chronology rule can confuse issue and expiry dates; this is an exploratory negative baseline challenge, not a generally safe repair or independent confirmation. No new ranking or recovery algorithm is claimed. The sole persistent wrong-value field is wrong in both original readers, so development does not supply a new wrong-value regression signal under the stronger controls.
+\section{Implications for software engineering}
+The empirical evidence motivates a qualification checklist rather than a novel procedure. First, hold input, eligibility and scorer fixed when swapping AI components. Second, compare semantic outputs and admission decisions; count newly erroneous and resolved admissions rather than infer compatibility from net accuracy. Third, establish required roles independently of predictions and separate missing outputs from wrong values. Fourth, test raw threshold portability on identical target outputs; report correct and erroneous admissions together. Fifth, compare candidate readers separately at equal acceptance budgets and document the cost/coverage trade-off. Ordinary semantic comparison plus decision-change filtering can identify candidate changes under fixed scoring semantics; an oracle is still needed to judge correctness. Unchanged output does not imply correctness. No practitioner study or measured review cost validates this checklist.
+
+A hypothetical loss with cost $H_c$ per erroneous admit and $C_c$ per rejected correct capture favors requalification in the original contrast only if $H_c/C_c>34/30$. Under full independent presence, at most three marginal errors remain and the 34 correct marginal captures pass presence, raising the break-even ratio to at least $34/3$ if any errors remain. These are algebraic scenarios, not measured financial costs. A stronger ordinary contract may be more important than tuning a threshold; the appropriate choice depends on the workload and applicability requirements.
+\section{Threats to validity}
+\textbf{Construct.} Exact role-level extraction correctness against author annotations is not authentication, fraud detection or real onboarding safety. Native scores are not calibrated probabilities. The historical gate is permissive; conditional presence analysis is not a deployed classifier. Normalization and eligibility define the endpoint.
+
+\textbf{Internal.} The pre-inference lock, common pixels, detector and adapter, and separate development cohort reduce confounding. Native preprocessing remains recognizer-specific. Eight pre-lock replacements and five pairs without unique content corroboration may affect scope; archive joins were retained. The later sensitivity bounds use already observed aggregate margins, while the repair was explored on development; neither is a prospective replication.
+
+\textbf{Conclusion.} Physical-ID clustering accounts for paired modalities; secondary intervals are descriptive. Rare wrong-value errors, finite strata and unknown intersection membership limit precision. The practical margin is design-specific; no general null or superiority claim follows. The paired study and exploratory controls do not establish a causal mechanism across software families.
+
+\textbf{External.} The balanced synthetic benchmark, two related recognizers, common KIE, zero-correct strata and unknown vendor pretraining exposure limit generalization. The study is a controlled component comparison; a competitive independent benchmark or architecture has not been validated. The development rule and completeness applicability are not independently confirmed. No broader deployment claim is made.
+\section{Reproducibility and conclusion}
+The archived run completed 1,440 reader-capture executions with no recorded failures and verified identical rectified pixel fingerprints on 720 captures. The lock records the cohort, software and model hashes, thresholds and environment (Python 3.11.4, ONNX Runtime 1.24.4, NumPy 2.4.6 and SciPy 1.17.1 as recorded). The measured paired compute was 7150.16 seconds; this is an archived run total, not a service latency benchmark. Forty-nine pre-lock tests passed and repeated original aggregate analysis produced identical bytes. An offline aggregate verifier recomputes RQ1--RQ3 point estimates, the primary cluster interval and sensitivity bounds from a numeric projection. It does not regenerate the original bootstrap, score ranking or OCR predictions; a clean-machine full inference replay remains unverified.
+
+The study establishes bounded evidence that component upgrades can change extraction correctness and admission behavior even when aggregate performance improves. It also shows why a confidence-only effect must be interpreted together with downstream contracts and workload. The contribution is contextual empirical evidence and a negative baseline challenge, not a new algorithm or a universal law.
+\section*{Data Availability}
+The source benchmark is MIDV-2020 \cite{bulatov2022}. An aggregate verification candidate and replay documentation exist but have not yet been released for anonymous review. Original images, exact roster and per-record checkpoints are not included in that candidate. Full replay requires the authorized source assets, pinned software and model files. An anonymous artifact link and precise access conditions must be finalized before submission; no public availability is asserted in this author-review draft.
+\section*{AI use disclosure (draft)}
+Generative AI tools assisted literature exploration, code and analysis support, and drafting. The authors must verify the evidence, citations, interpretation and final disclosure against applicable ACM and venue policy before submission.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
