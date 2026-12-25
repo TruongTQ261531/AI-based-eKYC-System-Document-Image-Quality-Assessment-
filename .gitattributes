@@ -1,24 +1,14 @@
-# Source hashes must survive checkout regardless of core.autocrlf.
-.gitattributes text eol=lf
+# Preserve byte-locked source, tables, receipts and archives on every platform.
 README.md text eol=lf
-research/*.py text eol=lf
-research/*.md text eol=lf
-research/tests/*.py text eol=lf
-research/tests/*.cjs text eol=lf
-research/web/** text eol=lf
-research/start-research.ps1 text eol=lf
-research/start-vlm-training.ps1 text eol=lf
-research/vlm_config.json text eol=lf
-research/start-vlm-web.ps1 text eol=lf
-research/vlm_web/** text eol=lf
-
-# Preserve measured artifact bytes (including recorded Windows line endings).
-research/results/** -text
-
-# Keep recorded source and execution hashes valid across Windows checkouts.
+.gitignore text eol=lf
+.gitattributes text eol=lf
+paper_ease2027_rene_v4/** -text
+paper_ease2027_rene_v5/** -text
+rene_upgrade_out/** -text
 research/evidence_contract/** -text
-research/bass_cert_v2/** -text
-
-# Archived application bytes are bound by source_manifest.json as well.
-engineering/application_20261114/source/** -text
-engineering/application_20261114/source_manifest.json -text
+research/results/** -text
+research/*.py text eol=lf
+ekyc/** -text
+*.pdf binary
+*.zip binary
+*.gz binary

@@ -1,9 +1,0 @@
-# G09 · Quét quyền phân phối và ẩn danh đã rút gọn
-
-Ngày 29/11/2026. ZIP để kiểm tra nội bộ có 63 tệp, gồm 62 mục payload và manifest của chính gói. Bộ dựng lấy tệp theo allowlist và Git blob đã ghim, tạo ZIP có đường dẫn tương đối và timestamp cố định. Tập mục ZIP khớp đúng manifest và không có symlink, thư mục dữ liệu, Git metadata hay archives lồng. Verifier kiểm byte, chiều dài, tệp thiếu và tệp thừa. Nguồn commit và nguồn dẫn xuất từng file được lưu ở inventory organizer riêng.
-
-Đã rà các tên, văn bản mã, JSON, tài liệu, config, nội dung ZIP và receipt chia sẻ. Mẫu so khớp bao gồm định danh kho/tác giả, đường dẫn tuyệt đối organizer, email, mẫu khóa hoặc token và tên hiện vật liên quan reviewer. Gói loại ảnh tài liệu, crop, OCR/VLM thô, phiếu, rationale, bản nối, kết quả phân xử, khóa, weights và cache. Các vai trò trong mã và test được dùng dưới dạng fixture. Dữ liệu G04.5 là chiếu riêng số đếm ca và cụm. Tám đầu vào của G02 đầy đủ nằm ngoài allowlist, gồm hai bảng agreement liên quan đến reviewer và sáu artifact ngoài phạm vi. Vật liệu không kiểm kê bên ngoài allowlist được loại theo nhóm.
-
-Trong phần payload, hai URL còn lại thuộc JSON Schema và trích dẫn license nguồn dữ liệu của bên thứ ba trong mã audit kế thừa. Lệnh tái lập không gọi hai URL. Giấy phép MIT bắt buộc giữ thông báo bản quyền gốc, trong đó có tên chủ bản quyền. Đây là điểm nhận diện còn tồn tại. Gói chỉ là bản ứng viên nội bộ, chờ chủ dự án xử lý xung đột attribution với yêu cầu ẩn danh và duyệt quyền phân phối theo phạm vi cuối. Báo cáo này không đưa ra kết luận pháp lý về quyền phát hành.
-
-Dry run giữ ZIP ở vùng local bị Git ignore. Chỉ mã, tài liệu, manifest đã rút gọn và receipt kỹ thuật thuộc diff công khai. D10 hiện hành tiếp tục áp dụng cho truy cập, lưu trữ và phát hành. [Allowlist](allowlist.json) · [Manifest](ARTIFACT_MANIFEST.json) · [Receipt clean run](clean_execution_receipt.json)
