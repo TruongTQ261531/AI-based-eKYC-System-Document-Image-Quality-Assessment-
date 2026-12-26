@@ -2,11 +2,11 @@
 
 EASE 2027 · Reproducibility and Negative Results (RENE) · Author-review repository
 
-> Private research workspace. The v6 manuscript has not received final author approval. No paper submission or public release is authorized. Share only the separately verified anonymous reviewer artifact with reviewers.
+> Author workspace. The v7 manuscript awaits author approval. No conference submission has been made. Share only the separately verified anonymous reviewer artifact with reviewers.
 
-## Prospective follow-up
+## Version 7 follow-up
 
-The [P0–P4 study protocol](research/evidence_contract/rene_followup/PROTOCOL.md) and [local execution guide](research/evidence_contract/rene_followup/README.md) are separate from the v6 evidence. The [planning results](research/evidence_contract/rene_followup/planning/) use frozen historical scores. New cohort enrollment, model inference and CPU measurements remain local work.
+The [P0–P4 study protocol](research/evidence_contract/rene_followup/PROTOCOL.md) and [local execution guide](research/evidence_contract/rene_followup/README.md) are separate from the v6 evidence. The [planning results](research/evidence_contract/rene_followup/planning/) use frozen historical scores. Version 7 adds sample planning (S10), a retrospective guard analysis (S11) and single-field CPU timings on historical crops (S12). The new independent cohort, prospective blur experiment and mobile detector-to-text evaluation remain pending. Only aggregate timing results are included.
 
 ## Overview
 
@@ -18,7 +18,7 @@ The evaluation uses five conventional OCR engines across MIDV-500/2019 mobile cr
 
 - The locked v5-to-v6 reader replacement recovered 78 fields and broke 13. On identical v6 outputs, reusing the incumbent cutoff admitted 30 extra errors and 34 extra correct captures. In the [post-hoc replay](research/evidence_contract/g13/extension/se_testing/SE08R_RESULTS.md), quality, schema and presence checks reduced the excess errors to one and retained the 34 extra correct admissions.
 - Across readers, six of nine new errors passed both validation policies without a change of admission. Five of eight remained hidden when we added each reader's own cutoff. None of the six showed a drop in optical headroom.
-- A fixed pixel filter identifies 134 of 137 exact null-canvas fixed points; native confidence drop matches the optical-probe circuit breaker on all 30 evaluated decisions.
+- A fixed pixel filter identifies 134 of 137 exact null-canvas fixed points; native confidence drop matches the optical-probe circuit breaker on all 30 original decisions across three populations. In the retrospective extension across four populations, the guards disagree on 7 of 40 additional decisions.
 - Streaming hybrid scores improve error ranking on all five engines in the pre-locked mobile cohort. Standalone optical probing nevertheless loses 22.73 percentage points of AUROC on PP-OCRv6 studio crops.
 - At a 20% review budget, dual-engine probing shows no strictly positive incremental confidence interval over incumbent-only probing on the 7 eligible prospective and 6 eligible diagnostic mobile pairs. These post-hoc intervals are unadjusted; absence of a separated interval is not evidence of equivalence.
 - Audit cases and failed refinements expose limits of optical stability as a correctness proxy. The study does not establish a causal explanation for individual recognition failures or a universal deployment guarantee.
@@ -27,8 +27,10 @@ The evaluation uses five conventional OCR engines across MIDV-500/2019 mobile cr
 
 | Material | Download / inspect |
 | --- | --- |
-| Current manuscript | [PDF](manuscript/main.pdf) · [LaTeX](manuscript/main.tex) |
-| Supplementary results | [PDF](manuscript/supplementary/supplementary_results.pdf) · [CSV tables](manuscript/supplementary/csv/) |
+| Current manuscript (v7) | [PDF](manuscript_v7/main.pdf) · [LaTeX](manuscript_v7/main.tex) · [Build notes](manuscript_v7/README.md) |
+| Supplementary results (v7) | [PDF](manuscript_v7/supplementary/supplementary_results.pdf) · [CSV tables](manuscript_v7/supplementary/csv/) |
+| Preserved manuscript (v6) | [PDF](manuscript/main.pdf) · [LaTeX](manuscript/main.tex) |
+| Supplementary results (v6) | [PDF](manuscript/supplementary/supplementary_results.pdf) · [CSV tables](manuscript/supplementary/csv/) |
 | Historical author source package | [Original v5 ZIP](replication/EASE2027_RENE_v5_author_source.zip) |
 | Anonymous reviewer package | [Original artifact v2 ZIP](replication/ease2027_rene_artifact_v2.zip) · [Clean-room receipt](replication/clean_room_receipt.json) |
 | Evidence and audit | [Frozen aggregates](research/evidence_contract/novelty_expansion/confirmatory_novelty_aggregate.json) · [G13 lock](research/evidence_contract/g13/confirmatory_lock.json) · [Verification receipt](replication/ARTIFACT_VERIFICATION_20261225.json) · [v6 review receipt](manuscript/GATE_RECEIPT.json) |
@@ -64,15 +66,16 @@ These checks reproduce documented aggregate calculations, not original OCR infer
 
 ### Author-side audit and manuscript build
 
-Run the v6 checks from the repository root with standard Python 3.
+Run the v7 and preserved v6 checks from the repository root with standard Python 3. For the v7 build, see the [build notes](manuscript_v7/README.md).
 
 ```sh
+python manuscript_v7/check_v7.py
 python manuscript/tools/check_v6.py
 ```
 
-This command checks the locked multi-engine and replay aggregate hashes, reconstructs the transfer table, compares stop decisions, verifies Table 2 and S1C, checks cluster support and links citation keys to the bibliography. Add `--write` to regenerate the transfer table. The original v4 snapshots and v5 audit are historical. Run `audit_v5.py` only on [the v5 checkout](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/96b182feadbcf3ca41f9caa16290f16c57685150), where it checks for a byte-identical bibliography and frozen tables. In the frozen S5b CSV, a collapse flag of 1 means risk is undefined. The PDF shows a dash in place of the numeric placeholder. The supplement is a separate landscape PDF. Keep it separate from the conference submission PDF.
+The v6 command checks the locked multi-engine and replay aggregate hashes, reconstructs the transfer table, compares stop decisions, verifies Table 2 and S1C, checks cluster support and links citation keys to the bibliography. Add `--write` to regenerate the transfer table. The original v4 snapshots and v5 audit are historical. Run `audit_v5.py` only on [the v5 checkout](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/96b182feadbcf3ca41f9caa16290f16c57685150), where it checks for a byte-identical bibliography and frozen tables. In the frozen S5b CSV, a collapse flag of 1 means risk is undefined. The PDF shows a dash in place of the numeric placeholder. The supplement is a separate landscape PDF. Keep it separate from the conference submission PDF.
 
-The manuscript was built using Tectonic 0.17.0 and `acmart[sigconf,review,anonymous]`. To build copies with a compatible ACM bundle:
+The v6 manuscript was built using Tectonic 0.17.0 and `acmart[sigconf,review,anonymous]`. To build copies with a compatible ACM bundle:
 
 ```sh
 cd manuscript
@@ -86,7 +89,8 @@ Existing figures are supplied as vector PDFs. The optional figure-generation scr
 ## Repository layout
 
 ```text
-manuscript/                        Current paper, LaTeX, figures and supporting tables
+manuscript_v7/                     Current paper, new tables and verification
+manuscript/                        Preserved v6 paper, LaTeX, figures and supporting tables
   audit/reference_snapshot/        Frozen audit reference inputs (not another paper)
   supplementary/                   Supplementary PDF, source and CSV results
   tools/                           Author-side audit and figure rendering
@@ -116,9 +120,10 @@ The Figshare link was confirmed accessible by the owner on 25 December 2026; an 
 | --- | --- |
 | Locked research evidence | PASS |
 | Original reviewer artifact clean-room reanalysis | PASS (historical receipt) |
+| v7 review build and table checks | PASS |
 | v6 review build | PASS |
 | Figshare link | OWNER_CONFIRMED |
 | Final manuscript / bibliography / author sign-off | HOLD |
 | Submission readiness | **HOLD** |
 
-The v6 revision changes the paper, companion results and author-facing documentation. Frozen data, historical receipts and both archives retain their original versions. The [layout mapping](replication/REPOSITORY_LAYOUT_20261225.json) describes the preceding cleanup. No new OCR inference, bootstrap or submission was performed.
+The v6 revision changes the paper, companion results and author-facing documentation. Frozen data, historical receipts and both archives retain their original versions. The [layout mapping](replication/REPOSITORY_LAYOUT_20261225.json) describes the preceding cleanup. The separate v7 follow-up uses historical score reanalysis and timing-only inference. Neither revision has been submitted.

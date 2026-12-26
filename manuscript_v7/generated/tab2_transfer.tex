@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\caption{Cutoff transfer at 5\% target risk across ten directions per population. Empty counts pairs accepting no fields. Coverage averages all ten pairs. Max excess is the largest risk above target among nonempty pairs.}
+\label{tab:transfer}
+\centering
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Native confidence} & \multicolumn{3}{c}{Optical headroom (T4)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Population & Rule & Empty & Coverage (\%) & Max excess (pp) & Empty & Coverage (\%) & Max excess (pp) \\
+\midrule
+M519-PROSP & Raw & 5 & 12.39 & 2.72 & 3 & 12.92 & 95.00 \\
+ & Aligned & 3 & 13.51 & 21.88 & 3 & 18.56 & 26.21 \\
+ & Guarded & 7 & 4.93 & 1.02 & 7 & 10.36 & 0.00 \\
+\addlinespace
+M519-TEST & Raw & 5 & 12.59 & 4.14 & 4 & 13.37 & 25.00 \\
+ & Aligned & 3 & 14.73 & 31.88 & 3 & 20.05 & 38.23 \\
+ & Guarded & 7 & 5.03 & 1.79 & 7 & 10.69 & 2.63 \\
+\addlinespace
+M20-SHARED & Raw & 3 & 69.14 & 17.32 & 2 & 74.89 & 17.32 \\
+ & Aligned & 2 & 64.97 & 16.10 & 2 & 66.13 & 16.22 \\
+ & Guarded & 6 & 25.27 & 0.00 & 6 & 27.23 & 0.00 \\
+\addlinespace
+M20-ALL1644 & Raw & 3 & 68.75 & 20.00 & 2 & 74.36 & 20.00 \\
+ & Aligned & 2 & 64.37 & 18.03 & 2 & 65.32 & 18.29 \\
+ & Guarded & 6 & 24.88 & 0.00 & 6 & 26.82 & 0.00 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\footnotesize Aligned uses UAHA. Guarded adds the T4 stop decision, which agreed with the confidence-only decision on every evaluated pair.
+\end{table*}
