@@ -1,0 +1,191 @@
+{
+  "alpha_two_sided": 0.05,
+  "assumptions": "Independent new templates with pilot-like fields and variability. Normal approximation for planning only. No guarantee of percentile CI power.",
+  "bootstrap": 5000,
+  "endpoint": "joint_T4_minus_old_T4",
+  "historical_guard": {
+    "conf_decision": "TN",
+    "conf_delta": 0.0788884031,
+    "fields": 750,
+    "h_decision": "TN",
+    "h_delta": 0.0745997426,
+    "loss_pp": -7.06666667,
+    "near": false,
+    "scenario": "historical_v5_v6"
+  },
+  "pilot": {
+    "budget": 65,
+    "ci95_pp": [
+      -16.666666666666664,
+      28.57142857142857
+    ],
+    "confidence": 0.8333333333333334,
+    "delta_pp": 8.333333333333337,
+    "disagreements": 327,
+    "fields": 750,
+    "incumbent": 0.6666666666666666,
+    "inference": "paired_percentile",
+    "joint": 0.75,
+    "other_templates": 33,
+    "positive_templates": 10,
+    "regressions": 12,
+    "se_pp": 10.81648476261338,
+    "templates": 33,
+    "valid_draws": 5000
+  },
+  "planning_scenario": {
+    "approx_fields": 6910,
+    "effect_pp": 10,
+    "expected_regressions": 110.55,
+    "power": 0.8,
+    "se_multiplier": 1.0,
+    "templates": 304
+  },
+  "seed": 20261226,
+  "sensitivity": [
+    {
+      "approx_fields": 27569,
+      "effect_pp": 5,
+      "expected_regressions": 441.09,
+      "power": 0.8,
+      "se_multiplier": 1.0,
+      "templates": 1213
+    },
+    {
+      "approx_fields": 36887,
+      "effect_pp": 5,
+      "expected_regressions": 590.18,
+      "power": 0.9,
+      "se_multiplier": 1.0,
+      "templates": 1623
+    },
+    {
+      "approx_fields": 6910,
+      "effect_pp": 10,
+      "expected_regressions": 110.55,
+      "power": 0.8,
+      "se_multiplier": 1.0,
+      "templates": 304
+    },
+    {
+      "approx_fields": 9228,
+      "effect_pp": 10,
+      "expected_regressions": 147.64,
+      "power": 0.9,
+      "se_multiplier": 1.0,
+      "templates": 406
+    },
+    {
+      "approx_fields": 3069,
+      "effect_pp": 15,
+      "expected_regressions": 49.09,
+      "power": 0.8,
+      "se_multiplier": 1.0,
+      "templates": 135
+    },
+    {
+      "approx_fields": 4114,
+      "effect_pp": 15,
+      "expected_regressions": 65.82,
+      "power": 0.9,
+      "se_multiplier": 1.0,
+      "templates": 181
+    },
+    {
+      "approx_fields": 43046,
+      "effect_pp": 5,
+      "expected_regressions": 688.73,
+      "power": 0.8,
+      "se_multiplier": 1.25,
+      "templates": 1894
+    },
+    {
+      "approx_fields": 57637,
+      "effect_pp": 5,
+      "expected_regressions": 922.18,
+      "power": 0.9,
+      "se_multiplier": 1.25,
+      "templates": 2536
+    },
+    {
+      "approx_fields": 10773,
+      "effect_pp": 10,
+      "expected_regressions": 172.36,
+      "power": 0.8,
+      "se_multiplier": 1.25,
+      "templates": 474
+    },
+    {
+      "approx_fields": 14410,
+      "effect_pp": 10,
+      "expected_regressions": 230.55,
+      "power": 0.9,
+      "se_multiplier": 1.25,
+      "templates": 634
+    },
+    {
+      "approx_fields": 4796,
+      "effect_pp": 15,
+      "expected_regressions": 76.73,
+      "power": 0.8,
+      "se_multiplier": 1.25,
+      "templates": 211
+    },
+    {
+      "approx_fields": 6410,
+      "effect_pp": 15,
+      "expected_regressions": 102.55,
+      "power": 0.9,
+      "se_multiplier": 1.25,
+      "templates": 282
+    },
+    {
+      "approx_fields": 62000,
+      "effect_pp": 5,
+      "expected_regressions": 992.0,
+      "power": 0.8,
+      "se_multiplier": 1.5,
+      "templates": 2728
+    },
+    {
+      "approx_fields": 83000,
+      "effect_pp": 5,
+      "expected_regressions": 1328.0,
+      "power": 0.9,
+      "se_multiplier": 1.5,
+      "templates": 3652
+    },
+    {
+      "approx_fields": 15500,
+      "effect_pp": 10,
+      "expected_regressions": 248.0,
+      "power": 0.8,
+      "se_multiplier": 1.5,
+      "templates": 682
+    },
+    {
+      "approx_fields": 20750,
+      "effect_pp": 10,
+      "expected_regressions": 332.0,
+      "power": 0.9,
+      "se_multiplier": 1.5,
+      "templates": 913
+    },
+    {
+      "approx_fields": 6910,
+      "effect_pp": 15,
+      "expected_regressions": 110.55,
+      "power": 0.8,
+      "se_multiplier": 1.5,
+      "templates": 304
+    },
+    {
+      "approx_fields": 9228,
+      "effect_pp": 15,
+      "expected_regressions": 147.64,
+      "power": 0.9,
+      "se_multiplier": 1.5,
+      "templates": 406
+    }
+  ]
+}

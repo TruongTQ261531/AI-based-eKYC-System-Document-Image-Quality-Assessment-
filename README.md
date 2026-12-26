@@ -4,6 +4,10 @@ EASE 2027 · Reproducibility and Negative Results (RENE) · Author-review reposi
 
 > Private research workspace. The v6 manuscript has not received final author approval. No paper submission or public release is authorized. Share only the separately verified anonymous reviewer artifact with reviewers.
 
+## Prospective follow-up
+
+The [P0–P4 study protocol](research/evidence_contract/rene_followup/PROTOCOL.md) and [local execution guide](research/evidence_contract/rene_followup/README.md) are separate from the v6 evidence. The [planning results](research/evidence_contract/rene_followup/planning/) use frozen historical scores. New cohort enrollment, model inference and CPU measurements remain local work.
+
 ## Overview
 
 Replacing an OCR engine can introduce regressions on previously correct fields even when aggregate accuracy improves. This study examines whether optical perturbation probes add useful information beyond inexpensive pixel checks and native confidence when qualifying an upgrade, transferring decision cutoffs, or prioritizing a limited regression-review budget.

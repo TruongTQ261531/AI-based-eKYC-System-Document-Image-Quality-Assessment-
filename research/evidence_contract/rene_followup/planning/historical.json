@@ -1,0 +1,49 @@
+{
+  "comparisons": 80,
+  "exploratory": true,
+  "independent": false,
+  "near": [
+    {
+      "conf_decision": "TP",
+      "conf_delta": -0.1546069102,
+      "fields": 1644,
+      "h_decision": "TP",
+      "h_delta": -0.1596756313,
+      "loss_pp": 5.47445255,
+      "near": true,
+      "new": "tesseract_v5",
+      "old": "rapid_v4",
+      "original": false,
+      "population": "M20-ALL",
+      "scenario": "historical"
+    },
+    {
+      "conf_decision": "TP",
+      "conf_delta": -0.1476631618,
+      "fields": 1492,
+      "h_decision": "TP",
+      "h_delta": -0.1560189879,
+      "loss_pp": 5.56300268,
+      "near": true,
+      "new": "tesseract_v5",
+      "old": "rapid_v4",
+      "original": false,
+      "population": "M20-SHARED",
+      "scenario": "historical"
+    },
+    {
+      "conf_decision": "TP",
+      "conf_delta": -0.1726325839,
+      "fields": 750,
+      "h_decision": "TP",
+      "h_delta": -0.0675437948,
+      "loss_pp": 5.6,
+      "near": true,
+      "new": "easyocr_en_g2",
+      "old": "tesseract_v5",
+      "original": false,
+      "population": "M519-PROSP",
+      "scenario": "historical"
+    }
+  ]
+}
