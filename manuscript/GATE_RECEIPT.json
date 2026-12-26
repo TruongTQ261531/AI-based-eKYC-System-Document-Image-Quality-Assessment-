@@ -1,68 +1,75 @@
 {
-  "version": "v5",
+  "version": "v6",
+  "base_commit": "96b182feadbcf3ca41f9caa16290f16c57685150",
   "status": {
     "REVIEW_BUILD": "PASS",
     "SUBMISSION_READY": "HOLD"
   },
   "G0": {
-    "status": "PASS",
-    "locked_files": 9,
-    "artifact_archive_sha256": "64e3c76eec2abad0a430fed929ea7a27f38d952cf64b4c5a91ab20c0e49a06d9"
+    "status": "HISTORICAL",
+    "note": "Original locked inputs, author archive, and reviewer archive unchanged. See v5 receipt at base commit."
   },
   "G1": {
-    "status": "PASS_LOCK_AND_EXPORT_CHECKS",
-    "verified_fixed_budget_csv_cells": 621,
-    "table2_numeric_cells_checked": 24,
-    "table3_numeric_cells_checked": 15,
-    "supplementary_tabular_blocks": 12,
-    "unchanged_bibliography": true,
+    "status": "PASS_TARGETED_CHECKS",
+    "command": "python manuscript/tools/check_v6.py",
+    "transfer_pair_population_combinations": 40,
+    "replay_rows": 4,
     "new_ocr_calls": 0,
     "new_bootstrap_runs": 0,
-    "note": "Author review of all prose and interpretations remains required; no new clean-room execution."
+    "new_clean_room_run": false
   },
   "G2": {
-    "status": "HOLD_AUTHOR_SIGNOFF",
-    "cited_bibliography_entries": 30,
-    "max_detected_numeric_citation_group": 2,
-    "prior_reference_audit_preserved": true
+    "bibliography_entries": 38,
+    "source_types": {
+      "preprint": 8,
+      "conference": 16,
+      "journal": 11,
+      "software": 3
+    },
+    "citation_keys_match": true,
+    "bibtex_warnings": 0,
+    "index": "audit/V6_REFERENCE_INDEX.csv",
+    "scope": "Bibliographic records and citation placement. No certification of every source claim or peer review for preprints."
   },
   "G3": {
-    "status": "PASS",
     "format": "acmart sigconf review anonymous",
-    "main_pages": 8,
-    "pages_containing_main_content": 7,
+    "builder": "Tectonic 0.17.0",
+    "main_content_pages": 8,
     "references_only_pages": 1,
-    "main_tables": 3,
+    "main_tables": 4,
     "main_figures": 2,
-    "supplement_pages": 6,
-    "main_log": {
+    "main": {
+      "pages": 9,
+      "sha256": "54bf7be069a4441f0e57d4b6455b8c130590c2e37ac571e106366696d058c90d",
+      "all_fonts_embedded": true,
+      "author_identifiers_detected": false,
+      "all_pages_rendered": true,
+      "undefined_references": 0,
       "overfull_hbox": 0,
       "overfull_vbox_pt": [
-        1.138
+        "1.13799"
       ],
-      "undefined_ref_cite": 0,
-      "fatal_errors": 0
+      "note": "Last-page balancing warning. No visible clipping."
     },
-    "supplement_log": {
+    "supplement": {
+      "pages": 6,
+      "sha256": "28565ff07b24d4875ce0c4ffd85475015ec384c17a44aa446df94082a54a1800",
+      "all_fonts_embedded": true,
+      "author_identifiers_detected": false,
+      "all_pages_rendered": true,
+      "undefined_references": 0,
       "overfull_hbox": 0,
       "overfull_vbox_pt": [],
-      "undefined_ref_cite": 0,
-      "fatal_errors": 0
-    },
-    "all_fonts_embedded": true,
-    "rendered_every_page": true,
-    "visual_inspection": "Main and supplement contact sheets inspected; main first page, figures and key tables inspected in detail.",
-    "text_private_identifier_hits": 0,
-    "main_sha256": "17290c7da6020091d5040de01ebe766fdd1f06e0ce20069a7cb36038a00e4580",
-    "supplement_sha256": "70cabe1e709c76607e8652668089a6b83d8a070f672787762de361b97f3bdbce"
+      "note": "Separate landscape companion. Class spacing advisories in centered table blocks."
+    }
   },
   "G4": {
-    "status": "HOLD",
-    "reason": "Author reports normal access, but signed-out archive download and matching SHA-256 not independently evidenced.",
-    "url": "https://figshare.com/s/b390ba15b1eb5ce78a17"
+    "status": "OWNER_CONFIRMED",
+    "url": "https://figshare.com/s/b390ba15b1eb5ce78a17",
+    "note": "Access accepted as confirmed by owner. No independent remote download in this revision."
   },
   "G5": {
     "status": "HOLD",
-    "reason": "Human author approval of final paper, supplement, AI-use wording and concurrent-submission compliance outstanding."
+    "reason": "Final author approval of manuscript, supplement, citations, AI disclosure and concurrent-submission compliance outstanding."
   }
 }

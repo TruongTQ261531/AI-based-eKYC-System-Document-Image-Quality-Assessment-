@@ -2,22 +2,22 @@
 \geometry{landscape,margin=0.55in}
 \settopmatter{printacmref=false,printfolios=true}
 \setcopyright{none}
-\hypersetup{pdfauthor={},pdfcreator={},pdfproducer={},pdftitle={Supplementary Results: The Stability--Correctness Gap in eKYC OCR Upgrades}}
+\hypersetup{pdfauthor={},pdfcreator={},pdfproducer={},pdftitle={Supplementary Results: When Optical Stability Fails to Reveal Regressions in Identity-Document OCR Upgrades}}
 \newcommand{\supcap}[1]{\par\noindent{\small\textbf{#1}}\par\smallskip}
 \begin{document}
 \onecolumn
 \pagestyle{plain}
-\begin{center}{\Large\bfseries Supplementary Results: The Stability--Correctness Gap in Identity-Document OCR Upgrades}\\[4pt]{\normalsize Anonymous Companion Tables (S1--S9) for EASE 2027 RENE Review}\end{center}\medskip
-\noindent This document contains the complete supporting numerical tables, including negative results, degrading swaps, confidence intervals, and descriptive-only sparse pairs.\medskip
+\begin{center}{\Large\bfseries Supplementary Results: When Optical Stability Fails to Reveal Regressions in Identity-Document OCR Upgrades}\\[4pt]{\normalsize Anonymous Companion Tables (S1--S9) for EASE 2027 RENE Review}\end{center}\medskip
+\noindent Companion tables give the original aggregate bounds, post-hoc replay counts, and comparisons including sparse and degrading swaps. All intervals for fixed-budget recall are exploratory.\medskip
 \section*{Table S1: Locked MIDV-2020 Component-Replacement Baseline}
 \begin{center}\small
-\supcap{Table S1: RapidOCR v5 $\to$ PP-OCRv6 medium on 360 physical IDs (720 captures, 1,944 eligible fields). Units are never summed. Original locked paired CIs use 10,000 valid cluster-bootstrap draws.}
+\supcap{Table S1: RapidOCR v5 $\to$ PP-OCRv6 medium on 360 physical IDs (720 captures, 1,944 eligible fields). Units are never summed. The primary 95\% interval [2.89, 5.45] pp uses a stratified cluster $t$ estimator. The paired bootstrap sensitivity interval was [2.92, 5.42] pp (10,000 draws).}
 \begin{tabular}{@{}lrrrrr@{}}\toprule
 \multicolumn{6}{@{}l}{\emph{Panel A: Paired exact-match transitions (count)}}\\ Unit & C$\to$C & C$\to$E & E$\to$C & E$\to$E & Total\\\midrule
 Field & 1,504 & 13 & 78 & 349 & 1,944\\
 Capture & 452 & 8 & 48 & 212 & 720\\
 Physical ID & 197 & 5 & 25 & 133 & 360\\
-\midrule\multicolumn{6}{@{}l}{\emph{Panel B: Capture-level admissions ($n{=}720$; accepted correct / erroneous)}}\\ Policy / gate & \multicolumn{2}{r}{Incumbent / transf.} & \multicolumn{2}{r}{Target / req.} & $\Delta$err\\\midrule
+\midrule\multicolumn{6}{@{}l}{\emph{Panel B: Capture-level admissions ($n{=}720$; accepted correct / erroneous)}}\\ Policy / gate & \multicolumn{2}{r}{v5 or transfer} & \multicolumn{2}{r}{v6 or refit} & $\Delta$err\\\midrule
 Conf.\ cutoff ($\ge$0.8694 / 0.9018) & \multicolumn{2}{r}{499 / 145} & \multicolumn{2}{r}{465 / 115} & +30 (+4.17\,pp)\\
 Stacked quality+schema (post-hoc bound) & \multicolumn{2}{r}{conf-only: +30} & \multicolumn{2}{r}{err.: 11--22} & 11--22 (1.53--3.06\,pp)\\
 Stacked + required presence (post-hoc bound) & \multicolumn{2}{r}{conf-only: +30} & \multicolumn{2}{r}{upper: 3} & 0--3 (0--0.42\,pp)\\
@@ -25,7 +25,21 @@ Whole-card MobileNetV3 & \multicolumn{2}{r}{456 / 257} & \multicolumn{2}{r}{497 
 Common quality+schema & \multicolumn{2}{r}{456 / 102} & \multicolumn{2}{r}{497 / 100} & see Table S8\\
 \bottomrule\end{tabular}\end{center}
 
-\section*{Table S2: Constant-Canvas Exact Null-Canvas Fixed Points}
+\noindent\textbf{Panel C. Post-hoc replay of both cutoffs on the same v6 outputs.}
+\smallskip
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Validation & Transfer (correct / error) & Refit (correct / error) & Extra errors & Extra correct & Excess pp [95\% bootstrap CI]\\\midrule
+None (sensitivity) & 499 / 145 & 465 / 115 & 30 & 34 & 4.17 [2.92, 5.42]\\
+Common & 496 / 86 & 462 / 70 & 16 & 34 & 2.22 [1.39, 3.19]\\
+Presence & 499 / 14 & 465 / 13 & 1 & 34 & 0.14 [0.00, 0.42]\\
+Common and presence & 496 / 14 & 462 / 13 & 1 & 34 & 0.14 [0.00, 0.42]\\
+\bottomrule\end{tabular}\end{center}
+{\small\noindent Excess is $100(E_{\rm transfer}-E_{\rm refit})/720$. Common combines quality and schema. Presence uses the required roles for the supplied document type. The intervals for added validation are descriptive. The archive does not contain capture-level inputs to this replay.
+
+\smallskip\noindent\textbf{Cross-reader check.} With common and presence checks alone, v5 admitted 468 captures (12 errors) and v6 admitted 511 (14 errors). Of nine newly admitted errors, six were previously correct and accepted. A further seven errors resolved and five persisted. Adding each engine's own cutoff left 423 admissions (11 errors) and 475 (13 errors), respectively. Five of the eight new errors had previously been correct and accepted. This comparison changes readers, whereas Panel C holds v6 fixed.\par}
+
+\section*{Table S2: Exact Null-Canvas Fixed Points}
 \begin{center}\footnotesize
 \supcap{Table S2: M519-TEST and M519-PROSP ($n{=}750$ per suite, 33 active templates; unpooled). \textbf{0q-flat} replaces only the 1-query null gate with LapVar$<2.0\ \vee$ Michelson$<0.05$; non-flat crops still run AB-CODH T4.}
 \begin{tabular}{@{}llrcccrr@{}}\toprule
@@ -36,12 +50,12 @@ M519-PROSP & PP-OCRv5 & 1 (1/0) & .965/.197 & .968/.189 & .968/.189 & +0.26 (1.0
 M519-PROSP & EasyOCR & 42 (41/1) & .891/.677 & .959/.574 & .958/.578 & +6.78 (.0020) & +0.15 (.7007/1.00)\\
 M519-PROSP & Tesseract v5.5 & 40 (39/1) & .892/.590 & .959/.467 & .959/.467 & +6.70 (.0020) & -0.04 (.7359/1.00)\\
 \midrule
-\multicolumn{8}{@{}l}{Combined unpooled count: 137 exact fixed points; 0q-flat catches 134/137 (97.8\%); 1q gate uniquely catches 3/137.}\\
+\multicolumn{8}{@{}l}{Descriptive sum across the two cohorts: 137 exact fixed points; 0q-flat catches 134/137 (97.8\%); 1q gate uniquely catches 3/137.}\\
 \bottomrule\end{tabular}\end{center}
 
-\section*{Table S3: Mixed-Quality Mobile Cohort (M519-PROSP) Full Signal Matrix}
+\clearpage\section*{Table S3: Mixed-Quality Mobile Cohort (M519-PROSP) Full Signal Matrix}
 \begin{center}\footnotesize\setlength{\tabcolsep}{2.6pt}
-\supcap{Table S3: M519-PROSP ($n{=}750$, 33 templates, 150 each Clean/Blur/Dark/Cropped/Distorted). Cells: AUROC$\uparrow$ / exact AURC$\downarrow$. $\dagger$: Hybrid-T4 beats native conf. on both AUROC and AURC ($p_H{<}0.05$). $*$: NA-T2 beats Grid6-Ex ($p_H{<}0.05$). $\ddagger$: NA-T4 beats Grid12-Ex ($p_H{<}0.05$). MSCE*: MSCE-inspired 10-feature 40-stump DEV baseline.}
+\supcap{Table S3: M519-PROSP ($n{=}750$, 33 templates, 150 each Clean/Blur/Dark/Cropped/Distorted). Cells: AUROC$\uparrow$ / exact AURC$\downarrow$. $\dagger$: Hybrid-T4 beats native conf. on both AUROC and AURC ($p_H{<}0.05$). $*$: NA-T2 improves AUROC over Grid6-Ex ($p_H{<}0.05$). $\ddagger$: NA-T4 improves AUROC over Grid12-Ex ($p_H{<}0.05$). MSCE*: MSCE-inspired 10-feature 40-stump DEV baseline.}
 \begin{tabular}{@{}lcccccccccc@{}}\toprule
 Engine (acc.) & MobNet & Tenen. & Conf. & NA-TTA & Grid6 & Grid12 & MSCE* & NA-T2 & NA-T4 & Hyb-T4\\\midrule
 PP-OCRv4 (39.2\%) & .482/.574 & .808/.389 & .870/.368 & .876/.367 & .914/.314 & .933/.296 & .913/.308 & .925/.316 & .932/.301 & .913/.322$^\dagger$\\
@@ -51,7 +65,7 @@ EasyOCR (17.5\%) & .455/.807 & .830/.685 & .964/.553 & .959/.569 & .910/.596 & .
 Tesseract v5.5 (23.1\%) & .541/.703 & .811/.613 & .936/.474 & .958/.471 & .926/.487 & .950/.471 & .951/.472 & .944/.484$^*$ & .959/.467 & .963/.459$^\dagger$\\
 \bottomrule\end{tabular}\end{center}
 
-\clearpage\section*{Table S4: Controlled Studio Captures (M20-CONF) and High-Headroom Lexical Taxonomy}
+\section*{Table S4: Controlled Studio Captures (M20-SHARED and M20-ALL1644) and High-Headroom Lexical Taxonomy}
 \begin{center}\footnotesize\setlength{\tabcolsep}{3.0pt}
 \supcap{Table S4: M20-SHARED (712 photo / 780 scan, 1,492 crops, 319 IDs) and M20-ALL1644 (789 photo / 855 scan, 1,644 crops, 328 IDs). Standalone NA-CODH T4 and Streaming Hybrid T4 remain separate. Non-opt.\ column = deterministic lexical heuristic among $H_{\text{opt}}{\ge}0.65$ errors only (not causal).}
 \begin{tabular}{@{}llcccccr@{}}\toprule
@@ -68,9 +82,9 @@ Tesseract v5.5 & Shared (85.3\%) & .923/.0306 & .887/.0475 & .924/.0352 & -3.62 
  & All-1644 (83.8\%) & .928/.0331 & .904/.0476 & .933/.0365 & -2.36 (.2256) & +0.59 (1.00) & 10/11 (90.9\%)\\
 \bottomrule\end{tabular}\end{center}
 
-\section*{Table S5: Full Cutoff Transfer (Including $T{=}2$, Same-Family Subsets, and Cross-Dataset)}
+\section*{Table S5: Cutoff Transfer (Including $T{=}2$, Same-Family Subsets, and Cross-Dataset)}
 \begin{center}\footnotesize\setlength{\tabcolsep}{3.0pt}
-\supcap{Table S5a: $\alpha{=}0.05$ cutoff transfer. \emph{same-family (3)} is a subset of \emph{all (10)}. Safe cov.\ allows $+2$\,pp tolerance.}
+\supcap{Table S5a: $\alpha{=}0.05$ cutoff transfer. \emph{same-family (3)} is a subset of \emph{all (10)}. Safe coverage allows $+2$\,pp tolerance. Both guarded columns use the T4 stop decision. Compare scores under matched policies in the main transfer table. Coll counts empty pairs. M/MaxV denotes mean and maximum excess in pp, counting stops as zero excess for the mean.}
 \begin{tabular}{@{}llrrrrrrrrrrrr@{}}\toprule
  & & \multicolumn{4}{c}{NA-T4 Guarded} & \multicolumn{4}{c}{NA-T2 Guarded} & \multicolumn{4}{c}{Native Conf.\ Raw}\\
 \cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
@@ -85,23 +99,23 @@ M20-ALL1644 & same-fam (3) & 2/3 & 33.3 & 0.00/0.00 & 33.3 & 2/3 & 33.3 & 0.00/0
  & all (10) & 6/10 & 26.8 & 0.00/0.00 & 26.8 & 6/10 & 22.2 & 0.00/0.00 & 22.2 & 3/10 & 68.8 & 5.63/20.00 & 29.6\\
 \bottomrule\end{tabular}\end{center}
 \begin{center}\footnotesize\setlength{\tabcolsep}{4.0pt}
-\supcap{Table S5b: Zero-shot cross-dataset cutoff transfer at $\alpha{=}0.05$ (coverage \% / accepted error risk \%; 0.0 / 0.0 = collapsed).}
+\supcap{Table S5b: Zero-shot cross-dataset cutoff transfer at $\alpha{=}0.05$ (coverage \% / accepted error risk \%; a dash indicates undefined risk at zero coverage).}
 \begin{tabular}{@{}llcccc@{}}\toprule Direction & Engine & NA-CODH T4 & NA-CODH T2 & NA-TTA & Native conf.\\\midrule
-M20-DEV$\to$M519-TEST & PP-OCRv4 & 0.0 / 0.00 & 0.0 / 0.00 & 0.0 / 0.00 & 0.0 / 0.00\\
+M20-DEV$\to$M519-TEST & PP-OCRv4 & 0.0 / -- & 0.0 / -- & 0.0 / -- & 0.0 / --\\
  & PP-OCRv5 & 100.0 / 50.93 & 100.0 / 50.93 & 100.0 / 50.93 & 100.0 / 50.93\\
  & PP-OCRv6 & 80.3 / 29.73 & 87.1 / 35.07 & 86.8 / 34.87 & 92.8 / 39.08\\
- & EasyOCR & 1.2 / 33.33 & 0.9 / 28.57 & 0.0 / 0.00 & 5.6 / 9.52\\
+ & EasyOCR & 1.2 / 33.33 & 0.9 / 28.57 & 0.0 / -- & 5.6 / 9.52\\
  & Tesseract v5.5 & 30.3 / 33.04 & 23.5 / 28.98 & 30.1 / 33.63 & 35.1 / 40.68\\
-M519-DEV$\to$M20-CONF & PP-OCRv4 & 89.3 / 5.86 & 89.7 / 5.90 & 0.0 / 0.00 & 42.4 / 10.13\\
- & PP-OCRv5 & 95.6 / 0.56 & 85.8 / 0.55 & 0.0 / 0.00 & 88.0 / 0.23\\
- & PP-OCRv6 & 95.2 / 0.85 & 44.4 / 1.36 & 0.0 / 0.00 & 89.7 / 0.45\\
- & EasyOCR & 0.0 / 0.00 & 0.0 / 0.00 & 0.0 / 0.00 & 0.0 / 0.00\\
- & Tesseract v5.5 & 0.0 / 0.00 & 58.2 / 3.45 & 0.0 / 0.00 & 0.0 / 0.00\\
+M519-DEV$\to$M20-SHARED & PP-OCRv4 & 89.3 / 5.86 & 89.7 / 5.90 & 0.0 / -- & 42.4 / 10.13\\
+ & PP-OCRv5 & 95.6 / 0.56 & 85.8 / 0.55 & 0.0 / -- & 88.0 / 0.23\\
+ & PP-OCRv6 & 95.2 / 0.85 & 44.4 / 1.36 & 0.0 / -- & 89.7 / 0.45\\
+ & EasyOCR & 0.0 / -- & 0.0 / -- & 0.0 / -- & 0.0 / --\\
+ & Tesseract v5.5 & 0.0 / -- & 58.2 / 3.45 & 0.0 / -- & 0.0 / --\\
 \bottomrule\end{tabular}\end{center}
 
-\clearpage\section*{Table S6: Complete Three-Way Disagreement Triage Matrix (All 39 Point-Estimate-Eligible Pairs)}
+\clearpage\section*{Table S6: Complete Three-Way Disagreement Triage Matrix (All 39 Pairs with AP Estimates)}
 \begin{center}\footnotesize\setlength{\tabcolsep}{2.2pt}
-\supcap{Table S6: All 39 point-estimate-eligible directed pairs (23 preserving/upgrade + 16 degrading; M519-PROSP Easy$\to$v6 omitted for $n_{\text{CE}}{=}1$, retained in Table S7b). $\Delta$AP = J4 minus comparator (pp, Holm $p_H$); $\dagger$: $k{<}10$ suppressed; $\ddagger$: raw $p{<}0.05$, $p_H{\ge}0.05$.}
+\supcap{Table S6: All 39 point-estimate-eligible directed pairs (23 non-degrading and 16 degrading; M519-PROSP Easy$\to$v6 omitted for $n_{\text{CE}}{=}1$, retained in Table S7b). $\Delta$AP = J4 minus comparator (pp, Holm $p_H$); $\dagger$: $k{<}10$ suppressed; $\ddagger$: raw $p{<}0.05$, $p_H{\ge}0.05$.}
 \begin{tabular}{@{}llrrccrrrr@{}}\toprule
 Suite & Pair & CE/EC/EE$'$ & $k$ & R@20: J4/OH/OC & AP: J4/OH/OC/JC & vs.\ JC & vs.\ DC & vs.\ OC & vs.\ OH\\\midrule
 \multicolumn{10}{@{}l}{\emph{Capability-preserving or upgrade swaps ($\Delta$Acc $\ge -5$\,pp; 23 rows)}}\\
@@ -149,7 +163,7 @@ M20-ALL1644 & v5$\to$Easy & 364/3/44 & 36 & .212/.220/.225 & .962/.979/.997/.831
 \bottomrule\end{tabular}\end{center}
 
 \clearpage\section*{Tables S7a--S7b: Post-Hoc Fixed-Budget Cluster-Bootstrap Intervals (23 Supported + 17 Suppressed)}
-\noindent\textbf{Table S7a-1 (Primary Recall@20\%):} All 23 inference-supported directed pairs ($\min(k_{\text{CE}},k_{\text{non}}){\ge}10$; $B{=}5{,}000$, seed 20261215, post-hoc unadjusted 95\% CIs, NOT Holm-adjusted). Bold = strictly $>0$, italics = strictly $<0$, plain = includes/touches 0.\par\medskip
+\noindent\textbf{Table S7a-1 (Focal Recall@20\%):} All 23 inference-supported directed pairs ($\min(k_{\text{CE}},k_{\text{non}}){\ge}10$; $B{=}5{,}000$, seed 20261215, post-hoc unadjusted 95\% CIs, without Holm adjustment). Bold = strictly $>0$, italics = strictly $<0$, plain = includes/touches 0.\par\medskip
 \begin{center}\footnotesize\setlength{\tabcolsep}{5.0pt}
 \begin{tabular}{@{}llrrccc@{}}\toprule
 Suite & Pair & CE/rev(dis) & $k_{\text{CE}}/k_{\text{non}}$ & A1: J-CODH T4 $-$ OLD CONF & A2: J-CODH T2 $-$ OLD CONF & A3: J-CODH T4 $-$ OLD H\\\midrule
@@ -237,7 +251,7 @@ M20-ALL1644 & Tess$\to$v6 & 260 & 2 & 2 & 162\\
 
 \clearpage\section*{Table S8: Six Gate-Bypassed Exact-Match Regressions and One Separate Marginal Capture}
 \begin{center}\footnotesize\setlength{\tabcolsep}{4.0pt}
-\supcap{Table S8: RapidOCR v5 $\to$ PP-OCRv6 on MIDV-2020. All six hidden regressions passed common quality+schema, required-field presence, and the requalified v6 cutoff (5/6 passed both cutoffs); 0/6 showed a paired headroom decrease ($H_{\text{v6}}{<}H_{\text{v5}}$). Causal attribution is unknown for all seven. *Case-only semantic equivalence not asserted. P=photo, S=scan, ES-ID=Spanish ID, FI-ID=Finnish ID.}
+\supcap{Table S8: RapidOCR v5 $\to$ PP-OCRv6 on MIDV-2020. All six hidden regressions passed common quality+schema, required-field presence, and the requalified v6 cutoff (5/6 also passed the incumbent reader's own cutoff); 0/6 showed a paired headroom decrease ($H_{\text{v6}}{<}H_{\text{v5}}$). Causal attribution is unknown for all seven. *Case-only semantic equivalence not asserted. P=photo, S=scan, ES-ID=Spanish ID, FI-ID=Finnish ID.}
 \begin{tabular}{@{}llllcccc@{}}\toprule Case & Doc (mod.) & Discrepancy & $H$ v5$\to$v6 & v5 conf. & v6 conf. & Doc conf.\ (v6) & Box owner\\\midrule
 Hidden 1 & ES-ID (P) & Digit/glyph diff. & 0.681$\to$0.789 & 0.9876 & 0.9968 & 0.9660 & shared\\
 Hidden 2 & ES-ID (S) & Digit/glyph diff. & 0.160$\to$0.745 & 0.9055 & 0.9876 & 0.9554 & shared\\
@@ -262,11 +276,11 @@ Tesseract v5.5 & 0.250 & 0.221 & 1.897 & 2.368 & 9.5$\times$\\
 \subsection*{Negative Ablation Details}
 \begin{itemize}
 \item \textbf{Synthetic box-clipping probing (original criterion $p<0.001$):} 0/4 engines reach $p<0.001$ (EasyOCR $p=0.0046$, PP-OCRv5 $p=0.1398$, Tesseract $p=0.7140$, PP-OCRv6 $p=0.5839$; 17--63 of 80 clean fields broken).
-\item \textbf{Stroke-width-normalized blur ($B_{\text{valid}}=3{,}000$):} 0/3 Holm-significant vs.\ raw pixel blur (PP-OCRv6 +1.18\,pp, $p_H=0.792$; PP-OCRv5 +0.42\,pp, $p_H=1.000$; Tesseract +0.39\,pp, $p_H=1.000$).
+\item \textbf{Crop-height-normalized blur ($B_{\text{valid}}=3{,}000$):} 0/3 Holm-significant vs.\ raw pixel blur (PP-OCRv6 +1.18\,pp, $p_H=0.792$; PP-OCRv5 +0.42\,pp, $p_H=1.000$; Tesseract +0.39\,pp, $p_H=1.000$).
 \item \textbf{Sub-step NED interpolation:} Raw AB-CODH vs.\ discrete bisection adds $+0.07$ to $+0.41$\,pp AUROC on M519-PROSP ($+0.05$ to $+0.66$\,pp M519-TEST; $-1.56$ to $+2.51$\,pp M20-SHARED).
 \item \textbf{Global median centering:} Degrades zero-cut accuracy on 27/31 eligible two-way pairs (6/7 PROSP, 7/8 TEST, 7/8 M20-SHARED, 7/8 M20-ALL1644).
 \end{itemize}
-\subsection*{Anonymous Replication Archive Metadata (Offline Replay)}
+\subsection*{Anonymous Replication Archive Metadata (Offline Score Reanalysis)}
 {\sloppy\begin{itemize}
 \item Archive file: \texttt{ease2027\_rene\_artifact\_v2.zip} (SHA-256: \texttt{64e3c76e\allowbreak ec2abad0\allowbreak a430fed9\allowbreak 29ea7a27\allowbreak f38d952c\allowbreak f64b4c5a\allowbreak 91ab20c0\allowbreak e49a06d9}).
 \item De-identified export: \texttt{data/deidentified\_field\_scores\_v2.jsonl.gz} (15,720 rows = 3,144 crops $\times$ 5 engines; 12 finite columns; SHA-256: \texttt{e14348e2\allowbreak 659d5083\allowbreak ffa7368d\allowbreak c206bac9\allowbreak f78e3045\allowbreak 8e86ce9c\allowbreak 4202b14a\allowbreak c60f81cc}).

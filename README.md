@@ -1,10 +1,8 @@
-# The Stability–Correctness Gap
-
-**Empirical Limits of Optical Probing in Identity-Document OCR Upgrades**
+# When Optical Stability Fails to Reveal Regressions in Identity-Document OCR Upgrades
 
 EASE 2027 · Reproducibility and Negative Results (RENE) · Author-review repository
 
-> Private research workspace. The v5 manuscript has not received final author approval. No paper submission or public release is authorized. Share only the separately verified anonymous reviewer artifact with reviewers.
+> Private research workspace. The v6 manuscript has not received final author approval. No paper submission or public release is authorized. Share only the separately verified anonymous reviewer artifact with reviewers.
 
 ## Overview
 
@@ -14,6 +12,8 @@ The evaluation uses five conventional OCR engines across MIDV-500/2019 mobile cr
 
 ### Main findings
 
+- The locked v5-to-v6 reader replacement recovered 78 fields and broke 13. On identical v6 outputs, reusing the incumbent cutoff admitted 30 extra errors and 34 extra correct captures. In the [post-hoc replay](research/evidence_contract/g13/extension/se_testing/SE08R_RESULTS.md), quality, schema and presence checks reduced the excess errors to one and retained the 34 extra correct admissions.
+- Across readers, six of nine new errors passed both validation policies without a change of admission. Five of eight remained hidden when we added each reader's own cutoff. None of the six showed a drop in optical headroom.
 - A fixed pixel filter identifies 134 of 137 exact null-canvas fixed points; native confidence drop matches the optical-probe circuit breaker on all 30 evaluated decisions.
 - Streaming hybrid scores improve error ranking on all five engines in the pre-locked mobile cohort. Standalone optical probing nevertheless loses 22.73 percentage points of AUROC on PP-OCRv6 studio crops.
 - At a 20% review budget, dual-engine probing shows no strictly positive incremental confidence interval over incumbent-only probing on the 7 eligible prospective and 6 eligible diagnostic mobile pairs. These post-hoc intervals are unadjusted; absence of a separated interval is not evidence of equivalence.
@@ -25,11 +25,11 @@ The evaluation uses five conventional OCR engines across MIDV-500/2019 mobile cr
 | --- | --- |
 | Current manuscript | [PDF](manuscript/main.pdf) · [LaTeX](manuscript/main.tex) |
 | Supplementary results | [PDF](manuscript/supplementary/supplementary_results.pdf) · [CSV tables](manuscript/supplementary/csv/) |
-| Author source package | [Original v5 ZIP](replication/EASE2027_RENE_v5_author_source.zip) |
+| Historical author source package | [Original v5 ZIP](replication/EASE2027_RENE_v5_author_source.zip) |
 | Anonymous reviewer package | [Original artifact v2 ZIP](replication/ease2027_rene_artifact_v2.zip) · [Clean-room receipt](replication/clean_room_receipt.json) |
-| Evidence and audit | [Frozen aggregates](research/evidence_contract/novelty_expansion/confirmatory_novelty_aggregate.json) · [G13 lock](research/evidence_contract/g13/confirmatory_lock.json) · [Verification receipt](replication/ARTIFACT_VERIFICATION_20261225.json) · [v5 gate receipt](manuscript/GATE_RECEIPT.json) |
+| Evidence and audit | [Frozen aggregates](research/evidence_contract/novelty_expansion/confirmatory_novelty_aggregate.json) · [G13 lock](research/evidence_contract/g13/confirmatory_lock.json) · [Verification receipt](replication/ARTIFACT_VERIFICATION_20261225.json) · [v6 review receipt](manuscript/GATE_RECEIPT.json) |
 
-The v5 PDF and replication ZIP are the original byte-locked files, not new builds. The author source ZIP retains the original editorial audit and build records. The reviewer ZIP is separate from this private repository and contains no author-side records.
+The current PDFs were rebuilt from the manuscript sources in this repository. Both ZIPs are unchanged. The author ZIP is historical. The reviewer ZIP supports the original multi-engine analyses. It excludes the capture-level inputs to the threshold replay. [Table S1C](manuscript/supplementary/csv/S1c_validation_replay.csv) reports aggregate counts and paired bootstrap intervals. The [reference index](manuscript/audit/V6_REFERENCE_INDEX.csv) distinguishes published papers, preprints and software.
 
 ## Reproduce the supported analysis
 
@@ -60,13 +60,13 @@ These checks reproduce documented aggregate calculations, not original OCR infer
 
 ### Author-side audit and manuscript build
 
-From the repository root, verify locked inputs and exported numbers with Python (standard library only):
+Run the v6 checks from the repository root with standard Python 3.
 
 ```sh
-python manuscript/tools/audit_v5.py
+python manuscript/tools/check_v6.py
 ```
 
-This audit checks 9 locked inputs, 621 fixed-budget CSV cells, 11 unchanged companion CSVs and 12 supplementary table blocks. It writes its own receipt; run it in a disposable checkout if preserving every working-tree byte. The `manuscript/audit/reference_snapshot/` directory contains only the 14 frozen inputs from the previous review revision used to demonstrate that companion tables, numeric macros, and bibliography were preserved. It is not a second manuscript. The current full paper is `manuscript/main.pdf`.
+This command checks the locked multi-engine and replay aggregate hashes, reconstructs the transfer table, compares stop decisions, verifies Table 2 and S1C, checks cluster support and links citation keys to the bibliography. Add `--write` to regenerate the transfer table. The original v4 snapshots and v5 audit are historical. Run `audit_v5.py` only on [the v5 checkout](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/96b182feadbcf3ca41f9caa16290f16c57685150), where it checks for a byte-identical bibliography and frozen tables. In the frozen S5b CSV, a collapse flag of 1 means risk is undefined. The PDF shows a dash in place of the numeric placeholder. The supplement is a separate landscape PDF. Keep it separate from the conference submission PDF.
 
 The manuscript was built using Tectonic 0.17.0 and `acmart[sigconf,review,anonymous]`. To build copies with a compatible ACM bundle:
 
@@ -112,9 +112,9 @@ The Figshare link was confirmed accessible by the owner on 25 December 2026; an 
 | --- | --- |
 | Locked research evidence | PASS |
 | Original reviewer artifact clean-room reanalysis | PASS (historical receipt) |
-| v5 review build | PASS |
+| v6 review build | PASS |
 | Figshare link | OWNER_CONFIRMED |
 | Final manuscript / bibliography / author sign-off | HOLD |
 | Submission readiness | **HOLD** |
 
-Repository cleanup and directory refactoring are organizational only. The original manuscript PDFs, LaTeX, frozen data and reviewer/author archives remain byte-identical. Historical receipts and archived ZIPs may refer to their original paths and revision labels; the layout mapping is recorded in [REPOSITORY_LAYOUT_20261225.json](replication/REPOSITORY_LAYOUT_20261225.json). No new OCR inference, bootstrap, manuscript change or submission was performed.
+The v6 revision changes the paper, companion results and author-facing documentation. Frozen data, historical receipts and both archives retain their original versions. The [layout mapping](replication/REPOSITORY_LAYOUT_20261225.json) describes the preceding cleanup. No new OCR inference, bootstrap or submission was performed.

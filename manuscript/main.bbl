@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{30}
+\begin{thebibliography}{38}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -53,13 +53,14 @@
 \bibitem[Al-Ghadi et~al\mbox{.}(2025)]%
         {alghadi2025idtrust}
 \bibfield{author}{\bibinfo{person}{Musab Al-Ghadi}, \bibinfo{person}{Joris
-  Voerman}, \bibinfo{person}{Mickael Coustaty}, \bibinfo{person}{Olivier
+  Voerman}, \bibinfo{person}{Micka{\"e}l Coustaty}, \bibinfo{person}{Olivier
   Lessard}, {and} \bibinfo{person}{Nicolas Sidere}.}
   \bibinfo{year}{2025}\natexlab{}.
 \newblock \showarticletitle{{IDTrust}: Deep Identity Document Quality Detection
   with Bandpass Filtering}. In \bibinfo{booktitle}{\emph{{IEEE/CVF} Winter
   Conference on Applications of Computer Vision Workshops ({WACVW})}}.
-  \bibinfo{pages}{716--723}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{668--675}.
 \newblock
 \urldef\tempurl%
 \url{https://doi.org/10.1109/WACVW65960.2025.00081}
@@ -89,11 +90,13 @@
   \bibinfo{year}{2024}\natexlab{}.
 \newblock \showarticletitle{Conformal Risk Control}. In
   \bibinfo{booktitle}{\emph{International Conference on Learning
-  Representations ({ICLR})}}.
+  Representations ({ICLR})}}. \bibinfo{publisher}{ICLR},
+  \bibinfo{address}{Vienna, Austria}, \bibinfo{pages}{55198--55218}.
 \newblock
 \urldef\tempurl%
-\url{https://doi.org/10.48550/arXiv.2208.02814}
-\showDOI{\tempurl}
+\url{https://proceedings.iclr.cc/paper_files/paper/2024/hash/f3549ef9b5ff520a7e41ff3cc306ab2b-Abstract-Conference.html}
+\showURL{%
+\tempurl}
 
 
 \bibitem[Archibald and Martinez(2025)]%
@@ -133,10 +136,12 @@
 \newblock \showarticletitle{Agreement-on-the-Line: Predicting the Performance
   of Neural Networks under Distribution Shift}. In
   \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems
-  ({NeurIPS})}}, Vol.~\bibinfo{volume}{35}. \bibinfo{pages}{19274--19289}.
+  ({NeurIPS})}}, Vol.~\bibinfo{volume}{35}. \bibinfo{publisher}{Curran
+  Associates, Inc.}, \bibinfo{address}{Red Hook, NY, USA},
+  \bibinfo{pages}{19274--19289}.
 \newblock
 \urldef\tempurl%
-\url{https://arxiv.org/abs/2206.13089}
+\url{https://proceedings.neurips.cc/paper_files/paper/2022/hash/7a8d388b7a17df480856dff1cc079b08-Abstract.html}
 \showURL{%
 \tempurl}
 
@@ -163,6 +168,7 @@
 \newblock \showarticletitle{{MIDV-2019}: Challenges of the Modern Mobile-Based
   Document {OCR}}. In \bibinfo{booktitle}{\emph{Twelfth International
   Conference on Machine Vision ({ICMV} 2019), Proc. {SPIE} 11433}}.
+  \bibinfo{publisher}{SPIE}, \bibinfo{address}{Bellingham, WA, USA},
   \bibinfo{pages}{114332N}.
 \newblock
 \urldef\tempurl%
@@ -220,17 +226,32 @@
 \tempurl}
 
 
+\bibitem[Field and Welsh(2007)]%
+        {field2007}
+\bibfield{author}{\bibinfo{person}{C.~A. Field} {and} \bibinfo{person}{A.~H.
+  Welsh}.} \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{Bootstrapping Clustered Data}.
+\newblock \bibinfo{journal}{\emph{Journal of the Royal Statistical Society:
+  Series B (Statistical Methodology)}} \bibinfo{volume}{69},
+  \bibinfo{number}{3} (\bibinfo{year}{2007}), \bibinfo{pages}{369--390}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1111/j.1467-9868.2007.00593.x}
+\showDOI{\tempurl}
+
+
 \bibitem[Geifman and El-Yaniv(2017)]%
         {geifman2017}
 \bibfield{author}{\bibinfo{person}{Yonatan Geifman} {and} \bibinfo{person}{Ran
   El-Yaniv}.} \bibinfo{year}{2017}\natexlab{}.
 \newblock \showarticletitle{Selective Classification for Deep Neural Networks}.
   In \bibinfo{booktitle}{\emph{Advances in Neural Information Processing
-  Systems ({NeurIPS})}}, Vol.~\bibinfo{volume}{30}.
+  Systems ({NeurIPS})}}, Vol.~\bibinfo{volume}{30}. \bibinfo{publisher}{Curran
+  Associates, Inc.}, \bibinfo{address}{Red Hook, NY, USA},
   \bibinfo{pages}{4878--4887}.
 \newblock
 \urldef\tempurl%
-\url{https://arxiv.org/abs/1705.08500}
+\url{https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html}
 \showURL{%
 \tempurl}
 
@@ -242,8 +263,9 @@
   \bibinfo{year}{2017}\natexlab{}.
 \newblock \showarticletitle{On Calibration of Modern Neural Networks}. In
   \bibinfo{booktitle}{\emph{Proceedings of the 34th International Conference on
-  Machine Learning ({ICML})}} \emph{(\bibinfo{series}{PMLR},
-  Vol.~\bibinfo{volume}{70})}. \bibinfo{pages}{1321--1330}.
+  Machine Learning ({ICML})}} \emph{(\bibinfo{series}{Proceedings of Machine
+  Learning Research}, Vol.~\bibinfo{volume}{70})}. \bibinfo{publisher}{PMLR},
+  \bibinfo{address}{Sydney, Australia}, \bibinfo{pages}{1321--1330}.
 \newblock
 \urldef\tempurl%
 \url{https://proceedings.mlr.press/v70/guo17a.html}
@@ -276,12 +298,13 @@
 \newblock \showarticletitle{Seeing is Believing? Mitigating {OCR}
   Hallucinations in Multimodal Large Language Models}. In
   \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems
-  ({NeurIPS})}}.
+  ({NeurIPS})}}, Vol.~\bibinfo{volume}{38}. \bibinfo{publisher}{Curran
+  Associates, Inc.}, \bibinfo{address}{Red Hook, NY, USA},
+  \bibinfo{pages}{74230--74248}.
 \newblock
 \urldef\tempurl%
-\url{https://arxiv.org/abs/2506.20168}
-\showURL{%
-\tempurl}
+\url{https://doi.org/10.52202/085713-2487}
+\showDOI{\tempurl}
 
 
 \bibitem[Holm(1979)]%
@@ -294,6 +317,42 @@
   \bibinfo{volume}{6}, \bibinfo{number}{2} (\bibinfo{year}{1979}),
   \bibinfo{pages}{65--70}.
 \newblock
+\urldef\tempurl%
+\url{https://www.jstor.org/stable/4615733}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Howard et~al\mbox{.}(2019)]%
+        {howard2019}
+\bibfield{author}{\bibinfo{person}{Andrew Howard}, \bibinfo{person}{Mark
+  Sandler}, \bibinfo{person}{Bo Chen}, \bibinfo{person}{Weijun Wang},
+  \bibinfo{person}{Liang-Chieh Chen}, \bibinfo{person}{Mingxing Tan},
+  \bibinfo{person}{Grace Chu}, \bibinfo{person}{Vijay Vasudevan},
+  \bibinfo{person}{Yukun Zhu}, \bibinfo{person}{Ruoming Pang},
+  \bibinfo{person}{Hartwig Adam}, {and} \bibinfo{person}{Quoc Le}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Searching for {MobileNetV3}}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF International
+  Conference on Computer Vision}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{1314--1324}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1109/ICCV.2019.00140}
+\showDOI{\tempurl}
+
+
+\bibitem[{JaidedAI}(n d)]%
+        {easyocr}
+\bibfield{author}{\bibinfo{person}{{JaidedAI}}.} \bibinfo{year}{{[n.
+  d.]}}\natexlab{}.
+\newblock \bibinfo{title}{{EasyOCR}}.
+\newblock \bibinfo{howpublished}{Software repository}.
+\newblock
+\urldef\tempurl%
+\url{https://github.com/JaidedAI/EasyOCR}
+\showURL{%
+Retrieved December 26, 2026 from \tempurl}
 
 
 \bibitem[Kalita and Singh(2026)]%
@@ -321,13 +380,13 @@
   via Blind-Image Contrastive Ranking}. In
   \bibinfo{booktitle}{\emph{Proceedings of the 15th International Joint
   Conference on Natural Language Processing and the 5th Conference of the
-  Asia-Pacific Chapter of the Association for Computational Linguistics
-  ({IJCNLP-AACL})}}.
+  Asia-Pacific Chapter of the Association for Computational Linguistics (Volume
+  1: Long Papers)}}. \bibinfo{publisher}{Association for Computational
+  Linguistics}, \bibinfo{address}{Hengqin, China}, \bibinfo{pages}{4645--4721}.
 \newblock
 \urldef\tempurl%
-\url{https://aclanthology.org/2026.aacl-long.210/}
-\showURL{%
-\tempurl}
+\url{https://doi.org/10.18653/2026.aacl-long.210}
+\showDOI{\tempurl}
 
 
 \bibitem[K{\H{o}}v{\'a}ri(2026)]%
@@ -355,11 +414,12 @@
   Vision-Language Models through Visual Contrastive Decoding}. In
   \bibinfo{booktitle}{\emph{Proceedings of the {IEEE/CVF} Conference on
   Computer Vision and Pattern Recognition ({CVPR})}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{13872--13882}.
 \newblock
 \urldef\tempurl%
-\url{https://arxiv.org/abs/2311.16922}
-\showURL{%
-\tempurl}
+\url{https://doi.org/10.1109/CVPR52733.2024.01316}
+\showDOI{\tempurl}
 
 
 \bibitem[Li et~al\mbox{.}(2018)]%
@@ -369,10 +429,25 @@
 \newblock \showarticletitle{{CG-DIQA}: No-Reference Document Image Quality
   Assessment Based on Character Gradient}. In \bibinfo{booktitle}{\emph{24th
   International Conference on Pattern Recognition ({ICPR})}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ, USA},
+  \bibinfo{pages}{3622--3626}.
 \newblock
 \urldef\tempurl%
 \url{https://doi.org/10.1109/ICPR.2018.8545433}
 \showDOI{\tempurl}
+
+
+\bibitem[{PaddlePaddle}(n d)]%
+        {paddleocr}
+\bibfield{author}{\bibinfo{person}{{PaddlePaddle}}.} \bibinfo{year}{{[n.
+  d.]}}\natexlab{}.
+\newblock \bibinfo{title}{{PaddleOCR}}.
+\newblock \bibinfo{howpublished}{Software repository}.
+\newblock
+\urldef\tempurl%
+\url{https://github.com/PaddlePaddle/PaddleOCR}
+\showURL{%
+Retrieved December 26, 2026 from \tempurl}
 
 
 \bibitem[Phipson and Smyth(2010)]%
@@ -383,10 +458,38 @@
   Calculating Exact {P}-values When Permutations Are Randomly Drawn}.
 \newblock \bibinfo{journal}{\emph{Statistical Applications in Genetics and
   Molecular Biology}} \bibinfo{volume}{9}, \bibinfo{number}{1}
-  (\bibinfo{year}{2010}).
+  (\bibinfo{year}{2010}), \bibinfo{pages}{Article 39}.
 \newblock
 \urldef\tempurl%
 \url{https://doi.org/10.2202/1544-6115.1585}
+\showDOI{\tempurl}
+
+
+\bibitem[{RapidAI}(n d)]%
+        {rapidocr}
+\bibfield{author}{\bibinfo{person}{{RapidAI}}.} \bibinfo{year}{{[n.
+  d.]}}\natexlab{}.
+\newblock \bibinfo{title}{{RapidOCR}}.
+\newblock \bibinfo{howpublished}{Software repository}.
+\newblock
+\urldef\tempurl%
+\url{https://github.com/RapidAI/RapidOCR}
+\showURL{%
+Retrieved December 26, 2026 from \tempurl}
+
+
+\bibitem[Rothermel et~al\mbox{.}(2001)]%
+        {rothermel2001}
+\bibfield{author}{\bibinfo{person}{Gregg Rothermel}, \bibinfo{person}{Roland~H.
+  Untch}, \bibinfo{person}{Chengyun Chu}, {and} \bibinfo{person}{Mary~Jean
+  Harrold}.} \bibinfo{year}{2001}\natexlab{}.
+\newblock \showarticletitle{Prioritizing Test Cases for Regression Testing}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Software Engineering}}
+  \bibinfo{volume}{27}, \bibinfo{number}{10} (\bibinfo{year}{2001}),
+  \bibinfo{pages}{929--948}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1109/32.962562}
 \showDOI{\tempurl}
 
 
@@ -397,7 +500,8 @@
   Busch}.} \bibinfo{year}{2022}\natexlab{}.
 \newblock \showarticletitle{Identity Documents Image Quality Assessment}. In
   \bibinfo{booktitle}{\emph{30th European Signal Processing Conference
-  ({EUSIPCO})}}.
+  ({EUSIPCO})}}. \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ,
+  USA}, \bibinfo{pages}{1017--1021}.
 \newblock
 \urldef\tempurl%
 \url{https://doi.org/10.23919/EUSIPCO55093.2022.9909773}
@@ -415,10 +519,24 @@
   In \bibinfo{booktitle}{\emph{Computer Vision -- {ECCV} 2022 Workshops}}
   \emph{(\bibinfo{series}{Lecture Notes in Computer Science},
   Vol.~\bibinfo{volume}{13804})}. \bibinfo{publisher}{Springer},
-  \bibinfo{pages}{263--279}.
+  \bibinfo{address}{Cham, Switzerland}, \bibinfo{pages}{263--279}.
 \newblock
 \urldef\tempurl%
 \url{https://doi.org/10.1007/978-3-031-25069-9_18}
+\showDOI{\tempurl}
+
+
+\bibitem[Smith(2007)]%
+        {smith2007}
+\bibfield{author}{\bibinfo{person}{Ray Smith}.}
+  \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{An Overview of the {Tesseract} {OCR} Engine}. In
+  \bibinfo{booktitle}{\emph{Ninth International Conference on Document Analysis
+  and Recognition}}. \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway,
+  NJ, USA}, \bibinfo{pages}{629--633}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1109/ICDAR.2007.4376991}
 \showDOI{\tempurl}
 
 
@@ -430,7 +548,8 @@
 \newblock \showarticletitle{An Empirical Analysis of Backward Compatibility in
   Machine Learning Systems}. In \bibinfo{booktitle}{\emph{Proceedings of the
   26th ACM SIGKDD International Conference on Knowledge Discovery and Data
-  Mining}}.
+  Mining}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{3272--3280}.
 \newblock
 \urldef\tempurl%
 \url{https://doi.org/10.1145/3394486.3403379}
@@ -488,10 +607,26 @@
 \newblock \showarticletitle{Positive-Congruent Training: Towards
   Regression-Free Model Updates}. In \bibinfo{booktitle}{\emph{Proceedings of
   the IEEE/CVF Conference on Computer Vision and Pattern Recognition
-  ({CVPR})}}. \bibinfo{pages}{14294--14303}.
+  ({CVPR})}}. \bibinfo{publisher}{IEEE}, \bibinfo{address}{Piscataway, NJ,
+  USA}, \bibinfo{pages}{14294--14303}.
 \newblock
 \urldef\tempurl%
 \url{https://doi.org/10.1109/CVPR46437.2021.01407}
+\showDOI{\tempurl}
+
+
+\bibitem[Yoo and Harman(2012)]%
+        {yoo2012}
+\bibfield{author}{\bibinfo{person}{Shin Yoo} {and} \bibinfo{person}{Mark
+  Harman}.} \bibinfo{year}{2012}\natexlab{}.
+\newblock \showarticletitle{Regression Testing Minimization, Selection and
+  Prioritization: A Survey}.
+\newblock \bibinfo{journal}{\emph{Software Testing, Verification and
+  Reliability}} \bibinfo{volume}{22}, \bibinfo{number}{2}
+  (\bibinfo{year}{2012}), \bibinfo{pages}{67--120}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1002/stvr.430}
 \showDOI{\tempurl}
 
 
