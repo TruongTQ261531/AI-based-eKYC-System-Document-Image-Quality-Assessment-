@@ -1,0 +1,164 @@
+{
+  "zip_sha256": "0f1d22d56e5b5d5d603a95749022c437169f3f522f2efdbfbcb8aa9cc32c6c81",
+  "python": "3.12.14",
+  "platform": "Linux x86_64",
+  "steps": [
+    {
+      "args": [
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "requirements.lock"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.63
+    },
+    {
+      "args": [
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.19,
+      "stdout": [
+        "No broken requirements found."
+      ]
+    },
+    {
+      "args": [
+        "-m",
+        "pip",
+        "freeze"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.19,
+      "stdout": [
+        "numpy==2.4.6",
+        "opencv-python-headless==5.0.0.93",
+        "scipy==1.17.1"
+      ]
+    },
+    {
+      "args": [
+        "smoke_test.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.46,
+      "stdout": [
+        "....................",
+        "----------------------------------------------------------------------",
+        "Ran 20 tests in 0.099s",
+        "",
+        "OK",
+        "Verified manifest, JSON, score schema, populations, transitions, ranking, guard and timing claims.",
+        "Six unique matches, four crop regressions, one wrong agreement, one correct agreement, zero headroom decreases.",
+        "Reconstructed S1c, S2\u2013S9, S13\u2013S14, replay and cutoff transfer.",
+        "All four figure inputs match exactly."
+      ]
+    },
+    {
+      "args": [
+        "reproduce_figures.py",
+        "--exact"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.58,
+      "stdout": [
+        "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)",
+        " restricted \\write18 enabled.",
+        "entering extended mode",
+        "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)",
+        " restricted \\write18 enabled.",
+        "entering extended mode",
+        "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)",
+        " restricted \\write18 enabled.",
+        "entering extended mode",
+        "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)",
+        " restricted \\write18 enabled.",
+        "entering extended mode",
+        "All four figure inputs match exactly.",
+        "workflow.pdf 377e5a74c5187c1d2693fb502ed09844c28e7a6d8af2342b77ea9ed05164e4bc",
+        "ranking.pdf b6b56327fb7e9fd40438d06c1914446f85a47e207e74334316ea589453c914da",
+        "forest.pdf 159cd1d56797287f60d7745f11be2e936c072ba0cefb66a096489720d0641d40",
+        "yield.pdf 29c067a61372784cdb4ce72a3c8686bca738d12ed215c2fd3e2ae77639185525"
+      ]
+    },
+    {
+      "args": [
+        "reproduce_statistics.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 51.37,
+      "stdout": [
+        "40 queues, 5000 draws each {\"keys_checked\": 5276, \"numeric_cells\": 2640, \"max_abs_difference\": 0.0}",
+        "Verified planning and historical guard.",
+        "Verified studio influence and retrospective guard intervals.",
+        "39 eligible queues, 23 paired bootstrap comparisons, 936 rows per report.",
+        "Verified 9 control and sensitivity tables."
+      ]
+    },
+    {
+      "args": [
+        "verify_claims.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.25,
+      "stdout": [
+        "Verified manifest, JSON, score schema, populations, transitions, ranking, guard and timing claims."
+      ]
+    }
+  ],
+  "inference_calls": 0,
+  "manifest_sha256": "0e89e17722de9f558203d9e5b06dd1ce79d24aeae07aa4c7117fe097b46b4383",
+  "zip_members": 75,
+  "output_sha256": {
+    "results/S10_planning.csv": "ab36c1ade603e20463b4440a667cd2ae97b55f79de240e6577afe468de0bda26",
+    "results/S11_historical.csv": "fde41a3b4269e31f57ab860374c32cc689b3bfade6b9133c22e80e7d8348f391",
+    "results/S13_review_yield.csv": "e0f4be503031287d22fb4f652440b63218c293c7e33aa4c57ab181b5e3ee37f5",
+    "results/S14_gated_confidence.csv": "609f3231fecf57b54830ab44bc530709cca0a17188c73931e0376cfe04c8dfc7",
+    "results/S1c_validation_replay.csv": "f7c2a40eb1919e58a1f6ab3ccf12048b6b40c8a10bb1c37ce0bc6fbf41d2cf49",
+    "results/S2_null_fixed_points.csv": "3135534162d36d02910f4b592d1734b58d74889c8e4d75eb85904dd17765bdda",
+    "results/S3_m519_prosp_all_signals.csv": "8395a6fd5ebcb4a1168e9a8ee819b15278a02f5c03b608799f963b7e3056a758",
+    "results/S4_m20_studio_and_taxonomy.csv": "8f4575b7650efb77a93d935c65b66b58177862cfbbce1c4cd011bae99abaee06",
+    "results/S5a_cutoff_transfer_full.csv": "1c5be0f85a2aa07817e0a1841bb2c7fbd60f9146197f18a33234b6b98bc21f0c",
+    "results/S5b_cross_dataset_transfer.csv": "78ed78d41edb8d11c5d050b8098f3bdecd6bfd0cb92813bd38c94f8b6cf0f0bc",
+    "results/S6_triage_39_pairs.csv": "b6fd80998deb8f568c949972f471f9f0dfbb2e7b86055280dacc087e39832de4",
+    "results/S7a_bootci_23_supported_10_20_30.csv": "16426360b49906d91d1441557a0189b6f33eec9dda66e21d45e28864800399c3",
+    "results/S7b_17_suppressed_pairs.csv": "5ae0f858ecaea24eff0881d6359b4331745725828d9bff56778d8b3dc28bf414",
+    "results/S8_forensic_6_plus_1.csv": "2aed4c4897d17dd6082f250493986b7219cd22f4b7fbba65a10cb7ebfcd3b0d9",
+    "results/S9_latency_breakdown.csv": "d0f2b26cf81c3a61c037bb1e43fb9772692057f67570743cb1c5f07fa5d84ef2",
+    "results/cheap_baselines_contrasts.csv": "c164b48f4638301dd9e5eb8edcaae043be8361361b4c25b1250371061f1f0afa",
+    "results/cheap_baselines_results.csv": "8fbd77e903d0483d721865798b6f1518667b7fa31fcc6be4dfea0e5eedcd5cdc",
+    "results/cost_effectiveness.csv": "2d5bc1c90a67311cb54abb5e1bbb8dcaa12a14c86c1a4002c685b082eec1a3f3",
+    "results/extraction_sensitivity.csv": "b7cbb8b5d7b8e30c9ee34273bc280c79aedc554141586825595da5f0a021c42a",
+    "results/failure_attribution_matrix.csv": "afc2ddfe2b66abb1fb86240092ab4f6559c9cd9e4b6dc8e09ac09b3ff6661da6",
+    "results/figures/forest-values.tex": "e72f32047b97d6400410776067ba4f21c06fe668a482de2221aedd617a080ca0",
+    "results/figures/forest.pdf": "159cd1d56797287f60d7745f11be2e936c072ba0cefb66a096489720d0641d40",
+    "results/figures/forest.tex": "8b4af20dc5cd1a3ce10689a204721c6e415089a097c702d95f8d40d4ee918ceb",
+    "results/figures/ranking-values.tex": "78198dfb844b48053a5f455f956e95329c6a3dfdeba4d514974e937560ab35c7",
+    "results/figures/ranking.pdf": "b6b56327fb7e9fd40438d06c1914446f85a47e207e74334316ea589453c914da",
+    "results/figures/ranking.tex": "71f25957d0ffe93570511df5293055bc7ca65153844fda8d91357badf963ccd3",
+    "results/figures/replay-values.tex": "b0e59c377b31169991213e96ec432926cc9fdf5a3b249bea016e106017fff383",
+    "results/figures/style.tex": "93695f6129a5d84f080038b8cb1428047be4292b5c0c8adc19fd6dcd4ebdbd16",
+    "results/figures/workflow.pdf": "377e5a74c5187c1d2693fb502ed09844c28e7a6d8af2342b77ea9ed05164e4bc",
+    "results/figures/workflow.tex": "717e5f374e18984876195382841858bac96b63cbed1722b84aa042b8a149418e",
+    "results/figures/yield-values.tex": "e3465acbfa7c1dc98ec93f6efbad410a3fadaf5c77055cea31150d0f937ac316",
+    "results/figures/yield.pdf": "29c067a61372784cdb4ce72a3c8686bca738d12ed215c2fd3e2ae77639185525",
+    "results/figures/yield.tex": "eda596d6307de1d95c7e960c60bb39a2de0345eb1ab34ad71c859265a7230e0b",
+    "results/guard_boundary_results.csv": "eae467a6bc8a1988a150707d3bd5749df5e9b809796685e489c85a9bb64cea9b",
+    "results/guard_confusion_matrix.csv": "3977ce10cef46dc70fa36de08dbbfe43de8a157d85eec215a2f2d55eb232bc87",
+    "results/hidden_regression_sensitivity.csv": "d2819577e05500aeebc5c138a4d907baa1fd8a7ab536e278951d33c1b24aed27",
+    "results/pixel_gate_confusion_matrix.csv": "3d367ba5c6c78090e576c97e98d32c370b6400827cbfd6afc6e6ecc95ad55ac5",
+    "results/power.json": "19eac1c4323b0a67334e89cfe45f166777b678e0fa3930c2e93d754d947ad8ee",
+    "results/query_accounting.csv": "e0d50ea160250122716185bf8d1f96cafbc985e8dd92154d9f9137007e4ead59",
+    "results/regression_prioritization_comparison.csv": "48863dd967cd583ebee6999f0ce7de0362298322c2799d89ebf8becb6dd0ab3e",
+    "results/replay.csv": "8c5183998991ad3be94fb9b0d536ebd3b5e3a7fa198a6145cf6b84be4bebc620",
+    "results/semantic_sensitivity.csv": "e301f4bb63f93f3f1078433e42116bb5354388947df6f6d7688202991cda06a3",
+    "results/studio_influence.csv": "ca5f16cf068ebee7b11a4e541d3f516929fccfad69a9dc00fcc3260f11f298b4",
+    "results/tab2_transfer.tex": "cad17a7ae335b4270d0375ed5032cf3d4e62b30d8ed418bb8d8d7082db50cb9b",
+    "results/taxonomy_sensitivity.csv": "c5522beb6ae8a61384905cad9bb0c51b916ed06a85fcbfe2b96ec242b6f221c4"
+  },
+  "status": "PASS"
+}

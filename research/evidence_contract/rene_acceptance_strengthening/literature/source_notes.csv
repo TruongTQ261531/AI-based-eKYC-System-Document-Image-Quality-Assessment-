@@ -1,0 +1,41 @@
+key,claim,status,access,source,scope
+srivastava2020,Backward compatibility and new errors,METADATA_CORRECTED,AUTHOR_BIB_AND_TOOL,https://github.com/microsoft/BackwardCompatibilityML/tree/5910e485453f07fd5c85114d15c423c5db521122,Project README supports compatibility concern and KDD citation including pages. DOI corroborated by zhoudw-zdw/Awesome-Compatible-Learning. Paper inaccessible.
+yan2021pct,Negative flips and positive-congruent training,CLAIM_SUPPORT_PARTIAL,THIRD_PARTY_CODE,https://github.com/jun-fang/PCT,CIFAR and ImageNet NFR examples corroborate task and title only. Prior register DOI suffix 01405 conflicts with v4 and v7 suffix 01407. Recheck IEEE.
+xu2026clinical,Threshold decisions after model updates,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+kovari2026,Stable discrimination may mask reliability changes,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+guo2017,Confidence calibration,VERIFIED_PRIMARY,PROCEEDINGS_PDF,https://github.com/mlresearch/v70/blob/gh-pages/guo17a/guo17a.pdf,Official PMLR proceedings entry and paper support calibration. No claim that a native OCR score is a calibrated posterior.
+geifman2017,Risk and coverage in selective classification,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+angelopoulos2024crc,Formal risk-control context only,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+holm1979,Sequential familywise adjustment,UNVERIFIED,LOCAL_ONLY,,Procedure named only. Validity depends on input tests.
+phipson2010,Finite Monte Carlo correction by analogy only,UNVERIFIED,LOCAL_ONLY,,Permutation result cannot validate the bootstrap as an exact test.
+bulatov2022midv2020,MIDV-2020 collection and portrait provenance,UNVERIFIED,LOCAL_ONLY,,Recheck synthetic portrait source and original license separately.
+arlazarov2019midv500,MIDV-500 mobile videos,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+bulatov2020midv2019,MIDV-2019 mobile videos,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+alaei2024survey,Document quality assessment,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+li2018cgdiqa,Character gradients as inspiration for proxy,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+schulz2022idqa,Quality assessment for identity documents,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+alghadi2025idtrust,Discrimination of authentic and reproduced cards,UNVERIFIED,LOCAL_ONLY,,v4 note lists 716–723 vs v7 668–675. Check IEEE vs CVF pagination.
+bulatov2019stopping,Video recognition stopping strategies,UNVERIFIED,LOCAL_ONLY,,Prefer stopping in video OCR over general frame selection.
+xu2026msce,Inspiration for multi-signal field confidence control,UNVERIFIED,LOCAL_ONLY,,Research Square version and exact method need primary check.
+gurram2026risk,Clustered selective risk,VERIFIED_SECONDARY,ABSTRACT_ONLY,https://github.com/xmkxabc/InsightArxiv/blob/0c3669e3536a93f6f36748934ae78aca0d927354/data/2026-08-18.jsonl,Document clusters and ties studied in per-field selective risk control.
+kalita2026dcf,Conditional predictive value of perturbation consistency,METADATA_CORRECTED,ABSTRACT_ONLY,https://github.com/xmkxabc/InsightArxiv/blob/0c3669e3536a93f6f36748934ae78aca0d927354/data/2026-10-29.jsonl,Secondary abstract only. Clean disadvantage versus MSP and noise-specific gains versus margin. Indexed v1 spelling Kalitaa also in Trustworthy-AI-Group/Adversarial_Examples_Papers.
+archibald2025tta,Augmentation-based consensus,CLAIM_SUPPORT_PARTIAL,ABSTRACT_ONLY,https://github.com/xmkxabc/InsightArxiv/blob/0c3669e3536a93f6f36748934ae78aca0d927354/data/2025-09-12.jsonl,Abstract supports consensus transcription from augmented variants. Indexed title ends at Image. Verify possible truncated title before replacing.
+cenacchi2026cfc,Tabular fragility under structured corruption,VERIFIED_SECONDARY,ABSTRACT_ONLY,https://github.com/xmkxabc/InsightArxiv/blob/0c3669e3536a93f6f36748934ae78aca0d927354/data/2026-09-02.jsonl,Tabular fragility trajectories motivate severity grids. No direct OCR comparison.
+yan2025rat,Adversarial radius and failure detection,VERIFIED_SECONDARY,ABSTRACT_ONLY,https://github.com/xmkxabc/InsightArxiv/blob/0c3669e3536a93f6f36748934ae78aca0d927354/data/2025-03-20.jsonl,Robust radius used for error detection. No claim of access equivalence.
+slossberg2022str,Calibration of scene-text recognition,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+khanmohammadi2026bicr,Learned blind-image contrastive probing,METADATA_CORRECTED,ABSTRACT_ONLY,https://github.com/acl-org/acl-anthology/blob/master/data/xml/2026.aacl.xml,Official long.210 metadata and abstract. BICR trains with paired real and blind hidden states and uses only a real view at deployment.
+he2025kiehvqa,OCR hallucination with degraded evidence,UNVERIFIED,LOCAL_ONLY,,v4 cites arXiv:2506.20168. Later proceedings DOI and pagination need checking.
+balachandran2026discern,Sequential certification using disagreements,VERIFIED_SECONDARY,ABSTRACT_ONLY,https://github.com/xmkxabc/InsightArxiv/blob/0c3669e3536a93f6f36748934ae78aca0d927354/data/2026-09-17.jsonl,Abstract supports sequential paired risk audit with a zero-label tier and a disagreement sampling tier. No theorem verification.
+ahmad2026shift,Threshold transfer under shift,UNVERIFIED,LOCAL_ONLY,,Research Square DOI not independently resolved even in v4.
+leng2024vcd,Visual contrastive decoding,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+baek2022agl,Agreement for performance estimation,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+rothermel2001,Regression test ordering,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+yoo2012,Regression test prioritization,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+field2007,Cluster bootstrap,UNVERIFIED,LOCAL_ONLY,,Clustered inference context only. No validation of support threshold.
+smith2007,Tesseract engine,CLAIM_SUPPORT_PARTIAL,RELEASE,https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.0,Release exists. The 2007 paper concerns the engine generally. Exact options and deployed version belong to the experiment.
+howard2019,MobileNetV3 architecture,UNVERIFIED,LOCAL_ONLY,,Inherited claim awaiting independent source check.
+paddleocr,PaddleOCR software family,VERIFIED_PRIMARY,REPOSITORY,https://github.com/PaddlePaddle/PaddleOCR/blob/main/docs/version3.x/module_usage/text_recognition.en.md,Recognition families documented. Historical weights require separate evidence.
+easyocr,EasyOCR English Gen2,VERIFIED_PRIMARY,REGISTRY,https://github.com/JaidedAI/EasyOCR/blob/master/easyocr/config.py,English Gen2 model listed. Historical weight identity unchecked.
+rapidocr,RapidOCR and ONNX recognition,VERIFIED_PRIMARY,REGISTRY,https://github.com/RapidAI/RapidOCR/blob/main/python/rapidocr/default_models.yaml,ONNX models. v5 Latin matches G13. v6 Medium registry digest differs from locked local model.
+riskblendtool,Multi-signal regression prioritization,VERIFIED_PRIMARY,SOURCE_CODE,https://github.com/ST-Lab-Srinivasan/ML-Regression-Test-Prioritization/blob/b51482fc98982c2ade2ef9114ebc13f528a52cf5/riskblend/core.py,Version 0.1.0 and four signal inputs verified. No claim of paper replication.
+deepginitool,Class probability uncertainty,VERIFIED_PRIMARY,SOURCE_CODE,https://github.com/deepgini/deepgini/blob/3a879b257c169b618dae12ef2e7ecdf3c9ff15a8/metrics.py,deep_metric orders ascending sums of squared class probabilities. Software citation only.

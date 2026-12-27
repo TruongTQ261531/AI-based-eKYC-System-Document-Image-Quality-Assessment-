@@ -1,0 +1,17 @@
+hypothesis_id,research_question,primary_or_secondary,estimand,population,comparison,metric,cluster_unit,multiplicity_family,correction,evidence_status
+G13,RQ1,primary,excess harmful admissions per capture,M20-CAP,v6 under transferred vs refitted cutoff,prevalence difference,physical ID within type,one primary contrast,t interval df 350,LOCKED_CONFIRMATORY
+G13-B,RQ1,secondary,accuracy change,M20-CAP,v5 to v6,paired correct counts,physical ID within type,descriptive,paired percentile,LOCKED_CONFIRMATORY
+GATE,RQ1,secondary,increment under validation,M20-CAP,fixed v6 predictions,extra errors and correct admissions,physical ID within type,policy sensitivity,descriptive percentile,POST_HOC_REANALYSIS
+H1,RQ2,secondary,ranking discrimination,each panel,T4 vs confidence,AUROC,template or physical ID,per panel contrast metric across readers,Holm,HISTORICAL_DIAGNOSTIC
+H2,RQ2,secondary,selective ordering,each panel,hybrid vs confidence,AUROC or AURC,template or physical ID,per panel contrast metric across readers,Holm,HISTORICAL_DIAGNOSTIC
+H3,RQ2,secondary,cutoff reuse,each panel,raw vs aligned vs guarded,coverage and excess risk,directed pair,descriptive,none,HISTORICAL_DIAGNOSTIC
+H4,RQ3,secondary,disagreement ordering,each panel,joint T4 vs named comparators,expected AP,template or physical ID,per panel contrast metric across eligible directions,Holm,HISTORICAL_DIAGNOSTIC
+A1,RQ3,exploratory,incremental retrieval,23 supported directions,joint T4 vs old confidence,Recall@20%,queue cluster,post-hoc,unadjusted paired percentile,POST_HOC_REANALYSIS
+A2,RQ3,exploratory,incremental retrieval,23 supported directions,joint T2 vs old confidence,Recall@20%,queue cluster,post-hoc,unadjusted paired percentile,POST_HOC_REANALYSIS
+A3,RQ3,exploratory,incremental retrieval,23 supported directions,joint T4 vs old headroom,Recall@20%,queue cluster,post-hoc,unadjusted paired percentile,POST_HOC_REANALYSIS
+A-S,RQ3,sensitivity,ranking at three budgets,39 eligible directions,eight rankings,AP precision recall yield and lift,queue cluster,post-hoc,no simultaneous coverage,POST_HOC_REANALYSIS
+S8,RQ4,exploratory,headroom decline,six linked crops,paired headroom,direction,capture nested in ID,case series,none,RETROSPECTIVE_SENSITIVITY
+S10,RQ3,planning,required sample size,M519-PROSP pilot,joint vs old T4,normal approximation,template,assumption grid,none,POWER_PLANNING
+S11,RQ2,sensitivity,stop decision,80 ordered comparisons,confidence vs H,confusion counts and paired loss,template or ID,dependent screen,unadjusted intervals,RETROSPECTIVE_SENSITIVITY
+S12,RQ4,secondary,serial cost,historical mobile sample,base vs T2 vs T4,mean and quantiles,invocations within crop,descriptive,none,DESCRIPTIVE_TIMING
+S14,RQ2,sensitivity,discrimination,20 panel-reader cells,T4 vs gated confidence,AUROC,template or ID,post-hoc,unadjusted paired percentile,POST_HOC_REANALYSIS

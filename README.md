@@ -2,9 +2,15 @@
 
 EASE 2027 · Reproducibility and Negative Results (RENE) · Author-review repository
 
-> Author workspace. The v7 manuscript awaits author approval. No conference submission has been made. Share only the separately verified anonymous reviewer artifact with reviewers.
+> Author workspace. The v8 manuscript awaits author approval. No conference submission has been made. Share only the separately verified anonymous reviewer artifact with reviewers.
 
-## Version 7 follow-up
+## Current paper · v8
+
+[Paper](manuscript_v8/main.pdf) · [Supplement](manuscript_v8/supplementary/supplementary_results.pdf) · [Four TikZ figures](manuscript_v8/README.md) · [Author handoff](research/evidence_contract/rene_acceptance_strengthening/FINAL_HANDOFF.md) · [Reviewer ZIP](research/evidence_contract/rene_acceptance_strengthening/artifact/reviewer_artifact_v8.zip)
+
+The update checks how well isolated crops reproduce application errors, compares inexpensive controls, and counts regressions retrieved under the same review budget. S13 and S14 report post-hoc analyses. The [reviewer package](reviewer_artifact_v8/README.md) includes reproduction commands. The historical Figshare deposit has not been changed.
+
+## Historical validation and timing
 
 The [P0–P4 study protocol](research/evidence_contract/rene_followup/PROTOCOL.md) and [local execution guide](research/evidence_contract/rene_followup/README.md) are separate from the v6 evidence. The [planning results](research/evidence_contract/rene_followup/planning/) use frozen historical scores. Version 7 adds sample planning (S10), a retrospective guard analysis (S11) and single-field CPU timings on historical crops (S12). The new independent cohort, prospective blur experiment and mobile detector-to-text evaluation remain pending. Only aggregate timing results are included.
 
@@ -17,7 +23,7 @@ The evaluation uses five conventional OCR engines across MIDV-500/2019 mobile cr
 ### Main findings
 
 - The locked v5-to-v6 reader replacement recovered 78 fields and broke 13. On identical v6 outputs, reusing the incumbent cutoff admitted 30 extra errors and 34 extra correct captures. In the [post-hoc replay](research/evidence_contract/g13/extension/se_testing/SE08R_RESULTS.md), quality, schema and presence checks reduced the excess errors to one and retained the 34 extra correct admissions.
-- Across readers, six of nine new errors passed both validation policies without a change of admission. Five of eight remained hidden when we added each reader's own cutoff. None of the six showed a drop in optical headroom.
+- Across readers, six of nine new errors passed both validation policies without a change of admission. Five of eight remained hidden when we added each reader's own cutoff. Four of six regressions recurred on the associated isolated crops. No paired crop showed a decrease in headroom.
 - A fixed pixel filter identifies 134 of 137 exact null-canvas fixed points; native confidence drop matches the optical-probe circuit breaker on all 30 original decisions across three populations. In the retrospective extension across four populations, the guards disagree on 7 of 40 additional decisions.
 - Streaming hybrid scores improve error ranking on all five engines in the pre-locked mobile cohort. Standalone optical probing nevertheless loses 22.73 percentage points of AUROC on PP-OCRv6 studio crops.
 - At a 20% review budget, dual-engine probing shows no strictly positive incremental confidence interval over incumbent-only probing on the 7 eligible prospective and 6 eligible diagnostic mobile pairs. These post-hoc intervals are unadjusted; absence of a separated interval is not evidence of equivalence.
@@ -27,7 +33,9 @@ The evaluation uses five conventional OCR engines across MIDV-500/2019 mobile cr
 
 | Material | Download / inspect |
 | --- | --- |
-| Current manuscript (v7) | [PDF](manuscript_v7/main.pdf) · [LaTeX](manuscript_v7/main.tex) · [Build notes](manuscript_v7/README.md) |
+| Current manuscript (v8) | [PDF](manuscript_v8/main.pdf) · [LaTeX](manuscript_v8/main.tex) · [Build](manuscript_v8/README.md) |
+| Supplementary results (v8) | [PDF](manuscript_v8/supplementary/supplementary_results.pdf) · [CSV tables](manuscript_v8/supplementary/csv/) |
+| Preserved manuscript (v7) | [PDF](manuscript_v7/main.pdf) · [LaTeX](manuscript_v7/main.tex) · [Build notes](manuscript_v7/README.md) |
 | Supplementary results (v7) | [PDF](manuscript_v7/supplementary/supplementary_results.pdf) · [CSV tables](manuscript_v7/supplementary/csv/) |
 | Preserved manuscript (v6) | [PDF](manuscript/main.pdf) · [LaTeX](manuscript/main.tex) |
 | Supplementary results (v6) | [PDF](manuscript/supplementary/supplementary_results.pdf) · [CSV tables](manuscript/supplementary/csv/) |
@@ -35,9 +43,9 @@ The evaluation uses five conventional OCR engines across MIDV-500/2019 mobile cr
 | Anonymous reviewer package | [Original artifact v2 ZIP](replication/ease2027_rene_artifact_v2.zip) · [Clean-room receipt](replication/clean_room_receipt.json) |
 | Evidence and audit | [Frozen aggregates](research/evidence_contract/novelty_expansion/confirmatory_novelty_aggregate.json) · [G13 lock](research/evidence_contract/g13/confirmatory_lock.json) · [Verification receipt](replication/ARTIFACT_VERIFICATION_20261225.json) · [v6 review receipt](manuscript/GATE_RECEIPT.json) |
 
-The current PDFs were rebuilt from the manuscript sources in this repository. Both ZIPs are unchanged. The author ZIP is historical. The reviewer ZIP supports the original multi-engine analyses. It excludes the capture-level inputs to the threshold replay. [Table S1C](manuscript/supplementary/csv/S1c_validation_replay.csv) reports aggregate counts and paired bootstrap intervals. The [reference index](manuscript/audit/V6_REFERENCE_INDEX.csv) distinguishes published papers, preprints and software.
+The current PDFs were rebuilt from the manuscript sources in this repository. Both historical ZIPs are unchanged. The author ZIP is historical. The historical reviewer ZIP supports the original multi-engine analyses. It excludes the capture-level inputs to the threshold replay. [Table S1C](manuscript/supplementary/csv/S1c_validation_replay.csv) reports aggregate counts and paired bootstrap intervals. The [reference index](manuscript/audit/V6_REFERENCE_INDEX.csv) distinguishes published papers, preprints and software.
 
-## Reproduce the supported analysis
+## Reproduce the historical v2 analysis
 
 The original artifact was clean-room tested on CPython 3.11.4 (Windows 64-bit). It contains a pinned analysis environment, ten synthetic unit tests, an aggregate verifier and a field-level fixed-budget reanalysis script.
 
@@ -66,9 +74,10 @@ These checks reproduce documented aggregate calculations, not original OCR infer
 
 ### Author-side audit and manuscript build
 
-Run the v7 and preserved v6 checks from the repository root with standard Python 3. For the v7 build, see the [build notes](manuscript_v7/README.md).
+Run the checks from the repository root. See the [v8 build notes](manuscript_v8/README.md).
 
 ```sh
+python research/evidence_contract/rene_acceptance_strengthening/verify_claims.py
 python manuscript_v7/check_v7.py
 python manuscript/tools/check_v6.py
 ```
@@ -84,12 +93,14 @@ cd supplementary
 tectonic --keep-logs --keep-intermediates supplementary_results.tex
 ```
 
-Existing figures are supplied as vector PDFs. The optional figure-generation script uses Matplotlib and the locked aggregate/interval JSON, not OCR inference. Rebuilding is not required to inspect the finalized author-review files.
+The v8 figures use TikZ. The historical v6 figure-generation script uses Matplotlib and the locked aggregate/interval JSON, not OCR inference. Rebuilding is not required to inspect the finalized author-review files.
 
 ## Repository layout
 
 ```text
-manuscript_v7/                     Current paper, new tables and verification
+manuscript_v8/                     Current paper, TikZ sources and supplement
+reviewer_artifact_v8/              Reanalysis and offline verification
+manuscript_v7/                     Preserved v7 paper and tables
 manuscript/                        Preserved v6 paper, LaTeX, figures and supporting tables
   audit/reference_snapshot/        Frozen audit reference inputs (not another paper)
   supplementary/                   Supplementary PDF, source and CSV results
@@ -107,7 +118,7 @@ The [G17 application research branch](https://github.com/TruongTQ261531/AI-based
 
 The study uses publicly documented mock identity-document benchmarks, not genuine personal identification records. MIDV-2020 provider license and acquisition evidence are preserved in the [archived rights audit](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/blob/566d802e9af4a440015ae030f2d5a6a148528537/research/evidence_contract/MIDV2020_LICENSE_AUDIT_VI.md) and [provenance record](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/blob/566d802e9af4a440015ae030f2d5a6a148528537/research/evidence_contract/MIDV2020_ACQUISITION_PROVENANCE_VI.md). The provider text records CC BY-SA 2.5 with additional third-party rights considerations; it does not resolve every individual acquisition or redistribution condition. The repository does not redistribute benchmark images or model weights. The repository's [MIT license](LICENSE) applies to project software, not third-party datasets or weights.
 
-Artifact integrity:
+Historical v2 artifact integrity
 ```text
 SHA-256  64e3c76eec2abad0a430fed929ea7a27f38d952cf64b4c5a91ab20c0e49a06d9
 ```
@@ -120,6 +131,7 @@ The Figshare link was confirmed accessible by the owner on 25 December 2026; an 
 | --- | --- |
 | Locked research evidence | PASS |
 | Original reviewer artifact clean-room reanalysis | PASS (historical receipt) |
+| v8 review build and clean-room reanalysis | PASS · [receipt](research/evidence_contract/rene_acceptance_strengthening/artifact/artifact_verification_receipt.json) |
 | v7 review build and table checks | PASS |
 | v6 review build | PASS |
 | Figshare link | OWNER_CONFIRMED |

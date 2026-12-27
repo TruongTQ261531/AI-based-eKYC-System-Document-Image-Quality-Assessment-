@@ -1,0 +1,12 @@
+{
+  "baseline": "6b0ec1fba9f103c637ca5a4e5429c4020cfd105c",
+  "field_reader_rows": 15720,
+  "coded_fields": 3144,
+  "readers": 5,
+  "source": "replication/deidentified_field_scores_v2.jsonl.gz",
+  "available": ["native_conf", "is_correct", "pred_equiv_group", "h_opt_t2", "h_opt_t4", "cluster_id", "in_m20_shared", "null_exact_fp", "h_0q_pixel_gate"],
+  "derived": ["gated confidence invariant to three unknown pixel flags"],
+  "aggregate_only": ["field roles", "application validation flags", "capture-level decisions", "100-crop serial latency", "batch latency", "reference-based taxonomy"],
+  "missing_public_inputs": ["actual OCR strings", "ground-truth transcripts", "raw model cache", "images", "per-invocation timing logs", "raw pixel features", "development scores", "detector polygons and ownership crosswalk", "fresh cohort lineage"],
+  "independent_validation": "BLOCKED_INPUT"
+}
