@@ -1,0 +1,7 @@
+# Starting state and regression replay
+
+The remote default main and the reviewed revision both resolved to e9fc4fd233f6757546d16f7ee6ea71fe3a07feef. The worktree was clean. Before editing we hashed all 400 tracked paths. The root README alone is a moving index. Its original digest is verified against the starting Git blob. All other original paths must still match the snapshot in the current checkout.
+
+The v8 replay ran with CPython 3.12.14 and the three pinned packages. Its 74 payload hashes and 20 tests passed. The smoke run, standalone table, figure-value and claim checks and full recomputation succeeded. Output covered 15,720 reader-field rows, 3,144 distinct fields, 40 original queues, 39 AP rows, 23 supported and 17 suppressed queues, 5,000 requested draws per original queue, 936 ranking rows, nine control and sensitivity tables, four figures and S1–S14. The comparison covered 5,276 keys and 2,640 numbers with maximum absolute difference 0. See [verification](baseline_verification.json).
+
+Independent arithmetic on S1 checks 1,504+13+78+349 = 1,944 fields, 452+8+48+212 = 720 captures and 197+5+25+133 = 360 IDs. S1c gives 145−115 = 30 extra errors and 499−465 = 34 extra correct decisions. Gate-only transitions, proxy matching and fixed-point counts reproduce six hidden applications, four linked crop errors and 134/137. They do not verify private OCR outputs. The 80 retrospective guard directions include the reverse comparisons.

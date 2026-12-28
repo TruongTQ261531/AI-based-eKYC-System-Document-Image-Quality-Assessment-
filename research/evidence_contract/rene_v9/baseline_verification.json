@@ -1,0 +1,48 @@
+{
+  "manifest": 74,
+  "fields": 3144,
+  "reader_rows": 15720,
+  "flat": 134,
+  "fixed": 137,
+  "transitions": {
+    "Field": [
+      1504,
+      13,
+      78,
+      349
+    ],
+    "Capture": [
+      452,
+      8,
+      48,
+      212
+    ],
+    "Physical ID": [
+      197,
+      5,
+      25,
+      133
+    ]
+  },
+  "extra": {
+    "error": 30,
+    "correct": 34
+  },
+  "ap": 39,
+  "supported": 23,
+  "suppressed": 17,
+  "orderings": 936,
+  "statistics": {
+    "keys_checked": 5276,
+    "numeric_cells": 2640,
+    "max_abs_difference": 0.0
+  },
+  "unit_tests_passed": 20,
+  "application_hidden": 6,
+  "proxy_crop_regressions": 4,
+  "retrospective_guard_directions": 80,
+  "original_queues": 40,
+  "bootstrap_draws_requested_per_queue": 5000,
+  "control_tables": 9,
+  "figures": 4
+}
