@@ -1,0 +1,16 @@
+panel,unit,old,new,fields,clusters,event_clusters,effective_event_clusters,disagreements,regressions,flagged_regressions,recall,reviews,incumbent_hits,joint_hits,gain_pp
+M519-TEST,template,rapid_v4,rapid_v5,750,33,14,11.30769231,414,21,18,0.8571428571,83,11,17,28.57142857
+M519-TEST,template,rapid_v5,pp_v6,750,33,9,9,320,9,5,0.5555555556,64,8,7,-11.11111111
+M519-TEST,template,rapid_v4,pp_v6,750,33,9,9,390,9,4,0.4444444444,78,5,4,-11.11111111
+M519-PROSP,template,rapid_v4,rapid_v5,750,33,16,12.37373737,406,35,30,0.8571428571,81,24.33333333,28,10.47619048
+M519-PROSP,template,rapid_v5,pp_v6,750,33,10,9,327,12,6,0.5,65,8,9,8.333333333
+M519-PROSP,template,rapid_v4,pp_v6,750,33,7,6.230769231,374,9,5,0.5555555556,75,7,8,11.11111111
+M20-SHARED,physical_ID,rapid_v4,rapid_v5,1492,319,7,7,132,7,7,1,26,0,7,100
+M20-SHARED,physical_ID,rapid_v5,pp_v6,1492,319,4,3.571428571,17,5,1,0.2,3,1,2,20
+M20-SHARED,physical_ID,rapid_v4,pp_v6,1492,319,2,1.8,129,3,1,0.3333333333,26,0,2,66.66666667
+M20-ALL,physical_ID,rapid_v4,rapid_v5,1644,328,10,10,165,10,10,1,33,0.5,10,95
+M20-ALL,physical_ID,rapid_v5,pp_v6,1644,328,6,5.444444444,45,7,2,0.2857142857,9,5,5,0
+M20-ALL,physical_ID,rapid_v4,pp_v6,1644,328,2,1.8,166,3,1,0.3333333333,33,0,2,66.66666667
+M20-ALL-minus-SHARED,physical_ID,rapid_v4,rapid_v5,152,85,3,3,33,3,3,1,7,0,2,66.66666667
+M20-ALL-minus-SHARED,physical_ID,rapid_v5,pp_v6,152,85,2,2,28,2,1,0.5,6,1,1,0
+M20-ALL-minus-SHARED,physical_ID,rapid_v4,pp_v6,152,85,0,,37,0,0,,7,0,0,
