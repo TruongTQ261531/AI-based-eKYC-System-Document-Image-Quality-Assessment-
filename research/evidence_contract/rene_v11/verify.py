@@ -22,7 +22,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-for script in (X/'local/package.py',X/'tests/test_controls.py',B/'scripts/audit11.py',I/'score.py'):
+for script in (P/'figures/draw.py',P/'update_tables.py',X/'local/package.py',X/'tests/test_controls.py',B/'scripts/audit11.py',I/'score.py'):
     subprocess.run([sys.executable,'-B',script],check=True)
 report = read(B/'reference/audit11.json')
 s = report['studio']
@@ -57,3 +57,6 @@ assert not any(p.suffix in ('.onnx','.yml','.jpg','.png','.whl') for p in B.rglo
 assert (P/'references.bib').read_bytes()==(R/'manuscript_v10/references.bib').read_bytes()
 assert digest(X/'artifact/reviewer_artifact_v11.zip')==read(X/'artifact/artifact_sha256_manifest.json')['zip_sha256']
 print('Verified v11 historical checks, corrected labels, control traces, local package and release PDFs.')
+public = read(X/'reports/download.json')
+assert not public['blind_host_verified'] and len(public['files'])==4
+assert all(digest(R/k)==v for k,v in public['files'].items())
