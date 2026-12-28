@@ -1,0 +1,9 @@
+# Sensitivity checks
+
+The primary contrast holds both cutoffs fixed. Other inferences here are exploratory. See composition_robustness/statistical_sensitivity_v10.csv for all 20 standalone comparisons. Under cluster deletion and Holm adjustment within each five-reader panel, three adjusted decisions change. On Shared and All the v6 loss remains negative but adjusted p rises from .0040 and .0020 to .0696 and .0775. On PROSP Tesseract .0432 becomes .0696.
+
+The transductive batch hybrid reconstructed on the evaluation distribution reproduces 20 aggregate AUROCs. Deletion refits ranks within the retained panel. For v6 the Shared and All batch contrasts against confidence are −9.31 and −3.95 pp. The streaming hybrid uses a development reference and remains unavailable at field level. Batch results cannot repair the missing reference.
+
+Bounds use aggregate taxonomy counts. On PROSP v5 to v6, ignoring case alone permits 12–13 regressions. Also ignoring whitespace permits 0–17. Event assignments and original strings are unknown. The clipping study measures synthetic perturbations of already selected boxes. On the 76 IDs contributing both types of boxes, 246 shared crops had zero breaks and two repairs, 118 additional crops had two breaks and ten repairs. Selection and recognition remain confounded.
+
+The post-review guard_scoring.py checks historical decisions and changes only the interpretation of the reference error category. Each of six scenarios contains all 80 dependent directions. On excluding date-format errors the four studio T4-only detections become false stops. Confidence misses decrease from five to one, false stops rise from zero to two. T4 misses stay at two, false stops rise from two to eight. This is an extreme recoding without semantic adjudication. Preserve the historical endpoints.

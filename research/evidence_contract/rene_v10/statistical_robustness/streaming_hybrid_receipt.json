@@ -1,0 +1,9 @@
+{
+  "task": "streaming_hybrid",
+  "status": "BLOCKED_INPUT",
+  "complete": false,
+  "test": "Recomputed 20 test-batch contrasts with deletion reranking. Separate score construction.",
+  "missing": "Original per-field streaming hybrid values or unlabelled DEV headroom and confidence ECDFs",
+  "claim": "Streaming results are aggregate-only. No streaming jackknife.",
+  "outputs_from_new_inference": []
+}
