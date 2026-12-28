@@ -1,0 +1,6 @@
+engine,acc_pct,B0_mobilenet_clean_auroc,B0_mobilenet_clean_aurc,B1b_tenengrad_cgdiqa_auroc,B1b_tenengrad_cgdiqa_aurc,B2_native_conf_auroc,B2_native_conf_aurc,B3c_na_fixed_tta_bin_auroc,B3c_na_fixed_tta_bin_aurc,CTRL_grid6_ex_bin_auroc,CTRL_grid6_ex_bin_aurc,CTRL_grid12_ex_bin_auroc,CTRL_grid12_ex_bin_aurc,B4b_msce_gbdt_in_ver_auroc,B4b_msce_gbdt_in_ver_aurc,OUR_na_codh_t2_fast_auroc,OUR_na_codh_t2_fast_aurc,OUR_na_codh_t4_bin_auroc,OUR_na_codh_t4_bin_aurc,OUR_hybrid_stream_t4_auroc,OUR_hybrid_stream_t4_aurc
+PP-OCRv4,39.20,0.4822,0.5743,0.8084,0.3889,0.8696,0.3677,0.8763,0.3666,0.9136,0.3141,0.9327,0.2964,0.9132,0.3076,0.9248,0.3164,0.9325,0.3013,0.9128,0.3217
+PP-OCRv5,48.00,0.4903,0.4866,0.8307,0.3041,0.9565,0.1975,0.9481,0.2174,0.9532,0.1989,0.9616,0.1949,0.9510,0.2040,0.9658,0.1910,0.9680,0.1886,0.9703,0.1875
+PP-OCRv6,55.07,0.4675,0.4214,0.8443,0.2172,0.9411,0.1529,0.8820,0.2155,0.9411,0.1616,0.9554,0.1586,0.9349,0.1561,0.9549,0.1585,0.9591,0.1584,0.9639,0.1399
+EasyOCR,17.47,0.4549,0.8071,0.8303,0.6849,0.9641,0.5528,0.9586,0.5687,0.9096,0.5964,0.9391,0.5848,0.9654,0.5525,0.9563,0.5761,0.9592,0.5744,0.9741,0.5423
+Tesseract v5.5,23.07,0.5411,0.7025,0.8110,0.6132,0.9363,0.4744,0.9580,0.4713,0.9264,0.4874,0.9505,0.4710,0.9506,0.4716,0.9438,0.4842,0.9587,0.4668,0.9635,0.4595
