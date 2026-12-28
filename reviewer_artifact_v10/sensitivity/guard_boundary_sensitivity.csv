@@ -1,0 +1,16 @@
+band,signal,n,TP,FP,TN,FN,stopped,fields_withheld_if_stopped,ceiling_without_reuse
+all,confidence,80,33,0,42,5,33,36202,0
+all,T2,80,36,0,42,2,36,41724,1298080
+all,T4,80,36,2,40,2,38,44860,2410720
+non_degrading,confidence,40,0,0,40,0,0,0,0
+non_degrading,T2,40,0,0,40,0,0,0,649040
+non_degrading,T4,40,0,0,40,0,0,0,1205360
+mild,confidence,2,0,0,2,0,0,0,0
+mild,T2,2,0,0,2,0,0,0,43904
+mild,T4,2,0,2,0,0,2,3136,81536
+boundary,confidence,3,3,0,0,0,3,3886,0
+boundary,T2,3,3,0,0,0,3,3886,54404
+boundary,T4,3,3,0,0,0,3,3886,101036
+severe,confidence,35,30,0,0,5,30,32316,0
+severe,T2,35,33,0,0,2,33,37838,550732
+severe,T4,35,33,0,0,2,33,37838,1022788

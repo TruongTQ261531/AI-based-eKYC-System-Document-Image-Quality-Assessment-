@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\caption{Transfer at 5\% target risk across ten directions per population. Coverage averages all directions. Excess is the largest risk overrun among nonempty selections.}
+\label{tab:transfer}
+\centering
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Native confidence} & \multicolumn{3}{c}{Optical headroom (T4)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Population & Rule & Empty / 10 & Mean cov. (\%) & Excess (pp) & Empty / 10 & Mean cov. (\%) & Excess (pp) \\
+\midrule
+M519-PROSP & Raw & 5 & 12.39 & 2.72 & 3 & 12.92 & 95.00 \\
+ & Guarded & 7 & 4.93 & 1.02 & 7 & 10.36 & 0.00 \\
+\addlinespace
+M519-TEST & Raw & 5 & 12.59 & 4.14 & 4 & 13.37 & 25.00 \\
+ & Guarded & 7 & 5.03 & 1.79 & 7 & 10.69 & 2.63 \\
+\addlinespace
+M20-SHARED & Raw & 3 & 69.14 & 17.32 & 2 & 74.89 & 17.32 \\
+ & Guarded & 6 & 25.27 & 0.00 & 6 & 27.23 & 0.00 \\
+\addlinespace
+M20-ALL1644 & Raw & 3 & 68.75 & 20.00 & 2 & 74.36 & 20.00 \\
+ & Guarded & 6 & 24.88 & 0.00 & 6 & 26.82 & 0.00 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\footnotesize Guarded aligns scores and applies the T4 stop. See H5 for alignment alone and H11 for guard decisions.
+\end{table*}
