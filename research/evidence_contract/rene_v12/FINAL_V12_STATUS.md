@@ -33,3 +33,17 @@ Run the author checks from the [build instructions](../../../manuscript_v12/READ
 ## Follow-up checks
 
 The original [G13 transform](../../e2e_pipeline.py) passes a white border to OpenCV. The [historical M20 replay](../novelty_expansion/run_m20_confirmatory.py) and Desktop11 use the default black border with the saved inverse. Both historical source digests and the error location inform the new diagnostic. No alternative pixels are admitted without the complete locked view digest. [Public replay receipt](receipts/public_replay.json) documents checks using the first published v12 archive. The present ZIP adds S27 and the full online comparison.
+
+## Controlled check of the view mismatch
+
+After the Windows operator located the error at the view hash check, we compared OpenCV 4.11.0.86 and 5.0.0.93 with NumPy 2.4.6 held fixed. The [diagnostic](view_probe.py) uses the first 48 of 51 hash-pinned photos in lexical order, including index 00. This reproduces the order of the initial debugging check. It differs from the S23 roster. Each input has an artificial perspective transformation fixed in code. Neither document text nor scores enter the test.
+
+Both environments gave byte-identical decodes on 48/48 images. With the same inverse matrix the warped pixels differed on 48/48. For an additional test we used a forward transform and white padding under the G13 OpenCV version to generate a control target, saving its inverse. Inverse replay with default padding reproduced 48/48 target hashes in the matched environment and 0/48 in the earlier environment. See the [aggregate receipt](receipts/view_probe.json). This isolates a compatibility issue for the tested transformation and builds. The 720 historical observations were unavailable here. This experiment verifies zero historical links.
+
+To reproduce in private, use two Python 3.12 environments with NumPy 2.4.6. Install opencv-python 4.11.0.86 in the first and 5.0.0.93 in the second. From this directory run the following with the authorized S21 image cache. Individual digests stay in memory.
+
+~~~sh
+python view_probe.py /path/to/cache /path/to/earlier/python /path/to/locked/python
+~~~
+
+The Windows CI job extracts the published Desktop12 archive, parses the launcher, installs the package requirements and exercises the Python entry points on synthetic images and an empty checkout. Validation with the original private checkout requires its operator receipt. The operator should keep private logs and manifests local.

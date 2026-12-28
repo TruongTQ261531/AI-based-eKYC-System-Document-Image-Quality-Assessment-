@@ -50,3 +50,35 @@ jobs:
           latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex
           (cd supplementary && latexmk -g -pdf -interaction=nonstopmode -halt-on-error supplementary_results.tex)
           python check_pdfs.py
+  desktop:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - name: Exercise the packaged G13 checks without private inputs
+        shell: pwsh
+        run: |
+          $folder = Join-Path $env:RUNNER_TEMP 'Desktop12'
+          $archive = 'research/evidence_contract/rene_v12/local/Desktop12.zip'
+          Expand-Archive -LiteralPath $archive -DestinationPath $folder
+          Set-Location $folder
+          [void][scriptblock]::Create((Get-Content -Raw .\Run.ps1))
+          python -m pip install --only-binary=:all: -r requirements.lock
+          if ($LASTEXITCODE) { throw 'Dependencies' }
+          python -m pip check
+          if ($LASTEXITCODE) { throw 'Incompatible dependencies' }
+          python -B test_view.py
+          if ($LASTEXITCODE) { throw 'View controls' }
+          $empty = New-Item -ItemType Directory (Join-Path $env:RUNNER_TEMP 'empty checkout')
+          $dest = Join-Path $env:RUNNER_TEMP 'empty receipt'
+          python -B recover.py $empty.FullName $dest --ocr
+          if ($LASTEXITCODE) { throw 'Operator receipt' }
+          Expand-Archive -LiteralPath (Join-Path $dest 'return12.zip') -DestinationPath $dest
+          $receipt = Get-Content -Raw (Join-Path $dest 'receipt.json') | ConvertFrom-Json
+          if ($receipt.geometry -ne 'BLOCKED_INPUT' -or $receipt.linkage -ne 'BLOCKED_INPUT') { throw 'Missing input passed' }
+          if ($receipt.environment.'opencv-python' -ne '5.0.0.93') { throw 'OpenCV pin' }
