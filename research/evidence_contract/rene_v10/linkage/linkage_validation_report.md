@@ -1,0 +1,7 @@
+# Missing crosswalk
+
+The scan of five frozen Git references covered 357 commits, 3,427 historical paths, 3,485 blobs and 805 ZIP members. Nine joint mentions of capture_idx and fidx were found. They describe code, audits or tests. None supplies the historical roster and both row sets. No original cache filenames were recovered. The private Windows checkout described by the owner is outside this workspace. A GitHub Actions download also failed at the storage endpoint. That failed request cannot rule out other caches.
+
+The extraction code keys rows by split, capture index, role and matched token boxes. Retrieve the original frozen roster, owner-specific token predictions, source hashes, ordered m20_metadata and reader rows including fidx from one authenticated run. Replay geometry and verify aliases using linkage_protocol.md before inspecting outcomes. The earlier private tool and its tests are retained in rene_v9/linkage. The public crosswalk contains only its header. The collision report gives missingness separately for six hidden cases and the marginal one. Missing keys make independent ambiguity unobservable.
+
+The rerun in linkage_sensitivity.csv reproduces the score-only association. Four regressions, one unchanged wrong and one unchanged correct prediction occur under four-score matching. Confidence alone at two decimals permits one to four regressions and zero to four drops. This result cannot attribute the original failures to a reader or detector.

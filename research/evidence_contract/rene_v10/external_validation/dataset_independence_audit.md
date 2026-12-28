@@ -1,0 +1,7 @@
+# Independent unit audit
+
+Discovery was bounded to six new leads, a refresh of the MIDV-Holo provider record and direct checks of six links. The 13 previous rows retain their v9 descriptions. Status codes here apply to this specific protocol. The README snapshots identify what providers state. They cannot certify the contents of uninspected downloads. The direct checks in download_checks.txt failed at the network boundary. No accounts, datasets or requests to providers were created.
+
+MIDV-Holo documents mobile footage, frame lineage and type-level markup for 700 clips from 20 blanks. The visible schema identifies a document boundary and type. It does not establish field quadrangles or reference strings. The 20 blanks need an alias check against historical source material, a mapping of copies to templates and adjudicated text. Real captures of artificial documents do not create a new underlying template per clip. The stated CC BY-SA 2.5 terms need review for each component and proposed redistribution. The paper and full download could not be independently inspected here. Keep this lead blocked pending those checks.
+
+SpotBID composites BID documents into sampled SmartDoc frames, so neither video capture nor independence of the substituted content can be inferred. Rendering synthetic fields alone cannot supply the acquisition process. A new release of a known source requires a full prior-exposure index. In particular, distinct field codes do not remove the 33 shared templates and clip overlap of the mobile panels.

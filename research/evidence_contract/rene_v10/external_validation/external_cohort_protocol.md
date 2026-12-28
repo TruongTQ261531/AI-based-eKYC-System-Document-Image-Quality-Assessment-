@@ -1,0 +1,20 @@
+# External field regression study, version 10
+
+Prospective internal protocol. No enrollment or inference has occurred. This extension incorporates the immutable [v9 protocol](../../rene_v9/external_validation/external_validation_protocol.md) and [follow-up enrollment schema](../../rene_followup/README.md). Keep the parent protocol digest and the v10 manifest with a trusted custodian before opening outcomes. Each subsequent input freeze yields a separate receipt. Deleting a run or moving the input tree defeats a local single-use marker, so the custodian also records attempts across workspaces.
+
+## Eligibility and endpoint
+
+Use one rights-cleared, prelisted source of new templates of fictitious IDs physically filmed by mobile devices. Development, prior exposure, reference reuse, aliases, ambiguous copies and duplicates are exclusions across the entire study. Check near-duplicates manually before enrollment. Keep all eligible clips and one eligible frame per clip by lowest encoded image SHA-256, then frame ID. Require independent official or adjudicated truth, clockwise card and field quadrangles, visible single-line compatible script and 4–24 normalized characters with a digit. Preserve case after NFC and whitespace collapse. Declare exclusions before any ordering. An empty reader output remains in the denominator. Operational failures stop the run.
+
+Primary endpoint is joint T4 minus incumbent T4 Recall@20% in percentage points on all differing predictions, including double errors. Count old correct to new incorrect. Rank descending by incumbent headroom times one minus candidate headroom versus incumbent headroom. Round to nearest even with minimum one on a nonempty queue and split boundary ties proportionally. Reference answers never enter ranking. Keep the parent secondary diagnostics descriptive. No calibration, cutoff changes, sample expansion or tuning.
+
+Use PP-OCRv5 Latin Mobile and PP-OCRv6 Medium, G13 asset hashes, dictionary and detector pin, CPU RapidOCR 1.4.4 and ONNX Runtime 1.22.1 with four intra-op threads and one inter-op thread. Batch one on the 1,000-pixel card warp and 14% field padding. Use the parent null anchor and optical axes. Use 5,000 paired template draws including zero-queue templates, seed 20261226, recomputing ranks and budget. Report the two-sided 95% percentile interval only with at least ten templates per class and 99% valid draws. No recall without regressions. Ten points is a design target. Zero in the interval leaves uncertainty. Sample-size scenarios inform feasibility only. A small or materially different cohort remains exploratory.
+
+## Private execution
+
+Use the pinned follow-up environment. Run python -B external_validation_runner.py verify, then audit --input INPUT, lock --input INPUT --assets ASSETS --work NEW, and run with the same arguments plus --receipt SHA256 from lock. Keep all directories outside any repository. Preserve failed attempts. The following inputs supplement the parent study, history and frames files.
+
+* independence.json and prior_crops.sha256 follow the v9 check_population contract. Supply complete independent review and prior shape-prefixed BGR crop digests. The parent performs exact image, decoded-pixel, ID, template, clip, field and crop checks.
+* rights.json needs nonempty source, version, license, review_record and boolean research_authorized, aggregate_release_authorized, identity_aliases_reviewed and all_exclusions_logged set to true. Keep supporting documents privately. Software can bind an attestation but cannot certify the underlying license or historical completeness.
+* sampling.jsonl lists every candidate using clip, frame, sha256 and boolean eligible. Excluded rows must have a nonempty reason. A custodian checks source completeness, authorizations, provenance.md and possible perceptual aliases before supplying these files. Freeze before inference. No frame can occur twice.
+* Inspect disclosure risk before any publication of aggregates. Do not distribute private receipts, single-case breakdowns, identifiers, images, reader strings or licenses.
