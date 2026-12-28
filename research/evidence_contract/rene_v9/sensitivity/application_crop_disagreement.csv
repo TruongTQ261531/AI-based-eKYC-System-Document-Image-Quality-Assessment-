@@ -1,0 +1,8 @@
+case,linkage,application,application_mechanism,application_case_only,application_box,crop,crop_predictions_equal,crop_h_change,crop_h_decrease
+Hidden 1,PROXY_ONLY,C->E,homoglyph_confusion,False,shared,C->E,False,0.10879629629629606,0
+Hidden 2,PROXY_ONLY,C->E,homoglyph_confusion,False,shared,C->E,False,0.5856481481481481,0
+Hidden 3,PROXY_ONLY,C->E,homoglyph_confusion,False,shared,C->E,False,0.0810185185185186,0
+Hidden 4,PROXY_ONLY,C->E,case_only,True,shared,E->E,True,0.46064814814814814,0
+Hidden 5,PROXY_ONLY,C->E,case_only,True,shared,C->E,False,0.0,0
+Hidden 6,PROXY_ONLY,C->E,truncation_or_extra_token,False,shared,C->C,True,0.11752136752136755,0
+Separate marginal,PROXY_ONLY,transfer-only error,truncation_or_extra_token,False,pp-v6_only,E->C,False,0.4042850378787879,0

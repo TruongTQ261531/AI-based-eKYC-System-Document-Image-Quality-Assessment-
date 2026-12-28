@@ -1,0 +1,8 @@
+family,target,scope,decision
+R,AUROC T4 minus confidence = 0,five readers per population,two-sided jackknife t with within-panel Holm
+Q,A1 and A3 fixed review recall contrasts,two adjacent upgrades by four panels by three budgets,descriptive intervals only
+W,strict signed T4 warning,three within-family directions by four panels,descriptive intervals only
+D,difference in warning recall,within-panel jointly resampled directions,descriptive intervals only
+M,warning versus ranking at matched workload,ten alternatives per direction and panel,descriptive intervals only
+U,utility and dominance,three budgets and two cache assumptions,exploratory point scenarios
+M2,Joint versus incumbent T2 at matched depth,three within-family directions by four panels by three budgets,post-review pointwise descriptive intervals only
