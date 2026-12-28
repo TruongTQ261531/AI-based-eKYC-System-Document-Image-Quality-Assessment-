@@ -1,0 +1,33 @@
+{
+  "required": [
+    "cluster_id",
+    "field_id",
+    "h_0q_pixel_gate",
+    "h_opt_t2",
+    "h_opt_t4",
+    "in_m20_shared",
+    "is_correct",
+    "native_conf",
+    "null_exact_fp",
+    "pred_equiv_group",
+    "reader",
+    "suite"
+  ],
+  "additionalProperties": false,
+  "readers": [
+    "easyocr_en_g2",
+    "pp_v6",
+    "rapid_v4",
+    "rapid_v5",
+    "tesseract_v5"
+  ],
+  "primary_key": [
+    "field_id",
+    "reader"
+  ],
+  "binary": [
+    "is_correct",
+    "null_exact_fp",
+    "in_m20_shared"
+  ]
+}

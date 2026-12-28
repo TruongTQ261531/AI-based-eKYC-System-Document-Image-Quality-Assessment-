@@ -1,0 +1,31 @@
+{
+  "archive": "baba0989c9a09a95df9529af4103a91027a376b83599dfe801659e11cb93afba",
+  "desktop": "24715a93b1bce10fae5d6dba4967698337d1a2f95bb58a3388679dc7a678d6d2",
+  "replay": "PASS",
+  "command": "python -B reproduce_all.py --build",
+  "tests": [
+    22,
+    5,
+    6,
+    14
+  ],
+  "historical_queues": 40,
+  "bootstrap_draws_per_queue": 5000,
+  "verified_v9_tables": 38,
+  "verified_v10_outputs": 25,
+  "paired_ocr": {
+    "repeat": "same environment, extracted archive",
+    "scores_sha256": "50c6ac9f8d97212ceb578e300274e236d417d708a0b774002122247ed9a1f567",
+    "rows": 192,
+    "readable": 190,
+    "images": 96,
+    "transcribed_ids": 48,
+    "development_ids": 12,
+    "analysis_ids": 36,
+    "exact_scores": true,
+    "duration_comparison": false
+  },
+  "historical_ocr_reproduced": false,
+  "independent_validation": false,
+  "windows_recovery": "PENDING"
+}

@@ -1,0 +1,146 @@
+{
+  "render_window": {
+    "dev": 72,
+    "test": 288,
+    "strict": {
+      "old": {
+        "errors": 35,
+        "auc": {
+          "conf": 0.66358,
+          "t4": 0.56669,
+          "entropy": 0.67804,
+          "gini": 0.66064,
+          "margin": 0.65071,
+          "minimum": 0.69351
+        }
+      },
+      "new": {
+        "errors": 20,
+        "auc": {
+          "conf": 0.78545,
+          "t4": 0.55625,
+          "entropy": 0.76884,
+          "gini": 0.78246,
+          "margin": 0.79067,
+          "minimum": 0.82127
+        }
+      },
+      "disagreements": 21,
+      "reviews": 4,
+      "regressions": 3,
+      "hits": {
+        "conf": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "t2": [
+          0.0,
+          0.3333,
+          0.0
+        ],
+        "t4": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "entropy": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "margin": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "gini": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "minimum": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "fold": {
+      "old": {
+        "errors": 34,
+        "auc": {
+          "conf": 0.65204,
+          "t4": 0.55188,
+          "entropy": 0.66686,
+          "gini": 0.64926,
+          "margin": 0.63884,
+          "minimum": 0.6855
+        }
+      },
+      "new": {
+        "errors": 20,
+        "auc": {
+          "conf": 0.78545,
+          "t4": 0.55625,
+          "entropy": 0.76884,
+          "gini": 0.78246,
+          "margin": 0.79067,
+          "minimum": 0.82127
+        }
+      },
+      "disagreements": 20,
+      "reviews": 4,
+      "regressions": 3,
+      "hits": {
+        "conf": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "t2": [
+          0.0,
+          0.3333,
+          0.0
+        ],
+        "t4": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "entropy": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "margin": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "gini": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "minimum": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "old_threshold": {
+      "dev_accept": 58,
+      "cut": 0.9204748604032729,
+      "test_new_accept": 285,
+      "test_new_wrong": 20
+    },
+    "new_threshold": {
+      "dev_accept": 58,
+      "cut": 0.9545819958051046,
+      "test_new_accept": 262,
+      "test_new_wrong": 13
+    }
+  }
+}
