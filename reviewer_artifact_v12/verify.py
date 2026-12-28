@@ -1,0 +1,80 @@
+"""Verify from an extracted reviewer archive. No network or credentials."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parent
+PREVIOUS = 'baba0989c9a09a95df9529af4103a91027a376b83599dfe801659e11cb93afba'
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate():
+    from analyze import doc,midv
+    subprocess.run([sys.executable,'-B','tables.py'],cwd=ROOT,check=True)
+    inputs = json.loads((ROOT/'images.json').read_bytes())
+    assert len(set(inputs))==len(inputs)==1800
+    result = ROOT/'results'
+    exposure = json.loads((result/'exposure.json').read_bytes())
+    assert exposure['test']['shared_with_either']==dict(document=0,file=0,number=0,scene=1472,template=9)
+    for task,method in [('doc',doc),('midv',midv)]:
+        data = json.loads((result/(task+'_scores.json')).read_bytes())
+        report = method(data)
+        assert report==json.loads((result/(task+'_summary.json')).read_bytes())
+        if task=='doc':
+            assert (report['total']['ok']['n'],report['distinct_scenes'])==(1800,1568)
+            assert all(set(i)<=set(['unit','template','outside','scene','primary','other','narrow','detector']) for i in data)
+            assert all(all(k not in s for k in ('truth','pred','text','name','filename')) for i in data
+                       for s in (i['primary'],i['primary']['old'],i['primary']['new']))
+            assert report['queue']['calls']['exact_weights']
+            native = json.loads((result/'wrapper.json').read_bytes())
+            assert native['scores_compared']==3600 and native['identical_flags_and_confidence']
+            assert max(native['max_absolute_probability_sum_residual'])<=.0001
+            live = json.loads((result/'live_check.json').read_bytes())
+            pick = {}
+            for r in data:
+                if r['primary']['disagree']:
+                    pick.setdefault(r['template'],r['unit'])
+            assert live['units']==list(pick.values()) and live['same_weights']
+            from analyze import review
+            check = review([data[j]['primary'] for j in live['units']])
+            assert live['reviews']==check['reviews']
+            for policy in ('full','progressive'):
+                assert check['calls'][policy]==live[policy+'_extra_calls']
+        else:
+            assert [r['unit'] for r in data if r['split']=='test' and not all(r['ok'])]==[13,16]
+    print('Verified input roster, complete denominators, score summaries and scheduler fixture.',flush=True)
+
+
+def run(new,build):
+    for line in (ROOT/'MANIFEST.sha256').read_text().splitlines():
+        sha,name = line.split('  ')
+        path = (ROOT/name).resolve()
+        assert path.is_relative_to(ROOT) and digest(path)==sha
+    assert digest(ROOT/'historical.zip')==PREVIOUS
+    validate()
+    subprocess.run([sys.executable,'-B','tests.py'],cwd=ROOT,check=True)
+    if not new:
+        with tempfile.TemporaryDirectory() as tmp:
+            with ZipFile(ROOT/'historical.zip') as z:
+                assert z.testzip() is None
+                z.extractall(tmp)
+            subprocess.run([sys.executable,'-B','reproduce_all.py']+(['--build'] if build else []),
+                           cwd=Path(tmp)/'reviewer_artifact_v11',check=True)
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError('Enable assertions')
+    p = argparse.ArgumentParser()
+    p.add_argument('--new-only',action='store_true')
+    p.add_argument('--build',action='store_true')
+    a = p.parse_args()
+    run(a.new_only,a.build)

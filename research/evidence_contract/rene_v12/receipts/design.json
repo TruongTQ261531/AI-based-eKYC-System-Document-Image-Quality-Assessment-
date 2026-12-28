@@ -1,0 +1,24 @@
+{
+  "design_commit": "bbfcd2190fcdcb985585e8b899339255b68c88ca",
+  "parent": "b362e0d7f600b388859de88a93d8e8492612e9df",
+  "scope": "Synthetic shift to DocXPand-25k and repeated MIDV extraction controls",
+  "independent_registration": false,
+  "official_release": "https://github.com/QuickSign/docxpand/releases/tag/v1.0.0",
+  "release_date": "2024-01-25",
+  "license": "CC BY-NC-SA 4.0 for DocXPand-25k. Source images and transcriptions excluded from redistribution.",
+  "input_total_bytes": 18342075661,
+  "g13_assets_checked": 3,
+  "registry_substitution": false,
+  "private_capture_links_verified": 0,
+  "historical_development_refit": false,
+  "historical_timing_repeated": false,
+  "prior_latent_training_exposure": "UNKNOWN",
+  "eligible_physical_replication": false,
+  "technical_interruption": {
+    "completed_prefix": 600,
+    "prefix_jsonl_sha256": "0a63e158b7568d0b9fb9a4b98171f7376cdcb43fd984797841464216429dba86",
+    "issue": "Float32 posterior sum was 1.0000204 on record 601 for the 18710-class decoder",
+    "change": "Guard sums probabilities in float64 and requires absolute deviation <= 0.0001. The scoring arithmetic, weights, thresholds and sample remain fixed.",
+    "excluded_rows": 0
+  }
+}

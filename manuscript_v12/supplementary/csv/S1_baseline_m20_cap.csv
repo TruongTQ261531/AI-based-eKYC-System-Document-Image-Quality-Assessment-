@@ -1,0 +1,9 @@
+panel,row,col1,col2,col3,col4,total
+Panel A,Field,1504,13,78,349,1944
+Panel A,Capture,452,8,48,212,720
+Panel A,Physical ID,197,5,25,133,360
+Panel B,Conf cutoff (>=0.8694/0.9018),499/145,465/115,+30 (+4.17 pp),95% CI 2.89-5.45 pp,720
+Panel B,Stacked qual+schema bound,conf-only: +30,err: 11-22,11-22 (1.53-3.06 pp),post-hoc bound,720
+Panel B,Stacked + required presence,conf-only: +30,upper: 3,0-3 (0-0.42 pp),post-hoc bound,720
+Panel B,Whole-card MobileNetV3,456/257,497/216,--,fixed gate,720
+Panel B,Common quality+schema,456/102,497/100,see Table S8,fixed gate,720

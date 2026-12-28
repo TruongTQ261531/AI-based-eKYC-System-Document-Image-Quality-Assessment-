@@ -1,0 +1,1035 @@
+{
+  "total": {
+    "ok": {
+      "n": 1800,
+      "old": 1180,
+      "new": 1335,
+      "regressions": 49,
+      "fixes": 204,
+      "delta_pp": 8.611111
+    },
+    "fold": {
+      "n": 1800,
+      "old": 1182,
+      "new": 1335,
+      "regressions": 50,
+      "fixes": 203,
+      "delta_pp": 8.5
+    }
+  },
+  "outside": 64,
+  "distinct_scenes": 1568,
+  "queue": {
+    "n": 503,
+    "regressions": 49,
+    "reviews": 101,
+    "hits": {
+      "conf": [
+        26.0,
+        1.0,
+        2.0
+      ],
+      "minimum": [
+        22.0,
+        4.0,
+        19.0
+      ],
+      "entropy": [
+        31.0,
+        1.0,
+        1.0
+      ],
+      "gini": [
+        27.0,
+        1.0,
+        3.0
+      ],
+      "margin": [
+        24.0,
+        1.0,
+        4.0
+      ],
+      "t2": [
+        23.0,
+        3.9333,
+        21.0
+      ],
+      "t4": [
+        21.8,
+        5.0,
+        25.0
+      ]
+    },
+    "calls": {
+      "full": [
+        6539,
+        6539
+      ],
+      "lazy": [
+        6539,
+        3744
+      ],
+      "progressive": [
+        4982,
+        4436
+      ],
+      "exact_weights": true,
+      "calls_saved": 3660,
+      "saved_pct": 27.9859
+    },
+    "delta_recall_pp": {
+      "A1": -2.040816,
+      "A3": 6.530612
+    },
+    "uniform_hits": 9.839
+  },
+  "by_template": {
+    "ID_CARD_TD1_A": {
+      "ok": {
+        "n": 200,
+        "old": 167,
+        "new": 174,
+        "regressions": 2,
+        "fixes": 9,
+        "delta_pp": 3.5
+      },
+      "fold": {
+        "n": 200,
+        "old": 167,
+        "new": 174,
+        "regressions": 2,
+        "fixes": 9,
+        "delta_pp": 3.5
+      },
+      "without": 9.25,
+      "outside": 0,
+      "queue": {
+        "n": 11,
+        "regressions": 2,
+        "reviews": 2,
+        "hits": {
+          "conf": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "entropy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gini": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "margin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "t2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "t4": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "calls": {
+          "full": [
+            143,
+            143
+          ],
+          "lazy": [
+            143,
+            104
+          ],
+          "progressive": [
+            92,
+            86
+          ],
+          "exact_weights": true,
+          "calls_saved": 108,
+          "saved_pct": 37.7622
+        },
+        "delta_recall_pp": {
+          "A1": 0.0,
+          "A3": 0.0
+        },
+        "uniform_hits": 0.3636
+      }
+    },
+    "ID_CARD_TD1_B": {
+      "ok": {
+        "n": 200,
+        "old": 145,
+        "new": 159,
+        "regressions": 7,
+        "fixes": 21,
+        "delta_pp": 7.0
+      },
+      "fold": {
+        "n": 200,
+        "old": 145,
+        "new": 159,
+        "regressions": 7,
+        "fixes": 21,
+        "delta_pp": 7.0
+      },
+      "without": 8.8125,
+      "outside": 0,
+      "queue": {
+        "n": 39,
+        "regressions": 7,
+        "reviews": 8,
+        "hits": {
+          "conf": [
+            2.0,
+            1.0,
+            2.0
+          ],
+          "minimum": [
+            1.0,
+            1.0,
+            2.0
+          ],
+          "entropy": [
+            2.0,
+            1.0,
+            1.0
+          ],
+          "gini": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "margin": [
+            2.0,
+            1.0,
+            2.0
+          ],
+          "t2": [
+            2.3333,
+            1.0,
+            1.0
+          ],
+          "t4": [
+            2.0,
+            2.0,
+            3.0
+          ]
+        },
+        "calls": {
+          "full": [
+            507,
+            507
+          ],
+          "lazy": [
+            507,
+            429
+          ],
+          "progressive": [
+            411,
+            375
+          ],
+          "exact_weights": true,
+          "calls_saved": 228,
+          "saved_pct": 22.4852
+        },
+        "delta_recall_pp": {
+          "A1": 14.285714,
+          "A3": 14.285714
+        },
+        "uniform_hits": 1.4359
+      }
+    },
+    "ID_CARD_TD2_A": {
+      "ok": {
+        "n": 200,
+        "old": 159,
+        "new": 181,
+        "regressions": 4,
+        "fixes": 26,
+        "delta_pp": 11.0
+      },
+      "fold": {
+        "n": 200,
+        "old": 159,
+        "new": 181,
+        "regressions": 4,
+        "fixes": 26,
+        "delta_pp": 11.0
+      },
+      "without": 8.3125,
+      "outside": 0,
+      "queue": {
+        "n": 32,
+        "regressions": 4,
+        "reviews": 6,
+        "hits": {
+          "conf": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "minimum": [
+            0.0,
+            2.0,
+            1.0
+          ],
+          "entropy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gini": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "margin": [
+            0.0,
+            2.0,
+            2.0
+          ],
+          "t2": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "t4": [
+            0.0,
+            2.0,
+            1.0
+          ]
+        },
+        "calls": {
+          "full": [
+            416,
+            416
+          ],
+          "lazy": [
+            416,
+            325
+          ],
+          "progressive": [
+            326,
+            308
+          ],
+          "exact_weights": true,
+          "calls_saved": 198,
+          "saved_pct": 23.7981
+        },
+        "delta_recall_pp": {
+          "A1": 25.0,
+          "A3": 25.0
+        },
+        "uniform_hits": 0.75
+      }
+    },
+    "ID_CARD_TD2_B": {
+      "ok": {
+        "n": 200,
+        "old": 2,
+        "new": 22,
+        "regressions": 1,
+        "fixes": 21,
+        "delta_pp": 10.0
+      },
+      "fold": {
+        "n": 200,
+        "old": 3,
+        "new": 22,
+        "regressions": 1,
+        "fixes": 20,
+        "delta_pp": 9.5
+      },
+      "without": 8.4375,
+      "outside": 64,
+      "queue": {
+        "n": 194,
+        "regressions": 1,
+        "reviews": 39,
+        "hits": {
+          "conf": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "minimum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "entropy": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "gini": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "margin": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "t2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "t4": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "calls": {
+          "full": [
+            2522,
+            2522
+          ],
+          "lazy": [
+            2522,
+            884
+          ],
+          "progressive": [
+            2045,
+            1745
+          ],
+          "exact_weights": true,
+          "calls_saved": 1254,
+          "saved_pct": 24.8612
+        },
+        "delta_recall_pp": {
+          "A1": 0.0,
+          "A3": 0.0
+        },
+        "uniform_hits": 0.201
+      }
+    },
+    "PP_TD3_A": {
+      "ok": {
+        "n": 200,
+        "old": 140,
+        "new": 153,
+        "regressions": 11,
+        "fixes": 24,
+        "delta_pp": 6.5
+      },
+      "fold": {
+        "n": 200,
+        "old": 140,
+        "new": 153,
+        "regressions": 11,
+        "fixes": 24,
+        "delta_pp": 6.5
+      },
+      "without": 8.875,
+      "outside": 0,
+      "queue": {
+        "n": 45,
+        "regressions": 11,
+        "reviews": 9,
+        "hits": {
+          "conf": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "minimum": [
+            0.0,
+            1.0,
+            3.0
+          ],
+          "entropy": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "gini": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "margin": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "t2": [
+            4.0,
+            1.0,
+            4.0
+          ],
+          "t4": [
+            5.0,
+            2.0,
+            6.0
+          ]
+        },
+        "calls": {
+          "full": [
+            585,
+            585
+          ],
+          "lazy": [
+            585,
+            429
+          ],
+          "progressive": [
+            486,
+            456
+          ],
+          "exact_weights": true,
+          "calls_saved": 228,
+          "saved_pct": 19.4872
+        },
+        "delta_recall_pp": {
+          "A1": 54.545455,
+          "A3": 9.090909
+        },
+        "uniform_hits": 2.2
+      }
+    },
+    "PP_TD3_B": {
+      "ok": {
+        "n": 200,
+        "old": 164,
+        "new": 178,
+        "regressions": 7,
+        "fixes": 21,
+        "delta_pp": 7.0
+      },
+      "fold": {
+        "n": 200,
+        "old": 164,
+        "new": 178,
+        "regressions": 7,
+        "fixes": 21,
+        "delta_pp": 7.0
+      },
+      "without": 8.8125,
+      "outside": 0,
+      "queue": {
+        "n": 37,
+        "regressions": 7,
+        "reviews": 7,
+        "hits": {
+          "conf": [
+            2.0,
+            1.0,
+            1.0
+          ],
+          "minimum": [
+            2.0,
+            2.0,
+            4.0
+          ],
+          "entropy": [
+            2.0,
+            1.0,
+            1.0
+          ],
+          "gini": [
+            2.0,
+            1.0,
+            1.0
+          ],
+          "margin": [
+            2.0,
+            1.0,
+            1.0
+          ],
+          "t2": [
+            1.5,
+            1.0,
+            3.0
+          ],
+          "t4": [
+            2.0,
+            1.0,
+            2.0
+          ]
+        },
+        "calls": {
+          "full": [
+            481,
+            481
+          ],
+          "lazy": [
+            481,
+            377
+          ],
+          "progressive": [
+            397,
+            379
+          ],
+          "exact_weights": true,
+          "calls_saved": 186,
+          "saved_pct": 19.3347
+        },
+        "delta_recall_pp": {
+          "A1": 0.0,
+          "A3": 0.0
+        },
+        "uniform_hits": 1.3243
+      }
+    },
+    "PP_TD3_C": {
+      "ok": {
+        "n": 200,
+        "old": 55,
+        "new": 114,
+        "regressions": 3,
+        "fixes": 62,
+        "delta_pp": 29.5
+      },
+      "fold": {
+        "n": 200,
+        "old": 56,
+        "new": 114,
+        "regressions": 4,
+        "fixes": 62,
+        "delta_pp": 29.0
+      },
+      "without": 6.0,
+      "outside": 0,
+      "queue": {
+        "n": 107,
+        "regressions": 3,
+        "reviews": 21,
+        "hits": {
+          "conf": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "minimum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "entropy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "gini": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "margin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "t2": [
+            1.0,
+            0.3333,
+            1.0
+          ],
+          "t4": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "calls": {
+          "full": [
+            1391,
+            1391
+          ],
+          "lazy": [
+            1391,
+            832
+          ],
+          "progressive": [
+            1115,
+            977
+          ],
+          "exact_weights": true,
+          "calls_saved": 690,
+          "saved_pct": 24.8023
+        },
+        "delta_recall_pp": {
+          "A1": 0.0,
+          "A3": 0.0
+        },
+        "uniform_hits": 0.5888
+      }
+    },
+    "RP_CARD_TD1": {
+      "ok": {
+        "n": 200,
+        "old": 178,
+        "new": 179,
+        "regressions": 12,
+        "fixes": 13,
+        "delta_pp": 0.5
+      },
+      "fold": {
+        "n": 200,
+        "old": 178,
+        "new": 179,
+        "regressions": 12,
+        "fixes": 13,
+        "delta_pp": 0.5
+      },
+      "without": 9.625,
+      "outside": 0,
+      "queue": {
+        "n": 26,
+        "regressions": 12,
+        "reviews": 5,
+        "hits": {
+          "conf": [
+            5.0,
+            3.0,
+            3.0
+          ],
+          "minimum": [
+            5.0,
+            3.0,
+            3.0
+          ],
+          "entropy": [
+            5.0,
+            3.0,
+            3.0
+          ],
+          "gini": [
+            5.0,
+            3.0,
+            3.0
+          ],
+          "margin": [
+            5.0,
+            3.0,
+            3.0
+          ],
+          "t2": [
+            2.0,
+            4.0,
+            4.0
+          ],
+          "t4": [
+            3.0,
+            4.0,
+            4.0
+          ]
+        },
+        "calls": {
+          "full": [
+            338,
+            338
+          ],
+          "lazy": [
+            338,
+            299
+          ],
+          "progressive": [
+            299,
+            263
+          ],
+          "exact_weights": true,
+          "calls_saved": 114,
+          "saved_pct": 16.8639
+        },
+        "delta_recall_pp": {
+          "A1": -8.333333,
+          "A3": 8.333333
+        },
+        "uniform_hits": 2.3077
+      }
+    },
+    "RP_CARD_TD2": {
+      "ok": {
+        "n": 200,
+        "old": 170,
+        "new": 175,
+        "regressions": 2,
+        "fixes": 7,
+        "delta_pp": 2.5
+      },
+      "fold": {
+        "n": 200,
+        "old": 170,
+        "new": 175,
+        "regressions": 2,
+        "fixes": 7,
+        "delta_pp": 2.5
+      },
+      "without": 9.375,
+      "outside": 0,
+      "queue": {
+        "n": 12,
+        "regressions": 2,
+        "reviews": 2,
+        "hits": {
+          "conf": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "minimum": [
+            1.0,
+            0.0,
+            1.0
+          ],
+          "entropy": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "gini": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "margin": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "t2": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "t4": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "calls": {
+          "full": [
+            156,
+            156
+          ],
+          "lazy": [
+            156,
+            130
+          ],
+          "progressive": [
+            117,
+            108
+          ],
+          "exact_weights": true,
+          "calls_saved": 87,
+          "saved_pct": 27.8846
+        },
+        "delta_recall_pp": {
+          "A1": -50.0,
+          "A3": -50.0
+        },
+        "uniform_hits": 0.3333
+      }
+    }
+  },
+  "range_without_one": [
+    6.0,
+    9.625
+  ],
+  "controls": {
+    "primary": {
+      "ok": {
+        "n": 360,
+        "old": 236,
+        "new": 268,
+        "regressions": 8,
+        "fixes": 40,
+        "delta_pp": 8.888889
+      },
+      "fold": {
+        "n": 360,
+        "old": 236,
+        "new": 268,
+        "regressions": 8,
+        "fixes": 40,
+        "delta_pp": 8.888889
+      }
+    },
+    "other": {
+      "ok": {
+        "n": 360,
+        "old": 216,
+        "new": 222,
+        "regressions": 14,
+        "fixes": 20,
+        "delta_pp": 1.666667
+      },
+      "fold": {
+        "n": 360,
+        "old": 216,
+        "new": 222,
+        "regressions": 14,
+        "fixes": 20,
+        "delta_pp": 1.666667
+      }
+    },
+    "narrow": {
+      "ok": {
+        "n": 360,
+        "old": 230,
+        "new": 258,
+        "regressions": 7,
+        "fixes": 35,
+        "delta_pp": 7.777778
+      },
+      "fold": {
+        "n": 360,
+        "old": 230,
+        "new": 258,
+        "regressions": 7,
+        "fixes": 35,
+        "delta_pp": 7.777778
+      }
+    },
+    "missing": 27
+  },
+  "narrow": {
+    "arm": {
+      "ok": {
+        "n": 360,
+        "old": 230,
+        "new": 258,
+        "regressions": 7,
+        "fixes": 35,
+        "delta_pp": 7.777778
+      },
+      "fold": {
+        "n": 360,
+        "old": 230,
+        "new": 258,
+        "regressions": 7,
+        "fixes": 35,
+        "delta_pp": 7.777778
+      }
+    },
+    "original": {
+      "ok": {
+        "n": 360,
+        "old": 236,
+        "new": 268,
+        "regressions": 8,
+        "fixes": 40,
+        "delta_pp": 8.888889
+      },
+      "fold": {
+        "n": 360,
+        "old": 236,
+        "new": 268,
+        "regressions": 8,
+        "fixes": 40,
+        "delta_pp": 8.888889
+      }
+    },
+    "flips": [
+      {
+        "n": 360,
+        "old": 236,
+        "new": 230,
+        "regressions": 14,
+        "fixes": 8,
+        "delta_pp": -1.666667
+      },
+      {
+        "n": 360,
+        "old": 268,
+        "new": 258,
+        "regressions": 16,
+        "fixes": 6,
+        "delta_pp": -2.777778
+      }
+    ]
+  },
+  "detector": {
+    "arm": {
+      "ok": {
+        "n": 333,
+        "old": 223,
+        "new": 255,
+        "regressions": 13,
+        "fixes": 45,
+        "delta_pp": 9.60961
+      },
+      "fold": {
+        "n": 333,
+        "old": 223,
+        "new": 255,
+        "regressions": 13,
+        "fixes": 45,
+        "delta_pp": 9.60961
+      }
+    },
+    "original": {
+      "ok": {
+        "n": 333,
+        "old": 235,
+        "new": 264,
+        "regressions": 8,
+        "fixes": 37,
+        "delta_pp": 8.708709
+      },
+      "fold": {
+        "n": 333,
+        "old": 235,
+        "new": 264,
+        "regressions": 8,
+        "fixes": 37,
+        "delta_pp": 8.708709
+      }
+    },
+    "flips": [
+      {
+        "n": 333,
+        "old": 235,
+        "new": 223,
+        "regressions": 50,
+        "fixes": 38,
+        "delta_pp": -3.603604
+      },
+      {
+        "n": 333,
+        "old": 264,
+        "new": 255,
+        "regressions": 35,
+        "fixes": 26,
+        "delta_pp": -2.702703
+      }
+    ]
+  },
+  "inside": {
+    "ok": {
+      "n": 1736,
+      "old": 1180,
+      "new": 1332,
+      "regressions": 49,
+      "fixes": 201,
+      "delta_pp": 8.75576
+    },
+    "fold": {
+      "n": 1736,
+      "old": 1182,
+      "new": 1332,
+      "regressions": 50,
+      "fixes": 200,
+      "delta_pp": 8.640553
+    }
+  }
+}

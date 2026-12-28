@@ -1,0 +1,54 @@
+\clearpage
+\section*{S23. Recovering the two recognizers and repeating the paired extraction check}
+\noindent\textbf{Provenance.} We located byte-identical copies of the archived recognition assets in two public source trees. The release code fetches immutable revisions, verifies the three full SHA-256 digests against the historical lock and creates the v6 character list from the checked configuration. A mismatched download stops the run. The current registry entry for v6 Medium starts with \texttt{eef44482} and would fail this test. No mirror code is executed.
+
+\begin{center}
+\begin{tabular}{@{}lllr@{}}\toprule
+File & Mirror revision prefix & Historical SHA-256 prefix & Bytes\\\midrule
+v5 Latin Mobile ONNX & \texttt{0843554d4916} & \texttt{b20bd37c168a570f} & 7,904,513\\
+v6 Medium ONNX & \texttt{001bbd93a027} & \texttt{9c09abf0957f7968} & 76,554,979\\
+v6 configuration & \texttt{001bbd93a027} & \texttt{991b700facf5b50a} & 150,580\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The paired replay uses the same images, split, windows and corrected references as S21. Both recognizers process identical field crops, singly on CPU with ONNX Runtime 1.22.1. There are 504 output classes for v5 and 18,710 for v6. The treatment changes capacity and language settings. These files recover the recognition stage. The historical quality gate, document detector, application extraction, development checkpoint chain and original timing traces are outside this replay.
+
+\begin{center}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+ & & & \multicolumn{2}{c}{Correct / 36} & & \multicolumn{2}{c}{v6 admitted / 36}\\
+Acquisition & Box & DEV accepted / found & v5 & v6 & Disagree & v5 cutoff & v6 cutoff\\\midrule
+Photo & Template & 10/12 & 34 & 34 & 2 & 34 & 33\\
+Photo & Detector & 8/10 & 36 & 36 & 0 & 35 & 31\\
+Scan & Template & 10/12 & 36 & 36 & 0 & 32 & 24\\
+Scan & Detector & 10/12 & 36 & 36 & 0 & 34 & 28\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The same two window errors recur for all four recognizers. Both photo disagreements change one wrong answer into another. No eligible regression exists for a recall comparison. A different box restores both readings. We refit the nearest whole-tie 80\% cutoff separately for each reader and cell on the available DEV fields. Neither cutoff admitted a wrong test reading in any cell. The change in coverage depends on extraction and calibration. The two missed calibration photos are retained in the detection denominator. These field thresholds cannot recover the document-level cutoffs of 0.8694 and 0.9018.
+
+\clearpage
+\section*{S24. Transfer to a second document generator}
+\noindent\textbf{Design fixed before inference.} The DocXPand-25k v1.0.0 release from QuickSign supplies a separate text-field recognition test split with known references. We retained all 1,800 front sides and the printed document number on each. No sampling based on confidence, readability, labels or agreement was used. We ordered documents by SHA-256 of their keys within layout, joining each image and annotation before either prediction. The primary outcome is the exact paired accuracy difference after NFC and whitespace normalization. A positive difference surviving every single-layout deletion is called robust to that deletion only. We make no population test across nine layouts.
+
+\par\noindent\textbf{Source reuse.} The publisher's 11,091 training fronts and 1,800 validation fronts share no document key, filename or document number with the test fronts. All nine layouts and 1,472 of the 1,568 distinct test scene keys appear in training or validation. We did not fit either model. We cannot inspect original model-training exposure. This is a separate synthetic corpus, with no assurance of independence at the level of physical documents or recording devices.
+
+\input{dx-layouts.tex}
+\par\noindent\textbf{Box quality.} Only 2/200 v5 and 22/200 v6 readings were correct on ID TD2 B. Inspection of the first eight crops after scoring showed cut-off characters and neighboring text. All 64 fields extending outside the image were from this layout. We retained the supplied positions. The endpoint measures recognition conditional on those crops, including annotation and clipping effects.
+
+\clearpage
+\section*{S25. Decoder comparisons, labels and box sensitivity}
+\noindent The complete disagreement queue includes changes between incorrect readings. The budget is the nearest integer to 20\% of its size, rounding half to even. Each cell is the expected number of regressions retrieved with uniform tie allocation at the boundary. From greedy CTC emissions we form the same token summaries as S22. Entropy and Gini are converted to certainty by subtracting from one. A1 compares joint T4 with incumbent confidence. A3 compares joint T4 with incumbent T4. The reported estimates are descriptive. The code never uses truth to form the queue or choose its boundary.
+\input{dx-ranks.tex}
+\par\noindent\textbf{Numerical check.} A v6 posterior row summed to 1.0000204 in single precision, tripping a validation guard at field 601. We retained the first 600 observations and all remaining fields. The guard now sums in double precision with absolute tolerance 0.0001. Scores use unchanged probabilities. No threshold or ranking rule changed.
+
+\clearpage
+\section*{S26. Exact review weights under bounded probing}
+\noindent\textbf{Invariant.} Each active axis uses four bisections. After each round the next bracket is a subset of the previous one. The terminal interpolated score belongs to that bracket because normalized edit distance lies in $[0,1]$. This property holds even if the recognition response is nonmonotone. Averaging the three lower and upper endpoints therefore bounds the final headroom. A null match or empty base fixes it at zero. For incumbent bounds $[l_o,u_o]$ and candidate bounds $[l_n,u_n]$, the joint product belongs to
+\[
+[l_o(1-u_n),\ u_o(1-l_n)].
+\]
+\noindent\textbf{Schedule.} Maintain the $k$th highest fully evaluated product. Until there are $k$ such products, use a floor below zero. Pick the unfinished item with the highest upper bound and refine its wider reader interval, breaking ties in favor of the incumbent. First request the null reading, then one round on all three axes at a time. A zero upper bound fixes the product even when one side remains unknown. Otherwise continue until the exact score is available or a different item has a larger bound. Stop only when every remaining upper bound is strictly below the current boundary, with a conservative numerical tolerance. Any skipped product has zero selection weight, and all boundary ties have been resolved. Thus the full set of review weights is preserved.
+
+\par\noindent\textbf{Comparison.} The incumbent-first rule in S19c completes all incumbent headrooms before looking at candidates in decreasing order of incumbent score. The progressive rule can stop on either reader. Neither rule requires ground truth. We replayed the full query trajectories to count calls, checking exact equality of the entire vector of selection weights. For a separate implementation check we also run the online scheduler directly against the recognition engines on one disagreement per available layout. Its small queue is a conformance fixture only.
+\input{dx-cost.tex}
+\par\noindent The progressive schedule uses 692 more v6 calls but 1,557 fewer v5 calls than the incumbent-first schedule. Its call-count advantage over that comparator disappears in a linear cost model if a v6 call costs more than $1557/692=2.25$ v5 calls. The comparison with exhaustive evaluation saves calls on both readers.
