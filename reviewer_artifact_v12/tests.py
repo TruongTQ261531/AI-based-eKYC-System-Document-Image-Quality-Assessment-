@@ -79,6 +79,33 @@ class Study(unittest.TestCase):
                 r['lower'][level-1] = lo
                 self.assertEqual(list(engine_prefixes(r))[level][1],(total+3)/2**level/3)
 
+    def test_geometry_receipt(self):
+        import json
+        from audit_geometry import OUT,check,audit
+        for path,value in [
+            (('geometry','counts','views'),719),
+            (('geometry','counts','stored_inverse'),719),
+            (('geometry','counts','boxes'),1643),
+            (('geometry','recognition'),'CROP_REPLAY'),
+            (('geometry','comparison'),{'all':{}}),
+            (('freeze','receipt'),'0'*64),
+            (('dev','rapid-v5','accepted'),79),
+            (('linkage','groups','hidden','crop_CE'),6),
+            (('linkage','geometric_iou_reverified'),True),
+            (('cache_origin_verified',),True),
+            (('independent_crop_digests_checked',),6),
+            (('runner_sha256',),'0'*64),
+        ]:
+            report = json.loads(OUT.read_bytes())
+            node = report
+            for key in path[:-1]:
+                node = node[key]
+            node[path[-1]] = value
+            with self.subTest(path=path), self.assertRaises(AssertionError):
+                check(report)
+        with self.assertRaises(ValueError):
+            audit(OUT)
+
     def test_pin(self):
         with TemporaryDirectory() as d:
             p = Path(d)/'v5.onnx'

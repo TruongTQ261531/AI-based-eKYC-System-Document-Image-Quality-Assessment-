@@ -20,6 +20,8 @@ def validate():
     from analyze import doc,midv
     from audit_return import check,OUT
     check(json.loads(OUT.read_bytes()))
+    import audit_geometry
+    audit_geometry.check(json.loads(audit_geometry.OUT.read_bytes()))
     subprocess.run([sys.executable,'-B','tables.py'],cwd=ROOT,check=True)
     inputs = json.loads((ROOT/'images.json').read_bytes())
     assert len(set(inputs))==len(inputs)==1800
@@ -72,6 +74,9 @@ def run(new,build):
         path = (ROOT/name).resolve()
         assert path.is_relative_to(ROOT) and digest(path)==sha
     assert digest(ROOT/'historical.zip')==PREVIOUS
+    import audit_return, audit_geometry
+    for version, audit in [(11,audit_return),(12,audit_geometry)]:
+        assert digest(ROOT/'operator_sources'/f'desktop{version}.py')==audit.RUNNER
     validate()
     subprocess.run([sys.executable,'-B','tests.py'],cwd=ROOT,check=True)
     if not new:

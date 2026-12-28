@@ -47,7 +47,7 @@ We study two release decisions for optical character recognition (OCR) on mock d
 
 Across 1,944 fields in 720 captures, replacing PP-OCRv5 Latin Mobile with v6 Medium improved accuracy by 3.34 percentage points (pp), yet 13 fields regressed. Six identifier discrepancies passed both versions' checks, four after ignoring case. Separately, transferring the confidence cutoff on fixed v6 predictions admitted 30 additional errors and 34 additional correct captures. The 30 extra errors per 720 captures represented 4.17\,pp (95\% interval 2.89--5.45). Adding validation left one extra error. Removing Estonia from the original analysis brought the lower limit below the prespecified 2\,pp margin.
 
-Reviewing one fifth of mobile disagreements by incumbent confidence retrieved 12 of 35 regressions for v4 to v5 and ten of 12 for v5 to v6. Probing both readers retrieved 28 and nine, respectively. Only ten templates contributed the latter 12 events. The data cannot distinguish a useful incremental gain from harm. Metadata linked all six cases to crops, pending image checks. On 1,800 synthetic identifiers from a different generator, \DXabstract{} Physical-document validation remains open.
+Reviewing one fifth of mobile disagreements by incumbent confidence retrieved 12 of 35 regressions for v4 to v5 and ten of 12 for v5 to v6. Probing both readers retrieved 28 and nine, respectively. Only ten templates contributed the latter 12 events. The data cannot distinguish a useful incremental gain from harm. Four of six linked crops regressed in the cache. On 1,800 synthetic identifiers from a different generator, \DXabstract{} Physical-document validation remains open.
 \end{abstract}
 
 \begin{CCSXML}
@@ -85,7 +85,7 @@ An identity-document reader can change the identifier returned to an application
 
 This is an instance of the negative flips studied in model updates~\cite{srivastava2020,yan2021pct}. The maintenance problem involves two decisions. First, engineers must decide whether an existing acceptance threshold can be reused. Second, given a limited inspection budget, they must choose which changed outputs to check against references. Regression test prioritization addresses the ordering of checks when execution or inspection is costly~\cite{rothermel2001,yoo2012}. Here, the expensive step is establishing the correct transcription.
 
-We joined these cases by metadata, pending image verification. We test stability as a separate review signal. Augmentation-based consensus has been studied in historical document extraction~\cite{archibald2025tta}. We test a related hypothesis for conventional OCR. If a replacement breaks a previously correct field, the new prediction may be more fragile under optical degradation. A counterexample is a decoder that consistently returns the same wrong identifier. A second concern is cost. Testing both versions can require up to 26 extra recognition calls per field.
+We linked cases by metadata and checked the reconstructed views. We test stability as a separate review signal. Augmentation-based consensus has been studied in historical document extraction~\cite{archibald2025tta}. We test a related hypothesis for conventional OCR. If a replacement breaks a previously correct field, the new prediction may be more fragile under optical degradation. A counterexample is a decoder that consistently returns the same wrong identifier. A second concern is cost. Testing both versions can require up to 26 extra recognition calls per field.
 
 \begin{itemize}
   \item \textbf{RQ1.} Which regressions and changes in erroneous admissions accompany a component upgrade?
@@ -366,7 +366,7 @@ Flagging every T4 decrease found 30/35 regressions in 201/406 mobile repeat disa
 The capture replay identified six hidden identifier regressions across four IDs (Table~H8). All passed the common and presence gates under both versions and the recalibrated v6 cutoff. Five also passed the v5 cutoff. Three changed digits, one changed other characters while preserving the digits, and two differed only in case. Excluding the latter leaves four capture errors under a more permissive interpretation.
 
 \paragraph{What the probe observes.}
-Joining by capture and role gave a unique shared crop for each of the six identifiers (S13, S27). In the cache, four regressed, one stayed wrong and one stayed correct. None had lower T4 under v6. Reconstructing the geometry failed, leaving 0/6 links verified from pixels. These conditional results cannot locate the failing stage.
+Joining by capture and role gave a unique shared crop for each of the six identifiers (S13, S27). In the cache, four regressed, one stayed wrong and one stayed correct. None had lower T4 under v6. A private replay matched all 720 view hashes and checked box ownership without rerunning recognition. This leaves the failing stage unresolved.
 
 The separate marginal Finnish capture passed the transferred cutoff at \NMargVsixDocConf{} document confidence but failed the recalibrated one. Without a matched v5 box, its low v6 headroom (\NMargVsixHThree{}) cannot establish a decrease.
 
@@ -403,7 +403,7 @@ We resampled templates or physical IDs and withheld intervals when either class 
 
 \paragraph{External validity.} The mobile samples reuse all templates and 43.0\% of clips. Shared is nested in All-1644 and both overlap M20-CAP. DocXPand supplies different synthetic designs but reuses scenes within its own splits. No study validates physical-ID independence in deployment. Timings from one CPU and historical batches lack production generality.
 
-\paragraph{Reproducibility.} The recovered weights enable new image runs. Private checkpoints, unresolved crop geometry and missing timing traces limit public replay. S21 and S23 use one AI-assisted transcription with a disclosed correction. DocXPand supplies its own references.
+\paragraph{Reproducibility.} The recovered weights enable new image runs. Private checkpoints, unverified crop cache provenance and missing timing traces limit public replay. S21 and S23 use one AI-assisted transcription with a disclosed correction. DocXPand supplies its own references.
 
 \section{Implications for Software Engineering}
 \paragraph{Implications for release testing.} Only 47/720 gate decisions changed. Six of nine new errors stayed accepted. Sample unchanged admissions with changed contents for independent transcription checks.

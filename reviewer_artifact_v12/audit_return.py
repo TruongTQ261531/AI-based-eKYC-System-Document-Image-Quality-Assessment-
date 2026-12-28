@@ -78,4 +78,4 @@ if __name__=='__main__':
             OUT.write_text(json.dumps(result,indent=2)+'\n')
         assert result==json.loads(OUT.read_bytes())
     check(json.loads(OUT.read_bytes()))
-    print('Refit receipt and metadata counts consistent. Geometry incomplete.')
+    print('First return verified. See audit_geometry.py for the subsequent view check.')

@@ -1,0 +1,69 @@
+{
+  "lock": "e6945488679400b6ae1725fb83a0e09e8a2ae40965e99332ab804f0882fc332e",
+  "dev": {
+    "rapid-v5": {
+      "status": "REFIT_FROM_PINNED_CHAINS",
+      "accepted": 80,
+      "cutoff": 0.8693748584397717,
+      "ties": 1
+    },
+    "pp-v6-medium": {
+      "status": "REFIT_FROM_PINNED_CHAINS",
+      "accepted": 80,
+      "cutoff": 0.9018063934947688,
+      "ties": 1
+    }
+  },
+  "freeze": {
+    "receipt": "4909315a387ce660f8bbb90203a7b7793ec0bab8269764342831acf854a86766",
+    "statuses": {
+      "UNIQUE_INDEPENDENT_LINK": 3136,
+      "MISSING": 752
+    }
+  },
+  "linkage": {
+    "linkage": "metadata IDs conditional on cache provenance",
+    "groups": {
+      "hidden": {
+        "captures": 6,
+        "UNIQUE_INDEPENDENT_LINK": 6,
+        "shared": 6,
+        "crop_CE": 4,
+        "predictions_agree": 2,
+        "headroom_decrease": 0,
+        "case_only": 2,
+        "crop_EE": 1,
+        "crop_CC": 1
+      },
+      "marginal": {
+        "captures": 1,
+        "UNIQUE_INDEPENDENT_LINK": 1,
+        "pp-v6_only": 1,
+        "crop_EC": 1,
+        "predictions_agree": 0,
+        "headroom_decrease": 0
+      }
+    },
+    "geometric_iou_reverified": false,
+    "reader_cache_origin_independently_verified": false
+  },
+  "geometry": {
+    "status": "GEOMETRY_CHECKED",
+    "recognition": "NOT_RUN",
+    "counts": {
+      "stored_inverse": 720,
+      "views": 720,
+      "boxes": 1644
+    },
+    "comparison": {}
+  },
+  "runner_sha256": "967c55bd10bc79f198a6eff88724568f1a5419fe8efd3cb201e0a00d0ca1ebdf",
+  "archive_sha256": "16ec6bca809b3c95cca71ede3eadb180d7b2aecab1348b07647e616bdda1b33f",
+  "payload_sha256": "4c4023efe814095e25f87d5900455ef2491685ee62266233c83d9d6b5b268bc6",
+  "previous_payload_sha256": "4727d12f0b984c58e4d0f50120b1563cfd6c7f3997ec63943155fc4a4fb4061f",
+  "private_model_digests_matched": 3,
+  "runtime_versions_checked": true,
+  "geometry_scope": "VIEW_HASH_AND_ORDERED_ROLE_OWNER",
+  "cache_origin_verified": false,
+  "independent_crop_digests_checked": 0
+}

@@ -25,6 +25,12 @@ def digest(p):
 if not __debug__:
     raise RuntimeError('Enable assertions')
 from audit_return import RUNNER
+import audit_geometry
+assert digest(HERE/'local/recover.py')==audit_geometry.RUNNER
+spec = load(HERE.parent/'g13/confirmatory_lock.json')['pins']['runtime_versions']
+for key in ['python','numpy','onnxruntime','scipy']:
+    assert spec[key]==audit_geometry.VERSIONS[key]
+assert audit_geometry.VERSIONS['opencv-python'].rsplit('.',1)[0]==spec['opencv']
 assert digest(HERE.parent/'rene_v11/local/recover.py')==RUNNER
 pins = load(HERE.parent/'g13/confirmatory_lock.json')['pins']['assets_sha256']
 for k,orig in zip(('v5.onnx','med.onnx','med.yml'),('latin_PP-OCRv5_rec_mobile.onnx','v6_rec.onnx','v6_rec.yml')):

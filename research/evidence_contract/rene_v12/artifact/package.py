@@ -29,6 +29,13 @@ for path in sorted(A.rglob('*')):
         json.loads(b,parse_constant=lambda s:sys.exit('Nonfinite JSON'))
     assert not re.search(rb'(?i)(?:/workspace/|/(?:users|home)/|truongtq|BEGIN PRIVATE KEY|gh[pousr]_\w{30})',b),key
     data[key] = b
+for edition in (11,12):
+    source = HERE.parents[1]/f'rene_v{edition}/local/recover.py'
+    name = f'operator_sources/desktop{edition}.py'
+    assert not source.is_symlink() and name not in data
+    code = source.read_bytes()
+    assert not re.search(rb'(?i)(?:/workspace/|/(?:users|home)/|truongtq|BEGIN PRIVATE KEY|gh[pousr]_\w{30})',code)
+    data[name] = code
 data['historical.zip'] = previous.read_bytes()
 data['MANIFEST.sha256'] = ''.join(f'{sha(b)}  {name}\n' for name,b in data.items()).encode()
 if refresh:
