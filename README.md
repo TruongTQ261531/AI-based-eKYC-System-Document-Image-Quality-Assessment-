@@ -2,13 +2,13 @@
 
 EASE 2027 · Reproducibility and Negative Results (RENE) · Author-review repository
 
-> Author workspace. The v8 manuscript awaits author approval. No conference submission has been made. Share only the separately verified anonymous reviewer artifact with reviewers.
+> Author workspace. V9 is ready for internal review. Reference verification and anonymous delivery remain open. No conference submission has been made. Share only the separately verified anonymous reviewer artifact with reviewers.
 
-## Current paper · v8
+## Current paper · v9
 
-[Paper](manuscript_v8/main.pdf) · [Supplement](manuscript_v8/supplementary/supplementary_results.pdf) · [Four TikZ figures](manuscript_v8/README.md) · [Author handoff](research/evidence_contract/rene_acceptance_strengthening/FINAL_HANDOFF.md) · [Reviewer ZIP](research/evidence_contract/rene_acceptance_strengthening/artifact/reviewer_artifact_v8.zip)
+[Paper](manuscript_v9/main.pdf) · [Supplement](manuscript_v9/supplementary/supplementary_results.pdf) · [TikZ and build](manuscript_v9/README.md) · [Author audit](research/evidence_contract/rene_v9/FINAL_GATE_REPORT.md) · [Reviewer ZIP](research/evidence_contract/rene_v9/reproducibility/reviewer_artifact_v9.zip)
 
-The update checks how well isolated crops reproduce application errors, compares inexpensive controls, and counts regressions retrieved under the same review budget. S13 and S14 report post-hoc analyses. The [reviewer package](reviewer_artifact_v8/README.md) includes reproduction commands. The historical Figshare deposit has not been changed.
+The [v9 analysis](research/evidence_contract/rene_v9/README.md) recovers the locked interval from sufficient statistics and tests warnings across twelve upgrades. It compares exhaustive and staged probing at matched budgets. The [reviewer package](reviewer_artifact_v9/README.md) supports an offline replay. The historical Figshare deposit is unchanged.
 
 ## Historical validation and timing
 
@@ -18,14 +18,14 @@ The [P0–P4 study protocol](research/evidence_contract/rene_followup/PROTOCOL.m
 
 Replacing an OCR engine can introduce regressions on previously correct fields even when aggregate accuracy improves. This study examines whether optical perturbation probes add useful information beyond inexpensive pixel checks and native confidence when qualifying an upgrade, transferring decision cutoffs, or prioritizing a limited regression-review budget.
 
-The evaluation uses five conventional OCR engines across MIDV-500/2019 mobile crops and MIDV-2020 studio captures, with a pre-locked prospective mobile cohort. The legacy replacement experiment contains 1,944 eligible fields across 720 captures. The multi-engine study contains 3,144 field crops across mobile and studio collections; the shared studio population is nested in the full population, and the mobile cohorts share source videos and templates.
+The evaluation uses five conventional OCR engines across MIDV-500/2019 mobile crops and MIDV-2020 studio captures, including a historical follow-up on new frames from familiar sources. The legacy replacement experiment contains 1,944 eligible fields across 720 captures. The multi-engine study contains 3,144 field crops across mobile and studio collections; the shared studio population is nested in the full population, and the mobile cohorts share source videos and templates.
 
 ### Main findings
 
 - The locked v5-to-v6 reader replacement recovered 78 fields and broke 13. On identical v6 outputs, reusing the incumbent cutoff admitted 30 extra errors and 34 extra correct captures. In the [post-hoc replay](research/evidence_contract/g13/extension/se_testing/SE08R_RESULTS.md), quality, schema and presence checks reduced the excess errors to one and retained the 34 extra correct admissions.
-- Across readers, six of nine new errors passed both validation policies without a change of admission. Five of eight remained hidden when we added each reader's own cutoff. Four of six regressions recurred on the associated isolated crops. No paired crop showed a decrease in headroom.
+- Across readers, six of nine new errors passed both validation policies without a change of admission. Five of eight remained hidden when we added each reader's own cutoff. Four post-hoc score matches showed crop regressions. None of those four lost headroom. The capture key remains unavailable.
 - A fixed pixel filter identifies 134 of 137 exact null-canvas fixed points; native confidence drop matches the optical-probe circuit breaker on all 30 original decisions across three populations. In the retrospective extension across four populations, the guards disagree on 7 of 40 additional decisions.
-- Streaming hybrid scores improve error ranking on all five engines in the pre-locked mobile cohort. Standalone optical probing nevertheless loses 22.73 percentage points of AUROC on PP-OCRv6 studio crops.
+- Streaming hybrid scores improve error ranking on all five engines in the historical M519-PROSP panel. Standalone optical probing nevertheless loses 22.73 percentage points of AUROC on PP-OCRv6 Shared studio crops. The adjusted inference is method-sensitive.
 - At a 20% review budget, dual-engine probing shows no strictly positive incremental confidence interval over incumbent-only probing on the 7 eligible prospective and 6 eligible diagnostic mobile pairs. These post-hoc intervals are unadjusted; absence of a separated interval is not evidence of equivalence.
 - Audit cases and failed refinements expose limits of optical stability as a correctness proxy. The study does not establish a causal explanation for individual recognition failures or a universal deployment guarantee.
 
@@ -33,7 +33,9 @@ The evaluation uses five conventional OCR engines across MIDV-500/2019 mobile cr
 
 | Material | Download / inspect |
 | --- | --- |
-| Current manuscript (v8) | [PDF](manuscript_v8/main.pdf) · [LaTeX](manuscript_v8/main.tex) · [Build](manuscript_v8/README.md) |
+| Current manuscript (v9) | [PDF](manuscript_v9/main.pdf) · [LaTeX](manuscript_v9/main.tex) · [Build](manuscript_v9/README.md) |
+| Supplementary results (v9) | [PDF](manuscript_v9/supplementary/supplementary_results.pdf) · [Source analyses](research/evidence_contract/rene_v9/) |
+| Preserved manuscript (v8) | [PDF](manuscript_v8/main.pdf) · [LaTeX](manuscript_v8/main.tex) · [Build](manuscript_v8/README.md) |
 | Supplementary results (v8) | [PDF](manuscript_v8/supplementary/supplementary_results.pdf) · [CSV tables](manuscript_v8/supplementary/csv/) |
 | Preserved manuscript (v7) | [PDF](manuscript_v7/main.pdf) · [LaTeX](manuscript_v7/main.tex) · [Build notes](manuscript_v7/README.md) |
 | Supplementary results (v7) | [PDF](manuscript_v7/supplementary/supplementary_results.pdf) · [CSV tables](manuscript_v7/supplementary/csv/) |
@@ -74,9 +76,11 @@ These checks reproduce documented aggregate calculations, not original OCR infer
 
 ### Author-side audit and manuscript build
 
-Run the checks from the repository root. See the [v8 build notes](manuscript_v8/README.md).
+Run the checks from the repository root. See the [v9 build notes](manuscript_v9/README.md).
 
 ```sh
+python research/evidence_contract/rene_v9/verify.py
+python research/evidence_contract/rene_v9/reproducibility/package.py
 python research/evidence_contract/rene_acceptance_strengthening/verify_claims.py
 python manuscript_v7/check_v7.py
 python manuscript/tools/check_v6.py
@@ -98,7 +102,9 @@ The v8 figures use TikZ. The historical v6 figure-generation script uses Matplot
 ## Repository layout
 
 ```text
-manuscript_v8/                     Current paper, TikZ sources and supplement
+manuscript_v9/                     Current paper, TikZ sources and supplement
+reviewer_artifact_v9/              Current offline reviewer package
+manuscript_v8/                     Preserved v8 paper and supplement
 reviewer_artifact_v8/              Reanalysis and offline verification
 manuscript_v7/                     Preserved v7 paper and tables
 manuscript/                        Preserved v6 paper, LaTeX, figures and supporting tables
@@ -131,6 +137,7 @@ The Figshare link was confirmed accessible by the owner on 25 December 2026; an 
 | --- | --- |
 | Locked research evidence | PASS |
 | Original reviewer artifact clean-room reanalysis | PASS (historical receipt) |
+| v9 verification | [Gate report](research/evidence_contract/rene_v9/FINAL_GATE_REPORT.md) |
 | v8 review build and clean-room reanalysis | PASS · [receipt](research/evidence_contract/rene_acceptance_strengthening/artifact/artifact_verification_receipt.json) |
 | v7 review build and table checks | PASS |
 | v6 review build | PASS |

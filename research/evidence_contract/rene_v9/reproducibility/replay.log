@@ -1,0 +1,21 @@
+Ran 22 tests in 0.126s
+OK
+Verified manifest, JSON, score schema, populations, transitions, ranking, guard and timing claims.
+Six unique matches, four crop regressions, one wrong agreement, one correct agreement, zero headroom decreases.
+Reconstructed S1c, S2–S9, S13–S14, replay and cutoff transfer.
+All four figure inputs match exactly.
+40 queues, 5000 draws each {"keys_checked": 5276, "numeric_cells": 2640, "max_abs_difference": 0.0}
+Verified planning and historical guard.
+Verified studio influence and retrospective guard intervals.
+39 eligible queues, 23 paired bootstrap comparisons, 936 rows per report.
+Verified 9 control and sensitivity tables.
+Ran 5 tests in 0.127s
+OK
+Ran 6 tests in 0.189s
+OK
+Ran 14 tests in 0.127s
+OK
+SYNTHETIC_VALIDATION 33 clusters x 5 rows, two-sided unadjusted jackknife t: 22/500 below .05
+Verified 38 v9 tables, summaries and TeX inputs.
+All four figure inputs match exactly.
+success

@@ -1,0 +1,8 @@
+case,doc_type,modality,mechanism,v5_h,v6_h,v5_tok_conf,v6_tok_conf,v6_doc_conf,box_owner
+Hidden 1,esp_id,photo,homoglyph_confusion,0.6806,0.7894,0.9876,0.9968,0.966,shared
+Hidden 2,esp_id,scan,homoglyph_confusion,0.1597,0.7454,0.9055,0.9876,0.9554,shared
+Hidden 3,esp_id,photo,homoglyph_confusion,0.6852,0.7662,0.9909,0.9973,0.9511,shared
+Hidden 4,esp_id,scan,case_only,0.2431,0.7037,0.9695,0.9993,0.9443,shared
+Hidden 5,esp_id,photo,case_only,0.706,0.706,0.9654,0.9958,0.9869,shared
+Hidden 6,fin_id,photo,truncation_or_extra_token,0.614,0.7315,0.986,0.9142,0.9024,shared
+Separate marginal,fin_id,photo,truncation_or_extra_token,null,0.4545,null,0.9996,0.8981,pp-v6_only
