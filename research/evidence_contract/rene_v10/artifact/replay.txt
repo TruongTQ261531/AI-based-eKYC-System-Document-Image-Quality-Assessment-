@@ -1,0 +1,68 @@
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 0.107s
+
+OK
+Verified manifest, JSON, score schema, populations, transitions, ranking, guard and timing claims.
+Six unique matches, four crop regressions, one wrong agreement, one correct agreement, zero headroom decreases.
+Reconstructed S1c, S2–S9, S13–S14, replay and cutoff transfer.
+All four figure inputs match exactly.
+40 queues, 5000 draws each {"keys_checked": 5276, "numeric_cells": 2640, "max_abs_difference": 0.0}
+Verified planning and historical guard.
+Verified studio influence and retrospective guard intervals.
+39 eligible queues, 23 paired bootstrap comparisons, 936 rows per report.
+Verified 9 control and sensitivity tables.
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.147s
+
+OK
+{"hidden": {"group": "hidden", "digits": 4, "scores": "v5_h+v6_h+v5_tok_conf+v6_tok_conf", "pool": 1492, "collision_groups": 105, "colliding_fields": 263, "matched_once": 6, "ambiguous": 0, "missing": 0, "candidates": "1|1|1|1|1|1", "injective_maps": 1, "reg_min": 4, "reg_max": 4, "drop_min": 0, "drop_max": 0}, "marginal": {"group": "marginal", "digits": 4, "scores": "v6_h+v6_tok_conf", "pool": 152, "collision_groups": 18, "colliding_fields": 72, "matched_once": 1, "ambiguous": 0, "missing": 0, "candidates": "1", "injective_maps": 1, "reg_min": 0, "reg_max": 0, "drop_min": 0, "drop_max": 0}, "status": "PROXY_ONLY", "evidence": "RETROSPECTIVE_SENSITIVITY", "independent_links": 0, "independent_ambiguities": null, "missing_independent_keys": 7}
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.206s
+
+OK
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.163s
+
+OK
+SYNTHETIC_VALIDATION 33 clusters x 5 rows, two-sided unadjusted jackknife t: 22/500 below .05
+{"hidden": {"group": "hidden", "digits": 4, "scores": "v5_h+v6_h+v5_tok_conf+v6_tok_conf", "pool": 1492, "collision_groups": 105, "colliding_fields": 263, "matched_once": 6, "ambiguous": 0, "missing": 0, "candidates": "1|1|1|1|1|1", "injective_maps": 1, "reg_min": 4, "reg_max": 4, "drop_min": 0, "drop_max": 0}, "marginal": {"group": "marginal", "digits": 4, "scores": "v6_h+v6_tok_conf", "pool": 152, "collision_groups": 18, "colliding_fields": 72, "matched_once": 1, "ambiguous": 0, "missing": 0, "candidates": "1", "injective_maps": 1, "reg_min": 0, "reg_max": 0, "drop_min": 0, "drop_max": 0}, "status": "PROXY_ONLY", "evidence": "RETROSPECTIVE_SENSITIVITY", "independent_links": 0, "independent_ambiguities": null, "missing_independent_keys": 7}
+{'policy': 'none', 'evidence': 'LOCKED_CONFIRMATORY', 'estimate': 0.041666666666666664, 'stratified_cluster_se': 0.006514466333088097, 'df': 350, 'lo': 0.028854242270415487, 'hi': 0.054479091062917845} {'draws': 10000, 'valid': 10000, 'omitted': 0, 'seed': 20261211, 'rng': 'PCG64', 'numpy': '2.4.6', 'order': 'type then zero before half', 'exact_law_percentiles': [0.029166666666666667, 0.05416666666666667], 'simulated_percentiles': [0.029166666666666667, 0.05416666666666667], 'original_order_available': False, 'archived_percentiles': [0.029166666666666674, 0.05416666666666667], 'endpoints_agree': True} {'continuous': {'variance': 0.0001140873015873016, 'se': 0.010681165741027596, 'lower': 0.02065932369742738}, 'discrete': {'variance': 0.00011353615520282187, 'se': 0.010655334588966312, 'lower': 0.020710127503285165}}
+Verified 38 v9 tables, summaries and TeX inputs.
+20 batch AUROCs reproduced, 240 relabeling bounds and 60 extraction cells.
+40 queues, 23 with paired draws, 3510 v9 cost and yield checks passed.
+exclude_case_and_whitespace [4, 0] [4, 5]
+exclude_case_only [5, 2] [2, 4]
+exclude_date_format [1, 2] [2, 8]
+exclude_formatting_group [1, 1] [5, 10]
+exclude_whitespace_only [4, 0] [3, 4]
+historical_endpoint [5, 2] [0, 2]
+templates,fields,queue,events,template event-rate variance,field range 33 750 327 12 0.0007697811447811448 5 45
+Verified 25 v10 outputs.
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+All four figure inputs match exactly.
+workflow.pdf 377e5a74c5187c1d2693fb502ed09844c28e7a6d8af2342b77ea9ed05164e4bc
+ranking.pdf b6b56327fb7e9fd40438d06c1914446f85a47e207e74334316ea589453c914da
+forest.pdf 5482cd513eed5de3ff9dd825696a79ae5964b19186b267eb844ec5525c264a06
+yield.pdf ec20456f73d949827aadcf27e80ff1dd40965de59aa9e79d07d4493eeaab6a13
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+success
