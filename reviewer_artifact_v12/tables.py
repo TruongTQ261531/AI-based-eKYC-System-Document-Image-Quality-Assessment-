@@ -112,11 +112,13 @@ t = r'''\begin{center}
 \begin{tabular}{@{}lrrr@{}}\toprule
 Schedule & Extra v5 calls & Extra v6 calls & Total\\\midrule
 '''
-for k,name in [('full','Exhaustive T4'),('lazy','Incumbent first'),('progressive','Progressive bounds')]:
+for k,name in [('full','Exhaustive T4'),('lazy','Incumbent first'),('progressive','Progressive replay')]:
     t+=' & '.join([name,*map(str,c[k]),str(sum(c[k]))])+r'\\'+'\n'
+engine = json.loads((Path(__file__).parent/'results/live_all.json').read_bytes())['progressive_extra_calls']
+t+=' & '.join(['Progressive online',*map(str,engine),str(sum(engine))])+r'\\'+'\n'
 t+=r'''\bottomrule\end{tabular}
 \end{center}
 '''
-t+=fr'''\noindent At {q['reviews']} reviews the progressive schedule saved {c['calls_saved']} of {sum(c['full'])} extra queries ({c['saved_pct']:.1f}\%) relative to exhaustive T4. The selected weights were identical for all {q['n']} disagreements, including boundary ties. On the {len(live['units'])}-item live fixture the same check passed with {sum(live['progressive_extra_calls'])} versus {sum(live['full_extra_calls'])} extra calls. Each count excludes base readings. Difference in call count does not determine elapsed time, especially when the readers have unequal costs.
+t+=fr'''\noindent At {q['reviews']} reviews the progressive trace replay saved {c['calls_saved']} of {sum(c['full'])} extra queries ({c['saved_pct']:.1f}\%) relative to exhaustive T4. The online run saved {sum(c['full'])-sum(engine)} ({100*(1-sum(engine)/sum(c['full'])):.1f}\%). The selected weights were identical for all {q['n']} disagreements, including boundary ties. On the {len(live['units'])}-item live fixture the same check passed with {sum(live['progressive_extra_calls'])} versus {sum(live['full_extra_calls'])} extra calls. Each count excludes base readings. Difference in call count does not determine elapsed time, especially when the readers have unequal costs.
 '''
 save('cost',t)

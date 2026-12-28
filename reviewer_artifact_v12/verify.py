@@ -18,6 +18,8 @@ def digest(path):
 
 def validate():
     from analyze import doc,midv
+    from audit_return import check,OUT
+    check(json.loads(OUT.read_bytes()))
     subprocess.run([sys.executable,'-B','tables.py'],cwd=ROOT,check=True)
     inputs = json.loads((ROOT/'images.json').read_bytes())
     assert len(set(inputs))==len(inputs)==1800
@@ -48,6 +50,17 @@ def validate():
             assert live['reviews']==check['reviews']
             for policy in ('full','progressive'):
                 assert check['calls'][policy]==live[policy+'_extra_calls']
+            entire = json.loads((result/'live_all.json').read_bytes())
+            queue = report['queue']
+            assert entire['units']==[r['unit'] for r in data if r['primary']['disagree']]
+            assert len(entire['units'])==queue['n'] and entire['reviews']==queue['reviews']
+            assert entire['software_test_only'] and entire['same_weights']
+            from analyze import engine_cost
+            assert queue['calls']['full']==entire['full_extra_calls']
+            for receipt in (live,entire):
+                costs = engine_cost([data[j]['primary'] for j in receipt['units']],receipt['reviews'])
+                assert costs==receipt['progressive_extra_calls']
+                assert sum(costs)<sum(receipt['full_extra_calls'])
         else:
             assert [r['unit'] for r in data if r['split']=='test' and not all(r['ok'])]==[13,16]
     print('Verified input roster, complete denominators, score summaries and scheduler fixture.',flush=True)

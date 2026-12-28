@@ -20,5 +20,6 @@
     "issue": "Float32 posterior sum was 1.0000204 on record 601 for the 18710-class decoder",
     "change": "Guard sums probabilities in float64 and requires absolute deviation <= 0.0001. The scoring arithmetic, weights, thresholds and sample remain fixed.",
     "excluded_rows": 0
-  }
+  },
+  "status_at_design": "Initial design and run only. See the S27 operator receipt for subsequent recovery."
 }

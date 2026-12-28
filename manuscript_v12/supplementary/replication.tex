@@ -49,6 +49,36 @@ Scan & Detector & 10/12 & 36 & 36 & 0 & 34 & 28\\\bottomrule
 \]
 \noindent\textbf{Schedule.} Maintain the $k$th highest fully evaluated product. Until there are $k$ such products, use a floor below zero. Pick the unfinished item with the highest upper bound and refine its wider reader interval, breaking ties in favor of the incumbent. First request the null reading, then one round on all three axes at a time. A zero upper bound fixes the product even when one side remains unknown. Otherwise continue until the exact score is available or a different item has a larger bound. Stop only when every remaining upper bound is strictly below the current boundary, with a conservative numerical tolerance. Any skipped product has zero selection weight, and all boundary ties have been resolved. Thus the full set of review weights is preserved.
 
-\par\noindent\textbf{Comparison.} The incumbent-first rule in S19c completes all incumbent headrooms before looking at candidates in decreasing order of incumbent score. The progressive rule can stop on either reader. Neither rule requires ground truth. We replayed the full query trajectories to count calls, checking exact equality of the entire vector of selection weights. For a separate implementation check we also run the online scheduler directly against the recognition engines on one disagreement per available layout. Its small queue is a conformance fixture only.
+\par\noindent\textbf{Comparison.} The incumbent-first rule in S19c completes all incumbent headrooms before looking at candidates in decreasing order of incumbent score. The progressive rule can stop on either reader. Neither rule requires ground truth. We replayed the full query trajectories to count calls, checking exact equality of the entire vector of selection weights. We then ran the online scheduler directly on the images of all 503 disagreements with newly downloaded, hash-checked models. The scheduler recomputed both base readings, confirmed disagreement and queried each reader on demand. All selection weights matched. The online run made 24 more v5 calls and 78 fewer v6 calls than trace replay. A smaller software check takes one disagreement per layout. Neither check contributes new observations.
 \input{dx-cost.tex}
-\par\noindent The progressive schedule uses 692 more v6 calls but 1,557 fewer v5 calls than the incumbent-first schedule. Its call-count advantage over that comparator disappears in a linear cost model if a v6 call costs more than $1557/692=2.25$ v5 calls. The comparison with exhaustive evaluation saves calls on both readers.
+\par\noindent The online implementation averages three upper endpoints. Trace replay adds a common interval width to the lower mean. These operations agree mathematically, but rounding can break width ties differently. Reconstructing the online order of operations from the trace reproduces both online counts exactly.
+
+\par\noindent The trace schedule uses 692 more v6 calls but 1,557 fewer v5 calls than the incumbent-first schedule. Its call-count advantage over that comparator disappears in a linear cost model if a v6 call costs more than $1557/692=2.25$ v5 calls. The corresponding online crossover is $1533/614\approx 2.50$. Both save calls on each reader relative to exhaustive evaluation.
+
+\clearpage
+\section*{S27. Private refit and capture-to-crop linkage}
+\noindent\textbf{What the operator recovered.} The operator ran the archived recovery script against a private checkout. We checked ZIP integrity, the receipt digest, the reported script digest against its source and the reported G13 digest against the locked specification. All three recognition assets matched. This is a consistency check of an operator report. The public input omits raw checkpoints, images, text and private linkage keys.
+
+\par\noindent\textbf{Refit.} For each reader the script checked the ordered checkpoint hash chains for both development panels. It averaged token confidence within a capture, using zero for empty output. Among observed cutoffs it minimized the distance from 80\% coverage under the inclusive rule, preferring fewer admissions in a tie. Only after fitting did it check agreement with the locked cutoffs.
+
+\begin{center}
+\begin{tabular}{@{}lrrlrr@{}}\toprule
+Reader & DEV & Pilot & Refit cutoff & Accepted & At boundary\\\midrule
+v5 Latin Mobile & 60 & 40 & 0.8693748584397717 & 80/100 & 1\\
+v6 Medium & 60 & 40 & 0.9018063934947688 & 80/100 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent These are 200 reader checkpoints on 100 captures. The refit applies to the two document cutoffs. It does not recover development ranks for streaming hybrid scores or per-call timings.
+
+\par\noindent\textbf{Outcome-blind keys in a retrospective audit.} The operator froze a manifest for both readers across 1,944 eligible fields on 720 captures before reading outcomes in the join. The mapping uses roster position, document identity and type, modality, role, box ownership and cache index. Of 3,888 reader--field positions, 3,136 had one match and 752 had none. The cache indices were checked for complete positional alignment. The original outcomes were already known to the study team.
+
+\begin{center}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Application group & Metadata box & Correct to error & Both wrong & Both correct & Error to correct & Lower T4\\\midrule
+Six hidden discrepancies & 6 shared & 4 & 1 & 1 & 0 & 0\\
+One marginal case & 1 v6 only & 0 & 0 & 0 & 1 & ---\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent Both readers can be run on a v6-only crop, but the marginal case has no matched v5 detection. The six hidden cases are distinct from the 30 extra erroneous admissions before validation. Two hidden discrepancies are case-only at application level. Their overlap with the four crop regressions cannot be determined from the aggregate receipt.
+
+\par\noindent\textbf{Verification boundary.} The six shared crops reproduce the aggregate pattern of the four-decimal proxy using different linkage information. Both checks depend on the same historical data. The operator reported a failed view hash comparison. The locked OpenCV version was 5.0.0 and the recovery environment used 4.11.0. This difference is a possible explanation only. The receipt verifies neither crop overlap from the source views nor independent cache origin. Consequently, all six links are conditional on metadata and zero are verified from pixels. No full historical image replay, causal attribution or equivalence follows.

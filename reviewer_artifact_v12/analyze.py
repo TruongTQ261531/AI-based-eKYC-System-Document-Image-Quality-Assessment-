@@ -47,6 +47,24 @@ def prefixes(channel):
     yield channel['t4'],channel['t4'],3
 
 
+def engine_prefixes(channel):
+    """Replay the online operation order, averaging three upper endpoints."""
+    for level,(lo,hi,charge) in enumerate(prefixes(channel)):
+        if 1<=level<=3:
+            # Three dyadic axes with width 2^-level. Invert the recorded
+            # mean to obtain their sum, then average the upper endpoints.
+            hi = (3*lo+3*2.**(-level))/3
+        yield lo,hi,charge
+
+
+def engine_cost(rows,k):
+    pairs = [(r['old'],r['new']) for r in rows]
+    target = weights([old['t4']*(1-new['t4']) for old,new in pairs],k)
+    actual,counts = exact([(engine_prefixes(x),engine_prefixes(y)) for x,y in pairs],k)
+    assert np.array_equal(actual,target)
+    return counts
+
+
 def exact(streams,k):
     """Max-upper-bound search. Leave ties eligible. No ground truth, full scores or labels."""
     n = len(streams)

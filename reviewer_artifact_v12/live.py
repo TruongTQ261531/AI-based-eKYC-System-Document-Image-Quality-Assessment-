@@ -1,7 +1,7 @@
 """Online product queue. No labels, precomputed confidence or final T4 inputs."""
+import argparse
 import json
 from pathlib import Path
-import sys
 
 import cv2
 import numpy as np
@@ -45,15 +45,16 @@ def online(crops,engines,k):
     return exact(streams,k)
 
 
-def validate(root):
-    # Software conformance fixture only. Use the first disagreement of each layout.
+def validate(root,full=False):
+    # A small smoke test uses the first disagreement of each layout.
+    # The all-queue check retains the same within-layout roster order.
     scores = json.loads((root/'doc_scores.json').read_bytes())
     rows = roster(root/'test.json')
     pins = json.loads((run.HERE/'images.json').read_bytes())
     pick = {}
     for r in scores:
         if r['primary']['disagree']:
-            pick.setdefault(r['template'],r['unit'])
+            pick.setdefault(r['unit'] if full else r['template'],r['unit'])
     run.prepare(root)
     run.setup(root)
     crops = []
@@ -70,11 +71,15 @@ def validate(root):
     receipt = dict(software_test_only=True,units=list(pick.values()),reviews=k,
         progressive_extra_calls=calls,full_extra_calls=[sum(r[side]['probes'] for r in ref)
         for side in ('old','new')],same_weights=True)
-    (root/'live_check.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    (root/('live_all.json' if full else 'live_check.json')).write_text(json.dumps(receipt,indent=2)+'\n')
     print(receipt)
 
 
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
-    validate(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser()
+    parser.add_argument('root',type=Path)
+    parser.add_argument('--all',action='store_true',help='Check all disagreements against the engines')
+    args = parser.parse_args()
+    validate(args.root,args.all)

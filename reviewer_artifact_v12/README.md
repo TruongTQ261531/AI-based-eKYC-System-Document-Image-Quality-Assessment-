@@ -13,7 +13,7 @@ python -m pip install -r requirements.lock
 python -B verify.py
 ~~~
 
-This verifies the outer manifest and replays S23–S26 from score traces, followed by the full earlier evidence package contained in historical.zip. Use --new-only to omit the historical analysis. Use --build for the earlier figure build with LaTeX. The earlier archive must have SHA-256 baba0989c9a09a95df9529af4103a91027a376b83599dfe801659e11cb93afba. S1–S22 and H1–H14 retain their original scope. Score reproduction does not prove that the historical capture pipeline or six original links have been recovered.
+This verifies the outer manifest and replays S23–S26 from score traces, followed by the full earlier evidence package contained in historical.zip. Use --new-only to omit the historical analysis. Use --build for the earlier figure build with LaTeX. The earlier archive must have SHA-256 baba0989c9a09a95df9529af4103a91027a376b83599dfe801659e11cb93afba. S1–S22 and H1–H14 retain their original scope. S27 adds a separate aggregate audit. The earlier archive retains its original observation dates and limitations.
 
 ## Raw-image inference
 
@@ -41,6 +41,7 @@ python -B exposure.py ../private
 python -B run.py ../private doc --workers 4
 python -B check_wrapper.py ../private
 python -B live.py ../private
+python -B live.py ../private --all
 python -B compare.py ../private doc
 ~~~
 
@@ -60,7 +61,13 @@ python -B compare.py ../private midv
 * results/doc_scores.json contains one row per locked front in layout and hashed document-key order. The score payload represents primary, narrow, detector and other-reader comparisons. Missing boxes are null. The scene key is hashed. Scores remain linkable to the public synthetic benchmark. T4 is measured only within primary disagreements. Do not estimate standalone T4 AUROC over the full roster from this trace.
 * results/midv_scores.json records 192 combinations of mock ID, modality and box rule. The two missing calibration detections have no score. The v6 confidence gate is refit separately within each cell. These are field thresholds, distinct from the unrecovered G13 development cutoffs.
 * Scores include native confidence, minimum emitting posterior, mean normalized entropy, mean margin and mean token Gini impurity. The decoder output is used without probability renormalization. During the run a row sum of 1.0000204 on the 18,710-class model tripped the original numerical guard. We retained all observations, summed in float64 and set absolute validation tolerance to 0.0001. No outcome, rank, decision threshold or calibration rule was changed. The original first 600 rows were retained.
-* The three hits in each ranking vector are incumbent certainty, candidate uncertainty and their product. A disagreement between two wrong readings is eligible. The maximum per-reader extra cost for a nonempty reading is 13 calls. The scheduler in live.py requests only the required prefix. Offline simulation reads prefix bounds from the trace. Counts exclude base readings. They are not timing estimates. tests.py checks equal boundary weights on ties and artificial inputs. The live fixture uses one disagreement per available template in roster order only for software verification.
+* The three hits in each ranking vector are incumbent certainty, candidate uncertainty and their product. A disagreement between two wrong readings is eligible. The maximum per-reader extra cost for a nonempty reading is 13 calls. The scheduler in live.py requests only the required prefix. Offline simulation reads prefix bounds from the trace. Counts exclude base readings. They are not timing estimates. tests.py checks equal boundary weights on ties and artificial inputs. The small live fixture uses one disagreement per layout. The --all check repeats base predictions for every disagreement from the verified images and runs the bounded scheduler on the two engines. Only the disagreement flags and indices define this queue. After selection the code checks every review weight against the complete product ranking. Both runs check implementation correctness on the same data. Neither is a new statistical sample.
 * Results are descriptive for nine templates and repeated background scenes. The design commit preceded inference. This is not an independent registration. The case-folded endpoint is a sensitivity analysis. A failure of the 10 pp planning target cannot establish equivalence.
 
 Do not use the author's hosting URL for anonymous review. See LICENSE.md for the prior code and data notice. No rights in external datasets, models or imagery are transferred.
+
+## Private recovery audit (S27)
+
+Run python -B audit_return.py to check the published aggregate against the earlier locked inputs. Only an authorized holder of the original operator ZIP can add its private path to check the exact input bytes. The operator used two hash-pinned development panels for each reader. The resulting thresholds match the archived cutoffs. The audit cannot reproduce that fit without the private checkpoints. It also checks metadata join counts, including missing positions. A geometry error prevents pixel verification. The filtered JSON omits environment details and private records. A digest confirms byte identity, not independent attestation.
+
+The two progressive rows in S26 use different arithmetic orders for upper bounds. The stored trace adds the common width to the lower mean. The online reader averages upper endpoints. Floating-point differences change the order in which some near-tied intervals are refined. The offline verifier reconstructs both counts and checks all review weights. Calls exclude initial predictions.

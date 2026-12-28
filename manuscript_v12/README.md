@@ -1,6 +1,6 @@
 # EASE 2027 RENE · version 12
 
-[Review paper](main.pdf) · [Companion tables S1–S26](supplementary/supplementary_results.pdf) · [CSV](supplementary/csv/) · [Audit and open issues](../research/evidence_contract/rene_v12/FINAL_V12_STATUS.md)
+[Review paper](main.pdf) · [Companion tables S1–S27](supplementary/supplementary_results.pdf) · [CSV](supplementary/csv/) · [Audit and open issues](../research/evidence_contract/rene_v12/FINAL_V12_STATUS.md)
 
 Version 12 adds the complete DocXPand synthetic test fronts and recovered recognizer pair. No independent physical-document validation is claimed. The [anonymous companion ZIP](../research/evidence_contract/rene_v12/artifact/reviewer_artifact_v12.zip) is separate from the historical Figshare deposit. Do not send this author repository to anonymous reviewers.
 
@@ -35,6 +35,6 @@ The first check validates the archived PDFs before rebuilding. A different TeX e
 
 ## New evidence
 
-[Locked design](../research/evidence_contract/rene_v12/PROTOCOL.md) · [Reproduction instructions](../reviewer_artifact_v12/README.md) · [S23–S26 methods](supplementary/replication.tex) · [Counts and plots](../reviewer_artifact_v12/tables.py)
+[Locked design](../research/evidence_contract/rene_v12/PROTOCOL.md) · [Reproduction instructions](../reviewer_artifact_v12/README.md) · [S23–S27 methods](supplementary/replication.tex) · [Counts and plots](../reviewer_artifact_v12/tables.py)
 
 The review archive in the release contains the earlier archive as historical.zip. Extract the outer ZIP before running verify.py. To run from the author checkout instead, use the check at the top of the author commands. S24–S26 use generated TeX inputs. The numerical summaries and online scheduler verification are in the new artifact's results directory. The current v6 registry entry is not the model used in these runs.

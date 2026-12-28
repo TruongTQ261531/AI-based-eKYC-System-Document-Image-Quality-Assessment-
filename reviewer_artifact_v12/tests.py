@@ -49,6 +49,36 @@ class Study(unittest.TestCase):
         self.assertEqual(cutoff([1,1,1,0,0]),(3,1))
         self.assertEqual(review([])['n'],0)
 
+    def test_operator_boundaries(self):
+        import json
+        from audit_return import check,OUT,audit
+        for path,value in [
+            (('dev','rapid-v5','cutoff'),0.8694),
+            (('dev','pp-v6-medium','ties'),2),
+            (('linkage','geometric_iou_reverified'),True),
+            (('linkage','groups','hidden','crop_CE'),6),
+            (('freeze','statuses','MISSING'),0),
+            (('geometry','status'),'GEOMETRY_CHECKED'),
+        ]:
+            report = json.loads(OUT.read_bytes())
+            node = report
+            for key in path[:-1]:
+                node = node[key]
+            node[path[-1]] = value
+            with self.assertRaises(AssertionError):
+                check(report)
+        with self.assertRaises(ValueError):
+            audit(OUT)
+
+    def test_mean_upper_bounds(self):
+        from analyze import engine_prefixes
+        for level in (1,2,3):
+            for total in range(3*(2**level-1)+1):
+                lo = total/2**level/3
+                r = example(1)
+                r['lower'][level-1] = lo
+                self.assertEqual(list(engine_prefixes(r))[level][1],(total+3)/2**level/3)
+
     def test_pin(self):
         with TemporaryDirectory() as d:
             p = Path(d)/'v5.onnx'

@@ -24,6 +24,8 @@ def digest(p):
 
 if not __debug__:
     raise RuntimeError('Enable assertions')
+from audit_return import RUNNER
+assert digest(HERE.parent/'rene_v11/local/recover.py')==RUNNER
 pins = load(HERE.parent/'g13/confirmatory_lock.json')['pins']['assets_sha256']
 for k,orig in zip(('v5.onnx','med.onnx','med.yml'),('latin_PP-OCRv5_rec_mobile.onnx','v6_rec.onnx','v6_rec.yml')):
     assert pins[orig]==MODELS[k][1]
@@ -44,6 +46,6 @@ assert receipt['version']==12 and not receipt['submission_ready']
 assert receipt['paper']['references_begin']<=10 and receipt['paper']['pages']<=12
 for k,p in [('paper','main.pdf'),('supplement','supplementary/supplementary_results.pdf')]:
     assert digest(P/p)==receipt[k]['sha256']
-for script in [P/'figures/draw.py',P/'update_tables.py',A/'tests.py',HERE/'artifact/package.py']:
+for script in [P/'figures/draw.py',P/'update_tables.py',A/'tests.py',HERE/'local/package.py',HERE/'artifact/package.py']:
     subprocess.run([sys.executable,'-B',script],check=True)
 print('Model digests, test roster, labels, generated tables, PDF hashes and archive verified.')

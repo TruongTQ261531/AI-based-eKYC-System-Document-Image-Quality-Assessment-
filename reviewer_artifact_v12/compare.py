@@ -16,7 +16,7 @@ def compare(root,mode):
     if local!=json.loads((public/trace).read_bytes()):
         raise ValueError('Summaries agree but scores differ. Check CPU and runtime versions.')
     if mode=='doc':
-        for extra in ('exposure.json','live_check.json','wrapper.json'):
+        for extra in ('exposure.json','live_check.json','live_all.json','wrapper.json'):
             if json.loads((root/extra).read_bytes())!=json.loads((public/extra).read_bytes()):
                 raise ValueError('Mismatch in '+extra)
     print('Exact score and summary match for',mode)

@@ -9,8 +9,8 @@
 \begin{document}
 \onecolumn
 \pagestyle{plain}
-\begin{center}{\Large\bfseries Supplementary Results: Testing OCR Replacements on Identity Documents: Admission Errors and Fixed-Budget Review}\\[4pt]{\normalsize Anonymous Companion Tables (S1--S26) for EASE 2027 RENE Review}\end{center}\par
-\noindent S1--S4 document sampling and measurement. S5--S8 cover the primary contrast and statistical checks. S9--S12 compare review policies. S13--S14 state the limits of linkage and external validation. S15--S19 give detailed sensitivity results. Historical tables H1--H14 preserve the original numerical panels and map directly to the files with the same number prefixed by S in \texttt{reference/}. For example, H8 uses the original S8 cases. S20 adds historical checks. S21--S22 report control runs. S23--S26 use recovered model files. M519-PROSP denotes M519-REUSE throughout these archived tables.
+\begin{center}{\Large\bfseries Supplementary Results: Testing OCR Replacements on Identity Documents: Admission Errors and Fixed-Budget Review}\\[4pt]{\normalsize Anonymous Companion Tables (S1--S27) for EASE 2027 RENE Review}\end{center}\par
+\noindent S1--S4 document sampling and measurement. S5--S8 cover the primary contrast and statistical checks. S9--S12 compare review policies. S13--S14 state the limits of linkage and external validation. S15--S19 give detailed sensitivity results. Historical tables H1--H14 preserve the original numerical panels and map directly to the files with the same number prefixed by S in \texttt{reference/}. For example, H8 uses the original S8 cases. S20 adds historical checks. S21--S22 report control runs. S23--S26 use recovered model files. S27 audits the private return. M519-PROSP denotes M519-REUSE throughout these archived tables.
 
 \section*{Table S1. Study populations and reuse}
 \begin{center}\begin{tabular}{@{}lrrll@{}}\toprule
@@ -37,7 +37,7 @@ Document confidence averages token scores (empty list zero, failed run missing).
 \section*{Table S3. Provenance by endpoint}
 \begin{center}\begin{tabular}{@{}lll@{}}\toprule
 Outcome & Released input & Reproduction boundary\\\midrule
-Capture admissions & counts and ID multiplicities & no per-capture predictions or development refit\\
+Capture admissions & counts and ID multiplicities & private refit in S27, no public checkpoint scores\\
 Standalone headroom and queues & de-identified paired scores & rerank using equivalence groups, no new OCR\\
 Streaming hybrid & historical summaries & missing per-field scores and development ranks\\
 CPU measurements & historical aggregates & no host identifier or raw timing series\\
@@ -99,7 +99,7 @@ Charge each reader's additional queries separately. With no cache, full T2 uses 
 \begin{center}\begin{tabular}{@{}lll@{}}\toprule
 Level & Observation & Limitation\\\midrule
 Application & six newly wrong accepted identifiers on four IDs & two differ only by case\\
-Independent key & zero of six links verified & source and transformation crosswalk missing\\
+Metadata key & six unique shared crops, four regressions & no independent pixel verification (S27)\\
 Score proxy & four regressions among six matches, no drops & post-hoc, cannot identify the original crop\\
 Coarser proxy & one to four regressions, zero to four drops & confidence rounded to two decimals (S16)\\
 \bottomrule\end{tabular}\end{center}
@@ -144,7 +144,7 @@ Type & IDs & $D=0$ & $D=1/2$ & $D=1$ & $\sum D$ & $\sum D^2$ & Sample variance\\
 \inputrows ../generated/s17.tex
 \bottomrule\end{tabular}
 \end{center}
-\noindent The stratified estimate is 4.1667\,pp with standard error 0.6514\,pp. Resampling 36 IDs in each type gives a binomial count with probability equal to its affected fraction. Convolving the ten independent counts and dividing by 720 gives the same percentile endpoints as 10,000 valid draws (PCG64, seed 20261211, zeros first in each type). Neither result recovers the private ID ordering or development scores.
+\noindent The stratified estimate is 4.1667\,pp with standard error 0.6514\,pp. Resampling 36 IDs in each type gives a binomial count with probability equal to its affected fraction. Convolving the ten independent counts and dividing by 720 gives the same percentile endpoints as 10,000 valid draws (PCG64, seed 20261211, zeros first in each type). Neither calculation uses private development scores. S27 reports the separate refit.
 
 \par\noindent As a post-hoc check using only the total, $\sum D=15$ and $D^2\le D$. The variance is at most $36(15-15^2/360)/(35\cdot360^2)$ by minimizing the sum of squared type totals. The sharp discrete maximum places both errors together on 15 IDs, with one such ID in five types and two in each remaining type. Dynamic programming checks every allocation. The respective lower endpoints are 2.066 and 2.071\,pp under the historical $t_{350}$ formula. These bounds depend on the design and do not guarantee distribution-free coverage.
 
@@ -473,7 +473,7 @@ Hidden 6 & FI-ID (P) & Alphanum. diff. & 0.614$\to$0.732 & 0.9860 & 0.9142 & 0.9
 Separate marginal & FI-ID (P) & Alphanum. diff. & n/a; 0.455 & -- & 0.9996 & 0.8981 & v6-only\\
 \bottomrule\end{tabular}\end{center}
 
-\noindent\textbf{Re-reading the isolated crops.} The four scores in \texttt{reference/S8\_forensic\_6\_plus\_1.csv} ($H$ and token confidence for both versions, rounded to four decimals) matched exactly one Shared row per hidden capture. Rows 1, 2, 3 and 5 reproduced correct-to-error transitions. Row 4 had identical wrong predictions and row 6 identical correct predictions. The six capture regressions and four proxy crop regressions therefore have different denominators. The marginal capture had no paired v5 crop. Neither the linkage nor the lexical tags identify the causal component.
+\noindent\textbf{Re-reading the isolated crops.} The four scores in \texttt{reference/S8\_forensic\_6\_plus\_1.csv} ($H$ and token confidence for both versions, rounded to four decimals) matched exactly one Shared row per hidden capture. Rows 1, 2, 3 and 5 reproduced correct-to-error transitions. Row 4 had identical wrong predictions and row 6 identical correct predictions. The six capture regressions and four proxy crop regressions therefore have different denominators. The marginal capture had no paired v5 crop. S27 checks these totals by metadata. Neither source identifies the causal component.
 \section*{Table H9: Detailed Timing Breakdown, Negative Ablations, and Artifact Manifest}
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
 \supcap{Table H9a: Per-field batch-amortized CPU timing breakdown on M519-PROSP ($n{=}750$). Tesseract starts a fresh process per crop. Its confidence averages nonnegative word scores divided by 100. Per-run CPU/RAM/threads not logged in runner JSON (default \texttt{--threads 4}).}
