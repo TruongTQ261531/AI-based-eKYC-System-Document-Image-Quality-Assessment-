@@ -64,7 +64,7 @@ s=[k for k,v in h.items() if k[0].startswith('M20') and v['conf']=='FN' and v['t
 assert len(s)==4 and all(z[k]['t4']=='FP' for k in s)
 sources=rows(N/'external_validation/dataset_eligibility_matrix.csv')
 assert len(sources)==19 and all(x['eligibility_status'] in ('INELIGIBLE','BLOCKED_INPUT') for x in sources)
-receipts=list(N.glob('*/*_receipt.json'))
+receipts=[p for p in N.glob('*/*_receipt.json') if p.parent.name!='artifact']
 assert len(receipts)==4 and all(load(f)['complete'] is False for f in receipts)
 assert len(rows(N/'literature/reference_audit_v10.csv'))==43
 receipt=load(V/'GATE_RECEIPT.json')
@@ -74,3 +74,4 @@ assert receipt['paper']['references_begin']<=10 and receipt['paper']['pages']<=1
 assert 'The other 40 reverse' not in (V/'supplementary/supplementary_results.tex').read_text()
 assert all((N/'reviews'/f'{key}.md').is_file() for key in 'ABCD')
 print('Verified baseline, threshold cells, 12 warnings, 55 exclusions, 480 scoring rows, evidence limits and PDF hashes.')
+subprocess.run([sys.executable,'-B',N/'gates/check_delivery.py'],check=True)

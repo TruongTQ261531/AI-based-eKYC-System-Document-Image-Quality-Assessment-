@@ -1,0 +1,14 @@
+gate,topic,EVIDENCE_STATUS,CLAIM_STATUS,decision,evidence,remaining
+G1,Baseline,VERIFIED,PASS,PASS,baseline_v9.sha256,All 695 historical files unchanged
+G2,Identity linkage,PROXY_ONLY,NARROWED,PROXY_ONLY,linkage/linkage_gate_report.md,0 of 6 independently linked
+G3,Composition,REPRODUCED,NARROWED,PASS,composition_robustness/composition_robustness_report.md,Conditional stress analysis only
+G4,External validation,BLOCKED_INPUT,NARROWED,BLOCKED_INPUT,external_validation/external_validation_report.md,No admissible cohort
+G5,Statistical integrity,PARTIAL,NARROWED,PARTIAL,statistical_robustness/README.md,Missing streaming ranks and clip keys
+G6,Baselines,REPRODUCED,NARROWED,PASS,baseline_analysis/baseline_analysis_report.md,Untouched staged evaluation absent
+G7,OCR provenance,PARTIAL,NARROWED,PARTIAL,provenance/model_audit.md,Reader bytes and configurations incomplete
+G8,References,PARTIAL,NARROWED,PARTIAL,literature/reference_audit_v10.csv,43 audited and seven withheld
+G9,Offline archive,REPRODUCED,PASS,PASS,artifact/clean_room_reproduction_report.md,Score and aggregate scope
+G10,Blind distribution,BLOCKED_INPUT,NARROWED,BLOCKED_INPUT,artifact/download_receipt.json,Author account in GitHub URL
+G11,Paper consistency,VERIFIED,NARROWED,PASS,reports/claim_audit_v10.csv,Scoped to visible evidence
+G12,Formatting,VERIFIED,PASS,PASS,../../../manuscript_v10/GATE_RECEIPT.json,Review build only
+G13,Independent simulated reads,VERIFIED,NARROWED,PASS,reviews/decision_synthesis.md,No scientific critical objection left in scope. G10 still blocks release
