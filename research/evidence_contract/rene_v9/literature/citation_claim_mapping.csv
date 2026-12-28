@@ -1,0 +1,51 @@
+bib_key,bbl_number,main_tex_line,claim_scope,support_and_limits,status
+srivastava2020,37,86,Backward compatibility and new errors,Project README supports compatibility concern and KDD citation including pages. DOI corroborated by zhoudw-zdw/Awesome-Compatible-Learning. Paper inaccessible.,PARTIAL
+yan2021pct,42,86,Negative flips and positive-congruent training,"Author project confirms title, ordered authors, CVPR 2021, but lists 14299–14308 vs inherited 14294–14303. Check IEEE pagination and DOI suffix 01407 vs 01405 before release. No silent replacement.",PARTIAL
+rothermel2001,32,86,Regression test ordering,"Title, initials, author order and IEEE TSE corroborated. Sumisha4 bibliography gives 27(10), 2001. Pages and DOI unchecked.",PARTIAL
+yoo2012,43,86,Regression test prioritization,"Survey title, authors and 22(2), 2012 corroborated. One course index uses stv.430 vs inherited stvr.430. Confirm publisher DOI and pages.",PARTIAL
+archibald2025tta,5,88,Augmentation-based consensus,Abstract supports consensus transcription from augmented variants. Indexed title ends at Image. Verify possible truncated title before replacing.,PARTIAL
+srivastava2020,37,114,Backward compatibility and new errors,Project README supports compatibility concern and KDD citation including pages. DOI corroborated by zhoudw-zdw/Awesome-Compatible-Learning. Paper inaccessible.,PARTIAL
+yan2021pct,42,114,Negative flips and positive-congruent training,"Author project confirms title, ordered authors, CVPR 2021, but lists 14299–14308 vs inherited 14294–14303. Check IEEE pagination and DOI suffix 01407 vs 01405 before release. No silent replacement.",PARTIAL
+alaei2024survey,3,117,Document quality assessment,Inherited claim awaiting independent source check.,UNVERIFIED
+schulz2022idqa,33,117,Quality assessment for identity documents,Inherited claim awaiting independent source check.,UNVERIFIED
+bulatov2019stopping,11,117,Video recognition stopping strategies,"Project describes video text recognition stopping, linking 1910.04107. IJDAR version unchecked.",PARTIAL
+alghadi2025idtrust,2,117,Discrimination of authentic and reproduced cards,v4 note lists 716–723 vs v7 668–675. Check IEEE vs CVF pagination.,UNVERIFIED
+li2018cgdiqa,28,117,Character gradients as inspiration for proxy,"Exact title and character gradient topic only. No independent check of author order, DOI or formula.",PARTIAL
+guo2017,18,119,Confidence calibration,Official PMLR proceedings entry and paper support calibration. No claim that a native OCR score is a calibrated posterior.,VERIFIED_PRIMARY
+geifman2017,17,119,Risk and coverage in selective classification,"Author README links selective risk bound, authors and 2017 preprint 1705.08500. Final pages unchecked.",PARTIAL
+slossberg2022str,34,119,Calibration of scene-text recognition,"ECCV workshop 2022 title and Amazon Science link. Claim direction, volume, proceedings year, author list and pages unverified.",PARTIAL
+xu2026clinical,39,119,Threshold decisions after model updates,Inherited claim awaiting independent source check.,UNVERIFIED
+kovari2026,26,119,Stable discrimination may mask reliability changes,Inherited claim awaiting independent source check.,UNVERIFIED
+ahmad2026shift,1,119,Threshold transfer under shift,Research Square DOI not independently resolved even in v4.,UNVERIFIED
+gurram2026risk,19,119,Clustered selective risk,Document clusters and ties studied in per-field selective risk control.,VERIFIED_SECONDARY
+angelopoulos2024crc,4,119,Formal risk-control context only,Title and authors match 2022 preprint 2208.02814. ICLR 2024 version and pagination require confirmation.,PARTIAL
+yan2025rat,41,122,Adversarial radius and failure detection,Robust radius used for error detection. No claim of access equivalence.,VERIFIED_SECONDARY
+cenacchi2026cfc,12,122,Tabular fragility under structured corruption,Tabular fragility trajectories motivate severity grids. No direct OCR comparison.,VERIFIED_SECONDARY
+kalita2026dcf,24,122,Conditional predictive value of perturbation consistency,Secondary abstract only. Clean disadvantage versus MSP and noise-specific gains versus margin. Indexed v1 spelling Kalitaa also in Trustworthy-AI-Group/Adversarial_Examples_Papers.,VERIFIED_SECONDARY
+leng2024vcd,27,124,Visual contrastive decoding,"Author project and CVPR notice support method, year, title and ordered authors. Proceedings DOI and pages unchecked.",PARTIAL
+he2025kiehvqa,20,124,OCR hallucination with degraded evidence,Indexed 2506.20168 corroborates title and all nine authors. Abstract supports degraded-document hallucination. NeurIPS publication and DOI remain unchecked.,PARTIAL
+khanmohammadi2026bicr,25,124,Learned blind-image contrastive probing,Official long.210 metadata and abstract. BICR trains with paired real and blind hidden states and uses only a real view at deployment.,PARTIAL
+srinivasan2026riskblend,36,127,Four signals and regression test prioritization,"Indexed v1 confirms title, year and ordered authors including Raphae. Laboratory source confirms training and validation inputs. No direct arXiv record or publication update verified.",VERIFIED_SECONDARY
+riskblendtool,38,127,Multi-signal regression prioritization,Version 0.1.0 and four signal inputs verified. No claim of paper replication.,VERIFIED_PRIMARY
+feng2020deepgini,15,127,Class uncertainty ordering,"ISSTA program confirms exact title, authors, year and DOI. Official project and code confirm uncertainty ordering. No page span listed. Direct preprint 1903.00661 inaccessible.",PROGRAM_VERIFIED
+deepginitool,14,127,Class probability uncertainty,deep_metric orders ascending sums of squared class probabilities. Software citation only.,VERIFIED_PRIMARY
+cho2026gbv,13,127,Gradient and parameter access,"ASE program confirms title, ordered authors, year, DOI and linked preprint 2606.28037. Indexed abstract 2026-06-29 describes projected loss gradients and parameter deltas. Pagination not listed.",PROGRAM_VERIFIED
+baek2022agl,7,128,Agreement for performance estimation,Author repository links 2206.13089 and describes estimation along training trajectories. Venue metadata and author order unresolved.,PARTIAL
+balachandran2026discern,8,128,Sequential certification using disagreements,Abstract supports sequential paired risk audit with a zero-label tier and a disagreement sampling tier. No theorem verification.,VERIFIED_SECONDARY
+paddleocr,29,138,PaddleOCR software family,Recognition families documented. Historical weights require separate evidence.,VERIFIED_PRIMARY
+rapidocr,31,138,RapidOCR and ONNX recognition,ONNX models. v5 Latin matches G13. v6 Medium registry digest differs from locked local model.,VERIFIED_PRIMARY
+easyocr,23,138,EasyOCR English Gen2,English Gen2 model listed. Historical weight identity unchecked.,VERIFIED_PRIMARY
+smith2007,35,138,Tesseract engine,Ray Smith paper and project abstract describe engine architecture. Independently checked release 5.5.0. Verify original proceedings DOI and pages. No inference on experimental options from paper.,PARTIAL
+bulatov2022midv2020,10,141,MIDV-2020 collection and portrait provenance,"Archived study notes trace provider credit, §1.1 synthetic portrait source and DOI. Primary material not independently retrieved.",PARTIAL
+arlazarov2019midv500,6,144,MIDV-500 mobile videos,"Provider project links Computer Optics record and identifies field clips. Author order, pagination, DOI and source rights need checking.",PARTIAL
+bulatov2020midv2019,9,144,MIDV-2019 mobile videos,Provider project identifies mobile video text fields and links 1910.04009. SPIE version metadata unchecked.,PARTIAL
+howard2019,22,198,MobileNetV3 architecture,"Keras MobileNetV3 documentation links ICCV 2019 title and 1905.02244. Check ordered authors, pages and DOI.",PARTIAL
+li2018cgdiqa,28,198,Character gradients as inspiration for proxy,"Exact title and character gradient topic only. No independent check of author order, DOI or formula.",PARTIAL
+cenacchi2026cfc,12,201,Tabular fragility under structured corruption,Tabular fragility trajectories motivate severity grids. No direct OCR comparison.,VERIFIED_SECONDARY
+xu2026msce,40,201,Inspiration for multi-signal field confidence control,Research Square version and exact method need primary check.,UNVERIFIED
+field2007,16,207,Cluster bootstrap,"Title, authors, journal, volume, issue, pages and year corroborated. Short DOI not resolved. Method background only.",PARTIAL
+phipson2010,30,211,Finite Monte Carlo correction by analogy only,"SciPy corroborates title, ordered initials, journal, year, volume and issue. Article number and DOI unresolved. Permutation rationale alone does not establish bootstrap test validity.",PARTIAL
+holm1979,21,211,Sequential familywise adjustment,"R stats bibliography and p.adjust manual corroborate Holm method, title, author, year, volume, pages and stable URL. Issue unchecked.",VERIFIED_SECONDARY
+arlazarov2019midv500,6,403,MIDV-500 mobile videos,"Provider project links Computer Optics record and identifies field clips. Author order, pagination, DOI and source rights need checking.",PARTIAL
+bulatov2020midv2019,9,403,MIDV-2019 mobile videos,Provider project identifies mobile video text fields and links 1910.04009. SPIE version metadata unchecked.,PARTIAL
+bulatov2022midv2020,10,403,MIDV-2020 collection and portrait provenance,"Archived study notes trace provider credit, §1.1 synthetic portrait source and DOI. Primary material not independently retrieved.",PARTIAL
