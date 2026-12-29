@@ -20,9 +20,29 @@
 - [manuscript_v8](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4/manuscript_v8) · tree `74c285ed3af117459a34df7053e564d14932fa41`
 - [manuscript_v9](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4/manuscript_v9) · tree `ea6c72dc377050056fc83331f87ee1ce0802cc0b`
 
-[Original workflows](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4/.github/workflows) include v8–v11 builds tied to the archived manuscript paths. Local copies of the old audit records, manifests and build receipts are under [history](history/). Historical paths in receipts refer to the original checkout.
+[Original workflows](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4/.github/workflows) include v8–v11 builds tied to the archived manuscript paths. The 33 duplicate audit files and build receipts formerly under ref/history match the original paths in the merged snapshot byte for byte. Recover that directory from commit `93ff9d40e53370f4166796c735fb488ae6f7a431`. Historical paths in receipts refer to the original checkout.
+
+## Artifact integrity
+
+The following SHA-256 digests cover all ten ZIP files on main immediately before the branch cleanup. From the repository root, verify with `sed -n '/^[0-9a-f]\{64\}  /p' ref/README.md | sha256sum -c -`.
+
+```
+e05f740db5c71a00354650a8eb492aa9a0fa8d48c878dc98ab44c9f4df0f5d88  replication/EASE2027_RENE_v5_author_source.zip
+64e3c76eec2abad0a430fed929ea7a27f38d952cf64b4c5a91ab20c0e49a06d9  replication/ease2027_rene_artifact_v2.zip
+0f1d22d56e5b5d5d603a95749022c437169f3f522f2efdbfbcb8aa9cc32c6c81  research/evidence_contract/rene_acceptance_strengthening/artifact/reviewer_artifact_v8.zip
+5195eb63fff9d4ffb135efb875bd8c15d7f3f301da872a046861c84d5033356d  research/evidence_contract/rene_v10/artifact/reviewer_artifact_v10.zip
+baba0989c9a09a95df9529af4103a91027a376b83599dfe801659e11cb93afba  research/evidence_contract/rene_v11/artifact/reviewer_artifact_v11.zip
+24715a93b1bce10fae5d6dba4967698337d1a2f95bb58a3388679dc7a678d6d2  research/evidence_contract/rene_v11/local/Desktop11.zip
+f36605c09f9f7b62643343781fabb72bc15b0c93147a67bafcbfa2e910895e80  research/evidence_contract/rene_v12/artifact/anonymous_supplement.zip
+009ba8bb7e8b19a572f4c4737e944bab7beb8c458e4ea41b2c4c83d8fa4c4bd5  research/evidence_contract/rene_v12/artifact/reviewer_artifact_v12.zip
+49b586009bc45abacae9f11e886261838c8342b5dfae2b22d59648724d17824b  research/evidence_contract/rene_v12/local/Desktop12.zip
+da078780ee77075279d9045b8ba2cebfeb41acb6c159fb10f6be987c0fdfda1f  research/evidence_contract/rene_v9/reproducibility/reviewer_artifact_v9.zip
+```
 
 ## Evidence to retain
+
+- Historical reviewer notes and handoffs under research are inputs to archived checksum manifests. Keep them with the protocols when restoring experiments. The individual v10 through v13 branch names can be recreated from the table above.
+
 
 - Preserve reviewer_artifact_v8 through v12, replication and research/evidence_contract together. Older scripts may require the full historical checkout.
 - V10 covers evidence recovery. V11 records the empirical audit. V12 includes the locked replication, anonymous package and exploratory S29. Keep the Doc45 plan for provenance.

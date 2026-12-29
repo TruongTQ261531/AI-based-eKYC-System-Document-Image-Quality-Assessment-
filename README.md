@@ -3,7 +3,15 @@
 
 This study examines how changing an OCR engine affects admission errors and which fields to review when the review budget is fixed.
 
-## Read the study
+## Current release
+
+**[Read the paper](manuscript_v12/main.pdf) · [Download the complete review supplement](research/evidence_contract/rene_v12/artifact/anonymous_supplement.zip)**
+
+The supplement includes the original v12 archive, the 30-page companion, the 19-source screening records and the exploratory S29 replay. The original ZIP alone covers S1–S28.
+
+On mobile v4 to v5, dual probing found 28 regressions versus 12 for confidence at 81 reviews. On synthetic identifiers, the ordering reversed. At 103 reviews, confidence found 44 regressions and dual probing found 26. The [S29 results](research/evidence_contract/rene_v12/doc45/summary.json) include all nine layout exclusions.
+
+## Study files
 
 | Material | Entry point |
 | --- | --- |
@@ -25,7 +33,9 @@ python -B research/evidence_contract/rene_v12/verify.py
 
 For anonymous review, use the verified supplement through an anonymous channel. This repository identifies the authors. Keep private images, model caches and operator logs outside Git.
 
-## Repository history
+## Branches and recovery
+
+Use `main` for the paper, reproducibility code and research history. The application feasibility study remains on its own branch. The recovery index records previous branch tips, manuscript snapshots and archive checksums.
 
 [Recovery index](ref/README.md) · [Historical replication files](replication/) · [Application feasibility branch](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/research/application-algorithm-feasibility)
 
