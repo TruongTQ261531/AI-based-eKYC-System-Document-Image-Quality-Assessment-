@@ -48,7 +48,7 @@ An OCR replacement can improve accuracy while silently changing accepted identif
 
 Across 720 captures, six new identifier discrepancies passed both versions' checks, four after ignoring case. On identical candidate predictions, transferring the incumbent cutoff admitted 30 extra errors. Checking schema, quality and required fields left one. Refitting then excluded 34 correct captures while conditional error moved from 2.75\% to 2.74\%.
 
-At a 20\% review budget, dual optical probing found 28 regressions versus 12 for confidence on mobile v4 to v5. On nine synthetic layouts it found 26 versus 44. One layout supplied 185 of 302 changed double failures. Omitting it narrowed the recall gap from $-21.43$ to $-4.82$ percentage points and changed the sign of the v5 to Medium gap. The layout intervals include zero. In a separate check, two OpenCV builds decoded 48 photographs identically but produced different warped pixels on all 48. Release teams should record extraction settings and test ranking sensitivity to layout mix.
+At a 20\% review budget, dual optical probing found 28 regressions versus 12 for confidence on mobile v4 to v5. On nine DocXPand-25k layouts it found 26 versus 44. Excluding ID TD2 B left the v4 to v5 recall gap negative ($-4.82$ points). For v5 to Medium, gaps against confidence and entropy increased by 18.71 and 22.66 points, respectively, both turning positive. The layout intervals include zero. In a separate check, two OpenCV builds decoded 48 photographs identically but produced different warped pixels on all 48. Release teams should record extraction settings and test ranking sensitivity to layout mix.
 
 \end{abstract}
 
@@ -361,7 +361,7 @@ Flagging every T4 decrease found 30/35 regressions in 201/406 mobile repeat disa
 \DXmain{} For v4 to v5 on the same fields, joint T4 found 26 of 84 regressions, confidence 44 and low entropy 45 in 103 reviews (S29). Nine layouts support descriptive sensitivity analysis only.
 
 \paragraph{The queue changes the budget.}
-ID TD2 B contains all 64 out-of-frame boxes. For v4 to v5 it contributed 188 of 517 changes, including 185 double failures and one regression. Omitting it reduced reviews from 103 to 66 and narrowed joint T4 minus confidence from $-21.43$ to $-4.82$\,pp (23 vs.\ 27 hits). For v5 to Medium the gap changed from $-2.04$ to $+16.67$\,pp. In 62 reviews on eight layouts, T4 found 23/48 regressions, confidence 15 and low entropy 18, a $+10.42$\,pp T4 advantage over entropy. All eight jackknife intervals across the two migrations, two layout sets and two comparators include zero (S30). Removing a layout changes both content and budget, so it cannot isolate clipping.
+ID TD2 B contains all 64 out-of-frame boxes. For v4 to v5 it contributed 188 of 517 changes, including 185 double failures and one regression. Omitting it reduced reviews from 103 to 66 and narrowed joint T4 minus confidence from $-21.43$ to $-4.82$\,pp (23 vs.\ 27 hits). For v5 to Medium, the gaps rose from $-2.04$ to $+16.67$\,pp against confidence and from $-12.24$ to $+10.42$\,pp against low entropy (changes of $+18.71$ and $+22.66$\,pp). In 62 reviews on eight layouts, T4 found 23/48 regressions, confidence 15 and low entropy 18. All eight jackknife intervals across the two migrations, two layout sets and two comparators include zero (S30). Removing a layout changes both content and budget, so it cannot isolate clipping.
 
 \input{generated/findings.tex}
 
@@ -397,7 +397,7 @@ Changing blur or geometry~\cite{grc,kalita2026dcf} can preserve a systematic dat
 When regressions are rare, improving recall may retrieve very few extra cases. Yet probing costs time on every disagreement. Just 12 of 327 mobile v5 to v6 disagreements were regressions. A ten-point recall gain would find 1.2 more in expectation. At 65 reviews, joint T4 found one more than incumbent T4 and one fewer than native confidence. The interval permits both benefit and harm. On DocXPand, even the cheaper five-view score retrieved fewer v5 to Medium regressions than low token entropy. The cost-aware scheduler preserves the yield of T4. It cannot improve that yield.
 
 \paragraph{Calibration changes who gets reviewed.}
-For v6 Medium, global temperature scaling reduced test coverage from 53.89\% to 13.72\% for a risk change from 4.33\% to 4.05\%. Two temperatures raised risk to 10.31\%. A layout-conditional conformal rule admitted 596 fields with 14 errors. Its design effect of 13.23 cautions against treating admissions as independent (S33).
+For Medium, the original global fit cut coverage from 53.89\% to 13.72\% as risk fell from 4.33\% to 4.05\%. With the finer grid, coverage rose to 57.50\% and risk to 9.28\%. Two-temperature risk fell from 10.31\% to 6.96\%. Both extended fits exceeded the 5\% target. Recheck admission risk and coverage together whenever the calibration grid changes (S33).
 
 \input{generated/tab3_latency.tex}
 
@@ -407,7 +407,7 @@ For v6 Medium, global temperature scaling reduced test coverage from 53.89\% to 
 On 100 historical mobile fields, T2 reduced v5 mean latency from 353 to 203\,ms and v6 from 1,624 to 926\,ms relative to T4 (H12). T2 still cost $7.23\times$ and $8.08\times$ base recognition, respectively, excluding detection and image loading.
 
 \paragraph{Reducing review cost.}
-Bisection bounds let us skip a field once its best possible score falls strictly below the review boundary. Symmetric replay saved 3,660 of 13,078 calls (28.0\%, S26). Yet the live symmetric schedule took longer than incumbent-first and made more calls to the slower reader. Prioritizing refinements by potential gain per unit time reduced Medium calls from 4,358 to 3,054. Median times were 1,244\,s for cost-aware, 1,536\,s for incumbent-first and 1,606\,s for symmetric probing. All three preserved the exhaustive review weights (S35). These timings describe three runs per policy on a shared CPU.
+Bisection bounds let us skip a field once its best possible score falls strictly below the review boundary. Symmetric replay saved 3,660 of 13,078 calls (28.0\%, S26). Yet the live symmetric schedule took longer than incumbent-first and made more calls to the slower reader. Prioritizing refinements by potential gain per unit time reduced Medium calls from 4,358 to 3,054. Median elapsed times were 1,244.3\,s for cost-aware, 1,606.1\,s for symmetric and 1,535.8\,s for incumbent-first probing. All three preserved the exhaustive review weights (S35). These timings describe three runs per policy on a shared CPU.
 
 \section{Threats to Validity}
 \label{sec:threats}
@@ -433,7 +433,7 @@ A test that compares only accept or reject decisions would focus on 47 of 720 ca
 Run the schema check first and count missing roles as failures. On the same v6 predictions, a cutoff refit removed 30 wrong admissions before validation but just one after full validation. That last change also excluded 34 correct captures. Conditional risk moved from 14/510 to 13/475. A threshold decision therefore needs counts of lost correct admissions as well as errors avoided.
 
 \paragraph{Price the next regression found.}
-Measure yield against confidence and low token entropy before paying for up to 26 additional calls per disagreement. For v4 to v5, T4 found 16 more regressions than confidence on mobile. On DocXPand it found 18 fewer across nine layouts and four fewer without ID TD2 B. For v5 to Medium, omitting that same layout put T4 ahead of both comparators (S30). Report hits and review counts with and without influential layouts before selecting a ranking.
+Measure yield against confidence and low token entropy before paying for up to 26 additional calls per disagreement. For v4 to v5, T4 found 16 more regressions than confidence on mobile. On DocXPand it found 18 fewer across nine layouts and four fewer without ID TD2 B. For v5 to Medium, the same exclusion shifted recall gaps by $+18.71$\,pp against confidence and $+22.66$\,pp against low entropy, reversing both rankings (S30). Report hits and review counts with and without influential layouts before selecting a ranking.
 
 \paragraph{Design benchmarks for replacement tests.}
 None of 19 sources screened met the independent mobile criteria (S14). We encourage benchmark authors to release filmed mock IDs with transcripts, card and field coordinates, and keys linking templates, physical copies, clips and frames. Documenting reuse rights and prior exposure would help teams reserve unseen templates and count how many independent designs contribute regressions.
@@ -441,14 +441,14 @@ None of 19 sources screened met the independent mobile criteria (S14). We encour
 \section{Conclusion}
 \label{sec:conclusion}
 
-Acceptance checks missed four new discrepancies even ignoring case. On fixed v6 predictions, transferring the cutoff added 30 errors before validation and one after it. On DocXPand, excluding ID TD2 B narrowed the v4 to v5 deficit of joint T4 and reversed its ordering against both confidence and entropy for v5 to Medium. The layout intervals include zero. No ranking consistently led across these queues. Check changed values inside unchanged admissions and measure the cost per additional regression found on the intended workload.
+Acceptance checks missed four new discrepancies even ignoring case. On fixed v6 predictions, transferring the cutoff added 30 errors before validation and one after it. Without ID TD2 B, joint T4 still trailed confidence for v4 to v5 on DocXPand. For v5 to Medium it moved ahead of confidence and low entropy as gaps shifted by $+18.71$ and $+22.66$\,pp. The layout intervals include zero. No ranking consistently led across these queues. Check changed values inside unchanged admissions and measure the cost per additional regression found on the intended workload.
 
 \paragraph{Data and artifact availability.}
 MIDV-500/2019~\cite{arlazarov2019midv500,bulatov2020midv2019}, MIDV-2020~\cite{bulatov2022midv2020} and DocXPand use mock documents. Component licences govern access to images, transcriptions and weights. For numeric results, acquisition scripts and replay limits (S1--S36), see the anonymous Figshare record\\
 \mbox{\url{https://figshare.com/s/b390ba15b1eb5ce78a17}}.
 
 \paragraph{AI assistance.}
-The authors are solely responsible for the research questions, hypotheses, design decisions, interpretation, verification and final manuscript. They used OpenAI ChatGPT and Codex to explore design options, implement baselines and verification scripts, analyze outputs, prepare figures and edit text. The initial S21/S23 transcription was AI-assisted. S36 reports the subsequent human check.
+The authors made the research decisions and take responsibility for the results and citations. OpenAI ChatGPT and Codex (GPT-6 in this revision) assisted with analysis code, checks and \LaTeX{}/TikZ formatting. Two independent annotators checked the AI-assisted test transcriptions (S36).
 
 % Activate the class's two-column bibliography balancing on the last page.
 \AddToHook{shipout/after}{\ifnum\value{page}=10\relax\ifdefined\balance\balance\fi\fi}

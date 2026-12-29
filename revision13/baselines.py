@@ -121,7 +121,7 @@ def conformal(cal,y,x):
     return (1+len(errors)-np.searchsorted(errors,x,side='left'))/(1+len(errors))<=.05
 
 
-def calibration(train,test,j):
+def calibration(train,test,j,decisions=None):
     a,b=PAIRS[j]
     groups=lambda rows:np.array([r['g'] for r in rows])
     u,g=groups(train),groups(test)
@@ -158,6 +158,7 @@ def calibration(train,test,j):
     for z in sorted(set(u)):
         conditional[g==z]=conformal(traincand[u==z],target[u==z],cand[g==z])
     masks['split_layout_error']=conditional
+    if decisions is not None: decisions.update(masks)
     return dict(temps={str(k):[[TEMP[idx//7],TEMP[idx%7]] for idx in pair] for k,pair in temperatures.items()},
                 cutoffs=limits,mean_shift=shift,policies={key:risk(m,y,g) for key,m in masks.items()})
 

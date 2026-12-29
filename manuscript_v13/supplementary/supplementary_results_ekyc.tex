@@ -20,7 +20,7 @@ M20-SHARED & 1,492 crops & 319 & physical ID & studio IDs overlap CAP\\
 M20-ALL1644 & 1,644 crops & 328 & physical ID & includes Shared and 152 extra boxes across 85 IDs\\
 M519-TEST & 750 fields & 33 & template & distinct frames, shared templates\\
 M519-REUSE & 750 fields & 33 & template & 43.0\% clip overlap with TEST\\
-DocXPand & 1,800 per split & 9 & layout & validation and test share 433 scenes\\
+DocXPand-25k & 1,800 fields per split & 9 & synthetic layout & validation and test share all layouts and 433 scenes\\
 \bottomrule\end{tabular}\end{center}
 The historical MIDV field union contains 3,144 isolated fields or crops and 15,720 reader scores. Never sum Shared and All. The 76 IDs common to Shared and the extra boxes connect the two extraction strata. Deleting one template at a time in M519-REUSE gives joint minus incumbent T4 recall differences of 5.71--17.14\,pp for v4 to v5 and 0--10\,pp for v5 to v6 at 20\%. Clip keys are unavailable for exact clip deletion.
 

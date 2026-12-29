@@ -50,7 +50,7 @@ def inspect(stem, main):
             assert not re.search("[a-z]{4}",text[start-1].split("References")[0].split("\n")[-2])
         record="https://figshare.com/s/b390ba15b1eb5ce78a17"
         riskblend="https://arxiv.org/abs/2608.27704"
-        for uri in (record,riskblend):
+        for uri in (record,riskblend,"https://arxiv.org/abs/2407.20662"):
             pages=[p.number for p in d if uri in text[p.number]]
             assert len(pages)==1,uri
             page=d[pages[0]]
@@ -58,6 +58,8 @@ def inspect(stem, main):
             assert any(rect.intersects(word) for rect in targets for word in page.search_for(uri)),uri
         assert record in text[9] and sum(t.count("2608.27704") for t in text)==1
         refs=" ".join(" ".join(text[start-1:]).split())
+        assert all(value in refs for value in ("Jun Wan","177–188","474–485","Amit Kalita",
+            "Namith Nishal Raphael","Yubo Zhang","Yanjun Ma","10.1109/CVPR46437.2021.01407","arXiv:2407.20662"))
         assert "10.1002/stvr.430" in refs and "(2012), 67–120." in refs
         assert not any(w[4]=="[" for w in d[-1].get_text("words"))
         assert all(n in refs for n in ("Lerouge","Betmont","Bres","Stepankevich","Bergès"))
@@ -74,7 +76,9 @@ def inspect(stem, main):
     else:
         assert "Two human annotators independently" in full_text
         assert "36/36 test identifiers" in full_text and "character error rate 0.00" in full_text
-        assert "each return matched the SHA-256 digest" in full_text
+        assert "Both returns matched the ordered SHA-256 digest" in full_text
+        assert "35/36" in full_text and "1,521 pairs" in full_text
+        assert "S34_geometry.csv" in full_text and "S31_width.csv" in full_text
         result["s21_s23_aggregate_present"] = True
         headings=[30,31,34,36]
         for i in headings:

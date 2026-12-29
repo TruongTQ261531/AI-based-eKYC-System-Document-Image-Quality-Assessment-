@@ -37,6 +37,9 @@ def decomposition(data):
         rows.append([key.replace('_CARD','').replace('_',' '),r['n'],r['outside'],r['old'],r['new'],s['new'],
                      *[pair([x[j] for j in ('q','events','fixes','double')]) for x in [r,s]]])
     table('lrrrrrll',r'Layout & Fields & Outside & Correct v4 & v5 & Medium & v4 to v5: $Q/R/F/D$ & v5 to Medium: $Q/R/F/D$',rows)
+    gaps=data['v56']
+    shift=[round(b-a,2) for a,b in zip(gaps['all']['delta'],gaps['eight']['delta'])]
+    assert shift==[18.71,22.66] and all(data['v45'][q]['delta'][0]<0 for q in ('all','eight'))
     rows,jacks=[],[]
     for code,k in [('45','v45'),('5M','v56')]:
         for sample,title in [('all','9 layouts'),('eight','8 layouts'),('in_frame','In frame')]:
@@ -48,7 +51,7 @@ def decomposition(data):
     table('llrrrrll','Migration & Sample & $Q$ & $R$ & Reviews & Random hits & Hits J / C / E & Lift J / C / E',rows)
     par(r'J is joint T4, C incumbent confidence, E low incumbent token entropy. Lift divides hits by $kR/Q$ for $k$ uniformly chosen reviews. Eight layouts excludes ID TD2 B. In frame drops only the 64 flagged fields. Both rerank the retained queue at 20\%.')
     table('lllrrlr',r'Migration & Sample & J minus & Recall gap (pp) & SE & 95\% interval & Two-sided $p$',jacks)
-    par(r'Delete each remaining layout and recompute the budget, ties and recall. With $G$ layouts the standard error is $\sqrt{(G-1)\sum_g(\Delta_{-g}-\bar\Delta)^2/G}$. Intervals and unadjusted tests use $t_{G-1}$ (8 or 7 df). These few, related designs support sensitivity checks only. ID TD2 B supplies 36.4\% of v4 to v5 changes, 61.3\% of changed double errors and 1.2\% of regressions. Removing only out-of-frame boxes leaves 91 reviews and a 14-hit confidence lead. The full layout effect also includes in-frame failures.')
+    par(r'Delete each remaining layout and recompute the budget, ties and recall. With $G$ layouts the standard error is $\sqrt{(G-1)\sum_g(\Delta_{-g}-\bar\Delta)^2/G}$. Intervals and unadjusted tests use $t_{G-1}$ (8 or 7 df). These few, related designs support sensitivity checks only. ID TD2 B supplies 36.4\% of v4 to v5 changes, 61.3\% of changed double errors and 1.2\% of regressions. Removing only out-of-frame boxes leaves 91 reviews and a 14-hit confidence lead. The full layout effect also includes in-frame failures. For v5 to Medium the changes in the two gaps are $+18.71$ and $+22.66$\,pp. These compare two reranked queues with different denominators.')
 
 def batching(d):
     page('S31. Distinguishing width padding from batch execution',
@@ -73,7 +76,7 @@ def batching(d):
             v=d[s][k]['width']
             rows.append([name,model,*[f(q,5) for q in v['quantiles']],pair(v['histogram'])])
     table('llrrrrl','Forced width, A vs C & Reader & Min & Median & P95 & Max & Bin counts',rows)
-    par(r'\textbf{Historical limit.} S28 used different crops. The archived comparisons omit the 106 individual differences, original batches and allocation to fields. The new distributions quantify sensitivity under these controls. They cannot partition the S28 mismatches between batching, geometry and other changes.')
+    par(r'\textbf{Historical limit.} S28 used different crops. The archived comparisons omit the 106 individual differences, original batches and allocation to fields. The new distributions quantify sensitivity under these controls. They cannot partition the S28 mismatches between batching, geometry and other changes. See \texttt{S31\_width.csv} for every paired contrast.')
 
 def retrieval(out,d,models):
     page('S32. Reader size and regression retrieval on the same 1,800 test fronts',
@@ -112,6 +115,20 @@ def calibration(out):
     par(r'\textbf{Separate risk targets.} Binomial selectors use candidate validation labels. Choose the first passing confidence threshold in 0.50 to 1.00 by 0.01 with at least 12 cases and a one-sided Clopper--Pearson upper bound at most 5\%. Bonferroni correct at 0.05 across 51 cutoffs, also across nine layouts for layout-specific decisions. The split conformal selectors admit if $(1+\#\{c_{\rm err}\ge c\})/(1+n_{\rm err})\le0.05$ among validation errors, pooled or within layout (Mondrian). This targets acceptance given error under exchangeability, distinct from error given acceptance. None guarantees test risk under clustering.')
     par(r'\textbf{Design effect.} For $n$ admissions at risk $p$, with $e_g$ errors among $n_g$ admissions, use $G\sum_g(e_g-pn_g)^2/[(G-1)np(1-p)]$ with $G=9$. Dashes indicate zero coverage or undefined variance. Large values flag concentrated errors. Nine layouts give noisy estimates.')
 
+    expanded=read(HERE/'s33_extended.json')
+    par(r'\textbf{Post-hoc grid sensitivity.} The original v5 early-token fit reached 3. We repeated recognition on the same images and searched 39 temperatures from 0.50 to 10.00 by 0.25, with 1,521 pairs per reader. All 529,200 original temperature scores agreed within $10^{-12}$. We optimized only validation loss and refitted the source cutoff. This changes resolution as well as range. Neither fit is an independent replication.')
+    rows=[]
+    for key,fit in expanded['fits'].items():
+        (global_t,_),(early,late)=fit['temps']
+        rows.append([key,global_t,early,late,*[f(x,6) for x in fit['nll']]])
+    table('lrrrrr','Reader & Global & Early & Late & Global log loss & Two-temperature log loss',rows)
+    rows=[]
+    for k,result in expanded['policies'].items():
+        for label,c in zip(('Global','Two temperatures'),result.values()):
+            rows.append([k,label,f(c['cut'],6),c['n'],c['errors'],pct(c['coverage']),pct(c['risk']),f(c['deff'])])
+    table('llrrrrrr',r'Candidate & Extended fit & v5 cutoff & Admitted & Errors & Coverage (\%) & Risk (\%) & DEFF',rows)
+    par(r'\texttt{S33\_loss.csv} lists all validation losses. \texttt{S33\_decisions.csv} records the eleven selectors on each test field. The two \texttt{s33} JSON arrays preserve the early and late sums for refitting. All four extended fits exceeded the target, even though none reached the new grid boundary.')
+
 def stratified():
     page('S33b. Separate historical transfer tests by replacement type',
          r'PP upgrades are v4 to v5, v4 to v6 and v5 to v6. Large losses replace v5 or v6 with EasyOCR or Tesseract. Other cross-engine directions replace either external reader with v6 or EasyOCR with Tesseract. No admission means risk is undefined (---). C is native confidence. H is optical headroom. Coverage averages all directions in a row. Excess is the maximum positive risk overrun among nonempty selections in percentage points.')
@@ -134,8 +151,17 @@ def fusion(out):
     table('lrrrrrrrr',r'Migration & Changes & Base (s) & Extra decoder & Geometry (s) & T2 (s) & T4 (s) & Geom./base & T4/base',
           [[LABEL[k],r['test']['q'],f(t['base'],1),0,f(t['dg'],1),f(t['dt2'],1) if k!='5S' else '---',f(t['dt4'],1),
             f(1+t['dg']/t['base']),f(1+t['dt4']/t['base'])] for k,r in out.items() for t in [r['test']['seconds']]])
-    par(r'\textbf{Five-view comparator.} Shift by $\pm5\%$ of field height along either axis, then separately zoom by 1.05 about the center. Use bilinear interpolation and white fill. For each reader, count the fraction of the five views agreeing with its unperturbed string. Rank by incumbent fraction times one minus candidate fraction. This GRC-style control uses ten additional reads per pair. S32 reports recall and AP.')
+    par(r'\textbf{Five-view comparator.} Shift by $\pm5\%$ of field height along either axis, then separately zoom by 1.05 about the center. Use bilinear interpolation and white fill. For each reader, count the fraction of the five views agreeing with its unperturbed string. Rank by incumbent fraction times one minus candidate fraction. This GRC-style control uses ten additional reads per pair. S32 reports recall and AP. See \texttt{S34\_geometry.csv} for the paired fractions, products, outcomes and elapsed seconds per disagreement.')
     par(r'\textbf{Timing.} Sum elapsed per-field times across each disagreement queue for both readers. Base includes decoding and token summaries. Geometry, T2 depth and T4 columns exclude base time. Ratios add it back. T2 times are nested prefixes without a separate T2 run. Decoder signals require zero extra reads. Fitting, fusion arithmetic and calibration overhead are excluded. Three concurrent workers share CPU time, so sums need not equal elapsed queue time. See S35 for direct queue measurements.')
+
+    rows=[]
+    for name,entry in out.items():
+        a=entry['test']
+        for rule,title in [('geo','Incumbent geometry'),('joint_geo','Joint geometry')]:
+            z=a['rules'][rule]
+            rows.append([LABEL[name],title,a['q'],a['events'],*[f(x,3) for x in z['hits']],f(z['ap'],4)])
+    table('llrrrrrr',r'Migration & Five-view rule & Changes & Regressions & Hits at 10\% & Hits at 20\% & Hits at 30\% & AP',rows)
+    par(r'Fractional hits average over tied scores at the review boundary. These are geometric consistency controls adapted to OCR, not a reproduction of the full GRC method.')
 
 def scheduler(d):
     h=d['h12']
@@ -172,9 +198,19 @@ def limits():
     par(r'\textbf{Human check of the S21 and S23 references.} The two experiments share one set of mock identifiers. Two human annotators independently transcribed each identifier once from a photo and scan shown together in randomized row order. Each finalized all responses before seeing the other annotator’s answers, OCR predictions or historical references. The 12 calibration identifiers were excluded. We normalized Unicode to NFC and collapsed whitespace while retaining case and punctuation. '
         +rf"The two returns agreed on {n-a['different']}/{n} test identifiers (whole-string Cohen's $\kappa={a['kappa']:.2f}$, character error rate {a['cer']:.2f}). "
         +r'The character error rate divides total edit distance by the character count in form A. All 36 identifiers were distinct, so we emphasize exact matches over $\kappa$.')
-    par(r'\textbf{Reference comparison.} After restoring the original order, each return matched the SHA-256 digest of the 36 test strings in the corrected reference. This checks one label per document across both views. It does not measure OCR accuracy. The archive includes the local aggregate and scoring code. Recomputing agreement requires both private forms and the original order key.')
+    par(r'\textbf{Reference comparison.} Both returns matched the ordered SHA-256 digest of the corrected test references. Comparing the two pinned reference files shows that the initial AI transcription differed from the corrected one on one test identifier. The single difference per annotator against that first version follows from these checks. Exact agreement refers to normalized strings. Raw keystrokes were not compared.')
+    table('lrrrr',r'Comparison & Matched & Different & $\kappa$ & CER',[
+        ['Annotator A vs B','36/36',0,'1.00','0.00'],
+        ['A vs initial AI, B vs initial AI (each)','35/36',1,'---','---'],
+        ['A vs corrected, B vs corrected (each)','36/36',0,'---','---']])
+    par(r'\textbf{Photo windows.} The S21 traces give three errors per reader before correction and two after. Both corrected errors were shared by v3 and v4. The S23 v5 and Medium traces also have two errors per reader, both shared within that pair. Neither replacement produced a regression in these 36 windows. The public verifier recounts these outcomes. Recomputing human agreement requires both private forms and their order key.')
     par(r'\textbf{Acquisition.} The metadata endpoint for IDNet (arXiv:2408.01690) returned HTTP 403 at the network tunnel. No archive was sampled. The optional runner verifies publisher checksums, freezes a local manifest before inference and separates calibration from test by image. Its schema adapter has been tested on fixtures only. The planned 20 IDNet types and nine DocXPand layouts would describe two synthetic benchmarks. Counting types does not establish 29 independent designs or add physical IDs.')
     par(r'\textbf{Operational lesson.} Preserve immutable weight and vocabulary hashes, a reference pixel output, transformation flags, batch membership and validation scores. With only the migrated model name and a matching source photograph, even a successful decode leaves multiple explanations for a changed prediction.')
+
+def wide_result():
+    result=read(HERE/'s33_extended.json')['policies']['Medium']
+    ratios=[f"{v['errors']}/{v['n']}" for v in result.values()]
+    return 'A finer post-hoc grid through 10 gave '+ratios[0]+' and '+ratios[1]+' for the two calibrated rules.'
 
 def findings(out,d):
     a=out['5S']['test']
@@ -189,12 +225,12 @@ def findings(out,d):
     return (r'\paragraph{Size, calibration and ranking.} '
       +f"Small read {a['new']:,} of 1,800 fields correctly and broke {a['events']} v5 readings. Its decoder still has 18,710 classes versus 504 for v5. At 20\\%, joint T4 retrieved {a['rules']['joint_t4']['hits'][1]:g} of these regressions versus {a['rules']['entropy']['hits'][1]:g} for low entropy (S32). "
       +f"For Medium, the validation-fitted RiskBlend adaptation retrieved {r['fusion']['hits'][1]:g} of 49 regressions and five-view geometric consensus retrieved {r['joint_geo']['hits'][1]:g} (S34). "
-      +f"Raw, global-temperature and two-temperature transfer gave {policy('raw')}, {policy('temp')} and {policy('step')}, respectively (errors/admissions, S33). "
-      +r'IDNet was inaccessible (S36).'+'\n\n'
+      +f"Raw transfer and the original global and two-temperature fits gave {policy('raw')}, {policy('temp')} and {policy('step')}, respectively (errors/admissions, S33). "
+      +wide_result()+'\n\n'
       +r'\paragraph{Time at fixed yield.} '
       +f"At the H12 cost ratio, symmetric probing costs {d['h12']['online']['extra_pct']:.1f}\\% more than incumbent-first despite using fewer calls. "
       +r'On a shared CPU, median elapsed seconds across three runs were '
-      +', '.join(f(m[k]['median'],0) for k in ('full','old','symmetric','cost'))
+      +', '.join(f(m[k]['median'],1) for k in ('full','old','symmetric','cost'))
       +r' for exhaustive, incumbent-first, symmetric and cost-aware probing, respectively. All preserved the same 503 selection weights (S35).'+'\n')
 
 if __name__=='__main__':

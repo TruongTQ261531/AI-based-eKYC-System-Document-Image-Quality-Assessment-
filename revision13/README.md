@@ -33,3 +33,35 @@ python -B revision13/ingest.py "$PRIVATE/logs" "$PRIVATE/new"
 The measurement commands measure different quantities and can run concurrently after preparation. The original clock measurements shared a CPU quota with other jobs. Do not expect the same times or pilot ratios. Use fresh log directories for a new run. Only resume the same interrupted job with identical inputs. For the comparison of newly generated observations, use a separate working copy. Replace the eight JSON files in revision13 of that copy with the collected files. Under the statistics environment run baselines.py, diagnostics.py and render.py with --write, in that order, from revision13. Compare the regenerated values with the frozen files. This working copy no longer matches the original archive manifest.
 
 The paired DocXPand interventions use the first 32 hash-ordered test fields per layout, permuted in nine blocks. The independent second run checks the ordinary batch contrast. For MIDV, use the 96 fixed windows from the limited S21 roster. The geometry diagnostic in revision13/view_probe.py takes the MIDV cache, a Python executable with NumPy 2.4.6 and OpenCV 4.11.0.86, and another with the same NumPy and OpenCV 5.0.0.93. Its expected result is warp.json. No local filenames or OCR text are needed in a report. See audit_s21_human/agreement.json for the S21/S23 local aggregate and audit_s21_human/README.md for the private and public checks. The historical guide predates these returns. IDNet is an optional unexecuted protocol.
+
+## Numeric appendices for S31, S33 and S34
+
+Files are in revision13. The offline verifier regenerates the following CSVs and checks the underlying summaries. No identifier strings are included.
+
+| File | Row definition |
+| --- | --- |
+| S31_width.csv | Corpus, B/C width, shuffled block, within-block slot, reader and comparison. A is the 320-pixel singleton. Absolute T4 changes are unrounded. The 480 intervention reuses block zero. |
+| S33_loss.csv | One validation log loss for every reader and early/late temperature pair. Global fits use the diagonal. |
+| S33_decisions.csv | One test field per candidate with a correctness bit and all eleven admission bits. Empty selection gives undefined conditional risk. |
+| S34_geometry.csv | One disagreement per replacement with old and new five-view agreement fractions, their joint score, the regression flag and measured times. This is a GRC-style control. |
+
+The original seven-temperature analysis stays fixed. The expanded grid is a retrospective sensitivity analysis. To regenerate the two s33 numeric inputs from the same hash-checked images and engines, use the image environment after setting up the private cache above. Run each split in a fresh process because the roster loader sets a split-specific digest.
+
+~~~sh
+python -B revision13/temperature_run.py "$PRIVATE" "$PRIVATE/temperature" valid
+python -B revision13/temperature_run.py "$PRIVATE" "$PRIVATE/temperature" test
+python -B revision13/temperature_import.py "$PRIVATE/temperature" "$PRIVATE/parts"
+~~~
+
+Each row has a field index and entries for v5, Small and Medium. An entry contains the denominator and 39 pairs of summed maxima over the first four emitted tokens and the rest. An empty output has a null entry and zero score. Temperature is 0.50 plus 0.25 times the zero-based index. Use the two files from parts in a scratch copy and run the following in the statistics environment.
+
+~~~sh
+python -B revision13/temperature.py --write
+python -B revision13/render.py --write
+~~~
+
+The script verifies all 49 original combinations per reader and field to absolute tolerance 1e-12 before reporting the new test results. It clips probabilities to [1e-7, 1-1e-7] for log loss and resolves exact minima in ascending grid order. It fits on validation alone. Differences between grids include both finer resolution and a higher upper bound.
+
+## Reference history
+
+The offline window_check.py reads the archived initial and corrected S21 flags and the S23 flags. To verify the single test-reference change with authorized private inputs, run `python -B revision13/window_check.py PRIVATE_CACHE` where the original and corrected files are named labels.initial and labels. The first-file digest comes from the legacy image guide. The human-to-initial comparison follows from this difference and both local matches to the corrected sequence. Neither the private strings nor their original order are distributed.

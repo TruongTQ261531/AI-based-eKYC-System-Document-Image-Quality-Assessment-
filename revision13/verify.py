@@ -11,8 +11,8 @@ def main(root):
         digest,filename=line.split('  ')
         p=(root/filename).resolve()
         assert p.is_relative_to(root) and sha256(p.read_bytes()).hexdigest()==digest,filename
-    for program in ['audit_s21_human/check_agreement','doc45/report','revision13/tests','revision13/stats13','revision13/baselines',
-                    'revision13/diagnostics','revision13/render','reviewer_artifact_v12/verify']:
+    for program in ['audit_s21_human/check_agreement','revision13/window_check','doc45/report','revision13/tests','revision13/stats13','revision13/baselines',
+                    'revision13/diagnostics','revision13/temperature','revision13/render','reviewer_artifact_v12/verify']:
         print('Checking',program,flush=True)
         subprocess.run([sys.executable,'-B',program+'.py'],cwd=root,check=True)
     print('Verified the score analyses and recorded costs. No fresh OCR, downloads or human labels.')

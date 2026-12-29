@@ -221,6 +221,25 @@ class Tests(unittest.TestCase):
         with patch('urllib.request.urlopen',return_value=io.BytesIO(b'{"id":1,"metadata":{"title":"unrelated"}}')):
             with self.assertRaises(ValueError):idnet.catalog()
 
+    def test_s33_grid(self):
+        import temperature as wide
+        np.testing.assert_array_equal(wide.GRID[wide.OLD], TEMP)
+        self.assertEqual((len(wide.GRID),wide.GRID[-1]),(39,10.0))
+        # Desirable confidence grows with T for the artificial positive row
+        # and falls for the negative. The optimum must reach beyond 3.
+        asc = np.linspace(.1,.4,39)
+        half = np.stack((asc,asc[::-1]))
+        selected, losses = wide.fit((half,half),np.array([True,False]))
+        self.assertEqual(selected,[(38,38),(38,38)])
+        self.assertEqual(losses.shape,(39,39))
+
+    def test_s30_shift(self):
+        rows=read(HERE/'layouts.json')['v56']
+        gap=lambda x:(np.array(x['hits'][0])-x['hits'][1:])/x['events']
+        np.testing.assert_allclose(100*(gap(rows['eight'])-gap(rows['all'])),[18.71,22.66],atol=.005)
+        d=read(HERE/'diagnostics.json')['scheduler']
+        self.assertEqual([round(d[k]['median'],1) for k in ('cost','symmetric','old')],[1244.3,1606.1,1535.8])
+
     def test_paper_layout_qualifications(self):
         layout=read(HERE/'layouts.json')
         exact=[('v45','all',103,[26,44,45]),('v45','eight',66,[23,27,31]),

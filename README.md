@@ -11,6 +11,8 @@ The v13 review package combines S1–S36, the historical tables and the 19-sourc
 
 On mobile v4 to v5, dual probing found 28 regressions versus 12 for confidence at 81 reviews. On synthetic identifiers it found 26 versus 44 at 103 reviews. Excluding one layout reduced the budget to 66 and the gap to four hits. For v5 to Medium on the remaining eight layouts, joint T4 found 23 regressions, confidence 15 and low entropy 18. All layout jackknife intervals for these contrasts include zero. The [layout analysis](revision13/layouts.json) shows the effect of reordering the smaller queue.
 
+On the expanded S33 grid, both global and two-temperature fits exceeded the 5% error target for both v6 readers. For Medium they admitted 1,035 and 776 fields with 96 and 54 errors respectively. See the [validation losses](revision13/S33_loss.csv), [admission decisions](revision13/S33_decisions.csv), [width contrasts](revision13/S31_width.csv) and [geometric scores](revision13/S34_geometry.csv).
+
 ## Study files
 
 | Material | Entry point |
