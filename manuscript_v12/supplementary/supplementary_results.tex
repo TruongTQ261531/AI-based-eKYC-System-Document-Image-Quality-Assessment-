@@ -9,8 +9,8 @@
 \begin{document}
 \onecolumn
 \pagestyle{plain}
-\begin{center}{\Large\bfseries Supplementary Results: Testing OCR Replacements on Identity Documents: Admission Errors and Fixed-Budget Review}\\[4pt]{\normalsize Anonymous Companion Tables (S1--S28) for EASE 2027 RENE Review}\end{center}\par
-\noindent S1--S4 document sampling and measurement. S5--S8 cover the primary contrast and statistical checks. S9--S12 compare review policies. S13--S14 state the limits of linkage and external validation. S15--S19 give detailed sensitivity results. Historical tables H1--H14 preserve the original numerical panels and map directly to the files with the same number prefixed by S in \texttt{reference/}. For example, H8 uses the original S8 cases. S20 adds historical checks. S21--S22 report control runs. S23--S26 use recovered model files. S27 audits the private refit and geometry. S28 compares the subsequent OCR replay with the archive. M519-PROSP denotes M519-REUSE throughout these archived tables.
+\begin{center}{\Large\bfseries Supplementary Results: Testing OCR Replacements on Identity Documents: Admission Errors and Fixed-Budget Review}\\[4pt]{\normalsize Anonymous Companion Tables (S1--S29) for EASE 2027 RENE Review}\end{center}\par
+\noindent S1--S4 document sampling and measurement. S5--S8 cover the primary contrast and statistical checks. S9--S12 compare review policies. S13--S14 state the limits of linkage and external validation. S15--S19 give detailed sensitivity results. Historical tables H1--H14 preserve the original numerical panels and map directly to the files with the same number prefixed by S in \texttt{reference/}. For example, H8 uses the original S8 cases. S20 adds historical checks. S21--S22 report control runs. S23--S26 use recovered model files. S27 audits the private refit and geometry. S28 compares the subsequent OCR replay with the archive. M519-REUSE is the second mobile sample. Source files retain the historical keys.
 
 \section*{Table S1. Study populations and reuse}
 \begin{center}\begin{tabular}{@{}lrrll@{}}\toprule
@@ -19,9 +19,9 @@ M20-CAP & 720 captures & 360 & physical ID & 1,944 fields, photo and scan per ID
 M20-SHARED & 1,492 crops & 319 & physical ID & studio IDs overlap CAP\\
 M20-ALL1644 & 1,644 crops & 328 & physical ID & includes Shared and 152 extra boxes across 85 IDs\\
 M519-TEST & 750 fields & 33 & template & distinct frames, shared templates\\
-M519-PROSP & 750 fields & 33 & template & 43.0\% clip overlap with TEST\\
+M519-REUSE & 750 fields & 33 & template & 43.0\% clip overlap with TEST\\
 \bottomrule\end{tabular}\end{center}
-The union contains 3,144 isolated fields or crops and 15,720 reader scores. Never sum Shared and All. The 76 IDs common to Shared and the extra boxes connect the two extraction strata. Deleting one template at a time in PROSP gives joint minus incumbent T4 recall differences of 5.71--17.14\,pp for v4 to v5 and 0--10\,pp for v5 to v6 at 20\%. Clip keys are unavailable for exact clip deletion.
+The union contains 3,144 isolated fields or crops and 15,720 reader scores. Never sum Shared and All. The 76 IDs common to Shared and the extra boxes connect the two extraction strata. Deleting one template at a time in M519-REUSE gives joint minus incumbent T4 recall differences of 5.71--17.14\,pp for v4 to v5 and 0--10\,pp for v5 to v6 at 20\%. Clip keys are unavailable for exact clip deletion.
 
 \section*{Table S2. Reader configurations and provenance}
 \begin{center}\begin{tabular}{@{}lll@{}}\toprule
@@ -78,7 +78,7 @@ S15 checks a strict drop in T4 stability on all disagreements, including changes
 
 \clearpage
 \section*{Table S9. Candidate probing and regression overlap}
-\noindent Comparing joint T4 with old confidence on M519-PROSP at 20\%. The last column counts all disagreements in the union of the two review sets. The union would require extra reviews.
+\noindent Comparing joint T4 with old confidence on M519-REUSE at 20\%. The last column counts all disagreements in the union of the two review sets. The union would require extra reviews.
 \begin{center}\begin{tabular}{@{}lrrrrrr@{}}\toprule
 Upgrade & Reviews each & Both hit & T4 only & Confidence only & Both miss & Union workload\\\midrule
 v4 to v5 & 81 & 12 & 16 & 0 & 7 & 130\\
@@ -104,7 +104,7 @@ Score proxy & four regressions among six matches, no drops & post-hoc, cannot id
 Coarser proxy & one to four regressions, zero to four drops & confidence rounded to two decimals (S16)\\
 \bottomrule\end{tabular}\end{center}
 \section*{Table S14. External validation and design sensitivity}
-None of 19 candidate sources established all required rights, exposure, independent units, labels and acquisition provenance. For example, document outlines in MIDV-Holo cannot establish field transcriptions. The new synthetic corpus in S24 addresses a different question. It cannot supply independent physical captures. For planning we reranked the PROSP v5 to v6 queue in 10,000 resamples of templates at 304 planned units. We varied sampling odds for the ten event-bearing templates and retention. Detection approximates a positive 10\,pp shift above the 97.5th percentile of centered pilot noise. We require both classes on at least ten sampled clusters. This location-shift model cannot calibrate a future experiment.
+We screened 19 sources for filmed mock IDs with independent templates, exposure records, field transcriptions, coordinates and reuse rights. Twelve failed eligibility. Seven lacked enough evidence to decide. For example, MIDV-Holo outlines cannot establish field transcriptions. DocXPand is digital. The original decisions and access limitations appear in \texttt{screening/}. This bounded screen cannot establish that no suitable benchmark exists. For planning we reranked the M519-REUSE v5 to v6 queue in 10,000 resamples of templates at 304 planned units. We varied sampling odds for the ten event-bearing templates and retention. Detection approximates a positive 10\,pp shift above the 97.5th percentile of centered pilot noise. We require both classes on at least ten sampled clusters. This location-shift model cannot calibrate a future experiment.
 \begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
 Scenario & Odds multiplier & Retention & Expected regressions & Power & 80\% detectable shift (pp)\\\midrule
 Conservative & 0.5 & 80\% & 52.1 & 0.613 & 12.0\\
@@ -120,7 +120,7 @@ Population & Upgrade & Queue & $K_+$ & Flags & Hits / events & Recall & 95\% CI 
 \inputrows ../generated/s15.tex
 \bottomrule\end{tabular}
 \end{center}
-\noindent These post-hoc pointwise intervals use 5,000 shared bootstrap draws over the full template or physical-ID roster within a population (seed 20261215). Dashes indicate fewer than ten clusters supporting either class, less than 99\% valid draws or no variation. On PROSP v5 to v6 a drop tolerance of $10^{-12}$ removes one double failure, leaving 81 warnings and the same six hits. Perfect observed recall in the studio does not establish perfect detection. The accompanying CSV includes precision and load intervals, valid replicates, ties and the effective number of event clusters. At matched budgets, the review count is recomputed from flags in each draw.
+\noindent These post-hoc pointwise intervals use 5,000 shared bootstrap draws over the full template or physical-ID roster within a population (seed 20261215). Dashes indicate fewer than ten clusters supporting either class, less than 99\% valid draws or no variation. On M519-REUSE v5 to v6 a drop tolerance of $10^{-12}$ removes one double failure, leaving 81 warnings and the same six hits. Perfect observed recall in the studio does not establish perfect detection. The accompanying CSV includes precision and load intervals, valid replicates, ties and the effective number of event clusters. At matched budgets, the review count is recomputed from flags in each draw.
 \begin{center}
 \includegraphics[width=.68\linewidth,height=.42\textheight,keepaspectratio]{../figures/paired_headroom_figure.pdf}
 \end{center}
@@ -157,13 +157,13 @@ Population & Reader & $G$ & $K$ & Difference & Historical 95\% CI & $p_H$ & Jack
 \inputrows ../generated/s18.tex
 \bottomrule\end{tabular}
 \end{center}
-\noindent Adjusted decisions change for mobile Tesseract on PROSP and studio v6 on both panels. The two studio estimates share observations. With few error-bearing IDs, a large effect can have a wide interval even when individual deletions preserve its sign. Neither calibration provides an exact test. The score export does not contain the full hybrid inputs. We cannot repeat this sensitivity analysis for the EasyOCR hybrid.
+\noindent Adjusted decisions change for mobile Tesseract on M519-REUSE and studio v6 on both panels. The two studio estimates share observations. With few error-bearing IDs, a large effect can have a wide interval even when individual deletions preserve its sign. Neither calibration provides an exact test. The score export does not contain the full hybrid inputs. We cannot repeat this sensitivity analysis for the EasyOCR hybrid.
 
-\par\noindent For A1 and A3 at 20\% on the two adjacent PP-OCR upgrades on PROSP, basic bootstrap intervals using the full roster agreed with the historical percentile intervals about inclusion of zero. Both queues span all 33 templates. The interval construction changes. The statistical sensitivity CSV reports valid and omitted draws, including sparse queues without intervals.
+\par\noindent For A1 and A3 at 20\% on the two adjacent PP-OCR upgrades on M519-REUSE, basic bootstrap intervals using the full roster agreed with the historical percentile intervals about inclusion of zero. Both queues span all 33 templates. The interval construction changes. The statistical sensitivity CSV reports valid and omitted draws, including sparse queues without intervals.
 
 \clearpage
 \section*{Table S19a. Cost of probing among the eight historical orderings}
-\noindent The M519-PROSP queues contain 35 and 12 regressions. We value one hit plus the avoided miss penalty at one unit. With equal reviews, maximize expected hits minus $q$ times extra calls, where $q$ is the cost of a call in these units. Fractional hits average ties. Cached means incumbent probes at the required depth are available. Calls are ceilings over all disagreements. Dominance compares hits and ceiling calls against all eight orderings. The last column gives nonnegative prices where a strategy maximizes this objective, allowing ties.
+\noindent The M519-REUSE queues contain 35 and 12 regressions. We value one hit plus the avoided miss penalty at one unit. With equal reviews, maximize expected hits minus $q$ times extra calls, where $q$ is the cost of a call in these units. Fractional hits average ties. Cached means incumbent probes at the required depth are available. Calls are ceilings over all disagreements. Dominance compares hits and ceiling calls against all eight orderings. The last column gives nonnegative prices where a strategy maximizes this objective, allowing ties.
 \begin{center}
 \begin{tabular}{@{}lrrlrrrl@{}}\toprule
 Upgrade & Reviews & Cached & Strategy & Hits & Calls & Dominated & Optimal $q$ range\\\midrule
@@ -174,7 +174,7 @@ Upgrade & Reviews & Cached & Strategy & Hits & Calls & Dominated & Optimal $q$ r
 
 \clearpage
 \section*{Table S19b. Does querying the candidate help at the same depth?}
-\noindent On the two adjacent M519-PROSP upgrades we compare incumbent T2 with joint T2. Hit counts average ties. The difference is joint minus incumbent recall in percentage points. Post-hoc, pointwise percentile intervals use the S15 full-template draws, recomputing budgets within each draw. The depth-matched CSV also includes the other ten within-family comparisons and flags sparse results.
+\noindent On the two adjacent M519-REUSE upgrades we compare incumbent T2 with joint T2. Hit counts average ties. The difference is joint minus incumbent recall in percentage points. Post-hoc, pointwise percentile intervals use the S15 full-template draws, recomputing budgets within each draw. The depth-matched CSV also includes the other ten within-family comparisons and flags sparse results.
 \begin{center}
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
 Upgrade & Budget (\%) & Reviews & Events & Old T2 hits & Joint T2 hits & Difference & 95\% CI\\\midrule
@@ -223,21 +223,21 @@ Common and presence & 496 / 14 & 462 / 13 & 1 & 34 & 0.14 [0.00, 0.42]\\
 
 \section*{Table H2: Exact Null-Canvas Fixed Points}
 \begin{center}\footnotesize
-\supcap{Table H2: M519-TEST and M519-PROSP ($n{=}750$ per suite, 33 active templates; unpooled). \textbf{0q-flat} replaces only the 1-query null gate with LapVar$<2.0\ \vee$ Michelson$<0.05$; non-flat crops still run AB-CODH T4.}
+\supcap{Table H2: M519-TEST and M519-REUSE ($n{=}750$ per suite, 33 active templates; unpooled). \textbf{0q-flat} replaces only the 1-query null gate with LapVar$<2.0\ \vee$ Michelson$<0.05$; non-flat crops still run AB-CODH T4.}
 \begin{tabular}{@{}llrcccrr@{}}\toprule
 Suite & Engine & FP (flat/non-flat) & Raw AB-T4 & NA-T4 (1q) & 0q-flat+AB-T4 & $\Delta$ vs.\ Raw ($p_H$) & $\Delta$ vs.\ 0q ($p$/$p_H$)\\\midrule
 M519-TEST & EasyOCR & 27 (27/0) & .905/.676 & .948/.599 & .948/.599 & +4.29 (.0020) & -0.02 (.7239/1.00)\\
 M519-TEST & Tesseract v5.5 & 27 (26/1) & .898/.575 & .942/.496 & .942/.496 & +4.39 (.0020) & 0.00 (1.00/1.00)\\
-M519-PROSP & PP-OCRv5 & 1 (1/0) & .965/.197 & .968/.189 & .968/.189 & +0.26 (1.00) & 0.00 (1.00/1.00)\\
-M519-PROSP & EasyOCR & 42 (41/1) & .891/.677 & .959/.574 & .958/.578 & +6.78 (.0020) & +0.15 (.7007/1.00)\\
-M519-PROSP & Tesseract v5.5 & 40 (39/1) & .892/.590 & .959/.467 & .959/.467 & +6.70 (.0020) & -0.04 (.7359/1.00)\\
+M519-REUSE & PP-OCRv5 & 1 (1/0) & .965/.197 & .968/.189 & .968/.189 & +0.26 (1.00) & 0.00 (1.00/1.00)\\
+M519-REUSE & EasyOCR & 42 (41/1) & .891/.677 & .959/.574 & .958/.578 & +6.78 (.0020) & +0.15 (.7007/1.00)\\
+M519-REUSE & Tesseract v5.5 & 40 (39/1) & .892/.590 & .959/.467 & .959/.467 & +6.70 (.0020) & -0.04 (.7359/1.00)\\
 \midrule
 \multicolumn{8}{@{}l}{Descriptive sum across the two cohorts: 137 exact fixed points; 0q-flat catches 134/137 (97.8\%); 1q gate uniquely catches 3/137.}\\
 \bottomrule\end{tabular}\end{center}
 
-\clearpage\section*{Table H3: Mixed-Quality Mobile Cohort (M519-PROSP) Full Signal Matrix}
+\clearpage\section*{Table H3: Mixed-Quality Mobile Cohort (M519-REUSE) Full Signal Matrix}
 \begin{center}\footnotesize\setlength{\tabcolsep}{2.6pt}
-\supcap{Table H3: Fixed TTA uses mean normalized edit similarity. Grid-Ex uses exact agreement at severities $1/3,2/3$ (Grid6) or $1/4,1/2,3/4,1$ (Grid12) along each axis. M519-PROSP ($n{=}750$, 33 templates, 150 each Clean/Blur/Dark/Cropped/Distorted). Cells: AUROC$\uparrow$ / exact AURC$\downarrow$. $\dagger$: Hybrid-T4 beats native conf. on both AUROC and AURC ($p_H{<}0.05$). $*$: NA-T2 improves AUROC over Grid6-Ex ($p_H{<}0.05$). $\ddagger$: NA-T4 improves AUROC over Grid12-Ex ($p_H{<}0.05$). Stumps: local 10-feature 40-stump DEV baseline.}
+\supcap{Table H3: Fixed TTA uses mean normalized edit similarity. Grid-Ex uses exact agreement at severities $1/3,2/3$ (Grid6) or $1/4,1/2,3/4,1$ (Grid12) along each axis. M519-REUSE ($n{=}750$, 33 templates, 150 each Clean/Blur/Dark/Cropped/Distorted). Cells: AUROC$\uparrow$ / exact AURC$\downarrow$. $\dagger$: Hybrid-T4 beats native conf. on both AUROC and AURC ($p_H{<}0.05$). $*$: NA-T2 improves AUROC over Grid6-Ex ($p_H{<}0.05$). $\ddagger$: NA-T4 improves AUROC over Grid12-Ex ($p_H{<}0.05$). Stumps: local 10-feature 40-stump DEV baseline.}
 \begin{tabular}{@{}lcccccccccc@{}}\toprule
 Engine (acc.) & MobNet & Tenen. & Conf. & NA-TTA & Grid6 & Grid12 & Stumps & NA-T2 & NA-T4 & Hyb-T4\\\midrule
 PP-OCRv4 (39.2\%) & .482/.574 & .808/.389 & .870/.368 & .876/.367 & .914/.314 & .933/.296 & .913/.308 & .925/.316 & .932/.301 & .913/.322$^\dagger$\\
@@ -271,7 +271,7 @@ Tesseract v5.5 & Shared (85.3\%) & .923/.0306 & .887/.0475 & .924/.0352 & -3.62 
  & & \multicolumn{4}{c}{NA-T4 Guarded} & \multicolumn{4}{c}{NA-T2 Guarded} & \multicolumn{4}{c}{Native Conf.\ Raw}\\
 \cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
 Suite & Subset & Coll & Cov & M/MaxV & Safe & Coll & Cov & M/MaxV & Safe & Coll & Cov & M/MaxV & Safe\\\midrule
-M519-PROSP & same-fam (3) & 0/3 & 34.5 & 0.00/0.00 & 34.5 & 0/3 & 31.6 & 0.10/0.31 & 31.6 & 0/3 & 39.8 & 2.03/2.72 & 10.6\\
+M519-REUSE & same-fam (3) & 0/3 & 34.5 & 0.00/0.00 & 34.5 & 0/3 & 31.6 & 0.10/0.31 & 31.6 & 0/3 & 39.8 & 2.03/2.72 & 10.6\\
  & all (10) & 7/10 & 10.4 & 0.00/0.00 & 10.4 & 6/10 & 12.3 & 0.03/0.31 & 12.3 & 5/10 & 12.4 & 0.61/2.72 & 3.6\\
 M519-TEST & same-fam (3) & 0/3 & 35.6 & 1.12/2.63 & 24.0 & 0/3 & 31.8 & 0.15/0.44 & 31.8 & 0/3 & 40.2 & 3.14/4.14 & 10.8\\
  & all (10) & 7/10 & 10.7 & 0.34/2.63 & 7.2 & 6/10 & 12.5 & 0.04/0.44 & 12.5 & 5/10 & 12.6 & 0.94/4.14 & 3.8\\
@@ -297,7 +297,7 @@ M519-DEV$\to$M20-SHARED & PP-OCRv4 & 89.3 / 5.86 & 89.7 / 5.90 & 0.0 / -- & 42.4
 
 \clearpage
 \section*{Alignment and stopping decisions}
-\noindent Holding the ten directions fixed separates alignment from stopping. For example, M519-PROSP confidence had worst excess of 2.72\,pp under raw transfer, 21.88\,pp after alignment alone and 1.02\,pp after adding the stop. The last policy leaves seven selections empty. Compare Table 3 in the paper before interpreting a reduction in excess.
+\noindent Holding the ten directions fixed separates alignment from stopping. For example, M519-REUSE confidence had worst excess of 2.72\,pp under raw transfer, 21.88\,pp after alignment alone and 1.02\,pp after adding the stop. The last policy leaves seven selections empty. Compare Table 3 in the paper before interpreting a reduction in excess.
 \begin{center}\small
 \supcap{Table H5c. Alignment alone on the ten directions per population from Table 3. Risk excess excludes empty selections.}
 \begin{tabular}{@{}lrrrrrr@{}}\toprule
@@ -325,11 +325,11 @@ Population & Direction & Loss & 95\% CI & Confidence & T2 & T4\\\midrule
 
 \clearpage\section*{Table H6: Complete Three-Way Disagreement Triage Matrix (All 39 Pairs with AP Estimates)}
 \begin{center}\footnotesize\setlength{\tabcolsep}{2.2pt}
-\supcap{Table H6: All 39 point-estimate-eligible directed pairs (23 non-degrading and 16 degrading; M519-PROSP Easy$\to$v6 omitted for $n_{\text{CE}}{=}1$, retained in Table H7b). $\Delta$AP = J4 minus comparator (pp, Holm $p_H$); $\dagger$: $k{<}10$ suppressed; $\ddagger$: raw $p{<}0.05$, $p_H{\ge}0.05$.}
+\supcap{Table H6: All 39 point-estimate-eligible directed pairs (23 non-degrading and 16 degrading; M519-REUSE Easy$\to$v6 omitted for $n_{\text{CE}}{=}1$, retained in Table H7b). $\Delta$AP = J4 minus comparator (pp, Holm $p_H$); $\dagger$: $k{<}10$ suppressed; $\ddagger$: raw $p{<}0.05$, $p_H{\ge}0.05$.}
 \begin{tabular}{@{}llrrccrrrr@{}}\toprule
 Suite & Pair & CE/EC/EE$'$ & $k$ & R@20: J4/OH/OC & AP: J4/OH/OC/JC & vs.\ JC & vs.\ DC & vs.\ OC & vs.\ OH\\\midrule
 \multicolumn{10}{@{}l}{\emph{Capability-preserving or upgrade swaps ($\Delta$Acc $\ge -5$\,pp; 23 rows)}}\\
-M519-PROSP & v4$\to$v5 & 35/101/270 & 16 & .800/.695/.343 & .580/.275/.150/.073 & \textbf{+50.7 (.0028)} & \textbf{+47.3 (.0028)} & \textbf{+43.0 (.0028)} & +30.5 (.1500)$^\ddagger$\\
+M519-REUSE & v4$\to$v5 & 35/101/270 & 16 & .800/.695/.343 & .580/.275/.150/.073 & \textbf{+50.7 (.0028)} & \textbf{+47.3 (.0028)} & \textbf{+43.0 (.0028)} & +30.5 (.1500)$^\ddagger$\\
  & v5$\to$v6 & 12/65/250 & 10 & .750/.667/.833 & .240/.216/.171/.028 & \textbf{+21.1 (.0028)} & \textbf{+16.2 (.0080)} & +6.9 (1.00) & +2.4 (1.00)\\
  & v4$\to$v6$^\dagger$ & 9/128/237 & 7 & .889/.778/.333 & .264/.081/.050/.029 & n.e.$^\dagger$ & n.e.$^\dagger$ & n.e.$^\dagger$ & n.e.$^\dagger$\\
  & Tess$\to$v6$^\dagger$ & 5/245/323 & 5 & .800/.800/.600 & .118/.099/.066/.012 & n.e.$^\dagger$ & n.e.$^\dagger$ & n.e.$^\dagger$ & n.e.$^\dagger$\\
@@ -354,7 +354,7 @@ M20-ALL1644 & v4$\to$v5 & 10/137/18 & 10 & 1.00/.050/.000 & .572/.063/.052/.173 
  & Easy$\to$Tess & 130/274/124 & 87 & .538/.415/.454 & .565/.488/.593/.558 & +0.7 (.8150) & +0.5 (.8446) & -2.8 (.6551) & +7.7 (.1548)\\
 \midrule
 \multicolumn{10}{@{}l}{\emph{Degrading swaps ($\Delta$Acc $< -5$\,pp; 16 rows)}}\\
-M519-PROSP & v5$\to$Easy & 233/4/371 & 33 & .481/.489/.481 & .899/.923/.902/.641 & \textbf{+25.9 (.0028)} & \textbf{+25.8 (.0028)} & -0.3 (1.00) & \textbf{-2.4 (.0392)}\\
+M519-REUSE & v5$\to$Easy & 233/4/371 & 33 & .481/.489/.481 & .899/.923/.902/.641 & \textbf{+25.9 (.0028)} & \textbf{+25.8 (.0028)} & -0.3 (1.00) & \textbf{-2.4 (.0392)}\\
  & v6$\to$Easy & 283/1/327 & 33 & .406/.413/.399 & .897/.911/.904/.672 & \textbf{+22.5 (.0028)} & \textbf{+22.5 (.0028)} & -0.7 (1.00) & -1.4 (1.00)\\
  & v5$\to$Tess & 196/9/363 & 33 & .490/.536/.510 & .838/.898/.849/.548 & \textbf{+29.1 (.0028)} & \textbf{+27.6 (.0028)} & -1.1 (1.00) & \textbf{-6.0 (.0392)}\\
  & v6$\to$Tess & 245/5/323 & 33 & .429/.445/.412 & .861/.889/.877/.584 & \textbf{+27.7 (.0028)} & \textbf{+26.7 (.0028)} & -1.6 (1.00) & -2.8 (1.00)\\
@@ -377,7 +377,7 @@ M20-ALL1644 & v5$\to$Easy & 364/3/44 & 36 & .212/.220/.225 & .962/.979/.997/.831
 \begin{center}\footnotesize\setlength{\tabcolsep}{5.0pt}
 \begin{tabular}{@{}llrrccc@{}}\toprule
 Suite & Pair & CE/rev(dis) & $k_{\text{CE}}/k_{\text{non}}$ & A1: J-CODH T4 $-$ OLD CONF & A2: J-CODH T2 $-$ OLD CONF & A3: J-CODH T4 $-$ OLD H\\\midrule
-M519-PROSP & v4$\to$v5 & 35/81(406) & 16/33 & \textbf{$+$45.7 [$+$19.1, $+$73.3]} & \textbf{$+$45.7 [$+$17.6, $+$76.7]} & $+$10.5 [$-$7.2, $+$41.3]\\
+M519-REUSE & v4$\to$v5 & 35/81(406) & 16/33 & \textbf{$+$45.7 [$+$19.1, $+$73.3]} & \textbf{$+$45.7 [$+$17.6, $+$76.7]} & $+$10.5 [$-$7.2, $+$41.3]\\
  & v5$\to$v6 & 12/65(327) & 10/33 & $-$8.3 [$-$45.5, $+$30.0] & $-$16.7 [$-$53.8, $+$18.2] & $+$8.3 [$-$15.8, $+$28.6]\\
  & v5$\to$Easy & 233/122(608) & 33/33 & 0.0 [$-$4.0, $+$3.6] & $-$1.1 [$-$5.6, $+$4.3] & $-$0.9 [$-$3.3, $+$0.5]\\
  & v6$\to$Easy & 283/122(611) & 33/33 & $+$0.7 [$-$1.7, $+$4.2] & $-$0.7 [$-$3.9, $+$2.7] & $-$0.7 [$-$2.3, 0.0]\\
@@ -410,7 +410,7 @@ M20-ALL1644 & v4$\to$v5 & 10/33(165) & 10/61 & \textbf{$+$100.0 [$+$85.7, $+$100
  & & \multicolumn{3}{c}{Recall@10\% (sensitivity)} & \multicolumn{3}{c}{Recall@30\% (sensitivity)}\\
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}
 Suite & Pair & A1 (T4$-$OC) & A2 (T2$-$OC) & A3 (T4$-$OH) & A1 (T4$-$OC) & A2 (T2$-$OC) & A3 (T4$-$OH)\\\midrule
-M519-PROSP & v4$\to$v5 & \textbf{$+$45.7 [$+$27.5, $+$70.0]} & \textbf{$+$34.3 [$+$19.5, $+$66.7]} & $+$28.6 [$-$6.1, $+$58.1] & \textbf{$+$34.3 [$+$8.0, $+$55.6]} & \textbf{$+$28.6 [$+$3.1, $+$52.5]} & $+$5.7 [$-$8.5, $+$18.3]\\
+M519-REUSE & v4$\to$v5 & \textbf{$+$45.7 [$+$27.5, $+$70.0]} & \textbf{$+$34.3 [$+$19.5, $+$66.7]} & $+$28.6 [$-$6.1, $+$58.1] & \textbf{$+$34.3 [$+$8.0, $+$55.6]} & \textbf{$+$28.6 [$+$3.1, $+$52.5]} & $+$5.7 [$-$8.5, $+$18.3]\\
  & v5$\to$v6 & $+$8.3 [$-$38.5, $+$40.0] & 0.0 [$-$50.0, $+$38.5] & $-$8.3 [$-$33.3, $+$21.4] & $-$16.7 [$-$40.0, $+$21.4] & 0.0 [$-$26.7, $+$25.0] & $-$8.3 [$-$25.0, $+$22.2]\\
  & v5$\to$Easy & $-$0.4 [$-$3.2, $+$3.2] & $-$0.9 [$-$4.3, $+$2.9] & $-$1.3 [$-$2.7, $+$0.2] & 0.0 [$-$3.9, $+$3.3] & $-$3.0 [$-$6.9, $+$1.9] & $-$0.4 [$-$3.0, $+$1.3]\\
  & v6$\to$Easy & $-$0.4 [$-$2.3, $+$1.0] & $-$1.8 [$-$3.6, $+$0.3] & 0.0 [$-$1.5, $+$1.0] & $+$2.8 [$-$1.4, $+$6.7] & $-$0.7 [$-$4.4, $+$2.4] & $-$1.1 [$-$4.0, 0.0]\\
@@ -440,9 +440,9 @@ M20-ALL1644 & v4$\to$v5 & \textbf{$+$90.0 [$+$53.3, $+$100.0]} & \textbf{$+$70.0
 \noindent\textbf{Table H7b (All 17 Suppressed Directed Pairs):} Pairs with $\min(k_{\text{CE}},k_{\text{non}}){<}10$ (descriptive counts only; no inferential CIs printed).\par\par
 \begin{center}\small\setlength{\tabcolsep}{6.0pt}
 \begin{tabular}{@{}llrrrr@{}}\toprule Suite & Pair & $n_{\text{dis}}$ & $n_{\text{CE}}$ & $k_{\text{CE}}$ & $k_{\text{non}}$\\\midrule
-M519-PROSP & v4$\to$v6 & 374 & 9 & 7 & 33\\
-M519-PROSP & Easy$\to$v6 & 611 & 1 & 1 & 33\\
-M519-PROSP & Tess$\to$v6 & 573 & 5 & 5 & 33\\
+M519-REUSE & v4$\to$v6 & 374 & 9 & 7 & 33\\
+M519-REUSE & Easy$\to$v6 & 611 & 1 & 1 & 33\\
+M519-REUSE & Tess$\to$v6 & 573 & 5 & 5 & 33\\
 M519-TEST & v5$\to$v6 & 320 & 9 & 9 & 32\\
 M519-TEST & v4$\to$v6 & 390 & 9 & 9 & 33\\
 M519-TEST & Easy$\to$v6 & 621 & 2 & 2 & 33\\
@@ -476,7 +476,7 @@ Separate marginal & FI-ID (P) & Alphanum. diff. & n/a; 0.455 & -- & 0.9996 & 0.8
 \noindent\textbf{Re-reading the isolated crops.} The four scores in \texttt{reference/S8\_forensic\_6\_plus\_1.csv} ($H$ and token confidence for both versions, rounded to four decimals) matched exactly one Shared row per hidden capture. Rows 1, 2, 3 and 5 reproduced correct-to-error transitions. Row 4 had identical wrong predictions and row 6 identical correct predictions. The six capture regressions and four proxy crop regressions therefore have different denominators. The marginal capture had no paired v5 crop. S27 checks these totals by metadata. Neither source identifies the causal component.
 \section*{Table H9: Detailed Timing Breakdown, Negative Ablations, and Artifact Manifest}
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\supcap{Table H9a: Per-field batch-amortized CPU timing breakdown on M519-PROSP ($n{=}750$). Tesseract starts a fresh process per crop. Its confidence averages nonnegative word scores divided by 100. Per-run CPU/RAM/threads not logged in runner JSON (default \texttt{--threads 4}).}
+\supcap{Table H9a: Per-field batch-amortized CPU timing breakdown on M519-REUSE ($n{=}750$). Tesseract starts a fresh process per crop. Its confidence averages nonnegative word scores divided by 100. Per-run CPU/RAM/threads not logged in runner JSON (default \texttt{--threads 4}).}
 \begin{tabular}{@{}lrrrrr@{}}\toprule Engine & Base (s/f) & Null (s/f) & AB-CODH (s/f) & T4 tot.\ (s/f) & Ratio\\\midrule
 PP-OCRv4 & 0.056 & 0.042 & 0.458 & 0.556 & 10.0$\times$\\
 PP-OCRv5 & 0.037 & 0.037 & 0.378 & 0.452 & 12.3$\times$\\
@@ -488,8 +488,8 @@ Tesseract v5.5 & 0.250 & 0.221 & 1.897 & 2.368 & 9.5$\times$\\
 \begin{itemize}
 \item \textbf{Synthetic box-clipping probing (original criterion $p<0.001$):} 0/4 engines reach $p<0.001$ (EasyOCR $p=0.0046$, PP-OCRv5 $p=0.1398$, Tesseract $p=0.7140$, PP-OCRv6 $p=0.5839$; 17--63 of 80 clean fields broken).
 \item \textbf{Crop-height-normalized blur ($B_{\text{valid}}=3{,}000$):} 0/3 Holm-significant vs.\ raw pixel blur (PP-OCRv6 +1.18\,pp, $p_H=0.792$; PP-OCRv5 +0.42\,pp, $p_H=1.000$; Tesseract +0.39\,pp, $p_H=1.000$).
-\item \textbf{Sub-step NED interpolation:} Raw AB-CODH vs.\ discrete bisection adds $+0.07$ to $+0.41$\,pp AUROC on M519-PROSP ($+0.05$ to $+0.66$\,pp M519-TEST; $-1.56$ to $+2.51$\,pp M20-SHARED).
-\item \textbf{Global median centering:} Reduces the accuracy of classifying a regression by a positive headroom difference on 27/31 eligible two-way pairs (6/7 PROSP, 7/8 TEST, 7/8 M20-SHARED, 7/8 M20-ALL1644).
+\item \textbf{Sub-step NED interpolation:} Raw AB-CODH vs.\ discrete bisection adds $+0.07$ to $+0.41$\,pp AUROC on M519-REUSE ($+0.05$ to $+0.66$\,pp M519-TEST; $-1.56$ to $+2.51$\,pp M20-SHARED).
+\item \textbf{Global median centering:} Reduces the accuracy of classifying a regression by a positive headroom difference on 27/31 eligible two-way pairs (6/7 M519-REUSE, 7/8 TEST, 7/8 M20-SHARED, 7/8 M20-ALL1644).
 \end{itemize}
 \subsection*{Original Anonymous Replication Archive Metadata (Offline Score Reanalysis)}
 {\sloppy\begin{itemize}
@@ -502,7 +502,7 @@ Tesseract v5.5 & 0.250 & 0.221 & 1.897 & 2.368 & 9.5$\times$\\
 
 \clearpage
 \section*{Table H10. Planning a new template-level comparison}
-\noindent We used the historical M519-PROSP v5 to v6 comparison to plan a separate study of A3, the change in Recall@20\% from incumbent T4 to joint T4.
+\noindent We used the historical M519-REUSE v5 to v6 comparison to plan a separate study of A3, the change in Recall@20\% from incumbent T4 to joint T4.
 Of 750 fields on 33 templates, 327 elicited different predictions. These comprised 12 regressions on ten templates, 65 recoveries and 250 disagreements with both readers wrong. At 65 reviews, joint T4, incumbent T4 and incumbent confidence retrieved 9, 8 and 10 regressions, respectively. A single additional hit changed recall by 8.33 percentage points (pp).
 
 \par \noindent
@@ -544,7 +544,7 @@ All 80 & T4 &36&2&40&2\\\bottomrule
 Population & Direction & Fields & Loss (pp) & $\Delta$ confidence & $\Delta$ T4\\\midrule
 M20-ALL1644 & v4 to Tesseract &1,644&5.4745&$-0.15461$&$-0.15968$\\
 M20-SHARED & v4 to Tesseract &1,492&5.5630&$-0.14766$&$-0.15602$\\
-M519-PROSP & Tesseract to EasyOCR &750&5.6000&$-0.17263$&$-0.06754$\\\bottomrule
+M519-REUSE & Tesseract to EasyOCR &750&5.6000&$-0.17263$&$-0.06754$\\\bottomrule
 \end{tabular}
 \end{center}
 \noindent Only two distinct directions contribute to this band. Neither tests a same-family replacement or the non-degrading side of the cutoff. The four studio degradations missed only by confidence arose from v5 or v6 to v4 on both studio populations. Both false stops by T4 arose from v6 to v5 on those populations. Reversed directions reuse the same crops, Shared is nested in All-1644, and the two mobile panels share templates. Counts describe dependent decisions. In a post-hoc sensitivity check, all three 95\% percentile intervals for the loss included 5\,pp (5,000 paired whole-cluster draws per panel, seed 20261226).
@@ -597,7 +597,7 @@ a different sample and timing procedure, so we report them separately.
 
 \clearpage
 \section*{Table H13. Expected regression yield under a fixed inspection budget}
-\noindent On M519-PROSP, PP-OCRv5 and v6 disagreed on 327 fields. Of these, 12 were correct under v5 only. Each ordering assigns 65 fields to review. Precision is expected hits divided by 65. Recall is expected hits divided by 12. AP averages precision at positive ranks under uniform permutations within ties. Candidate uncertainty is one minus the new reader's confidence. The confidence product multiplies this quantity by incumbent confidence. Confidence drop subtracts the new score from the old one.
+\noindent On M519-REUSE, PP-OCRv5 and v6 disagreed on 327 fields. Of these, 12 were correct under v5 only. Each ordering assigns 65 fields to review. Precision is expected hits divided by 65. Recall is expected hits divided by 12. AP averages precision at positive ranks under uniform permutations within ties. Candidate uncertainty is one minus the new reader's confidence. The confidence product multiplies this quantity by incumbent confidence. Confidence drop subtracts the new score from the old one.
 \begin{center}
 \supcap{Post-hoc differences in recall from the incumbent-confidence ordering (percentage points). The last column bounds the extra calls needed to score all disagreements.}
 \begin{tabular}{@{}lrrrrrr@{}}\toprule
@@ -629,4 +629,5 @@ Population & Engine & Native & Gated & Standalone T4 & Difference & 95\% CI\\\mi
 \clearpage
 \input{controls.tex}
 \input{replication.tex}
+\input{doc45.tex}
 \end{document}

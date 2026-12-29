@@ -1,0 +1,742 @@
+{
+  "all": {
+    "stats": {
+      "n": 1800,
+      "old": 1133,
+      "new": 1180,
+      "regressions": 84,
+      "fixes": 131,
+      "delta_pp": 2.611111
+    },
+    "queue": {
+      "n": 517,
+      "regressions": 84,
+      "reviews": 103,
+      "hits": {
+        "conf": [
+          44.0,
+          0.0,
+          0.0
+        ],
+        "minimum": [
+          39.0,
+          0.0,
+          24.0
+        ],
+        "entropy": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "gini": [
+          47.0,
+          0.0,
+          0.0
+        ],
+        "margin": [
+          44.0,
+          0.0,
+          1.0
+        ],
+        "t2": [
+          25.0,
+          6.0,
+          19.0
+        ],
+        "t4": [
+          26.0,
+          6.0,
+          26.0
+        ]
+      },
+      "calls": {
+        "full": [
+          6709,
+          6721
+        ],
+        "lazy": [
+          6709,
+          3809
+        ],
+        "progressive": [
+          5341,
+          4590
+        ],
+        "exact_weights": true,
+        "calls_saved": 3499,
+        "saved_pct": 26.0536
+      },
+      "delta_recall_pp": {
+        "A1": -21.428571,
+        "A3": 0.0
+      },
+      "uniform_hits": 16.735
+    }
+  },
+  "omit_1": {
+    "stats": {
+      "n": 1600,
+      "old": 967,
+      "new": 1013,
+      "regressions": 78,
+      "fixes": 124,
+      "delta_pp": 2.875
+    },
+    "queue": {
+      "n": 502,
+      "regressions": 78,
+      "reviews": 100,
+      "hits": {
+        "conf": [
+          44.0,
+          0.0,
+          0.0
+        ],
+        "minimum": [
+          36.0,
+          0.0,
+          21.0
+        ],
+        "entropy": [
+          44.0,
+          0.0,
+          0.0
+        ],
+        "gini": [
+          44.0,
+          0.0,
+          0.0
+        ],
+        "margin": [
+          42.0,
+          0.0,
+          1.0
+        ],
+        "t2": [
+          21.4,
+          6.0,
+          17.0
+        ],
+        "t4": [
+          24.0,
+          6.0,
+          25.0
+        ]
+      },
+      "calls": {
+        "full": [
+          6514,
+          6526
+        ],
+        "lazy": [
+          6514,
+          3653
+        ],
+        "progressive": [
+          5182,
+          4443
+        ],
+        "exact_weights": true,
+        "calls_saved": 3415,
+        "saved_pct": 26.1887
+      },
+      "delta_recall_pp": {
+        "A1": -24.358974,
+        "A3": 1.282051
+      },
+      "uniform_hits": 15.5378
+    }
+  },
+  "omit_2": {
+    "stats": {
+      "n": 1600,
+      "old": 1003,
+      "new": 1035,
+      "regressions": 77,
+      "fixes": 109,
+      "delta_pp": 2.0
+    },
+    "queue": {
+      "n": 472,
+      "regressions": 77,
+      "reviews": 94,
+      "hits": {
+        "conf": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "minimum": [
+          38.0,
+          0.0,
+          23.0
+        ],
+        "entropy": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "gini": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "margin": [
+          44.0,
+          0.0,
+          1.0
+        ],
+        "t2": [
+          25.0,
+          6.0,
+          17.0
+        ],
+        "t4": [
+          26.0,
+          5.0,
+          24.0
+        ]
+      },
+      "calls": {
+        "full": [
+          6124,
+          6136
+        ],
+        "lazy": [
+          6124,
+          3302
+        ],
+        "progressive": [
+          4846,
+          4128
+        ],
+        "exact_weights": true,
+        "calls_saved": 3286,
+        "saved_pct": 26.8026
+      },
+      "delta_recall_pp": {
+        "A1": -27.272727,
+        "A3": -2.597403
+      },
+      "uniform_hits": 15.3347
+    }
+  },
+  "omit_3": {
+    "stats": {
+      "n": 1600,
+      "old": 1008,
+      "new": 1021,
+      "regressions": 79,
+      "fixes": 92,
+      "delta_pp": 0.8125
+    },
+    "queue": {
+      "n": 462,
+      "regressions": 79,
+      "reviews": 92,
+      "hits": {
+        "conf": [
+          44.0,
+          0.0,
+          0.0
+        ],
+        "minimum": [
+          39.0,
+          0.0,
+          24.0
+        ],
+        "entropy": [
+          42.0,
+          0.0,
+          0.0
+        ],
+        "gini": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "margin": [
+          44.0,
+          0.0,
+          1.0
+        ],
+        "t2": [
+          26.0,
+          6.0,
+          19.0
+        ],
+        "t4": [
+          28.0,
+          5.0,
+          26.0
+        ]
+      },
+      "calls": {
+        "full": [
+          5994,
+          6006
+        ],
+        "lazy": [
+          5994,
+          3224
+        ],
+        "progressive": [
+          4758,
+          4076
+        ],
+        "exact_weights": true,
+        "calls_saved": 3166,
+        "saved_pct": 26.3833
+      },
+      "delta_recall_pp": {
+        "A1": -22.78481,
+        "A3": -2.531646
+      },
+      "uniform_hits": 15.7316
+    }
+  },
+  "omit_4": {
+    "stats": {
+      "n": 1600,
+      "old": 1132,
+      "new": 1178,
+      "regressions": 83,
+      "fixes": 129,
+      "delta_pp": 2.875
+    },
+    "queue": {
+      "n": 329,
+      "regressions": 83,
+      "reviews": 66,
+      "hits": {
+        "conf": [
+          27.0,
+          10.0,
+          10.0
+        ],
+        "minimum": [
+          24.0,
+          14.0,
+          29.0
+        ],
+        "entropy": [
+          31.0,
+          9.0,
+          9.0
+        ],
+        "gini": [
+          27.0,
+          10.0,
+          11.0
+        ],
+        "margin": [
+          28.0,
+          10.0,
+          13.0
+        ],
+        "t2": [
+          18.0,
+          13.0,
+          18.0
+        ],
+        "t4": [
+          18.0,
+          11.0,
+          23.0
+        ]
+      },
+      "calls": {
+        "full": [
+          4265,
+          4277
+        ],
+        "lazy": [
+          4265,
+          3133
+        ],
+        "progressive": [
+          3431,
+          3043
+        ],
+        "exact_weights": true,
+        "calls_saved": 2068,
+        "saved_pct": 24.2098
+      },
+      "delta_recall_pp": {
+        "A1": -4.819277,
+        "A3": 6.024096
+      },
+      "uniform_hits": 16.6505
+    }
+  },
+  "omit_5": {
+    "stats": {
+      "n": 1600,
+      "old": 1003,
+      "new": 1040,
+      "regressions": 72,
+      "fixes": 109,
+      "delta_pp": 2.3125
+    },
+    "queue": {
+      "n": 466,
+      "regressions": 72,
+      "reviews": 93,
+      "hits": {
+        "conf": [
+          41.0,
+          0.0,
+          0.0
+        ],
+        "minimum": [
+          33.0,
+          0.0,
+          19.0
+        ],
+        "entropy": [
+          42.0,
+          0.0,
+          0.0
+        ],
+        "gini": [
+          41.0,
+          0.0,
+          0.0
+        ],
+        "margin": [
+          41.0,
+          0.0,
+          1.0
+        ],
+        "t2": [
+          24.0,
+          6.0,
+          17.0
+        ],
+        "t4": [
+          24.0,
+          5.0,
+          24.0
+        ]
+      },
+      "calls": {
+        "full": [
+          6046,
+          6058
+        ],
+        "lazy": [
+          6046,
+          3380
+        ],
+        "progressive": [
+          4798,
+          4104
+        ],
+        "exact_weights": true,
+        "calls_saved": 3202,
+        "saved_pct": 26.4541
+      },
+      "delta_recall_pp": {
+        "A1": -23.611111,
+        "A3": 0.0
+      },
+      "uniform_hits": 14.3691
+    }
+  },
+  "omit_6": {
+    "stats": {
+      "n": 1600,
+      "old": 975,
+      "new": 1016,
+      "regressions": 74,
+      "fixes": 115,
+      "delta_pp": 2.5625
+    },
+    "queue": {
+      "n": 481,
+      "regressions": 74,
+      "reviews": 96,
+      "hits": {
+        "conf": [
+          42.0,
+          0.0,
+          0.0
+        ],
+        "minimum": [
+          37.0,
+          0.0,
+          22.0
+        ],
+        "entropy": [
+          44.0,
+          0.0,
+          0.0
+        ],
+        "gini": [
+          44.0,
+          0.0,
+          0.0
+        ],
+        "margin": [
+          43.0,
+          0.0,
+          1.0
+        ],
+        "t2": [
+          23.0,
+          6.0,
+          17.0
+        ],
+        "t4": [
+          23.5,
+          5.0,
+          23.0
+        ]
+      },
+      "calls": {
+        "full": [
+          6241,
+          6253
+        ],
+        "lazy": [
+          6241,
+          3484
+        ],
+        "progressive": [
+          4954,
+          4260
+        ],
+        "exact_weights": true,
+        "calls_saved": 3280,
+        "saved_pct": 26.2526
+      },
+      "delta_recall_pp": {
+        "A1": -25.675676,
+        "A3": -0.675676
+      },
+      "uniform_hits": 14.7692
+    }
+  },
+  "omit_7": {
+    "stats": {
+      "n": 1600,
+      "old": 1066,
+      "new": 1125,
+      "regressions": 59,
+      "fixes": 118,
+      "delta_pp": 3.6875
+    },
+    "queue": {
+      "n": 422,
+      "regressions": 59,
+      "reviews": 84,
+      "hits": {
+        "conf": [
+          31.0,
+          0.0,
+          0.0
+        ],
+        "minimum": [
+          27.0,
+          0.0,
+          16.0
+        ],
+        "entropy": [
+          33.0,
+          0.0,
+          0.0
+        ],
+        "gini": [
+          35.0,
+          0.0,
+          0.0
+        ],
+        "margin": [
+          31.0,
+          0.0,
+          0.0
+        ],
+        "t2": [
+          19.0,
+          1.0,
+          14.0
+        ],
+        "t4": [
+          23.0,
+          1.0,
+          19.0
+        ]
+      },
+      "calls": {
+        "full": [
+          5486,
+          5486
+        ],
+        "lazy": [
+          5486,
+          3068
+        ],
+        "progressive": [
+          4379,
+          3746
+        ],
+        "exact_weights": true,
+        "calls_saved": 2847,
+        "saved_pct": 25.9479
+      },
+      "delta_recall_pp": {
+        "A1": -20.338983,
+        "A3": -6.779661
+      },
+      "uniform_hits": 11.7441
+    }
+  },
+  "omit_8": {
+    "stats": {
+      "n": 1600,
+      "old": 947,
+      "new": 1002,
+      "regressions": 71,
+      "fixes": 126,
+      "delta_pp": 3.4375
+    },
+    "queue": {
+      "n": 497,
+      "regressions": 71,
+      "reviews": 99,
+      "hits": {
+        "conf": [
+          41.0,
+          0.0,
+          0.0
+        ],
+        "minimum": [
+          34.0,
+          0.0,
+          21.0
+        ],
+        "entropy": [
+          40.0,
+          0.0,
+          0.0
+        ],
+        "gini": [
+          40.0,
+          0.0,
+          0.0
+        ],
+        "margin": [
+          39.0,
+          0.0,
+          1.0
+        ],
+        "t2": [
+          19.1667,
+          6.0,
+          16.0
+        ],
+        "t4": [
+          19.5,
+          6.0,
+          24.0
+        ]
+      },
+      "calls": {
+        "full": [
+          6449,
+          6461
+        ],
+        "lazy": [
+          6449,
+          3588
+        ],
+        "progressive": [
+          5129,
+          4399
+        ],
+        "exact_weights": true,
+        "calls_saved": 3382,
+        "saved_pct": 26.1967
+      },
+      "delta_recall_pp": {
+        "A1": -23.943662,
+        "A3": 6.338028
+      },
+      "uniform_hits": 14.1429
+    }
+  },
+  "omit_9": {
+    "stats": {
+      "n": 1600,
+      "old": 963,
+      "new": 1010,
+      "regressions": 79,
+      "fixes": 126,
+      "delta_pp": 2.9375
+    },
+    "queue": {
+      "n": 505,
+      "regressions": 79,
+      "reviews": 101,
+      "hits": {
+        "conf": [
+          46.0,
+          0.0,
+          0.0
+        ],
+        "minimum": [
+          36.0,
+          0.0,
+          22.0
+        ],
+        "entropy": [
+          44.0,
+          0.0,
+          0.0
+        ],
+        "gini": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "margin": [
+          44.0,
+          0.0,
+          1.0
+        ],
+        "t2": [
+          23.2,
+          6.0,
+          17.0
+        ],
+        "t4": [
+          26.0,
+          6.0,
+          25.0
+        ]
+      },
+      "calls": {
+        "full": [
+          6553,
+          6565
+        ],
+        "lazy": [
+          6553,
+          3692
+        ],
+        "progressive": [
+          5212,
+          4482
+        ],
+        "exact_weights": true,
+        "calls_saved": 3424,
+        "saved_pct": 26.1015
+      },
+      "delta_recall_pp": {
+        "A1": -26.582278,
+        "A3": -1.265823
+      },
+      "uniform_hits": 15.8
+    }
+  }
+}

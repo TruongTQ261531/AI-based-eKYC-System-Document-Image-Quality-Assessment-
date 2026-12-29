@@ -52,6 +52,6 @@ assert receipt['version']==12 and not receipt['submission_ready']
 assert receipt['paper']['references_begin']<=10 and receipt['paper']['pages']<=12
 for k,p in [('paper','main.pdf'),('supplement','supplementary/supplementary_results.pdf')]:
     assert digest(P/p)==receipt[k]['sha256']
-for script in [P/'figures/draw.py',P/'update_tables.py',A/'tests.py',HERE/'local/package.py',HERE/'artifact/package.py']:
+for script in [HERE/'doc45/report.py',HERE/'artifact/review.py',P/'figures/draw.py',P/'update_tables.py',A/'tests.py',HERE/'local/package.py',HERE/'artifact/package.py']:
     subprocess.run([sys.executable,'-B',script],check=True)
 print('Model digests, test roster, labels, generated tables, PDF hashes and archive verified.')

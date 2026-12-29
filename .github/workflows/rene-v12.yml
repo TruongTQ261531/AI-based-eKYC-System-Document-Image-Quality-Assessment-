@@ -45,8 +45,7 @@ jobs:
         run: |
           cd manuscript_v12
           python figures/draw.py --build
-          (cd ../reviewer_artifact_v11/headroom && pdflatex -interaction=batchmode -halt-on-error paired_headroom_figure.tex)
-          cp ../reviewer_artifact_v11/headroom/paired_headroom_figure.pdf figures/
+          (cd figures && pdflatex -interaction=batchmode -halt-on-error paired_headroom_figure.tex)
           latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex
           (cd supplementary && latexmk -g -pdf -interaction=nonstopmode -halt-on-error supplementary_results.tex)
           python check_pdfs.py

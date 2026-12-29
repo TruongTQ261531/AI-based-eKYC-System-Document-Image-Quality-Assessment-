@@ -4,6 +4,20 @@
 
 The design was committed at bbfcd2190fcdcb985585e8b899339255b68c88ca before inference. We used the complete eligible roster. This is an author-side lock. All effects below describe the observed fields. The archival results and the new comparison have different denominators and estimands.
 
+## Review revision and delivery
+
+The [review handoff](artifact/anonymous_supplement.zip) contains the exact frozen [S1–S28 archive](artifact/reviewer_artifact_v12.zip), the companion PDF, the 19-source screening records and the exploratory [S29 materials](doc45/). The [receipt](artifact/review_handoff.json) keeps verification of local files separate from anonymous hosting. The original archive downloaded from the author repository at 724e282 matched SHA-256 009ba8bb7e8b19a572f4c4737e944bab7beb8c458e4ea41b2c4c83d8fa4c4bd5. A clean extracted replay passed 58 tests. The recursive scan covered 225 payload files. No author repository link belongs in the submission. Anonymous hosting remains unverified. No submission or public DOI was created.
+
+All main and companion figures and tables label the second mobile sample M519-REUSE. Historical keys remain intact in machine-readable data. The paper distinguishes single-field means of 12.58 and 14.16 times the respective base latencies from the ceiling of 26 extra calls per disagreement. Sparse events limit inference. They do not establish equivalence or an economic break-even point.
+
+### Exploratory extension on existing inputs
+
+The plan at 0be398e fixed the v4 to v5 comparison after the original study. We reread all 1,800 DocXPand test fronts. All v5 correctness flags and five decoder or confidence measures per field agreed with S24. At 103 inspections of 517 disagreements, low v4 entropy retrieved 45 of 84 regressions, confidence 44, incumbent T4 26 and joint T4 26. Both inexpensive signals exceeded joint T4 on all nine leave-one-layout-out queues. The rank order between entropy and confidence varied. Joint T4 minus confidence was +45.7 pp on the historical mobile comparison and −21.4 pp here. The historical v4 bytes are not independently verified. No causal dataset effect or independent physical validation follows.
+
+### Physical benchmark gap
+
+The bounded screen documented 12 ineligible sources and seven missing essential evidence. The new synthetic analysis does not add mobile regressions or independent templates. S14 and the discussion specify what a future release needs for a defensible external test.
+
 ## Primary result
 
 On the DocXPand-25k synthetic recognition test fronts, exact document-number accuracy rose from 1,180/1,800 to 1,335/1,800 (+8.61 percentage points). There were 204 repairs and 49 regressions. All nine layout changes were positive. Removing any one layout left +6.0 to +9.625 points. Case and spacing insensitive scoring gave +8.50 points. The analysis retains 64 clipped fields and the low-performing layout. See [counts](../../../reviewer_artifact_v12/results/doc_summary.json) and [exposure audit](../../../reviewer_artifact_v12/results/exposure.json).

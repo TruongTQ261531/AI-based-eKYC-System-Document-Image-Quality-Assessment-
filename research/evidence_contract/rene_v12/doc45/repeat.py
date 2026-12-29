@@ -5,7 +5,7 @@ import multiprocessing as mp
 import json
 import sys
 
-ART = Path(__file__).resolve().parents[4]/'reviewer_artifact_v12'
+ART = next(p/'reviewer_artifact_v12' for p in Path(__file__).resolve().parents if (p/'reviewer_artifact_v12/run.py').is_file())
 sys.path.insert(0,str(ART))
 import run
 from analyze import review,changes

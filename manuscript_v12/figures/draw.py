@@ -94,7 +94,7 @@ def forest():
     for i, pair in enumerate(sorted(intervals, key=lambda k: not same(k))):
         panel, src, tgt = pair
         y = 42.75 + 13.5*i if i < 4 else 112.625 + 13.25*(i-4)
-        lines.append(command("swap", y, panel, ENGINES[src], ENGINES[tgt]))
+        lines.append(command("swap", y, panel.replace("M519-PROSP","M519-REUSE"), ENGINES[src], ENGINES[tgt]))
         degrading = int(regimes[pair] == "degrading")
         for contrast, zero, edge in (("A1", 195, 317), ("A3", 377, 499)):
             r = intervals[pair][contrast]
@@ -104,7 +104,7 @@ def forest():
             x, left, right = [round(zero + val*.9, 5) for val in (point, low, high)]
             lines.append(command("effect", x, y, left, right, color, degrading, edge,
                                  f"{point:+.1f}" if abs(point) >= .05 else "0.0"))
-    lines.append(r"\family{420}{M519-PROSP \quad\mdseries Expected hits at 20\% of disagreements, averaging boundary ties}"+"\n")
+    lines.append(r"\family{420}{M519-REUSE \quad\mdseries Expected hits at 20\% of disagreements, averaging boundary ties}"+"\n")
     for i, name in enumerate(["Swap", "Reviews", "Old conf.", "Old T2", "Joint T2", "Joint T4"]):
         lines.append(r"\node[head] at (%d,439){%s};"%(42+84*i,name)+"\n")
     for j, (tag,rows) in enumerate(focal_rows()):

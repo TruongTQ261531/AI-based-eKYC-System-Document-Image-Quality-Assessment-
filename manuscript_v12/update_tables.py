@@ -64,7 +64,8 @@ def generate():
         csvrows.append(",".join(map(str,(p,e,a,b,c,round(d,8),round(l,8),round(u,8)))))
         if table and len(table)%6==5:
             table.append(r"\midrule")
-        table.append(f"{p} & {NAMES[e]} & {a:.4f} & {b:.4f} & {c:.4f} & "+("$%+.2f$ & $[%+.2f, %+.2f]$" % (d,l,u))+r" \\")
+        display = p.replace("M519-PROSP","M519-REUSE")
+        table.append(f"{display} & {NAMES[e]} & {a:.4f} & {b:.4f} & {c:.4f} & "+("$%+.2f$ & $[%+.2f, %+.2f]$" % (d,l,u))+r" \\")
     assert len(csvrows)==21
     result[SUP/"controls_rows.tex"] = ("\n".join(table)+"\n").encode()
     result[SUP/"csv/S14_gated_confidence.csv"] = ("\n".join(csvrows)+"\n").encode()

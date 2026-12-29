@@ -34,6 +34,9 @@ def inspect(stem, main):
                   fonts_embedded=len(fonts),author_field_blank=True,
                   overfull_vbox_pt=re.findall(r"Overfull \\vbox \(([\d.]+)pt",log),
                   underfull_boxes=log.count("Underfull"),unresolved_citations=0)
+    assert "PROSP" not in "".join(text)
+    assert "M519-REUSE" in "".join(text)
+    assert "S29" in "".join(text)
     if main:
         assert "Anonymous" in text[0]
         start = next(i+1 for i,t in enumerate(text) if "\nReferences\n" in t)
@@ -41,7 +44,7 @@ def inspect(stem, main):
         assert all("Figure "+str(i)+":" in "".join(text) for i in range(1,5))
         result["references_begin"]=start
     else:
-        assert all(f"S{i}" in "".join(text) for i in range(1,29)) and all(f"H{i}" in "".join(text) for i in range(1,15))
+        assert all(f"S{i}" in "".join(text) for i in range(1,30)) and all(f"H{i}" in "".join(text) for i in range(1,15))
     return result
 
 
