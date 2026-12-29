@@ -160,12 +160,19 @@ def limits():
         ['Admissions','Reconstruct totals and stratified intervals','No 200 individual development and pilot confidences'],
         ['Hybrid ranking','Inspect archived contrasts','No development ranks or empirical CDFs'],
         ['Batch latency','Check aggregate arithmetic','No original host log or individual traces'],
-        ['S21, S23','Regenerate blind grids and score human returns','Two independent readings still required'],
+        ['S21, S23','Check the aggregate or score private returns','Individual readings and order key are private'],
         ['S27, S28','Audit returned counts, hashes and control transform','No original batches or 106 individual T4 distances'],
         ['S29, S30','Recompute each deletion and interval','No independent physical-document population'],
         ['S31--S34','Recompute padding, fit, risk and retrieval summaries','Known test layouts and partly shared scenes'],
         ['S35','Replay bounds, calls and selection weights','Clock measurements depend on system load']])
-    par(r'\textbf{Blinded verification.} S21 and S23 use a common AI-assisted reference. A coordinator randomizes the 36 test documents, shows each photo and scan together without predictions and issues separate forms. Freeze both human returns before accessing the reference. Report exact agreement, whole-string Cohen’s $\kappa$ where defined and directional character error rates. Both independent human readings remain outstanding. No agreement statistic is reported.')
+    audit = read(ROOT/'audit_s21_human/agreement.json')
+    a = audit['A_to_B']
+    n = audit['n']
+    assert audit['A_reference_exact_all'] and audit['B_reference_exact_all']
+    par(r'\textbf{Human check of the S21 and S23 references.} The two experiments share one set of mock identifiers. Two human annotators independently transcribed each identifier once from a photo and scan shown together in randomized row order. Each finalized all responses before seeing the other annotator’s answers, OCR predictions or historical references. The 12 calibration identifiers were excluded. We normalized Unicode to NFC and collapsed whitespace while retaining case and punctuation. '
+        +rf"The two returns agreed on {n-a['different']}/{n} test identifiers (whole-string Cohen's $\kappa={a['kappa']:.2f}$, character error rate {a['cer']:.2f}). "
+        +r'The character error rate divides total edit distance by the character count in form A. All 36 identifiers were distinct, so we emphasize exact matches over $\kappa$.')
+    par(r'\textbf{Reference comparison.} After restoring the original order, each return matched the SHA-256 digest of the 36 test strings in the corrected reference. This checks one label per document across both views. It does not measure OCR accuracy. The archive includes the local aggregate and scoring code. Recomputing agreement requires both private forms and the original order key.')
     par(r'\textbf{Acquisition.} The metadata endpoint for IDNet (arXiv:2408.01690) returned HTTP 403 at the network tunnel. No archive was sampled. The optional runner verifies publisher checksums, freezes a local manifest before inference and separates calibration from test by image. Its schema adapter has been tested on fixtures only. The planned 20 IDNet types and nine DocXPand layouts would describe two synthetic benchmarks. Counting types does not establish 29 independent designs or add physical IDs.')
     par(r'\textbf{Operational lesson.} Preserve immutable weight and vocabulary hashes, a reference pixel output, transformation flags, batch membership and validation scores. With only the migrated model name and a matching source photograph, even a successful decode leaves multiple explanations for a changed prediction.')
 

@@ -101,6 +101,14 @@ def release():
     for source,sub in [(D/'doc45','doc45'),(ROOT/'audit_s21_human','audit_s21_human'),
                        (ROOT/'idnet_eval','idnet_eval'),(HERE,'revision13')]:
         for p in source.iterdir():
+            if sub == 'audit_s21_human':
+                if p.name not in {'README.md', 'grid.py', 'compute_iaa.py', 'check_agreement.py',
+                                   'agreement.json', 'annotator_A.csv', 'annotator_B.csv'}:
+                    continue
+                if p.suffix == '.csv':
+                    blank = ['blind_id,transcription'] + [f'B{i:02},' for i in range(1, 37)]
+                    if p.read_text(encoding='utf-8-sig').splitlines() != blank:
+                        raise ValueError('Refusing to release nonblank human forms')
             if p.suffix not in ('.py','.csv','.json','.tex','.md') or p.name=='package.py':continue
             name=p.name if source==HERE and p.name in ('README.md','verify.py','RELEASE_BOUNDARY.md') else sub+'/'+p.name
             items[name]=p.read_bytes()

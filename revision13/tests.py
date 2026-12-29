@@ -5,6 +5,8 @@ import tempfile
 from zipfile import ZipFile
 sys.path[:0]=[str(HERE.parent/'audit_s21_human'),str(HERE.parent/'idnet_eval')]
 import compute_iaa as iaa
+import check_agreement as audit
+from unittest.mock import patch
 import evaluate as idnet
 from schedule import solve
 from analyze import engine_prefixes
@@ -17,6 +19,22 @@ class Tests(unittest.TestCase):
         self.assertIsNone(iaa.compare(['AB'],['AB'])['kappa'])
         with self.assertRaises(ValueError):
             iaa.load(HERE.parent/'audit_s21_human/annotator_A.csv')
+
+    def test_reported_agreement(self):
+        result = audit.published()
+        self.assertEqual(result["n"], len(iaa.IDS))
+        self.assertEqual(result["A_to_B"]["exact"], 1 - result["A_to_B"]["different"]/result["n"])
+
+    def test_private_order(self):
+        values = [f"Mock-{i:02}" for i in audit.TEST]
+        order = list(reversed(audit.TEST))
+        with patch.object(audit, "TEST_SHA256", audit.digest(values)):
+            self.assertTrue(audit.matches(values[::-1], order))
+            self.assertFalse(audit.matches(values, order))
+            self.assertFalse(audit.matches(["changed"] + values[::-1][1:], order))
+            for invalid in (order[:-1], [12] * 36, list(range(36))):
+                with self.assertRaises(ValueError):
+                    audit.matches(values, invalid)
 
     def test_geometry(self):
         import cv2

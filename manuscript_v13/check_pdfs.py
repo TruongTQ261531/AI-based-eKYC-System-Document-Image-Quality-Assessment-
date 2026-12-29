@@ -39,7 +39,9 @@ def inspect(stem, main):
     assert "PROSP" not in "".join(text)
     assert "M519-REUSE" in "".join(text)
     assert "S36" in "".join(text)
+    full_text = " ".join(" ".join(text).split())
     if main:
+        assert "all 36 test identifiers shared by S21 and S23" in full_text
         assert "Anonymous" in text[0]
         start = next(i+1 for i,t in enumerate(text) if "\nReferences\n" in t)
         assert 11<=len(d)<=12 and 10<=start<=11 and len(d)-start<2 and "[42]" in "".join(text)
@@ -70,6 +72,10 @@ def inspect(stem, main):
         result["references_begin"]=start
         result["bibtex_advisories"]=warnings
     else:
+        assert "Two human annotators independently" in full_text
+        assert "36/36 test identifiers" in full_text and "character error rate 0.00" in full_text
+        assert "each return matched the SHA-256 digest" in full_text
+        result["s21_s23_aggregate_present"] = True
         headings=[30,31,34,36]
         for i in headings:
             assert sum(bool(re.search(rf"^S{i}\. ",t,re.M)) for t in text)==1

@@ -423,7 +423,7 @@ For historical queue comparisons, we resampled templates or physical IDs and wit
 
 \paragraph{External validity.} The mobile samples reuse all templates and 43.0\% of clips. Shared is nested in All-1644 and both overlap M20-CAP. DocXPand supplies different synthetic designs but reuses scenes within its own splits. No study validates physical-ID independence in deployment. The two timing environments and historical batch averages do not predict deployment latency.
 
-\paragraph{Reproducibility.} The replay matched 3,287 of 3,288 correctness flags. Historical development checkpoints, hybrid ranks and per-field timing traces are unavailable. S21 and S23 share one AI-assisted transcription. Independent human verification remains open (S36).
+\paragraph{Reproducibility.} The replay matched 3,287 of 3,288 correctness flags. Historical development checkpoints, hybrid ranks and per-field timing traces are unavailable. Two independent annotators each matched all 36 test identifiers shared by S21 and S23 (S36). The check excluded 12 calibration identifiers.
 
 \section{Implications for Software Engineering}
 \paragraph{Inspect changed values inside unchanged admissions.}
@@ -448,7 +448,7 @@ MIDV-500/2019~\cite{arlazarov2019midv500,bulatov2020midv2019}, MIDV-2020~\cite{b
 \mbox{\url{https://figshare.com/s/b390ba15b1eb5ce78a17}}.
 
 \paragraph{AI assistance.}
-The authors are solely responsible for the research questions, hypotheses, design decisions, interpretation, verification and final manuscript. They used OpenAI ChatGPT and Codex to explore design options, implement baselines and verification scripts, analyze outputs, prepare figures and edit text. The S21/S23 reference used AI-assisted transcription and awaits independent human checks. Quantitative results derive from recorded runs or explicitly labelled simulations.
+The authors are solely responsible for the research questions, hypotheses, design decisions, interpretation, verification and final manuscript. They used OpenAI ChatGPT and Codex to explore design options, implement baselines and verification scripts, analyze outputs, prepare figures and edit text. The initial S21/S23 transcription was AI-assisted. S36 reports the subsequent human check.
 
 % Activate the class's two-column bibliography balancing on the last page.
 \AddToHook{shipout/after}{\ifnum\value{page}=10\relax\ifdefined\balance\balance\fi\fi}

@@ -17,7 +17,7 @@ On mobile v4 to v5, dual probing found 28 regressions versus 12 for confidence a
 | --- | --- |
 | Current manuscript | [Build guide](manuscript_v13/README.md) · [PDF checks](manuscript_v13/GATE_RECEIPT.json) |
 | Reproduction | [Replay guide](revision13/README.md) · [Release checksum](research/evidence_contract/rene_v13/artifact/SHA256SUMS) |
-| Independent human check | [Blank forms and blind grid generator](audit_s21_human/README.md) |
+| S21/S23 reference check | [36/36 matches](audit_s21_human/agreement.json) · [Protocol and verification](audit_s21_human/README.md) |
 | IDNet | [Optional local runner, no data acquired](idnet_eval/README.md) |
 | Earlier v12 evidence | [Sealed release record](research/evidence_contract/rene_v12/FINAL_V12_STATUS.md) · [Protocol](research/evidence_contract/rene_v12/PROTOCOL.md) |
 | Separate external study | [XFUND protocol](reviewer_artifact_v13/PROTOCOL.md) · [Simulation design](reviewer_artifact_v13/DESIGN_STRESS.md) |

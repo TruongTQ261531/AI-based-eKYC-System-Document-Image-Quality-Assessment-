@@ -23,7 +23,7 @@ The release workflow verifies the committed ZIP against both PDF files before re
 
 ## Outstanding human actions
 
-Confirm the disclosure, submission rules and references against publisher records. Two independent readers must complete the S21 and S23 forms before any claim of human agreement. Only the author uploads the exact release to Figshare and verifies a fresh anonymous download. The IDNet runner is optional and has been tested on synthetic fixtures only.
+Confirm the disclosure, submission rules and references against publisher records. S36 reports the [two independent readings](../audit_s21_human/README.md) for all 36 test identifiers shared by S21 and S23. Retain completed forms and their original order key privately. Only the author uploads the exact release to Figshare and verifies a fresh anonymous download. The IDNet runner is optional and has been tested on synthetic fixtures only.
 
 ### Check the anonymous download
 
