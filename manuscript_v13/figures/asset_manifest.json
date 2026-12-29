@@ -1,0 +1,43 @@
+{
+  "source_sha256": {
+    "depth_matched.csv": "e1a939702d9569384cf75ec2a9430c8f2499bfac2ca0699f80f62cd0d08bf2f8",
+    "se08r_aggregate.json": "34cb7564a8ca1f20b2210e27e6039522688b520af5cd51e575a51a73397e6d29",
+    "confirmatory_novelty_aggregate.json": "4f66d4c6dc6b02c101a994fb060ed0a4e5c0f32e35d19448b4066e68c96c346a",
+    "S6_triage_39_pairs.csv": "7995636980c387ab508d1519ce6e0e0ad8614837fe988dfe251ed093f4e81a3c",
+    "S7a_bootci_23_supported_10_20_30.csv": "43e6a65b3b76a7821141a5d97d90537845acce27220a8583e6bcd9ce9dbc9bc6"
+  },
+  "tikz_sha256": {
+    "forest-values.tex": "872f8469797538763331b67f18b2aad2048a3f3c9072d57ca4d37c81e09da4be",
+    "forest.tex": "8b4af20dc5cd1a3ce10689a204721c6e415089a097c702d95f8d40d4ee918ceb",
+    "paired-crops.tex": "574a4c309968c02a8de376c66a1f99c60393c2a53b1f69f946d95b3210172621",
+    "paired_headroom_figure.tex": "678298fce0f5150086d41b3d35bb71e7684136263c410fabc1ecace2122288bc",
+    "ranking-values.tex": "78198dfb844b48053a5f455f956e95329c6a3dfdeba4d514974e937560ab35c7",
+    "ranking.tex": "58eb710a8375ec3f8cb6914b220039e71e74fc45d278051b0c985c6647018f02",
+    "replay-values.tex": "b0e59c377b31169991213e96ec432926cc9fdf5a3b249bea016e106017fff383",
+    "style.tex": "93695f6129a5d84f080038b8cb1428047be4292b5c0c8adc19fd6dcd4ebdbd16",
+    "workflow.tex": "717e5f374e18984876195382841858bac96b63cbed1722b84aa042b8a149418e",
+    "yield-values.tex": "16f6df69c109d195d03f56902b674c78bea73c46a2fcfecf539bca60fc7993fb",
+    "yield.tex": "1fbef178b89da5adc2c125d6f1441e7fe40ae46e9545a2da8ebe7b3749b38c5b"
+  },
+  "figures": [
+    {
+      "file": "workflow.pdf",
+      "sha256": "377e5a74c5187c1d2693fb502ed09844c28e7a6d8af2342b77ea9ed05164e4bc"
+    },
+    {
+      "file": "ranking.pdf",
+      "sha256": "0d229fe6b63b92b167a6c7bfa1b85b300e04efa2d1f9126cc87a7c4a48dbc7d8"
+    },
+    {
+      "file": "forest.pdf",
+      "sha256": "1164eeadbed3aec7a830ac12cffcffff0abd0ecd1aa854242571e37eec87f7bf"
+    },
+    {
+      "file": "yield.pdf",
+      "sha256": "7f52a1d08aa879e8fd501315a16ba5f0d08c884967db735fcdf40deedbda3823"
+    }
+  ],
+  "auroc_intervals": 20,
+  "paired_recall_intervals": 46,
+  "pooled_estimate": false
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "Controlled transform on first 48 pinned photos in lexical order. No historical G13 observations.",
+  "earlier": {
+    "opencv": "4.11.0",
+    "numpy": "2.4.6"
+  },
+  "locked": {
+    "opencv": "5.0.0",
+    "numpy": "2.4.6"
+  },
+  "images": 48,
+  "identical_decodes": 48,
+  "identical_inverse_warps": 0,
+  "matches_to_synthetic_locked_forward": {
+    "earlier_inverse": 0,
+    "locked_inverse": 48
+  },
+  "historical_pixel_links_verified": 0
+}

@@ -1,0 +1,49 @@
+name: RENE v13 verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the actual release and replay outside the checkout
+        run: |
+          python -m pip install -r reviewer_artifact_v12/requirements.lock psutil PyMuPDF
+          python revision13/package.py --check
+          cd research/evidence_contract/rene_v13/artifact
+          sha256sum --check SHA256SUMS
+          unzip -q reviewer_artifact_v13.zip -d "$RUNNER_TEMP/review"
+          cd "$RUNNER_TEMP/review"
+          python -B verify.py
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild both PDFs, diagrams and companion panels
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-extra texlive-fonts-recommended texlive-publishers texlive-science texlive-plain-generic poppler-utils
+          python -m pip install -r reviewer_artifact_v12/requirements.lock PyMuPDF
+          python revision13/render.py
+          cd manuscript_v13
+          python update_tables.py
+          python figures/draw.py --build
+          (cd figures && pdflatex -interaction=batchmode -halt-on-error paired_headroom_figure.tex)
+          latexmk -g -pdf -interaction=nonstopmode -halt-on-error Ekyc.tex
+          (cd supplementary && latexmk -g -pdf -interaction=nonstopmode -halt-on-error supplementary_results_ekyc.tex)
+          python check_pdfs.py

@@ -1,0 +1,10 @@
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Schedule & Extra v5 calls & Extra v6 calls & Total\\\midrule
+Exhaustive T4 & 6539 & 6539 & 13078\\
+Incumbent first & 6539 & 3744 & 10283\\
+Progressive replay & 4982 & 4436 & 9418\\
+Progressive online & 5006 & 4358 & 9364\\
+\bottomrule\end{tabular}
+\end{center}
+\noindent At 101 reviews the progressive trace replay saved 3660 of 13078 extra queries (28.0\%) relative to exhaustive T4. The online run saved 3714 (28.4\%). The selected weights were identical for all 503 disagreements, including boundary ties. On the 9-item live fixture the same check passed with 156 versus 234 extra calls. Each count excludes base readings. Difference in call count does not determine elapsed time, especially when the readers have unequal costs.

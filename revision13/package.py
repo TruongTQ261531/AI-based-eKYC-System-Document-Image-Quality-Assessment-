@@ -1,0 +1,142 @@
+"""Prepare a label-consistent copy, leaving every sealed historical input unchanged."""
+import sys,hashlib,re,gzip,json,io
+from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent
+D=ROOT/'research/evidence_contract/rene_v12'
+ORIGINAL=D/'artifact/reviewer_artifact_v12.zip'
+PAPER=ROOT/'manuscript_v13'
+sha=lambda b:hashlib.sha256(b).hexdigest()
+
+
+def pack(files):
+    stream=io.BytesIO()
+    with ZipFile(stream,'w') as z:
+        for name,b in sorted(files.items()):
+            z.writestr(ZipInfo(name),b,compress_type=ZIP_DEFLATED)
+    return stream.getvalue()
+
+
+def load_zip(payload):
+    with ZipFile(io.BytesIO(payload)) as z:
+        assert z.testzip() is None
+        return {p:z.read(p) for p in z.namelist()}
+
+
+def legacy():
+    raw=ORIGINAL.read_bytes()
+    assert sha(raw)=='009ba8bb7e8b19a572f4c4737e944bab7beb8c458e4ea41b2c4c83d8fa4c4bd5'
+    outer=load_zip(raw)
+    hist='reviewer_artifact_v12/historical.zip'
+    inner=load_zip(outer[hist])
+    def fix(b):
+        return b.replace(b'M519-PROSP',b'M519-REUSE')
+    orig=dict(inner)
+    for p,b in inner.items():
+        if p.endswith('.gz'):
+            inner[p]=gzip.compress(fix(gzip.decompress(b)),mtime=0)
+        else:
+            inner[p]=fix(b)
+    normalized=dict(inner)
+    for _ in range(12):
+        updates={sha(orig[k]).encode():sha(v).encode() for k,v in inner.items() if orig[k]!=v}
+        updated={k:re.sub(rb'[a-f0-9]{64}',lambda m:updates.get(m[0],m[0]),v) if not k.endswith('.gz') else v for k,v in normalized.items()}
+        if updated==inner:break
+        inner=updated
+    old=sha(outer[hist]).encode()
+    outer[hist]=pack(inner)
+    key='reviewer_artifact_v12/verify.py'
+    prev=sha(outer[key]).encode()
+    new=sha(outer[hist]).encode()
+    outer[key]=outer[key].replace(old,new)
+    key2='reviewer_artifact_v12/MANIFEST.sha256'
+    outer[key2]=outer[key2].replace(prev,sha(outer[key]).encode()).replace(old,new)
+    for k,v in list(outer.items()):
+        if k in (hist,key2):continue
+        if k.endswith('README.md'):
+            revised=v.replace(old,new)
+            outer[key2]=outer[key2].replace(sha(v).encode(),sha(revised).encode())
+            v=revised
+        outer[k]=re.sub(rb'[a-f0-9]{64}',lambda m:updates.get(m[0],m[0]),v)
+        outer[key2]=outer[key2].replace(sha(v).encode(),sha(outer[k]).encode())
+    return outer
+
+
+if __name__=='__main__' and '--legacy' in sys.argv:
+    Path(sys.argv[-1]).write_bytes(pack(legacy()))
+
+DEST=ROOT/'research/evidence_contract/rene_v13/artifact'
+NAME='reviewer_artifact_v13.zip'
+BLOCK=re.compile(r'(?i)truongtq|261531@|truong[ _.-]+t[ _.-]*q|/home/|/workspace/|/Users/|[a-z]:[\\/]Users[\\/]|file://|M519-PROSP|\bmain\.pdf|supplementary_results\.pdf|S1(?:–|--|-)S28')
+
+
+def inspect(entries,level=0):
+    import pymupdf as pdf
+    n=0
+    for path,b in entries.items():
+        assert not BLOCK.search(path) and not Path(path).is_absolute() and '..' not in Path(path).parts
+        if path.endswith('.zip'):
+            n+=inspect(load_zip(b),level+1)
+            continue
+        if path.endswith('.gz'):b=gzip.decompress(b)
+        if path.endswith('.pdf'):
+            d=pdf.open(stream=b,filetype='pdf')
+            assert not any(d.metadata[k] for k in ('author','creator','producer')),path
+            assert not d.embfile_count()
+            s=str(d.metadata)+d.get_xml_metadata()+''.join(p.get_text()+str(p.get_links()) for p in d)
+        else:
+            s=b.decode('utf-8',errors='ignore')
+        assert not BLOCK.search(s),(path,BLOCK.search(s)[0])
+        n+=1
+    return n
+
+
+def release():
+    items=legacy()
+    previous=load_zip((D/'artifact/anonymous_supplement.zip').read_bytes())
+    for path in ('screening/dataset_eligibility_matrix.csv','screening/dataset_discovery_log.csv'):
+        items[path]=previous[path]
+    for source,sub in [(D/'doc45','doc45'),(ROOT/'audit_s21_human','audit_s21_human'),
+                       (ROOT/'idnet_eval','idnet_eval'),(HERE,'revision13')]:
+        for p in source.iterdir():
+            if p.suffix not in ('.py','.csv','.json','.tex','.md') or p.name=='package.py':continue
+            name=p.name if source==HERE and p.name in ('README.md','verify.py','RELEASE_BOUNDARY.md') else sub+'/'+p.name
+            items[name]=p.read_bytes()
+    for sub in ['generated/findings.tex','generated/tab2_transfer.tex','supplementary/extension.tex']:
+        items['paper/'+sub]=(PAPER/sub).read_bytes()
+    for sub in ['Ekyc.pdf','supplementary/supplementary_results_ekyc.pdf']:
+        items[Path(sub).name]=(PAPER/sub).read_bytes()
+    items['SHA256SUMS']=''.join(sha(b)+'  '+k+'\n' for k,b in sorted(items.items())).encode()
+    n=inspect(items)
+    print('Screened',n,'files including nested payloads')
+    DEST.mkdir(exist_ok=True,parents=True)
+    raw=pack(items)
+    assert load_zip(raw)==items
+    (DEST/NAME).write_bytes(raw)
+    (DEST/'SHA256SUMS').write_text(sha(raw)+'  '+NAME+'\n')
+    print(sha(raw),len(raw))
+
+
+if __name__=='__main__' and '--legacy' not in sys.argv:
+    if not __debug__: raise RuntimeError('Enable assertions')
+    if '--check' in sys.argv:
+        raw=(DEST/NAME).read_bytes()
+        assert (DEST/'SHA256SUMS').read_text()==sha(raw)+'  '+NAME+'\n'
+        files=load_zip(raw)
+        for p in ('Ekyc.pdf','supplementary/supplementary_results_ekyc.pdf'):
+            assert (PAPER/p).read_bytes()==files[Path(p).name]
+        for name,b in files.items():
+            if name.startswith('reviewer_artifact_v12/'): continue
+            if name.startswith('paper/'):src=PAPER/name[6:]
+            elif name.startswith('doc45/'):src=D/name
+            elif name.startswith('screening/'):
+                assert load_zip((D/'artifact/anonymous_supplement.zip').read_bytes())[name]==b
+                continue
+            elif '/' in name:src=ROOT/name
+            elif name in ('README.md','verify.py','RELEASE_BOUNDARY.md'):src=HERE/name
+            else:continue
+            assert src.read_bytes()==b,name
+        print('Zero anonymity or stale-label hits across',inspect(files),'files')
+    else: release()

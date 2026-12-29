@@ -1,0 +1,100 @@
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.46cm,font=\small\sffamily]
+\definecolor{loss}{HTML}{954621}
+\definecolor{gain}{HTML}{126260}
+\fill[black!7] (-8.8,.5) rectangle (10.1,1.48);
+\foreach \x/\label in {-3.4/Regressions,3.4/Recoveries,5.85/v5,7/v6,8.2/Net pp,9.55/Omit pp}
+{\node[font=\small\sffamily\bfseries] at (\x,1) {\label};}
+\node[anchor=west,font=\small\sffamily\bfseries] at (-8.7,1) {Layout (200 per row)};
+\node[anchor=west] at (-8.7,0) {ID TD1 A};
+\fill[loss] (0,-0.26) rectangle (-0.1258,0.26);
+\node[anchor=east] at (-0.1258,0) {2};
+\fill[gain] (0,-0.26) rectangle (0.5661,0.26);
+\node[anchor=west] at (0.5661,0) {9};
+\node at (5.85,0) {167};
+\node at (7,0) {174};
+\node at (8.2,0) {$+3.5$};
+\node at (9.55,0) {$+9.2$};
+\fill[black!3] (-8.8,-1.5) rectangle (10.1,-0.5);
+\node[anchor=west] at (-8.7,-1) {ID TD1 B};
+\fill[loss] (0,-1.26) rectangle (-0.4403,-0.74);
+\node[anchor=east] at (-0.4403,-1) {7};
+\fill[gain] (0,-1.26) rectangle (1.3210,-0.74);
+\node[anchor=west] at (1.3210,-1) {21};
+\node at (5.85,-1) {145};
+\node at (7,-1) {159};
+\node at (8.2,-1) {$+7.0$};
+\node at (9.55,-1) {$+8.8$};
+\node[anchor=west] at (-8.7,-2) {ID TD2 A};
+\fill[loss] (0,-2.26) rectangle (-0.2516,-1.74);
+\node[anchor=east] at (-0.2516,-2) {4};
+\fill[gain] (0,-2.26) rectangle (1.6355,-1.74);
+\node[anchor=west] at (1.6355,-2) {26};
+\node at (5.85,-2) {159};
+\node at (7,-2) {181};
+\node at (8.2,-2) {$+11.0$};
+\node at (9.55,-2) {$+8.3$};
+\fill[black!3] (-8.8,-3.5) rectangle (10.1,-2.5);
+\node[anchor=west] at (-8.7,-3) {ID TD2 B};
+\fill[loss] (0,-3.26) rectangle (-0.0629,-2.74);
+\node[anchor=east] at (-0.0629,-3) {1};
+\fill[gain] (0,-3.26) rectangle (1.3210,-2.74);
+\node[anchor=west] at (1.3210,-3) {21};
+\node at (5.85,-3) {2};
+\node at (7,-3) {22};
+\node at (8.2,-3) {$+10.0$};
+\node at (9.55,-3) {$+8.4$};
+\node[anchor=west] at (-8.7,-4) {Passport A};
+\fill[loss] (0,-4.26) rectangle (-0.6919,-3.74);
+\node[anchor=east] at (-0.6919,-4) {11};
+\fill[gain] (0,-4.26) rectangle (1.5097,-3.74);
+\node[anchor=west] at (1.5097,-4) {24};
+\node at (5.85,-4) {140};
+\node at (7,-4) {153};
+\node at (8.2,-4) {$+6.5$};
+\node at (9.55,-4) {$+8.9$};
+\fill[black!3] (-8.8,-5.5) rectangle (10.1,-4.5);
+\node[anchor=west] at (-8.7,-5) {Passport B};
+\fill[loss] (0,-5.26) rectangle (-0.4403,-4.74);
+\node[anchor=east] at (-0.4403,-5) {7};
+\fill[gain] (0,-5.26) rectangle (1.3210,-4.74);
+\node[anchor=west] at (1.3210,-5) {21};
+\node at (5.85,-5) {164};
+\node at (7,-5) {178};
+\node at (8.2,-5) {$+7.0$};
+\node at (9.55,-5) {$+8.8$};
+\node[anchor=west] at (-8.7,-6) {Passport C};
+\fill[loss] (0,-6.26) rectangle (-0.1887,-5.74);
+\node[anchor=east] at (-0.1887,-6) {3};
+\fill[gain] (0,-6.26) rectangle (3.9000,-5.74);
+\node[anchor=west] at (3.9000,-6) {62};
+\node at (5.85,-6) {55};
+\node at (7,-6) {114};
+\node at (8.2,-6) {$+29.5$};
+\node at (9.55,-6) {$+6.0$};
+\fill[black!3] (-8.8,-7.5) rectangle (10.1,-6.5);
+\node[anchor=west] at (-8.7,-7) {RP TD1};
+\fill[loss] (0,-7.26) rectangle (-0.7548,-6.74);
+\node[anchor=east] at (-0.7548,-7) {12};
+\fill[gain] (0,-7.26) rectangle (0.8177,-6.74);
+\node[anchor=west] at (0.8177,-7) {13};
+\node at (5.85,-7) {178};
+\node at (7,-7) {179};
+\node at (8.2,-7) {$+0.5$};
+\node at (9.55,-7) {$+9.6$};
+\node[anchor=west] at (-8.7,-8) {RP TD2};
+\fill[loss] (0,-8.26) rectangle (-0.1258,-7.74);
+\node[anchor=east] at (-0.1258,-8) {2};
+\fill[gain] (0,-8.26) rectangle (0.4403,-7.74);
+\node[anchor=west] at (0.4403,-8) {7};
+\node at (5.85,-8) {170};
+\node at (7,-8) {175};
+\node at (8.2,-8) {$+2.5$};
+\node at (9.55,-8) {$+9.4$};
+\draw[black!55] (0,.5)--(0,-8.5);
+\end{tikzpicture}
+\end{center}
+\noindent Bars show directional counts on a common scale. The v5 and v6 columns count correct readings. Net pp gives the within-layout difference. Omit pp gives the difference on the 1,600 other fronts after that layout is removed. ID denotes identity card and RP denotes residence permit.
+
+\par\noindent Overall, v5 read 1180 and v6 read 1335 of 1,800 correctly. We observed 204 recoveries and 49 regressions, a net change of $+8.6$\,pp. The nine deletion estimates range from $+6.0$ to $+9.6$\,pp. We retained 64 out-of-frame fields using white fill. Among the 1736 fully in-frame fields the change was $+8.8$\,pp. Ignoring case and whitespace produced 50 regressions and 203 recoveries. These checks are descriptive.
+\par\noindent\textbf{Scene reuse check.} After inspecting the split metadata we added an exploratory check on the 126 fronts from 96 scene keys absent from both other splits. There were 12 recoveries and 8 regressions. All 1,800 fronts remain in the primary comparison. Scene keys do not identify independent physical documents.

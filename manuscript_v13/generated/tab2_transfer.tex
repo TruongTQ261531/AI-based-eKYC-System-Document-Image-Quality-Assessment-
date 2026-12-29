@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\caption{Cutoff transfer at 5\% target risk for three PP-OCR upgrades per population. Mean coverage includes empty selections. Excess is the largest risk overrun among nonempty selections. S33b reports cross-engine substitutions separately.}
+\label{tab:transfer}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Native confidence} & \multicolumn{3}{c}{Optical headroom (T4)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Population & Rule & Empty / 3 & Mean cov. (\%) & Excess (pp) & Empty / 3 & Mean cov. (\%) & Excess (pp) \\
+\midrule
+M519-REUSE & Raw & 0 & 39.78 & 2.72 & 0 & 41.60 & 0.06 \\
+ & Guarded & 0 & 16.44 & 1.02 & 0 & 34.53 & 0.00 \\
+\addlinespace
+M519-TEST & Raw & 0 & 40.18 & 4.14 & 0 & 42.71 & 3.88 \\
+ & Guarded & 0 & 16.76 & 1.79 & 0 & 35.64 & 2.63 \\
+\addlinespace
+M20-SHARED & Raw & 2 & 33.33 & 0.00 & 2 & 33.33 & 0.00 \\
+ & Guarded & 2 & 33.22 & 0.00 & 2 & 33.33 & 0.00 \\
+\addlinespace
+M20-ALL1644 & Raw & 2 & 33.33 & 0.00 & 2 & 33.33 & 0.00 \\
+ & Guarded & 2 & 32.93 & 0.00 & 2 & 33.31 & 0.00 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\footnotesize Guarded aligns scores and applies the T4 stop. H5 includes the historical ten-direction average.
+\end{table*}

@@ -5,30 +5,35 @@ This study examines how changing an OCR engine affects admission errors and whic
 
 ## Current release
 
-**[Read the paper](manuscript_v12/main.pdf) · [Download the complete review supplement](research/evidence_contract/rene_v12/artifact/anonymous_supplement.zip)**
+**[Read the paper](manuscript_v13/Ekyc.pdf) · [Companion tables](manuscript_v13/supplementary/supplementary_results_ekyc.pdf) · [Reviewer ZIP](research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip)**
 
-The supplement includes the original v12 archive, the 30-page companion, the 19-source screening records and the exploratory S29 replay. The original ZIP alone covers S1–S28.
+The v13 review package combines S1–S36, the historical tables and the 19-source screening records. It contains the score replay, source acquisition instructions and an explicit [list of verification limits](revision13/RELEASE_BOUNDARY.md).
 
-On mobile v4 to v5, dual probing found 28 regressions versus 12 for confidence at 81 reviews. On synthetic identifiers, the ordering reversed. At 103 reviews, confidence found 44 regressions and dual probing found 26. The [S29 results](research/evidence_contract/rene_v12/doc45/summary.json) include all nine layout exclusions.
+On mobile v4 to v5, dual probing found 28 regressions versus 12 for confidence at 81 reviews. On synthetic identifiers it found 26 versus 44 at 103 reviews. Excluding one layout reduced the budget to 66 and the gap to four hits. The [layout analysis](revision13/layouts.json) shows the effect of reordering the smaller queue.
 
 ## Study files
 
 | Material | Entry point |
 | --- | --- |
-| Current manuscript (v12) | [Paper](manuscript_v12/main.pdf) · [Supplement](manuscript_v12/supplementary/supplementary_results.pdf) · [Build guide](manuscript_v12/README.md) |
-| Evidence and limitations | [Review record](research/evidence_contract/rene_v12/FINAL_V12_STATUS.md) · [Protocol](research/evidence_contract/rene_v12/PROTOCOL.md) |
-| Reproduction | [Replay guide](reviewer_artifact_v12/README.md) · [S1–S28 ZIP](research/evidence_contract/rene_v12/artifact/reviewer_artifact_v12.zip) · [Extended supplement including exploratory S29](research/evidence_contract/rene_v12/artifact/anonymous_supplement.zip) |
-| External study (v13) | [XFUND protocol](reviewer_artifact_v13/PROTOCOL.md) · [Simulation design](reviewer_artifact_v13/DESIGN_STRESS.md) |
+| Current manuscript | [Build guide](manuscript_v13/README.md) · [PDF checks](manuscript_v13/GATE_RECEIPT.json) |
+| Reproduction | [Replay guide](revision13/README.md) · [Release checksum](research/evidence_contract/rene_v13/artifact/SHA256SUMS) |
+| Independent human check | [Blank forms and blind grid generator](audit_s21_human/README.md) |
+| IDNet | [Optional local runner, no data acquired](idnet_eval/README.md) |
+| Earlier v12 evidence | [Sealed release record](research/evidence_contract/rene_v12/FINAL_V12_STATUS.md) · [Protocol](research/evidence_contract/rene_v12/PROTOCOL.md) |
+| Separate external study | [XFUND protocol](reviewer_artifact_v13/PROTOCOL.md) · [Simulation design](reviewer_artifact_v13/DESIGN_STRESS.md) |
 
-The v12 DocXPand study uses synthetic documents. Independent physical-document validation remains open. V13 contains a prospective design and inference code. Keep XFUND and filmed-ID estimates separate.
+The DocXPand study uses synthetic documents. Independent physical-document validation remains open. The XFUND design is separate from the v13 paper and carries no results into the review package.
 
 ## Verify the author checkout
 
 Run from the repository root in an isolated Python 3.12 environment.
 
 ```sh
-python -m pip install -r reviewer_artifact_v12/requirements.lock psutil
-python -B research/evidence_contract/rene_v12/verify.py
+python -m pip install -r reviewer_artifact_v12/requirements.lock psutil PyMuPDF
+python -B revision13/package.py --check
+review=$(mktemp -d)
+unzip -q research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip -d "$review"
+(cd "$review" && python -B verify.py)
 ```
 
 For anonymous review, use the verified supplement through an anonymous channel. This repository identifies the authors. Keep private images, model caches and operator logs outside Git.

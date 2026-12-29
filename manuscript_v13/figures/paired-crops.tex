@@ -1,0 +1,22 @@
+% S21. Nodes represent counts and data flow, not sample images.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,
+ cell/.style={draw=black!65,rounded corners=2pt,align=center,inner sep=5pt,minimum height=10mm,minimum width=39mm},
+ flow/.style={-stealth,draw=black!75,line width=.7pt},
+ strip/.style={font=\sffamily\bfseries\small,fill=black!10,minimum width=39mm,minimum height=5mm}]
+\node[strip] at (0,1.65) {Matched sources};
+\node[strip] at (5,1.65) {Rectified views};
+\node[strip] at (10,1.65) {Shared crops};
+\node[strip] at (15,1.65) {Errors per reader};
+\node[cell] (id) at (0,0) {36 mock documents\\3 passport templates};
+\node[cell] (ph) at (5,.65) {36 photos};
+\node[cell] (sc) at (5,-.65) {36 upright scans};
+\node[cell] (w) at (10,.65) {Template window};
+\node[cell] (d) at (10,-.65) {Matched detection};
+\node[cell,fill=black!6] (a) at (15,.65) {\textbf{2 photo errors}\\0 scan errors};
+\node[cell] (b) at (15,-.65) {\textbf{0 photo errors}\\0 scan errors};
+\foreach \n in {ph,sc} {\draw[flow] (id.east) -- ++(.42,0) |- (\n.west);}
+\foreach \n in {ph,sc} {\foreach \m in {w,d} {\draw[flow] (\n.east)--(\m.west);}}
+\draw[flow] (w)--(a);
+\draw[flow] (d)--(b);
+\node[align=center,font=\sffamily\footnotesize] at (7.5,-1.55) {Both readers receive the same 144 test crops. The two errors concern the same photos for v3 and v4.};
+\end{tikzpicture}

@@ -1,0 +1,579 @@
+{
+ "wide_doc": {
+  "5": {
+   "batch": {
+    "n": 32,
+    "strings": 3,
+    "changed": 23,
+    "quantiles": [
+     0.0009921,
+     0.0052083,
+     0.0433712,
+     0.0601852
+    ],
+    "histogram": [
+     12,
+     10,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "width": {
+    "n": 32,
+    "strings": 3,
+    "changed": 23,
+    "quantiles": [
+     0.0009921,
+     0.0052083,
+     0.0433712,
+     0.0601852
+    ],
+    "histogram": [
+     12,
+     10,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "residual": {
+    "n": 32,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "M": {
+   "batch": {
+    "n": 32,
+    "strings": 3,
+    "changed": 17,
+    "quantiles": [
+     0.0018939,
+     0.0056818,
+     0.2319444,
+     0.2523148
+    ],
+    "histogram": [
+     10,
+     3,
+     2,
+     1,
+     1,
+     0
+    ]
+   },
+   "width": {
+    "n": 32,
+    "strings": 3,
+    "changed": 17,
+    "quantiles": [
+     0.0018939,
+     0.0056818,
+     0.2319444,
+     0.2523148
+    ],
+    "histogram": [
+     10,
+     3,
+     2,
+     1,
+     1,
+     0
+    ]
+   },
+   "residual": {
+    "n": 32,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "wide_midv": {
+  "5": {
+   "batch": {
+    "n": 32,
+    "strings": 0,
+    "changed": 19,
+    "quantiles": [
+     0.000463,
+     0.0046296,
+     0.0191667,
+     0.025
+    ],
+    "histogram": [
+     16,
+     3,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "width": {
+    "n": 32,
+    "strings": 0,
+    "changed": 19,
+    "quantiles": [
+     0.000463,
+     0.0046296,
+     0.0191667,
+     0.025
+    ],
+    "histogram": [
+     16,
+     3,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "residual": {
+    "n": 32,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "M": {
+   "batch": {
+    "n": 32,
+    "strings": 0,
+    "changed": 19,
+    "quantiles": [
+     0.0023148,
+     0.0046296,
+     0.0166667,
+     0.0208333
+    ],
+    "histogram": [
+     14,
+     5,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "width": {
+    "n": 32,
+    "strings": 0,
+    "changed": 19,
+    "quantiles": [
+     0.0023148,
+     0.0046296,
+     0.0166667,
+     0.0208333
+    ],
+    "histogram": [
+     14,
+     5,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "residual": {
+    "n": 32,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "h12": {
+  "ms": [
+   25.0253846,
+   116.0876923
+  ],
+  "ratio": 4.6387975,
+  "full": {
+   "calls": [
+    6539,
+    6539
+   ],
+   "seconds": 922.73841
+  },
+  "old": {
+   "calls": [
+    6539,
+    3744
+   ],
+   "seconds": 598.27331
+  },
+  "trace": {
+   "calls": [
+    4982,
+    4436
+   ],
+   "seconds": 639.6414692,
+   "crossover": 2.25,
+   "extra_pct": 6.9145921
+  },
+  "online": {
+   "calls": [
+    5006,
+    4358
+   ],
+   "seconds": 631.1872385,
+   "crossover": 2.4967427,
+   "extra_pct": 5.501487
+  }
+ },
+ "scheduler": {
+  "full": {
+   "seconds": [
+    2417.249576,
+    3034.7101327,
+    2671.3513339
+   ],
+   "median": 2671.3513339,
+   "calls": [
+    [
+     6539,
+     6539
+    ],
+    [
+     6539,
+     6539
+    ],
+    [
+     6539,
+     6539
+    ]
+   ],
+   "ratio": [
+    6.6921577,
+    5.2368311,
+    5.6698105
+   ]
+  },
+  "old": {
+   "seconds": [
+    1413.7002798,
+    1535.7709961,
+    1980.2684337
+   ],
+   "median": 1535.7709961,
+   "calls": [
+    [
+     6539,
+     3744
+    ],
+    [
+     6539,
+     3744
+    ],
+    [
+     6539,
+     3744
+    ]
+   ],
+   "ratio": [
+    5.2368311,
+    5.6698105,
+    8.0221083
+   ]
+  },
+  "symmetric": {
+   "seconds": [
+    1533.8699036,
+    1731.8093733,
+    1606.076397
+   ],
+   "median": 1606.076397,
+   "calls": [
+    [
+     5006,
+     4358
+    ],
+    [
+     5006,
+     4358
+    ],
+    [
+     5006,
+     4358
+    ]
+   ],
+   "ratio": [
+    5.6698105,
+    8.0221083,
+    6.6921577
+   ]
+  },
+  "cost": {
+   "seconds": [
+    1244.2503792,
+    1615.713475,
+    1143.8247073
+   ],
+   "median": 1244.2503792,
+   "calls": [
+    [
+     5543,
+     3054
+    ],
+    [
+     5543,
+     3054
+    ],
+    [
+     5543,
+     3054
+    ]
+   ],
+   "ratio": [
+    8.0221083,
+    6.6921577,
+    5.2368311
+   ]
+  }
+ },
+ "doc": {
+  "5": {
+   "batch": {
+    "n": 288,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "width": {
+    "n": 288,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "residual": {
+    "n": 288,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "M": {
+   "batch": {
+    "n": 288,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "width": {
+    "n": 288,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "residual": {
+    "n": 288,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "midv": {
+  "5": {
+   "batch": {
+    "n": 96,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "width": {
+    "n": 96,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "residual": {
+    "n": 96,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "M": {
+   "batch": {
+    "n": 96,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "width": {
+    "n": 96,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "residual": {
+    "n": 96,
+    "strings": 0,
+    "changed": 0,
+    "quantiles": null,
+    "histogram": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "t2": {
+  "45": {
+   "ap": 0.2040509,
+   "hits": [
+    11.0,
+    19.0,
+    33.0
+   ],
+   "recall": [
+    0.1309524,
+    0.2261905,
+    0.3928571
+   ]
+  },
+  "5M": {
+   "ap": 0.2493292,
+   "hits": [
+    14.0,
+    21.0,
+    30.0
+   ],
+   "recall": [
+    0.2857143,
+    0.4285714,
+    0.6122449
+   ]
+  }
+ }
+}

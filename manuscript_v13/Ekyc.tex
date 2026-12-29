@@ -1,0 +1,462 @@
+\documentclass[sigconf,review,anonymous]{acmart}
+
+% Official EASE 2027 RENE Track metadata
+\setcopyright{none}
+\acmConference[EASE 2027]{The 31st International Conference on Evaluation and Assessment in Software Engineering}{15--18 June, 2027}{Hanoi, Vietnam}
+\acmYear{2027}
+\acmDOI{}
+\acmISBN{}
+
+\settopmatter{printacmref=true,printfolios=true}
+
+\usepackage{booktabs}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{%
+  \usepackage{url}%
+  \def\UrlBreaks{\do\/\do-\do_\do.\do:\do?\do=\do&\do\#}%
+  \def\UrlBigBreaks{\do\/}%
+}
+\usepackage{graphicx}
+
+% Double-anonymous PDF metadata
+\hypersetup{
+  pdfauthor={},
+  pdfcreator={},
+  pdfproducer={},
+pdftitle={Testing OCR Replacements on Identity Documents: Admission Errors and Fixed-Budget Review}
+}
+
+\input{generated/numbers.tex}
+\input{generated/replication.tex}
+\input{generated/vNine.tex}
+\input{submission_flags.tex}
+
+% Avoid \mathbf/\boldsymbol (MinLibBol-ot1 crashes local Tectonic 0.17.0 on Windows)
+\newcommand{\ones}{\text{\textbf{1}}}
+
+% Allow TeX additional line-breaking flexibility, without modifying the class margins or fonts.
+\emergencystretch=2.5em
+
+\title[Testing OCR Replacements on Identity Documents]{Testing OCR Replacements on Identity Documents: Admission Errors and Fixed-Budget Review}
+
+\author{Anonymous Author(s)}
+
+\begin{document}
+\hypersetup{pdfauthor={},pdfcreator={},pdfproducer={}}
+
+\begin{abstract}
+An OCR replacement can improve accuracy while silently changing accepted identifiers. We examine three release decisions on mock documents. What escapes acceptance checks? Which changed readings merit review? Can engineers reproduce the pixels and model used for a release?
+
+Across 720 captures, six new identifier discrepancies passed both versions' checks, four after ignoring case. On identical candidate predictions, transferring the incumbent cutoff admitted 30 extra errors. Checking schema, quality and required fields left one. Refitting then excluded 34 correct captures while conditional error moved from 2.75\% to 2.74\%.
+
+At one fifth of disagreements, dual optical probing found 28 regressions versus 12 for confidence in a mobile comparison. On synthetic identifiers the same upgrade direction gave 26 versus 44. One layout supplied 185 of 302 changed double failures. Removing it reduced the review budget by 37 and narrowed the recall difference from $-21.43$ to $-4.82$ percentage points. Both layout intervals include zero. In a separate infrastructure check, identical image decodes produced different warped pixels in all 48 comparisons across two OpenCV builds. We recommend logging extraction provenance and checking how much a ranking depends on failures of both readers.
+
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10011007.10011074.10011099.10011102</concept_id>
+  <concept_desc>Software and its engineering~Software testing and debugging</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10011007.10011074.10011099.10011693</concept_id>
+  <concept_desc>Software and its engineering~Empirical software validation</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010178.10010224</concept_id>
+  <concept_desc>Computing methodologies~Computer vision</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Software testing and debugging}
+\ccsdesc[500]{Software and its engineering~Empirical software validation}
+\ccsdesc[300]{Computing methodologies~Computer vision}
+
+\keywords{empirical software engineering, negative results, OCR component upgrades, eKYC document processing, fixed-budget regression triage, perturbation testing, selective prediction}
+
+\maketitle
+\hypersetup{pdfauthor={},pdfcreator={},pdfproducer={}}
+
+\section{Introduction}
+\label{sec:intro}
+
+An identity-document reader can change the identifier returned to an application while the application continues to accept the document. A release test that checks only whether the decision changed will miss that failure. In our study, a replacement improved aggregate field accuracy but broke 13 previously correct fields. Six identifier discrepancies, two case-only, passed both versions' quality, schema, and required-field checks (Figure~\ref{fig:workflow}).
+
+New errors after an update are negative flips~\cite{srivastava2020,yan2021pct}. They raise two maintenance decisions. Can a team reuse its acceptance threshold? Given the cost of establishing reference transcriptions, which changed outputs should it inspect first~\cite{rothermel2001,yoo2012}?
+
+Augmentation consensus can help extract historical documents~\cite{archibald2025tta}. For OCR replacements, we ask whether a newly wrong prediction is more fragile under optical degradation. A systematic misreading could survive every probe. Testing both readers can cost 26 extra calls per field.
+
+\begin{itemize}
+  \item \textbf{RQ1.} Which errors survive unchanged release gates, and how does validation affect cutoff transfer?
+  \item \textbf{RQ2.} When do optical probes retrieve more regressions than decoder signals at a fixed budget, and at what cost?
+  \item \textbf{RQ3.} What must teams preserve to reproduce the input pixels, model and decisions?
+\end{itemize}
+
+We isolate cutoff changes on fixed predictions, decompose inspection queues by layout and trace two sources of divergence in a reconstruction. Only the original admission contrast has a locked practical margin.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/workflow.pdf}
+  \caption{M20-CAP replay with quality, schema and presence checks only. In (a), $y$ denotes the reference used to audit a field after prediction. In (b), each square represents one newly erroneous admission among 720 paired captures.}
+  \Description{Both OCR versions read the same capture. The old identifier is correct and the new one is wrong, yet both pass validation. Three of nine newly erroneous admissions change from reject to accept. The other six stay accepted.}
+  \label{fig:workflow}
+\end{figure*}
+
+\section{Background and Related Work}
+\label{sec:related}
+
+\paragraph{Model compatibility and regression testing.}
+Work on backward compatibility~\cite{srivastava2020} and positive-congruent training~\cite{yan2021pct} treats newly broken predictions as a distinct update cost. A maintenance team replacing a third-party reader may control neither training nor the decoder. It can compare returned field values and the decisions of the surrounding application.
+
+\paragraph{OCR reliability and selective prediction.}
+Frame selection in video addresses when to stop acquiring evidence~\cite{bulatov2019stopping}. We use a local gradient control motivated by character-gradient assessment~\cite{li2018cgdiqa} to ask how much an additional recognition query contributes.
+
+Confidence calibration~\cite{guo2017} and selective classification~\cite{geifman2017} motivate separate evaluation of ranking and acceptance. Scene-text recognition can be miscalibrated~\cite{slossberg2022str}. Clustered field-level selection raises a related question about correlated errors~\cite{gurram2026risk}. Our thresholds target empirical development risk. They carry no formal conformal risk guarantee~\cite{angelopoulos2024crc}.
+
+\paragraph{Perturbation and input grounding.}
+Adversarial radius estimates~\cite{yan2025rat} and counterfactual tests on tabular data~\cite{cenacchi2026cfc} motivate comparisons across perturbation severities. The Decision Consistency Framework preprint reports weaker error detection than maximum softmax probability on clean images and gains over margin on some noise corruptions~\cite{kalita2026dcf}. Our extension asks how these limits affect component replacement, especially whether a second set of probes helps retrieve regressions at the same review budget.
+
+Vision-language work contrasts distorted inputs~\cite{leng2024vcd}, measures hallucinations~\cite{he2025kiehvqa} and probes blind images~\cite{khanmohammadi2026bicr}. Geometric risk control~\cite{grc} motivates a five-view comparator. LOCUS~\cite{locus} instead tests plausible alternative strings. The Read-Alike Test~\cite{readalike} asks whether degradation reproduces errors on the same words as real acquisition.
+
+\paragraph{Budgeted auditing and prioritization.}
+RiskBlend combines signals from probability and margin changes, neighbours and past failures~\cite{srinivasan2026riskblend,riskblendtool}. DeepGini ranks inputs by class uncertainty~\cite{feng2020deepgini,deepginitool}. Gradient-based prioritization uses model parameters and loss gradients~\cite{cho2026gbv}. Our historical export records scalar confidence and within-field equality. It lacks aligned probability vectors, training neighbours and a separate set of historical failures for fitting a fusion rule. We use scalar comparators there and test decoder entropy, margin and a token-level Gini adaptation in fresh image runs (S21--S26).
+Agreement has been used to estimate performance under shift~\cite{baek2022agl}. The DISCERN preprint studies sequential certification by sampling disagreements~\cite{balachandran2026discern}. Our goal is to retrieve old-correct/new-incorrect cases early in a finite queue. In our mobile queues, both engines are wrong on \NEEFracMinMobile{}\% to \NEEFracMaxMobile{}\% of disagreements. Filtering these cases with ground truth before ranking would remove much of the work an engineer faces.
+
+\paragraph{Closest comparisons.}
+\begin{center}\small
+\begin{tabular}{@{}p{.32\columnwidth}p{.60\columnwidth}@{}}
+\toprule
+Approach & Decision and information needed\\
+\midrule
+RiskBlend~\cite{srinivasan2026riskblend} & Prioritize tests with model signals and prior failures.\\
+DISCERN~\cite{balachandran2026discern} & Sample disagreements for sequential certification.\\
+Consistency~\cite{kalita2026dcf} & Detect errors from perturbations of a single prediction.\\
+This study & Retrieve regressions within a fixed number of reviews using two readers' outputs.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Research gap.}
+The question for a release team is whether additional black-box probes find more newly broken fields than existing signals when the review queue, inspection budget and eligibility rules stay fixed. A change in average ranking quality need not translate into another regression found before the budget runs out.
+
+\section{Research Questions and Study Design}
+\label{sec:design}
+
+\subsection{Evaluation Design}
+
+We compare PP-OCRv4 Mobile, v5 Latin Mobile and v6 Medium via RapidOCR and ONNX~\cite{paddleocr,rapidocr,pp6report}, EasyOCR English Gen2~\cite{easyocr} and Tesseract 5.5.0 in English single-line mode~\cite{smith2007}. The recognition packages differ in size and language configuration. The additional v6 Small comparison narrows the size gap but retains a wider vocabulary (S32). Table~\ref{tab:suites} separates application and field tests.
+
+\paragraph{Separate image replication.}
+We fixed a test on 1,800 front-side identifiers from DocXPand-25k~\cite{docxpand,lerouge2024} before the initial v5 to v6 run. Nine layouts contribute 200 fields each. We rectify annotated corners with 14\% height padding. The primary outcome is accuracy change. We retain all disagreements for review. Subsequent analyses use the same test fields and fit calibration and fusion only on the official validation split. Both splits share layouts and 433 scenes (S23--S35).
+
+\paragraph{Locked replacement.}
+For M20-CAP we enrolled 36 physical documents per type across ten MIDV-2020 types~\cite{bulatov2022midv2020}, with a photo and a scan per document. We excluded 192 previously exposed IDs and 30 further development IDs. Within each type, we ranked the remaining candidates by a hash of their identifiers. We replaced eight candidates with out-of-frame annotations using the next candidates of the same type before freezing the roster, recognizers, extraction rules and cutoffs. Both readers used identical rectified pixels. The eligible roles were identifier, birth date, and expiry date, restricted to identifier for Greek passports and identifier plus birth date for Russian internal passports. A capture is correct if every eligible field is correct. Missing values and abstentions count as errors. A private refit reproduced both cutoffs, each admitting 80/100 development captures with one score at the boundary (S27). We then compared both cutoffs on \emph{the same v6 scores}. The primary endpoint was extra erroneous admissions divided by all 720 captures. The prespecified practical margin was 2 percentage points (pp).
+
+\paragraph{Mobile crops.}
+We used MIDV-500 and MIDV-2019~\cite{arlazarov2019midv500,bulatov2020midv2019}. We rectified annotated quadrilaterals and retained reference strings of 4--24 characters containing at least one digit. Development used 350 fields from 15 templates. Within each remaining template and capture condition we ordered candidate frames by a hash of their identifiers. The diagnostic and subsequent samples used distinct frames. M519-REUSE used the second ranked frame and contains 150 fields each from Clean, Blur, Dark, Cropped, and Distorted conditions. Both samples share 33 active templates and 43.0\% of video clips. M519-REUSE tests a frozen procedure on new frames from familiar sources. This is an internal repeat with no demonstrated physical-ID independence.
+
+\paragraph{Studio crops.}
+We used 216 development crops from 45 IDs selected via v6 outputs. For the evaluation, we retained eligible roles with an emitted value matched to a token box in v5 or v6. When intersection over union was at least 0.55 we used the v6 box for both readers (Shared). Otherwise we retained each available box separately in All-1644. All five readers processed the resulting crops. Shared contains 712 photo and 780 scan crops, nested in 789 photo and 855 scan crops in All-1644. These documents overlap M20-CAP. An observation here is a crop, and a role can contribute two crops.
+
+\paragraph{Directed comparisons.}
+The original study used ten directions per population. Three are same-family upgrades (v4 to v5, v5 to v6, v4 to v6). Four replace v5 or v6 with EasyOCR or Tesseract. The remaining three replace EasyOCR or Tesseract with v6, or EasyOCR with Tesseract. Reverse directions share predictions. We report these evaluations separately.
+
+\paragraph{Follow-up analyses.}
+For a retrospective sensitivity check, we completed the set of ordered pairs for the stop decision only. We counted losses in the inclusive 4--7\,pp range around the 5\,pp threshold. We also used the v5 to v6 mobile queue to plan a future study of review yield. Neither analysis added new observations. A separate timing experiment used historical MIDV-500/2019 crops, with three repetitions per crop and randomized reader and probe order. We report costs descriptively.
+
+\input{generated/tab1_suites.tex}
+
+\subsection{Optical Stability and Null Anchoring}
+
+Let $f(x)$ be an OCR transcription of field crop $x$ after Unicode NFC normalization, trimming, and collapsing whitespace while preserving case. Let $c(x)\in[0,1]$ be the engine's uncalibrated confidence. Probes compare $f(x)$ with normalized readings of degraded crops. Mobile correctness requires equality with the normalized reference. For studio crop scoring we additionally parse dates and remove internal whitespace from identifier predictions. Unparseable dates and empty readings count as errors. The disagreement queue compares the resulting predictions within each population. The locked capture analysis separately uses its original extraction and role-specific scoring rules.
+
+\paragraph{Adaptive headroom.} EasyOCR and Tesseract sometimes return the same nonempty string on a crop and its constant channel-mean canvas $\bar{x}\ones$. A constant image resists blur and downscaling. To measure stability, each axis starts with $[\ell_k,u_k]=[0,1]$ and sentinel distance $d_k=1$. T2 and T4 use two and four midpoint probes per axis. A match raises the lower bound to the midpoint. A mismatch lowers the upper bound there and updates the distance. With only matches, stability reaches $1-2^{-T}$. Null-anchored headroom (NA-CODH) adds a one-query gate,
+\begin{equation}
+  g_{\text{null}}(x) = \mathbb{I}\bigl[f(x) \neq \emptyset \;\wedge\; f(x) \neq f(\bar{x}\ones)\bigr] \in \{0,1\},
+  \label{eq:nullgate}
+\end{equation}
+returning $H_{\text{opt}}(x) = 0$ when $g_{\text{null}}(x)=0$. This is a scoring rule. The batch code probes nonempty predictions before applying the gate. Its $T$-step heuristic binary search runs on $\tau \in [0,1]$ (no monotonicity guarantee) along three axes $k \in \{\text{blur}, \text{scale}, \text{contrast}\}$: Gaussian blur for crop height $h$ with $\sigma(\tau) = \max(0.3,\,0.42\tau h)$, downscaling $r(\tau) = (1+5.5\tau)^{-1}$ (clamped to $\ge 3{\times}4$\,px), and glare washout $(1-\alpha)x + \alpha(0.65\bar{x}+0.35\cdot 245)\ones$ with $\alpha=\min(0.97,\,0.97\tau)$. Using normalized edit distance (NED) $d_k^{(T)}$ at $u_k^{(T)}$, per-axis headroom is $h_k = \ell_k^{(T)} + (u_k^{(T)}-\ell_k^{(T)})(1-d_k^{(T)})$ and
+\begin{equation}
+  H_{\text{opt}}(x) = g_{\text{null}}(x)\cdot\frac{1}{3}\sum_{k} h_k(x) \in [0,1].
+  \label{eq:hopt}
+\end{equation}
+Single-engine extra query cost (excluding the base OCR call) is at most $3T{+}1$: 7 calls ($T{=}2$) and 13 calls ($T{=}4$).
+
+\subsection{Upgrade Scores and Decisions}
+ To avoid test-batch leakage, Streaming Hybrid fuses headroom and confidence via mid-rank empirical CDFs fitted once on unlabeled development crops:
+\begin{equation}
+  S_{\text{hyb}}(x) = \tfrac{1}{2}\bigl(\hat{F}_H^{\text{DEV}}(H_{\text{opt}}(x)) + \hat{F}_c^{\text{DEV}}(c(x))\bigr).
+  \label{eq:hybrid}
+\end{equation}
+Writing $\hat y$ for the scored prediction, on the observable disagreement queue $\mathcal{Q} = \{x : \hat y_{\mathrm{old}}(x)\neq\hat y_{\mathrm{new}}(x)\}$, the labeled evaluation distinguishes regressions (C$\to$E), recoveries (E$\to$C), and double failures (E$\to$E$'$). Joint headroom prioritizes review via
+\begin{equation}
+  J_{\text{CODH}}(x) = H_{\text{opt}}^{\text{old}}(x)\cdot\bigl(1 - H_{\text{opt}}^{\text{new}}(x)\bigr).
+  \label{eq:jcodh}
+\end{equation}
+Crucially, $J_{\text{CODH}}$ is a \emph{review-prioritization heuristic}, not a regression detector: an optically stable yet wrong incumbent paired with a fragile yet correct candidate also scores high.
+
+Queue baselines are incumbent confidence (OLD CONF), incumbent headroom (OLD H), confidence drop $c_{\mathrm{old}}-c_{\mathrm{new}}$, and the analogous confidence product $J_{\mathrm{CONF}}=c_{\mathrm{old}}(1-c_{\mathrm{new}})$. Our focal post-hoc fixed-budget contrasts compare dual-engine T4 to OLD CONF (A1) and OLD H (A3); T2 versus OLD CONF (A2) and the 10\% and 30\% budgets are sensitivity analyses.
+
+\paragraph{Review cost.}
+The same queue also supports a uniform random ordering and candidate uncertainty $1-c_{\mathrm{new}}$. Both use the original predictions. With both base readings available, we charge at most $3T+1$ additional queries per probed reader per disagreement, including the null test. We charge for the whole queue except in the explicit screening scenarios of Table~S19c. Expected hits equal recall times the regression count, averaging ties at the budget boundary. Only evaluation uses reference correctness or the pair's degradation label.
+
+\paragraph{Threshold transfer.}
+For the crop study we set a separate target risk $\alpha=0.05$. We choose the lowest source development score cutoff with at least 12 accepted fields and empirical error at most $\alpha$. An infeasible cutoff yields full abstention. Raw transfer keeps this value. Unlabeled agreed-anchor headroom alignment (UAHA) computes the fraction of source scores below the cutoff among equal, nonempty predictions on the target batch and uses that quantile of the corresponding candidate scores. With fewer than five anchors it uses the full batch. A fraction of one yields full abstention.
+
+Both guarded columns in Table~\ref{tab:transfer} stop when mean candidate minus incumbent T4 falls below $-0.02$. H11 compares this heuristic with the same rule on confidence. A loss over 5\,pp in accuracy defines degradation for evaluation. Mean coverage includes stops. Empty selections have undefined risk. We report their count and maximum risk excess among nonempty selections.
+
+\subsection{Baselines and Controls}
+\paragraph{Inexpensive signals.}
+We compare native confidence, its mean-change guard, whole-card MobileNetV3~\cite{howard2019} and a local Tenengrad gradient proxy~\cite{li2018cgdiqa}. Our frozen pixel filter marks a crop as flat when Laplacian variance is below 2.0 or grayscale percentile contrast $(P_{95}-P_5)/\max(1,P_{95}+P_5)$ is below 0.05. Replacing only the null gate saves one query and retains bisection on non-flat crops. Applying the filter to confidence requires no extra OCR calls.
+
+\paragraph{Alternative probes and learned scores.}
+Fixed test-time augmentation (NA-TTA) uses five perturbations plus the null query. The Grid6-Ex and Grid12-Ex controls use six or twelve perturbations plus the null query, inspired by multi-severity comparisons~\cite{cenacchi2026cfc}. Our supervised control uses 40 gradient-boosted stumps (learning rate 0.15) fitted only on labeled development crops. Inputs are confidence, log-transformed Laplacian variance and Tenengrad (adding one before taking logs), crop height, RMS and percentile contrast, MobileNet score, predicted length, digit fraction and a nonempty flag.
+
+\subsection{Statistical Analysis}
+
+\paragraph{Ranking metrics.} We report AUROC for correctness and area under the risk--coverage curve (AURC) for selection. Historical AURC, average precision (AP) and recall average over uniform tie orderings. S32 groups tied scores for AP. At $b\%$, review $\max(1,\operatorname{round}(bN/100))$ of $N$ disagreements, rounding halves to even. The historical queue bootstrap resamples represented clusters and excludes draws without regressions.
+
+\paragraph{Uncertainty and multiplicity.} Conditional on the frozen cutoffs and sampled type mix, the locked threshold contrast uses a stratified cluster $t$ interval, with physical IDs clustered within document types. For each ID we averaged the two capture differences in erroneous admission. With $n_j$ IDs and variance $s_j^2$ of ID means in type $j$, we used variance $\sum_j(n_j/360)^2 s_j^2/n_j$ and $350$ degrees of freedom. The overall count alone does not identify these variances. We reconstruct them from archived per-type counts and ID multiplicities (Table~S17). A paired bootstrap within type ($10{,}000$ valid draws) checks sensitivity and provides descriptive intervals for secondary outcomes. For multi-reader analyses we resample whole clusters~\cite{field2007} and request $B{=}5{,}000$ whole-cluster draws (template clusters on M519; physical-ID clusters on M20; seed 20261215), except for blur normalization (3,000 requested and valid). We omit undefined draws. For valid paired draws, let $n_-$ count differences $\Delta\le0$ and $n_+$ count differences $\Delta\ge0$. The two-sided tail estimate is
+\begin{equation}
+p=\min\left(1,\frac{2\min(1+n_-,1+n_+)}{B_{\text{valid}}+1}\right).
+\end{equation}
+The $p$ values are approximate sign-tail summaries of uncentered resamples. The finite-resampling correction follows the approach of Phipson and Smyth~\cite{phipson2010}; this is not an exact permutation test. Holm--Bonferroni adjustment ($p_H$)~\cite{holm1979} runs separately per suite $\times$ named contrast $\times$ metric across engines (or across eligible pairs for triage). Contrasts with fewer than $k{=}10$ class-supporting clusters ($\min(k_{\text{CE}},k_{\text{non}}){<}10$, where a cluster may support both classes) are suppressed as descriptive only. The original Recall@10\%/20\%/30\% intervals are \emph{post-hoc, unadjusted per-contrast 95\% intervals}. Three denominators stay distinct throughout: 40 total directed pairs (10 per partition), 39 point-estimate AP rows (M519-REUSE Easy$\to$v6 omitted for $n_{\text{CE}}{=}1$), and 23/40 inference-supported pairs (17/40 suppressed).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ranking.pdf}
+  \caption{AUROC differences and unadjusted 95\% cluster-bootstrap intervals. Horizontal scales differ. On PP-OCRv6 (shaded), standalone T4 changes from $+1.79$ to $-22.73$ points. Filled symbols indicate historical Holm-adjusted $p_H<0.05$.}
+  \Description{Squares show standalone T4 and circles show hybrid T4 relative to native confidence. Hybrid point estimates are positive on all five mobile readers. Standalone T4 loses 15.57 and 22.73 points on studio v5 and v6.}
+  \label{fig:regime}
+\end{figure*}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Replacement and admission changes (RQ1)}
+\label{sec:rq1}
+
+\paragraph{Replacement baseline.}
+Across 1,944 eligible fields, v5 to v6 increased correct readings from 1,517 to 1,582 (+3.34\,pp, descriptive 95\% CI [2.47, 4.22]). There were 78 recoveries and 13 regressions, comprising six missing values, one abstention, and six incorrect values. Fully correct captures increased from 460 to 500 out of 720, with eight capture regressions. Five physical IDs regressed on the criterion that both captures must be correct (Table~H1). These units measure different outcomes.
+
+\paragraph{Reusing the old cutoff.}
+Transferring the v5 cutoff (0.8694) instead of refitting v6 (0.9018) admitted 30 additional errors on distinct IDs and 34 additional correct captures. Erroneous admissions rose 4.17\,pp (95\% CI [\NLockedLower{}, \NLockedUpper{}], reconstructed bootstrap [2.92, 5.42]), exceeding the locked 2\,pp margin. The minimum attainable lower endpoint under this nested design is \NSharpLower{}\,pp (S17). Among accepted captures, error risk was 145/644 (22.52\%) versus 115/580 (19.83\%).
+
+\paragraph{Sensitivity to document mix.}
+Estonia and Russia contributed 22/30 additional errors. Holding cutoffs fixed and reweighting remaining types equally (S6), lower limits exceeded 2\,pp in 9/10 single and 35/45 double deletions (7/10 and 21/45 with Bonferroni limits). Excluding Estonia left 16/648, or 2.47\,pp [1.37, 3.57]. Excluding both left 1.39\,pp [0.50, 2.28].
+
+\paragraph{Post-hoc replay.}
+On fixed outputs, common validation requires image quality and a valid predicted schema. Presence requires a normalized value for each role applicable to the supplied document type. Common validation retained 16 of the 30 extra errors. Adding presence left one (0.14\,pp, descriptive 95\% bootstrap CI [0.00, 0.42]) and all 34 extra correct admissions (Table~\ref{tab:replay}). That one capture differs from all six unchanged admissions in Figure~\ref{fig:workflow}.
+
+\begin{table}[t]
+\caption{Thresholds on identical v6 predictions. Entries show erroneous / accepted captures. Differences count extra errors and extra correct admissions under transfer.}
+\label{tab:replay}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Validation & Transfer & Refit & Extra (err., correct)\\
+\midrule
+None (locked) & 145/644 & 115/580 & 30, 34\\
+\midrule
+Common & 86/582 & 70/532 & 16, 34\\
+Presence & 14/513 & 13/478 & 1, 34\\
+Both & 14/510 & 13/475 & 1, 34\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Optical checks and transfer (RQ2)}
+
+\paragraph{Pixel filter versus null gate.}
+On M519-TEST, the pixel filter caught 53/54 exact fixed points. On M519-REUSE it caught 81/83 (Table~H2). The combined count of 134/137 describes fixed points across readers, not recall over all errors. Of these 137 events, 136 came from EasyOCR or Tesseract. On M519-REUSE, adding the null gate to raw T4 increased AUROC by 6.78\,pp on EasyOCR and 6.70\,pp on Tesseract ($p_H=0.0020$ for each). Replacing just the null gate by the pixel filter changed AUROC by at most 0.15\,pp ($p_H=1.00$). This comparison leaves the bisection cost on non-flat crops in place and does not establish equivalence.
+
+\paragraph{Can a pixel filter replace probing?}
+Zeroing native confidence on flat crops costs no OCR calls. This post-hoc control changed AUROC only for Tesseract on mobile (at most 0.08\,pp). On M519-REUSE, standalone T4 gained 6.29\,pp over this control on v4 [3.32, 9.53] and 2.16\,pp on Tesseract [0.47, 3.95]. Unadjusted intervals included zero for the other readers (H14).
+
+\paragraph{Circuit-breaker agreement.}
+Across the two mobile samples and Shared, confidence, T2 and T4 all stopped 12/12 degrading replacements and continued on 18/18 others. Every stop involved v5 or v6 to EasyOCR or Tesseract, with losses of 13.34--40.53\,pp. On M519-REUSE, EasyOCR and Tesseract reached only 17.5\% and 23.1\% accuracy (H3). These stops give no evidence of sensitivity to smaller changes. We exclude nested All-1644 from this count (H11).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/forest.pdf}
+  \caption{Incremental Recall@20\% on 23 supported comparisons. Underlined estimates have exploratory, unadjusted 95\% paired cluster-bootstrap intervals excluding zero. Easy and Tess.\ denote EasyOCR and Tesseract. A diamond marks accuracy loss above 5\,pp. The lower panel compares the two depths with incumbent controls.}
+  \Description{Four within-family comparisons precede 19 cross-family comparisons. Joint T4 improves over confidence for several v4 to v5 queues. For the 13 supported mobile comparisons no interval against old headroom lies wholly above zero.}
+  \label{fig:forest}
+\end{figure*}
+
+\input{generated/tab2_transfer.tex}
+
+\subsubsection{Ranking across capture settings}
+\label{sec:rq2regime}
+
+\paragraph{Mobile results.}
+On M519-REUSE, Streaming Hybrid T4 improved AUROC by 1.00--4.32\,pp over confidence across five engines ($p_H=0.0020$, Figure~\ref{fig:regime}a and H3). Missing development ranks prevent a new hybrid sensitivity analysis. On v4, the supervised baseline attained lower AURC (0.308 versus 0.322, $p_H=0.4119$).
+
+\paragraph{Studio results.}
+On Shared, standalone T4 fell from the native v6 AUROC of 0.8614 to 0.6341 ($-22.73$\,pp, $p_H=0.0040$). Only 18 errors across 14 IDs support this contrast. Removing up to three error-bearing IDs or correcting any two errors preserved its sign in all 622 checks (S20). On All-1644 the loss was $-11.17$\,pp ($p_H=0.0020$). Dataset, extraction and capture conditions changed together (Figure~\ref{fig:regime}b, H4).
+
+A delete-one-cluster jackknife preserved both negative estimates. After Holm correction over five readers, neither cleared 0.05 (Shared $p_H=0.0696$, All-1644 $p_H=0.0775$). The adjusted decisions depend on the inference method (S18).
+
+The private replay preserved the negative gap on the same crops. Switching to v5 boxes changed no Shared correctness flags (S28).
+
+Among errors with $H_{\mathrm{opt}}\ge 0.65$ on Shared, deterministic string rules classified 75/78, 6/7, 9/12, 4/5 and 10/11 as potentially non-optical for v4, v5, v6, EasyOCR and Tesseract, respectively. The v4 count includes 67 date-format mismatches. These labels describe strings and cannot establish failure causes.
+
+\paragraph{Capture-level discrimination.}
+On M20-CAP, presence alone achieved AUROC 0.9682 for v6 and 0.9769 for v5. The tested comparator multiplied presence by document confidence (0.9649 and 0.9795). Minimum headroom across eligible fields, with zero assigned to a missing box, scored 0.9711 and 0.9774. Relative to the product comparator the differences were $+0.62$\,pp for v6 ($p=0.285$, $p_H=0.5695$) and $-0.21$\,pp for v5 ($p=0.766$, $p_H=0.7662$).
+
+\paragraph{Cutoff transfer.}
+Table~\ref{tab:transfer} isolates the three PP upgrades. No guard stopped them. On M519-REUSE, guarded T4 admitted 34.53\% on average with no excess over target. Guarded confidence admitted 16.44\% with up to 1.02\,pp excess. On Shared, two of three upgrades admitted nothing even without a stop. Confidence and T4 guards agreed on all ten original directions per population, so confidence alone reproduced the stored stop decisions post hoc.
+
+\paragraph{Additional replacement directions.}
+On 40 additional directions the guards disagreed seven times (H11). T4 alone flagged four studio losses. All four fell below 1\,pp when date-format mismatches counted as correct. Both guards missed an 8.8\,pp mobile loss for v5 to v4 on M519-REUSE. Only three of 80 comparisons fell within 4--7\,pp of loss. All exceeded the 5\,pp threshold and none involved a same-family change.
+
+The 17.32\,pp raw overrun on Shared and 95\,pp T4 overrun on M519-REUSE came from cross-engine losses (S33b). The latter involved only three admissions, all wrong.
+
+Transferring studio T4 thresholds to M519-TEST gave 29.73--50.93\% risk for the four readers admitting any fields (H5b). Even with a fixed reader, a population change can invalidate a cutoff.
+
+\paragraph{Paired extraction check.}
+On 36 MIDV-2020 pairs of uncertain overlap, template windows yielded the same two photo errors with v3, v4, v5 and v6. Matched detections corrected both. Every scan was read correctly. This illustrates crop sensitivity but cannot explain the historical v6 contrast (S21, S23).
+
+\subsection{Fixed-budget regression review (RQ2)}
+\label{sec:triage}
+
+Figure~\ref{fig:forest} reports exploratory Recall@20\% intervals for 23 of 40 evaluations (Tables~H6--H7b). Four of 12 same-family comparisons and 19 of 28 cross-architecture comparisons met the cluster criterion. The latter include major degradations that an upgrade guard would stop. We keep them as stress tests and interpret same-family upgrades separately.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/yield.pdf}
+  \caption{M519-REUSE. Bars show the fraction of regressions retrieved. Numbers give expected counts, averaging ties. Query ceilings exclude both base readings. Shading marks the budget in Figure~\ref{fig:forest}. Table~H7a reports paired intervals for both upgrades. Table~H13 details v5 to v6.}
+  \Description{At a 20 percent review budget Joint T4 retrieves 28 of 35 regressions for v4 to v5 and 9 of 12 for v5 to v6. Old confidence retrieves 12 and 10 respectively. The maximum number of extra queries per disagreement is 26 for Joint T4 and zero for old confidence.}
+  \label{fig:yield}
+\end{figure*}
+
+\paragraph{Relative to incumbent confidence.}
+On M519-REUSE v4 to v5, 406 disagreements comprised 35 regressions, 101 recoveries and 270 double failures. Reviewing 81 cases retrieved 28/35 regressions with joint T4 and 12/35 with incumbent confidence (A1 \NVtwoVfourFiveProspAone{}). Estimates for v4 to v5 were also positive on M519-TEST (\NVtwoVfourFiveTestAone{}) and All-1644 (\NVtwoVfourFiveAllAone{}). The latter queue contained just ten regressions. On M519-REUSE v5 to v6, a higher AP (0.240 versus 0.171) coexisted with fewer regressions retrieved at 20\% (9/12 versus 10/12, A1 \NVtwoVfiveSixAone{}).
+
+\paragraph{Yield and query cost.}
+Figure~\ref{fig:yield} shows that joint T2 matched joint T4 at 28 hits for v4 to v5 with 14 versus 26 extra calls per disagreement. For v5 to v6, T2 and T4 retrieved eight and nine regressions versus ten for free incumbent confidence. T4 and confidence shared seven hits. Confidence alone found three and T4 alone two. A1 was $-8.3$\,pp [$-45.5,+30.0$]. Candidate uncertainty and the confidence product retrieved none (H13).
+\paragraph{Matched depth and selective probing.}
+In a post-hoc comparison at 81 reviews for v4 to v5, joint T2 retrieved 28 regressions versus 23.5 with incumbent T2 alone (averaging ties). The recall difference was $+12.9$\,pp [$-12.1,+45.5$]. For v5 to v6 it retrieved eight versus nine, $-8.3$\,pp [$-36.4,+20.0$]. Even matched at depth, the incremental yield is uncertain (Table~S19b).
+
+Shortlisting twice the review budget by incumbent T2 before probing the candidate yielded 29.5 expected hits for v4 to v5 but only eight for v5 to v6. This post-hoc policy lacks untouched evaluation (S19c).
+
+\paragraph{Does joint T4 improve on incumbent T4?}
+Relative to incumbent-only headroom (A3), all three eligible mobile same-family estimates were positive. The differences were $+10.5$\,pp [$-7.2$, $+41.3$] for M519-REUSE v4 to v5, $+8.3$\,pp [$-15.8$, $+28.6$] for M519-REUSE v5 to v6, and \NVtwoVfourFiveTestAthree{} for diagnostic v4 to v5. All three intervals allow meaningful gains. The fourth same-family comparison, v4 to v5 on All-1644, yielded \NVtwoVfourFiveAllAthree{}. Its Shared subset had only seven regression-supporting clusters.
+
+Across all eligible mobile comparisons, no A3 interval lay strictly above zero at 20\% (0/7 M519-REUSE and 0/6 diagnostic). This leaves the mobile benefit unresolved. The M519-REUSE v4 to v5 AP difference of $+30.5$\,pp had $p=0.030$ and $p_H=0.150$. We draw no equivalence conclusion from either metric.
+
+\paragraph{Other directions and budgets.}
+At 30\%, five of 13 mobile A3 pointwise intervals lay below zero. Over 138 exploratory contrasts, jackknife tests gave Holm $p_H=1$ for both mobile repeat v5 to v6 comparisons at 20\%. The approximate simultaneous A3 interval spans $-26.6$ to $+43.2$\,pp (S20), including a 10\,pp gain and a 10\,pp loss.
+
+\paragraph{Planning an independent comparison.}
+For v5 to v6 on M519-REUSE, only ten templates contributed regressions. Joint T4 retrieved one more regression than incumbent T4 (9 versus 8 in 65 reviews). Six of the 12 regressions showed no T4 decrease. Under a two-sided normal approximation ($\alpha=0.05$) with similar error rates and template sizes, detecting a 10\,pp A3 gain at 80\% power would require an estimated 304 independent templates (Table~H10). This square-root extrapolation is a planning scenario. Repeated fields do not create independent templates. At 304 templates, a pilot-based resampling model gives 61--98\% power across sparsity and retention scenarios (S14).
+
+\paragraph{Does stability fall on newly broken fields?}
+Flagging every T4 decrease found 30/35 regressions in 201/406 mobile repeat disagreements for v4 to v5. For v5 to v6 this binary rule found 6/12 in 82 inspections versus 11/12 by confidence, a confidence advantage of $+41.7$\,pp [$-11.1,+81.8$]. Table~S15 covers all 12 comparisons.
+
+\paragraph{Transfer to synthetic identifiers.}
+\DXmain{} For v4 to v5 on the same fields, joint T4 found 26 of 84 regressions, confidence 44 and low entropy 45 in 103 reviews (S29). Nine layouts support descriptive sensitivity analysis only.
+
+\paragraph{The queue changes the budget.}
+Layout ID TD2 B includes all 64 out-of-frame boxes. It contributed 188 of 517 disagreements but only one of 84 regressions. Both readers failed differently on 185 of these fields. Dropping the layout cuts reviews from 103 to 66 and changes joint T4 minus confidence from $-21.43$ to $-4.82$\,pp. For v5 to v6 Medium the difference changes from $-2.04$ to $+16.67$\,pp. All four layout jackknife intervals include zero (S30). Excluding an entire layout also changes content and both rankings. This is a composition check, not a causal estimate of clipping.
+
+\input{generated/findings.tex}
+
+\subsection{Failure mechanisms and controls (RQ2)}
+\label{sec:rq4}
+
+\paragraph{Gate-bypassed errors.}
+The capture replay identified six hidden identifier regressions across four IDs (Table~H8). All passed the common and presence gates under both versions and the recalibrated v6 cutoff. Five also passed the v5 cutoff. Three changed digits, one changed other characters while preserving the digits, and two differed only in case. Excluding the latter leaves four capture errors under a more permissive interpretation.
+
+\paragraph{What the probe observes.}
+Of the six linked crops, four regressed in the cache and none had lower cached T4 under v6. The replay preserved the four regressions under the frozen mapping. It cannot resolve individual T4 changes or identify the failing stage (S27--S28).
+
+The additional Finnish cutoff error lacked a matched v5 box, so its low v6 headroom cannot establish a decrease.
+
+\paragraph{Sensitivity to extraction and scoring.}
+The archive recorded five breaks and seven repairs on Shared. The 152 additional boxes from 85 IDs contributed two breaks and ten repairs. Each studio panel contained seven visually confusable substitutions among high-headroom v6 errors. These counts mix selection and crop difficulty.
+
+\paragraph{Negative ablations.}
+Synthetic clipping broke \NClipBrokenMin{}--\NClipBrokenMax{} of 80 fields. Boundary dilation failed its original $p{<}0.001$ criterion on four engines. Blur normalization yielded no Holm-significant gain on three. Centering headroom changes by their median reduced regression versus recovery accuracy in 27 of 31 diagnostic comparisons (H9).
+
+\subsection{Infrastructure barriers to OCR reproducibility (RQ3)}
+A model name did not identify the executable. The archived v6 Medium SHA-256 starts with \texttt{9c09abf0}, whereas the audited registry lists \texttt{eef44482}. We recovered the original binary and vocabulary from pinned revisions (S23). In a controlled test with NumPy 2.4.6, OpenCV 4.11.0.86 and 5.0.0.93 decoded 48/48 photos identically but disagreed on every inverse warp. Only 5.0.0.93 reproduced all 48 control targets generated with that build. This demonstrates a version dependency under fixed geometry. It cannot assign the historical replay discrepancies to OpenCV (S27--S28, S31).
+
+\paragraph{Preserve the padded tensor width.}
+Ordinary batches used the same 320-pixel width as singletons on all 384 control crops. In a post-hoc intervention on 32 DocXPand crops, increasing width to 480 changed three base strings per reader and 23 v5 and 17 Medium T4 scores. On 32 MIDV crops, each reader changed 19 scores without changing any base string. At width 480, batch sizes 1 and 32 agreed throughout. A matching base prediction therefore need not imply a reproducible probe score (S31).
+
+\section{Discussion}
+\paragraph{When a stable answer is wrong.}
+Changing blur or geometry~\cite{grc,kalita2026dcf} can preserve a systematic date convention or glyph substitution. A string alternative such as O versus zero tests a different hypothesis~\cite{locus}. Agreement on the same errors under actual recapture~\cite{readalike} would be stronger evidence than agreement on an aggregate error rate. Our studio comparison does not isolate sharpness.
+\label{sec:discussion}
+
+\paragraph{The high-accuracy testing paradox.}
+When regressions are rare, improving recall may retrieve very few extra cases. Yet probing costs time on every disagreement. Just 12 of 327 mobile v5 to v6 disagreements were regressions. A ten-point recall gain would find 1.2 more in expectation. At 65 reviews, joint T4 found one more than incumbent T4 and one fewer than native confidence. The interval permits both benefit and harm. On DocXPand, even the cheaper five-view score retrieved fewer v5 to Medium regressions than low token entropy. The cost-aware scheduler preserves the yield of T4. It cannot improve that yield.
+
+\paragraph{Calibration changes who gets reviewed.}
+For v6 Medium, global temperature scaling reduced test coverage from 53.89\% to 13.72\% for a risk change from 4.33\% to 4.05\%. Two temperatures raised risk to 10.31\%. A layout-conditional conformal rule admitted 596 fields with 14 errors. Its design effect of 13.23 cautions against treating admissions as independent (S33).
+
+\input{generated/tab3_latency.tex}
+
+\paragraph{Measured cost.} Batch T4 took \NLatTFourMin{}--\NLatTFourMax{}\,s per field on M519-REUSE (Table~\ref{tab:latency}). This includes base OCR, the null query and four probes per axis on nonempty readings. The original batch run lacked T2 measurements and host logs.
+
+\paragraph{Single-field CPU cost.}
+On 100 historical mobile fields, T2 reduced v5 mean latency from 353 to 203\,ms and v6 from 1,624 to 926\,ms relative to T4 (H12). T2 still cost $7.23\times$ and $8.08\times$ base recognition, respectively, excluding detection and image loading.
+
+\paragraph{Reducing review cost.}
+The bisection brackets bound each unfinished stability score. We can skip a field once its largest possible product falls strictly below the current review boundary. \DXcost{} This counts model calls, with no assumption about elapsed time (S26).
+
+\section{Threats to Validity}
+\label{sec:threats}
+
+\paragraph{Construct validity.}
+Exact matches measure transcription accuracy. Two case-only differences may be immaterial under some identifier rules. No independently validated rule resolved those cases. The metadata join supersedes the H8 score proxy, subject to cache provenance. The lexical error categories describe string differences and cannot identify the underlying cause. Native confidence scores also have different scales across engines. We measured neither fraud nor liveness outcomes.
+
+\paragraph{Internal validity.}
+Mobile crops come from annotated quadrilaterals, so detection failures are absent from that evaluation. Studio crops use runtime detections. The box comparison conditions on overlap. Changing dataset, extraction method and capture conditions together prevents us from isolating the effect of image quality. The private refit cannot be repeated from the public counts. We designed the null gate after inspecting M519-TEST and froze it before evaluating M519-REUSE.
+
+\paragraph{Conclusion validity.}
+For historical queue comparisons, we resampled templates or physical IDs and withheld intervals when either class appeared in fewer than ten clusters. Events remained sparse even at that threshold. The exploratory fixed-budget intervals in Figure~\ref{fig:forest} are unadjusted. They neither establish equivalence nor inherit the multiplicity correction used for AP. The sample-size projection depends on the pilot's error concentration, and repeated guard decisions share predictions.
+
+\paragraph{External validity.} The mobile samples reuse all templates and 43.0\% of clips. Shared is nested in All-1644 and both overlap M20-CAP. DocXPand supplies different synthetic designs but reuses scenes within its own splits. No study validates physical-ID independence in deployment. The two timing environments and historical batch averages do not predict deployment latency.
+
+\paragraph{Reproducibility.} The replay matched 3,287 of 3,288 correctness flags. Historical development checkpoints, hybrid ranks and per-field timing traces are unavailable. S21 and S23 share one AI-assisted transcription. Independent human verification remains open (S36).
+
+\section{Implications for Software Engineering}
+\paragraph{Inspect changed values inside unchanged admissions.}
+A test that compares only accept or reject decisions would focus on 47 of 720 captures and miss six of nine new errors. Within the cases accepted by both versions, compare each required value under the application's normalization rules. Sample changed values for independent transcription. Preserve the capture, role, detector box and crop key so engineers can distinguish a changed extraction from a changed reading.
+
+\paragraph{Check presence before adjusting confidence.}
+Run the schema check first and count missing roles as failures. On the same v6 predictions, a cutoff refit removed 30 wrong admissions before validation but just one after full validation. That last change also excluded 34 correct captures. Conditional risk moved from 14/510 to 13/475. A threshold decision therefore needs counts of lost correct admissions as well as errors avoided.
+
+\paragraph{Price the next regression found.}
+Start with native confidence and, if available, CTC token entropy. Neither requires extra recognition calls. Dual T4 adds up to 26 per disagreement, or 8,502 across the mobile v5 to v6 queue. Single-field T4 took $12.58\times$ base time on v5 and $14.16\times$ on v6 (H12). Joint T4 found 16 more regressions than confidence on mobile v4 to v5, but 18 fewer on the same upgrade direction on DocXPand. Before adopting it, measure additional verified regressions per CPU hour at the intended review budget.
+
+\paragraph{Design benchmarks for replacement tests.}
+None of 19 sources screened met the independent mobile criteria (S14). We encourage benchmark authors to release filmed mock IDs with transcripts, card and field coordinates, and keys linking templates, physical copies, clips and frames. Documenting reuse rights and prior exposure would help teams reserve unseen templates and count how many independent designs contribute regressions.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Acceptance checks missed four new identifier discrepancies even ignoring case. On fixed v6 predictions, changing the cutoff added 30 errors before validation and one after it. Neither result identifies the failing OCR stage. \DXconclusion{} The v4 to v5 advantage over confidence on mobile reversed on synthetic identifiers. Mobile v5 to v6 remains unresolved. Release teams can sample changed values on unchanged admissions and measure yield against confidence before paying for probes.
+
+\paragraph{Data and artifact availability.}
+MIDV-500/2019~\cite{arlazarov2019midv500,bulatov2020midv2019}, MIDV-2020~\cite{bulatov2022midv2020} and DocXPand use mock documents. Reuse terms vary by component, including portraits and backgrounds. We distribute numeric evidence and hash-checked acquisition scripts. Images, transcriptions and model files require separate access. The \href{https://figshare.com/s/b390ba15b1eb5ce78a17}{anonymous Figshare record} accompanies S1--S36. See \texttt{RELEASE\_BOUNDARY.md} for replay limits.
+
+\paragraph{AI assistance.}
+The human authors retain sole responsibility for the research questions, hypotheses, design, statistical interpretation, verification and final text. OpenAI ChatGPT and Codex (GPT-6 for this revision) assisted with code, analyses, experimental design, mock transcription, baseline implementations, LaTeX, TikZ and editing. Measurements derive from recorded executions. Simulations are identified separately.
+
+% Activate the class's two-column bibliography balancing on the last page.
+\AddToHook{shipout/after}{\ifnum\value{page}=10\relax\ifdefined\balance\balance\fi\fi}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\ifRequireSubmissionReady
+  \ifSubmissionReady\else
+    \PackageError{ease2027gate}{SubmissionReady is false; gates remain open}{Keep RequireSubmissionReadyfalse for REVIEW_BUILD or resolve all gates before SUBMISSION_READY.}
+  \fi
+\fi
+\end{document}
