@@ -1,0 +1,87 @@
+{
+  "all": {
+    "archive": {
+      "n": 1644,
+      "transitions": {
+        "CC": 1587,
+        "EE": 33,
+        "CE": 7,
+        "EC": 17
+      },
+      "disagreements": 45,
+      "old": {
+        "errors": 50,
+        "auc": {
+          "conf": 0.93989962,
+          "t4": 0.88078419
+        }
+      },
+      "new": {
+        "errors": 40,
+        "auc": {
+          "conf": 0.92663653,
+          "t4": 0.81490025
+        }
+      }
+    },
+    "replay_transitions": {
+      "CE": 7,
+      "EE": 33,
+      "EC": 18,
+      "CC": 1586
+    },
+    "change": {
+      "CE": 0,
+      "EE": 0,
+      "EC": 1,
+      "CC": -1
+    }
+  },
+  "shared_v6_box": {
+    "archive": {
+      "n": 1492,
+      "transitions": {
+        "CC": 1467,
+        "EE": 13,
+        "EC": 7,
+        "CE": 5
+      },
+      "disagreements": 17,
+      "old": {
+        "errors": 20,
+        "auc": {
+          "conf": 0.88237092,
+          "t4": 0.72668139
+        }
+      },
+      "new": {
+        "errors": 18,
+        "auc": {
+          "conf": 0.86137494,
+          "t4": 0.63408337
+        }
+      }
+    },
+    "replay_transitions": {
+      "CE": 5,
+      "EE": 13,
+      "EC": 8,
+      "CC": 1466
+    },
+    "change": {
+      "CE": 0,
+      "EE": 0,
+      "EC": 1,
+      "CC": -1
+    }
+  },
+  "evidence": {
+    "conditional_on": "Same field keys and cache as the archived export",
+    "sole_flag_change": "Shared CC to EC",
+    "regression_set_preserved": true,
+    "linked_crop_regressions_preserved": 4,
+    "case_level_t4_change_known": false,
+    "distinct_alternative_rectangles": null,
+    "detector_or_application_replayed": false
+  }
+}

@@ -9,8 +9,8 @@
 \begin{document}
 \onecolumn
 \pagestyle{plain}
-\begin{center}{\Large\bfseries Supplementary Results: Testing OCR Replacements on Identity Documents: Admission Errors and Fixed-Budget Review}\\[4pt]{\normalsize Anonymous Companion Tables (S1--S27) for EASE 2027 RENE Review}\end{center}\par
-\noindent S1--S4 document sampling and measurement. S5--S8 cover the primary contrast and statistical checks. S9--S12 compare review policies. S13--S14 state the limits of linkage and external validation. S15--S19 give detailed sensitivity results. Historical tables H1--H14 preserve the original numerical panels and map directly to the files with the same number prefixed by S in \texttt{reference/}. For example, H8 uses the original S8 cases. S20 adds historical checks. S21--S22 report control runs. S23--S26 use recovered model files. S27 audits the private return. M519-PROSP denotes M519-REUSE throughout these archived tables.
+\begin{center}{\Large\bfseries Supplementary Results: Testing OCR Replacements on Identity Documents: Admission Errors and Fixed-Budget Review}\\[4pt]{\normalsize Anonymous Companion Tables (S1--S28) for EASE 2027 RENE Review}\end{center}\par
+\noindent S1--S4 document sampling and measurement. S5--S8 cover the primary contrast and statistical checks. S9--S12 compare review policies. S13--S14 state the limits of linkage and external validation. S15--S19 give detailed sensitivity results. Historical tables H1--H14 preserve the original numerical panels and map directly to the files with the same number prefixed by S in \texttt{reference/}. For example, H8 uses the original S8 cases. S20 adds historical checks. S21--S22 report control runs. S23--S26 use recovered model files. S27 audits the private refit and geometry. S28 compares the subsequent OCR replay with the archive. M519-PROSP denotes M519-REUSE throughout these archived tables.
 
 \section*{Table S1. Study populations and reuse}
 \begin{center}\begin{tabular}{@{}lrrll@{}}\toprule
@@ -38,7 +38,7 @@ Document confidence averages token scores (empty list zero, failed run missing).
 \begin{center}\begin{tabular}{@{}lll@{}}\toprule
 Outcome & Released input & Reproduction boundary\\\midrule
 Capture admissions & counts and ID multiplicities & private refit in S27, no public checkpoint scores\\
-Standalone headroom and queues & de-identified paired scores & rerank using equivalence groups, no new OCR\\
+Standalone headroom and queues & de-identified paired scores & public reranking and private crop replay (S28)\\
 Streaming hybrid & historical summaries & missing per-field scores and development ranks\\
 CPU measurements & historical aggregates & no host identifier or raw timing series\\
 \bottomrule\end{tabular}\end{center}
@@ -99,7 +99,7 @@ Charge each reader's additional queries separately. With no cache, full T2 uses 
 \begin{center}\begin{tabular}{@{}lll@{}}\toprule
 Level & Observation & Limitation\\\midrule
 Application & six newly wrong accepted identifiers on four IDs & two differ only by case\\
-Metadata key & six unique shared crops, four regressions & view hashes checked, crop cache unverified (S27)\\
+Metadata key & six unique shared crops, four regressions & view hashes and aggregate replay (S27--S28)\\
 Score proxy & four regressions among six matches, no drops & post-hoc, cannot identify the original crop\\
 Coarser proxy & one to four regressions, zero to four drops & confidence rounded to two decimals (S16)\\
 \bottomrule\end{tabular}\end{center}

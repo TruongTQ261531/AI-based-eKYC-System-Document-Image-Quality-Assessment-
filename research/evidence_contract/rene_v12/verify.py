@@ -44,7 +44,7 @@ for a,b in zip(load(ROOT/'reviewer_artifact_v11/image_check/paired.json'),load(A
     if b['split']=='test':
         assert a['ok']==b['ok']
 validate()
-for t in ('layouts','ranks','cost'):
+for t in ('layouts','ranks','cost','replay'):
     f = 'dx-'+t+'.tex'
     assert digest(P/'supplementary'/f)==digest(A/'tables'/f)
 receipt = load(P/'GATE_RECEIPT.json')

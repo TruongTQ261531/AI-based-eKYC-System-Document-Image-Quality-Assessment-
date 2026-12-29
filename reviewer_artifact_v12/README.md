@@ -13,7 +13,7 @@ python -m pip install -r requirements.lock
 python -B verify.py
 ~~~
 
-This verifies the outer manifest and replays S23–S26 from score traces, followed by the full earlier evidence package contained in historical.zip. Use --new-only to omit the historical analysis. Use --build for the earlier figure build with LaTeX. The earlier archive must have SHA-256 baba0989c9a09a95df9529af4103a91027a376b83599dfe801659e11cb93afba. S1–S22 and H1–H14 retain their original scope. S27 adds a separate aggregate audit. The earlier archive retains its original observation dates and limitations.
+This verifies the outer manifest and replays S23–S26 from score traces, followed by the full earlier evidence package contained in historical.zip. Use --new-only to omit the historical analysis. Use --build for the earlier figure build with LaTeX. The earlier archive must have SHA-256 baba0989c9a09a95df9529af4103a91027a376b83599dfe801659e11cb93afba. S1–S22 and H1–H14 retain their original scope. S27 and S28 audit the sequence of operator returns. The earlier archive retains its original observation dates and limitations.
 
 ## Raw-image inference
 
@@ -77,3 +77,13 @@ The second operator run authenticated each source image against the roster, comp
 ## Call accounting
 
 The two progressive rows in S26 use different arithmetic orders for upper bounds. The stored trace adds the common width to the lower mean. The online reader averages upper endpoints. Floating-point differences change the order in which some near-tied intervals are refined. The offline verifier reconstructs both counts and checks all review weights. Calls exclude initial predictions.
+
+## Historical recognition replay (S28)
+
+The first return records the unsuccessful geometry check. The second records the successful geometry-only run. A third return includes a separate OCR pass. The second and third inputs shared a filename on the operator machine. Keep them in separate directories. No raw return file is included.
+
+Run `python -B audit_crop.py` to validate the third filtered receipt, compare its preflight, model pins, manifest and linkage to the earlier records, and reconstruct the archived transition and AUROC tables using the historical score export. An authorized operator can append the path of the third ZIP to validate its exact bytes, CRC, payload digest, internal checksum, reported versions and published projection. The exact third ZIP has SHA-256 `b708ca4a0e6829fd4f8c7e7dd124a87de6e65c00092b6547a36c653cde557d5d`. Run `python -B replay_table.py` to verify the S28 TeX table and TikZ plot.
+
+* `results/crop_replay.json` preserves the operator aggregates. The reference check counts two readers on 1,644 boxes. T4 matches require absolute error below 1e-7. Agreement on a correctness flag need not imply a matching string. Strict scoring includes role-specific date parsing and identifier whitespace handling. Fold also uppercases canonical strings. Reader signals in the hit triples refer to incumbent certainty, candidate risk and their product. The v5 and v6 box panels on common support are paired. The runner reuses a prediction for identical padded rectangles. It reports no count of distinct alternatives.
+* `results/crop_comparison.json` contains derived results. C and E indicate correct and erroneous readings with the incumbent first. With exactly one correctness flag changed, the transition counts distinguish the kind of change. They cannot reveal the changed field or how many linked cases had altered T4. The inference assumes that the frozen operator cache and archived export represent the same field records.
+* The public check validates the aggregate comparison. Fresh private OCR values are not derivable from the public export. This was a repeat on the original images with stored geometry, tokens and field roles. The application, detector and original batch grouping were not rerun. The new descriptive estimates are separate from historical intervals and tests.

@@ -106,6 +106,37 @@ class Study(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit(OUT)
 
+    def test_recognition_receipt(self):
+        import json
+        from audit_crop import OUT,check,audit
+        for path,value in [
+            (('geometry','counts','reads'),3287),
+            (('geometry','counts','same_correctness'),3288),
+            (('geometry','counts','same_t4'),3288),
+            (('geometry','counts','same_prediction'),3288),
+            (('geometry','recognition'),'NOT_RUN'),
+            (('geometry_preflight','counts','views'),719),
+            (('geometry','comparison','common_v5_box','n'),1491),
+            (('geometry','comparison','common_v6_box','strict','old','errors'),20),
+            (('freeze','receipt'),'f'*64),
+            (('runtime_versions_checked',),False),
+        ]:
+            report = json.loads(OUT.read_bytes())
+            node = report
+            for key in path[:-1]:
+                node = node[key]
+            node[path[-1]] = value
+            with self.subTest(path=path), self.assertRaises(AssertionError):
+                check(report)
+        with self.assertRaises(ValueError):
+            audit(OUT)
+
+    def test_replay_transitions(self):
+        from audit_crop import transitions
+        self.assertEqual(transitions(1492,21,18,5),dict(CC=1466,CE=5,EC=8,EE=13))
+        with self.assertRaises(AssertionError):
+            transitions(1492,21,18,19)
+
     def test_pin(self):
         with TemporaryDirectory() as d:
             p = Path(d)/'v5.onnx'

@@ -1,8 +1,8 @@
 # EASE 2027 RENE · version 12
 
-[Review paper](main.pdf) · [Companion tables S1–S27](supplementary/supplementary_results.pdf) · [CSV](supplementary/csv/) · [Audit and open issues](../research/evidence_contract/rene_v12/FINAL_V12_STATUS.md)
+[Review paper](main.pdf) · [Companion tables S1–S28](supplementary/supplementary_results.pdf) · [CSV](supplementary/csv/) · [Audit and open issues](../research/evidence_contract/rene_v12/FINAL_V12_STATUS.md)
 
-Version 12 adds the complete DocXPand synthetic test fronts and recovered recognizer pair. No independent physical-document validation is claimed. The [anonymous companion ZIP](../research/evidence_contract/rene_v12/artifact/reviewer_artifact_v12.zip) is separate from the historical Figshare deposit. Do not send this author repository to anonymous reviewers.
+Version 12 adds the complete DocXPand synthetic test fronts, recovered recognizer pair and [historical crop comparison](supplementary/dx-replay.tex). No independent physical-document validation is claimed. The [anonymous companion ZIP](../research/evidence_contract/rene_v12/artifact/reviewer_artifact_v12.zip) is separate from the historical Figshare deposit. Do not send this author repository to anonymous reviewers.
 
 ## Editable figures
 
@@ -35,6 +35,6 @@ The first check validates the archived PDFs before rebuilding. A different TeX e
 
 ## New evidence
 
-[Locked design](../research/evidence_contract/rene_v12/PROTOCOL.md) · [Reproduction instructions](../reviewer_artifact_v12/README.md) · [S23–S27 methods](supplementary/replication.tex) · [Counts and plots](../reviewer_artifact_v12/tables.py)
+[Locked design](../research/evidence_contract/rene_v12/PROTOCOL.md) · [Reproduction instructions](../reviewer_artifact_v12/README.md) · [S23–S28 methods](supplementary/replication.tex) · [Counts and plots](../reviewer_artifact_v12/tables.py)
 
-The review archive in the release contains the earlier archive as historical.zip. Extract the outer ZIP before running verify.py. To run from the author checkout instead, use the check at the top of the author commands. S24–S26 use generated TeX inputs. The numerical summaries, both private recovery audits and online scheduler check are in the new artifact's results directory. S27 separates full-view reconstruction from crop recognition. The current v6 registry entry is not the model used in these runs.
+The review archive in the release contains the earlier archive as historical.zip. Extract the outer ZIP before running verify.py. To run from the author checkout instead, use the check at the top of the author commands. S24–S26 use generated TeX inputs. The numerical summaries, the three private recovery audits and online scheduler check are in the new artifact's results directory. S27 separates full-view reconstruction from the S28 crop replay. Regenerate the S28 TikZ comparison with reviewer_artifact_v12/replay_table.py --write and copy tables/dx-replay.tex to supplementary/. The current v6 registry entry is not the model used in these runs.

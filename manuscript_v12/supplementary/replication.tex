@@ -85,4 +85,16 @@ One marginal case & 1 v6 only & 0 & 0 & 0 & 1 & ---\\\bottomrule
 
 \par\noindent\textbf{Box reconstruction.} Reapplying the overlap rule to stored tokens and predictions reproduced the count, order, role and ownership of 1,644 boxes across captures. Each shared box contributes two reader links and each exclusive box one. Thus $3{,}136-1{,}644=1{,}492$ boxes were shared and 152 exclusive. This check covers the six metadata matches above. It did not compare each crop with an archived pixel digest or independently validate the original overlap values.
 
-\par\noindent\textbf{Verification boundary.} The table reports existing cached predictions. The second receipt records no recognition run. The cache and the score proxy share historical data. The public verifier checks both reporting scripts and the consistency of the aggregate receipts. It cannot establish the origin of cached readings or attribute an application failure to a specific stage.
+\par\noindent\textbf{Verification boundary.} The table reports existing cached predictions. The second receipt covers geometry only. S28 reports the subsequent OCR run. The cache and the score proxy share historical data. The public verifier checks both reporting scripts and the consistency of the aggregate receipts. It cannot establish the origin of cached readings or attribute an application failure to a specific stage.
+
+\clearpage
+\section*{S28. Recognition replay on historical studio crops}
+\noindent\textbf{Scope.} A third operator return matched the earlier manifest, refits, model digests and geometry preflight. The operator reconstructed all 720 views and ran both readers on the 1,644 reference crops. Shared (1,492) is nested in All. The original code grouped up to 32 crops per recognition batch. Replay processed crops singly. We did not isolate the effect of batching. Localization, extraction decisions and application gates were not rerun.
+
+\par\noindent\textbf{Agreement with cache.} Of 3,288 reference readings, 3,276 normalized strings (99.64\%) and 3,287 correctness flags (99.97\%) matched. For 3,182 readings (96.78\%) the absolute difference in null-anchored T4 was below $10^{-7}$. The receipt gives no distribution of the other 106 differences. Counts can overlap. The public analysis reconstructs archive rows from paired scores and checks the private aggregates. It cannot recompute fresh scores without private inputs.
+
+\input{dx-replay.tex}
+
+\par\noindent\textbf{Which outcomes changed?} On Shared the counts for both correct, break, repair and both wrong were $(1467,5,7,13)$ in the archive and $(1466,5,8,13)$ on replay. Exactly one correctness flag changed across both readers and all crops. Assuming the frozen cache corresponds to the archived export, only a previously correct pair becoming a repair can yield these changes. Thus the same five Shared breaks remained, including the four linked in S27. Individual strings and T4 differences for these cases are unavailable.
+
+\par\noindent\textbf{Box choice.} Both box policies covered all 1,492 Shared fields. Neither reader gained or lost a correct reading under the v5 box. All reported summary cells agreed. The code reused outputs for identical padded boxes. The receipt gives no count of distinct alternatives. This check cannot isolate capture conditions or rule out detection and selection effects.

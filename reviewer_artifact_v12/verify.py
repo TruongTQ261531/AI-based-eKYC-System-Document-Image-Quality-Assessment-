@@ -22,7 +22,8 @@ def validate():
     check(json.loads(OUT.read_bytes()))
     import audit_geometry
     audit_geometry.check(json.loads(audit_geometry.OUT.read_bytes()))
-    subprocess.run([sys.executable,'-B','tables.py'],cwd=ROOT,check=True)
+    for script in ['tables.py','replay_table.py']:
+        subprocess.run([sys.executable,'-B',script],cwd=ROOT,check=True)
     inputs = json.loads((ROOT/'images.json').read_bytes())
     assert len(set(inputs))==len(inputs)==1800
     result = ROOT/'results'

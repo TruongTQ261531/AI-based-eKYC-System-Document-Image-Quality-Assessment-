@@ -1,0 +1,609 @@
+{
+  "lock": "e6945488679400b6ae1725fb83a0e09e8a2ae40965e99332ab804f0882fc332e",
+  "dev": {
+    "rapid-v5": {
+      "status": "REFIT_FROM_PINNED_CHAINS",
+      "accepted": 80,
+      "cutoff": 0.8693748584397717,
+      "ties": 1
+    },
+    "pp-v6-medium": {
+      "status": "REFIT_FROM_PINNED_CHAINS",
+      "accepted": 80,
+      "cutoff": 0.9018063934947688,
+      "ties": 1
+    }
+  },
+  "freeze": {
+    "receipt": "4909315a387ce660f8bbb90203a7b7793ec0bab8269764342831acf854a86766",
+    "statuses": {
+      "UNIQUE_INDEPENDENT_LINK": 3136,
+      "MISSING": 752
+    }
+  },
+  "linkage": {
+    "linkage": "metadata IDs conditional on cache provenance",
+    "groups": {
+      "hidden": {
+        "captures": 6,
+        "UNIQUE_INDEPENDENT_LINK": 6,
+        "shared": 6,
+        "crop_CE": 4,
+        "predictions_agree": 2,
+        "headroom_decrease": 0,
+        "case_only": 2,
+        "crop_EE": 1,
+        "crop_CC": 1
+      },
+      "marginal": {
+        "captures": 1,
+        "UNIQUE_INDEPENDENT_LINK": 1,
+        "pp-v6_only": 1,
+        "crop_EC": 1,
+        "predictions_agree": 0,
+        "headroom_decrease": 0
+      }
+    },
+    "geometric_iou_reverified": false,
+    "reader_cache_origin_independently_verified": false
+  },
+  "geometry_preflight": {
+    "status": "GEOMETRY_CHECKED",
+    "recognition": "NOT_RUN",
+    "counts": {
+      "stored_inverse": 720,
+      "views": 720,
+      "boxes": 1644
+    },
+    "comparison": {}
+  },
+  "geometry": {
+    "status": "GEOMETRY_CHECKED",
+    "recognition": "CROP_REPLAY",
+    "counts": {
+      "stored_inverse": 720,
+      "views": 720,
+      "boxes": 1644,
+      "reads": 3288,
+      "same_prediction": 3276,
+      "same_correctness": 3287,
+      "same_t4": 3182,
+      "v5_gains_on_v5_box": 0,
+      "v5_losses_on_v5_box": 0,
+      "v6_gains_on_v5_box": 0,
+      "v6_losses_on_v5_box": 0
+    },
+    "comparison": {
+      "all": {
+        "n": 1644,
+        "strict": {
+          "old": {
+            "errors": 51,
+            "auc": {
+              "conf": 0.94334,
+              "t4": 0.88905,
+              "entropy": 0.94765,
+              "gini": 0.94424,
+              "margin": 0.94178,
+              "minimum": 0.94365
+            }
+          },
+          "new": {
+            "errors": 40,
+            "auc": {
+              "conf": 0.92726,
+              "t4": 0.81333,
+              "entropy": 0.92608,
+              "gini": 0.92706,
+              "margin": 0.92623,
+              "minimum": 0.93307
+            }
+          },
+          "disagreements": 46,
+          "reviews": 9,
+          "regressions": 7,
+          "hits": {
+            "conf": [
+              5.0,
+              0.0,
+              0.0
+            ],
+            "t2": [
+              5.0,
+              1.0,
+              4.0
+            ],
+            "t4": [
+              5.0,
+              2.0,
+              5.0
+            ],
+            "entropy": [
+              4.0,
+              0.0,
+              0.0
+            ],
+            "margin": [
+              5.0,
+              0.0,
+              0.0
+            ],
+            "gini": [
+              4.0,
+              0.0,
+              0.0
+            ],
+            "minimum": [
+              4.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "fold": {
+          "old": {
+            "errors": 49,
+            "auc": {
+              "conf": 0.94295,
+              "t4": 0.88431,
+              "entropy": 0.94732,
+              "gini": 0.94386,
+              "margin": 0.94127,
+              "minimum": 0.94364
+            }
+          },
+          "new": {
+            "errors": 38,
+            "auc": {
+              "conf": 0.92811,
+              "t4": 0.80856,
+              "entropy": 0.92715,
+              "gini": 0.9279,
+              "margin": 0.92702,
+              "minimum": 0.93383
+            }
+          },
+          "disagreements": 44,
+          "reviews": 9,
+          "regressions": 6,
+          "hits": {
+            "conf": [
+              5.0,
+              0.0,
+              0.0
+            ],
+            "t2": [
+              4.0,
+              1.0,
+              4.0
+            ],
+            "t4": [
+              4.0,
+              2.0,
+              4.0
+            ],
+            "entropy": [
+              4.0,
+              0.0,
+              0.0
+            ],
+            "margin": [
+              5.0,
+              0.0,
+              0.0
+            ],
+            "gini": [
+              4.0,
+              0.0,
+              0.0
+            ],
+            "minimum": [
+              5.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "shared_v6_box": {
+        "n": 1492,
+        "strict": {
+          "old": {
+            "errors": 21,
+            "auc": {
+              "conf": 0.89372,
+              "t4": 0.75088,
+              "entropy": 0.89893,
+              "gini": 0.89515,
+              "margin": 0.89204,
+              "minimum": 0.89557
+            }
+          },
+          "new": {
+            "errors": 18,
+            "auc": {
+              "conf": 0.86296,
+              "t4": 0.63014,
+              "entropy": 0.86156,
+              "gini": 0.86277,
+              "margin": 0.86096,
+              "minimum": 0.86957
+            }
+          },
+          "disagreements": 18,
+          "reviews": 4,
+          "regressions": 5,
+          "hits": {
+            "conf": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "t2": [
+              2.0,
+              1.0,
+              2.0
+            ],
+            "t4": [
+              2.0,
+              1.0,
+              2.0
+            ],
+            "entropy": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "margin": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "gini": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "minimum": [
+              3.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "fold": {
+          "old": {
+            "errors": 19,
+            "auc": {
+              "conf": 0.88784,
+              "t4": 0.72468,
+              "entropy": 0.89334,
+              "gini": 0.88934,
+              "margin": 0.88588,
+              "minimum": 0.89088
+            }
+          },
+          "new": {
+            "errors": 16,
+            "auc": {
+              "conf": 0.85683,
+              "t4": 0.59559,
+              "entropy": 0.8559,
+              "gini": 0.85666,
+              "margin": 0.85455,
+              "minimum": 0.86333
+            }
+          },
+          "disagreements": 16,
+          "reviews": 3,
+          "regressions": 4,
+          "hits": {
+            "conf": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "t2": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "t4": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "entropy": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "margin": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "gini": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "minimum": [
+              3.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "common_v5_box": {
+        "n": 1492,
+        "strict": {
+          "old": {
+            "errors": 21,
+            "auc": {
+              "conf": 0.89372,
+              "t4": 0.75088,
+              "entropy": 0.89893,
+              "gini": 0.89515,
+              "margin": 0.89204,
+              "minimum": 0.89557
+            }
+          },
+          "new": {
+            "errors": 18,
+            "auc": {
+              "conf": 0.86296,
+              "t4": 0.63014,
+              "entropy": 0.86156,
+              "gini": 0.86277,
+              "margin": 0.86096,
+              "minimum": 0.86957
+            }
+          },
+          "disagreements": 18,
+          "reviews": 4,
+          "regressions": 5,
+          "hits": {
+            "conf": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "t2": [
+              2.0,
+              1.0,
+              2.0
+            ],
+            "t4": [
+              2.0,
+              1.0,
+              2.0
+            ],
+            "entropy": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "margin": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "gini": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "minimum": [
+              3.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "fold": {
+          "old": {
+            "errors": 19,
+            "auc": {
+              "conf": 0.88784,
+              "t4": 0.72468,
+              "entropy": 0.89334,
+              "gini": 0.88934,
+              "margin": 0.88588,
+              "minimum": 0.89088
+            }
+          },
+          "new": {
+            "errors": 16,
+            "auc": {
+              "conf": 0.85683,
+              "t4": 0.59559,
+              "entropy": 0.8559,
+              "gini": 0.85666,
+              "margin": 0.85455,
+              "minimum": 0.86333
+            }
+          },
+          "disagreements": 16,
+          "reviews": 3,
+          "regressions": 4,
+          "hits": {
+            "conf": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "t2": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "t4": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "entropy": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "margin": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "gini": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "minimum": [
+              3.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "common_v6_box": {
+        "n": 1492,
+        "strict": {
+          "old": {
+            "errors": 21,
+            "auc": {
+              "conf": 0.89372,
+              "t4": 0.75088,
+              "entropy": 0.89893,
+              "gini": 0.89515,
+              "margin": 0.89204,
+              "minimum": 0.89557
+            }
+          },
+          "new": {
+            "errors": 18,
+            "auc": {
+              "conf": 0.86296,
+              "t4": 0.63014,
+              "entropy": 0.86156,
+              "gini": 0.86277,
+              "margin": 0.86096,
+              "minimum": 0.86957
+            }
+          },
+          "disagreements": 18,
+          "reviews": 4,
+          "regressions": 5,
+          "hits": {
+            "conf": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "t2": [
+              2.0,
+              1.0,
+              2.0
+            ],
+            "t4": [
+              2.0,
+              1.0,
+              2.0
+            ],
+            "entropy": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "margin": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "gini": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "minimum": [
+              3.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "fold": {
+          "old": {
+            "errors": 19,
+            "auc": {
+              "conf": 0.88784,
+              "t4": 0.72468,
+              "entropy": 0.89334,
+              "gini": 0.88934,
+              "margin": 0.88588,
+              "minimum": 0.89088
+            }
+          },
+          "new": {
+            "errors": 16,
+            "auc": {
+              "conf": 0.85683,
+              "t4": 0.59559,
+              "entropy": 0.8559,
+              "gini": 0.85666,
+              "margin": 0.85455,
+              "minimum": 0.86333
+            }
+          },
+          "disagreements": 16,
+          "reviews": 3,
+          "regressions": 4,
+          "hits": {
+            "conf": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "t2": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "t4": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "entropy": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "margin": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "gini": [
+              3.0,
+              0.0,
+              1.0
+            ],
+            "minimum": [
+              3.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "runner_sha256": "967c55bd10bc79f198a6eff88724568f1a5419fe8efd3cb201e0a00d0ca1ebdf",
+  "archive_sha256": "b708ca4a0e6829fd4f8c7e7dd124a87de6e65c00092b6547a36c653cde557d5d",
+  "payload_sha256": "592de7f6011048eb95a181885294cbf9e74f6634a4db9e1e7e9327c7ffe5e397",
+  "previous_payload_sha256": "4c4023efe814095e25f87d5900455ef2491685ee62266233c83d9d6b5b268bc6",
+  "private_model_digests_matched": 3,
+  "runtime_versions_checked": true
+}

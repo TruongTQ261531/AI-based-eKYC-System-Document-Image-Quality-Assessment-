@@ -41,7 +41,7 @@ def inspect(stem, main):
         assert all("Figure "+str(i)+":" in "".join(text) for i in range(1,5))
         result["references_begin"]=start
     else:
-        assert all(f"S{i}" in "".join(text) for i in range(1,28)) and all(f"H{i}" in "".join(text) for i in range(1,15))
+        assert all(f"S{i}" in "".join(text) for i in range(1,29)) and all(f"H{i}" in "".join(text) for i in range(1,15))
     return result
 
 
