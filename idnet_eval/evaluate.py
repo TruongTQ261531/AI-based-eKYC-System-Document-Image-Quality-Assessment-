@@ -11,7 +11,12 @@ import cv2,numpy as np,codh_core as core
 from baselines import PAIRS,NAMES,aggregate,rules,frozen,jk,BASE
 US='AZ WI CA DC UT NC NV PA SD WV'.split()
 CODES=US+'ALB AZE ESP EST FIN GRC LVA RUS SRB SVK'.split()
-RECORDS='13854897 13852734 13852757 13855052 13855175 13854938 13852274'.split()
+# September 2024 release. Bind each type to a specific source instead of a title search.
+RECORDS={
+    '13854897':'ALB EST CA', '13852263':'SRB AZE', '13852734':'ESP FIN SVK LVA SD',
+    '13852757':'AZ WI', '13855052':'PA', '13855175':'NC NV', '13854938':'GRC RUS WV',
+    '13852274':'UT DC',
+}
 SMALL='https://raw.githubusercontent.com/oaustegard/PP-OCRv6_small_rec_onnx/b8bf7284a7ae271ce31cec691ba9343d7ca3dbb8/'
 
 
@@ -23,25 +28,28 @@ def digest(path,alg='sha256'):
     return h.hexdigest()
 
 
-def download(work):
+def catalog():
     files={}
-    def add(rec):
+    for rec,codes in RECORDS.items():
         with urllib.request.urlopen('https://zenodo.org/api/records/'+rec,timeout=90) as resp:
             data=json.load(resp)
-        assert 'idnet' in data['metadata']['title'].lower()
-        for f in data['files']:
-            c=f['key'].split('.')[0].upper()
-            if c in CODES and f['key'].lower()==(c+'.zip').lower():
-                files.setdefault(c,(str(data['id']),f))
-    for rec in RECORDS: add(rec)
-    if set(files)!=set(CODES):
-        with urllib.request.urlopen('https://zenodo.org/api/records?q=title%3AIDNet&size=100',timeout=90) as resp:
-            results=json.load(resp)['hits']['hits']
-        for result in results:
-            if any(f['key'].upper() in {x+'.ZIP' for x in CODES} for f in result.get('files',[])):
-                add(str(result['id']))
-    if set(files)!=set(CODES):
-        raise ValueError('Missing IDNet archives '+str(sorted(set(CODES)-files.keys())))
+        title=re.sub(r'[^a-z0-9]','',data['metadata']['title'].lower())
+        if str(data['id'])!=rec or 'idnet' not in title:
+            raise ValueError('Unexpected record '+rec)
+        for code in codes.split():
+            entries=[f for f in data['files'] if f['key'].upper()==code+'.ZIP']
+            if len(entries)!=1 or code in files or not entries[0].get('checksum') or entries[0]['size']<=0:
+                raise ValueError('Ambiguous or incomplete archive metadata for '+code)
+            files[code]=(rec,entries[0])
+    if set(files)!=set(CODES):raise ValueError('Unexpected IDNet type roster')
+    return files
+
+
+def download(work,files):
+    need=sum(max(0,f['size']-((work/(c+'.part')).stat().st_size if (work/(c+'.part')).exists() else 0))
+             for c,(_,f) in files.items() if not (work/(c+'.zip')).exists())
+    if shutil.disk_usage(work).free<need+2*1024**3:
+        raise OSError('Not enough space to retain all verified archives and model files')
     report={}
     for c in CODES:
         rec,f=files[c]
@@ -50,10 +58,18 @@ def download(work):
         if not dst.exists():
             tmp=dst.with_suffix('.part')
             subprocess.run(['curl','-q','-fLsS','--retry','4','-C','-',url,'-o',str(tmp)],check=True)
-            tmp.rename(dst)
+            dst=tmp
         alg,h=f['checksum'].split(':')
         if dst.stat().st_size!=f['size'] or digest(dst,alg)!=h:
             raise ValueError('Publisher checksum mismatch '+c)
+        if dst.suffix=='.part':
+            final=work/(c+'.zip')
+            dst.rename(final)
+            dst=final
+        # Fail on a schema change before downloading any further archives.
+        with ZipFile(dst) as z:
+            chosen=sample(z,250)
+            region(z.read(chosen[0][1]),chosen[0][2])
         report[c]=[url,f['checksum'],digest(dst)]
         print('Archive verified',c,flush=True)
     return report
@@ -204,7 +220,9 @@ def main(work):
     assert ROOT not in work.parents and work!=ROOT and not any((d/'.git').exists() for d in [work,*work.parents])
     work.mkdir(mode=0o700,parents=True,exist_ok=True)
     from common import run,prepare
-    source=download(work)
+    files=catalog()
+    print('Verified metadata for 20 archives, total bytes',sum(x['size'] for _,x in files.values()),flush=True)
+    source=download(work,files)
     run.check_models(work,True)
     for ext in ('onnx','yml'):
         file=work/('inference.'+ext)
@@ -225,11 +243,13 @@ def main(work):
                 path=work/f'{h}-{g}-{i}.json'
                 if not path.exists():
                     r=measure.field((i,g,crop,row['entry'][1],row['part']))
-                    path.write_text(json.dumps(r,allow_nan=False))
+                    temp=path.with_suffix('.tmp')
+                    temp.write_text(json.dumps(r,allow_nan=False))
+                    temp.replace(path)
                 split[row['part']].append(json.loads(path.read_bytes()))
         print('Completed',c,flush=True)
     out=inference(split['valid'],split['test'])
-    (work/'report.json').write_text(json.dumps(dict(lock=h,source=source,results=out),default=lambda x:x.item(),allow_nan=False,indent=2))
+    (work/'report.json').write_text(json.dumps(dict(lock=h,source=source,results=out,types=CODES,counts={k:len(v) for k,v in split.items()},scope='IDNet only. Cross-dataset or physical independence not established.'),default=lambda x:x.item(),allow_nan=False,indent=2))
 
 
 if __name__=='__main__':

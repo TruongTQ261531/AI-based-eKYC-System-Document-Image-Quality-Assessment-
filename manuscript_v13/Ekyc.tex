@@ -48,7 +48,7 @@ An OCR replacement can improve accuracy while silently changing accepted identif
 
 Across 720 captures, six new identifier discrepancies passed both versions' checks, four after ignoring case. On identical candidate predictions, transferring the incumbent cutoff admitted 30 extra errors. Checking schema, quality and required fields left one. Refitting then excluded 34 correct captures while conditional error moved from 2.75\% to 2.74\%.
 
-At one fifth of disagreements, dual optical probing found 28 regressions versus 12 for confidence in a mobile comparison. On synthetic identifiers the same upgrade direction gave 26 versus 44. One layout supplied 185 of 302 changed double failures. Removing it reduced the review budget by 37 and narrowed the recall difference from $-21.43$ to $-4.82$ percentage points. Both layout intervals include zero. In a separate infrastructure check, identical image decodes produced different warped pixels in all 48 comparisons across two OpenCV builds. We recommend logging extraction provenance and checking how much a ranking depends on failures of both readers.
+At a 20\% review budget, dual optical probing found 28 regressions versus 12 for confidence on mobile v4 to v5. On nine synthetic layouts it found 26 versus 44. One layout supplied 185 of 302 changed double failures. Omitting it narrowed the recall gap from $-21.43$ to $-4.82$ percentage points and changed the sign of the v5 to Medium gap. The layout intervals include zero. In a separate check, two OpenCV builds decoded 48 photographs identically but produced different warped pixels on all 48. Release teams should record extraction settings and test ranking sensitivity to layout mix.
 
 \end{abstract}
 
@@ -361,7 +361,7 @@ Flagging every T4 decrease found 30/35 regressions in 201/406 mobile repeat disa
 \DXmain{} For v4 to v5 on the same fields, joint T4 found 26 of 84 regressions, confidence 44 and low entropy 45 in 103 reviews (S29). Nine layouts support descriptive sensitivity analysis only.
 
 \paragraph{The queue changes the budget.}
-Layout ID TD2 B includes all 64 out-of-frame boxes. It contributed 188 of 517 disagreements but only one of 84 regressions. Both readers failed differently on 185 of these fields. Dropping the layout cuts reviews from 103 to 66 and changes joint T4 minus confidence from $-21.43$ to $-4.82$\,pp. For v5 to v6 Medium the difference changes from $-2.04$ to $+16.67$\,pp. All four layout jackknife intervals include zero (S30). Excluding an entire layout also changes content and both rankings. This is a composition check, not a causal estimate of clipping.
+ID TD2 B contains all 64 out-of-frame boxes. For v4 to v5 it contributed 188 of 517 changes, including 185 double failures and one regression. Omitting it reduced reviews from 103 to 66 and narrowed joint T4 minus confidence from $-21.43$ to $-4.82$\,pp (23 vs.\ 27 hits). For v5 to Medium the gap changed from $-2.04$ to $+16.67$\,pp. In 62 reviews on eight layouts, T4 found 23/48 regressions, confidence 15 and low entropy 18, a $+10.42$\,pp T4 advantage over entropy. All eight jackknife intervals across the two migrations, two layout sets and two comparators include zero (S30). Removing a layout changes both content and budget, so it cannot isolate clipping.
 
 \input{generated/findings.tex}
 
@@ -407,7 +407,7 @@ For v6 Medium, global temperature scaling reduced test coverage from 53.89\% to 
 On 100 historical mobile fields, T2 reduced v5 mean latency from 353 to 203\,ms and v6 from 1,624 to 926\,ms relative to T4 (H12). T2 still cost $7.23\times$ and $8.08\times$ base recognition, respectively, excluding detection and image loading.
 
 \paragraph{Reducing review cost.}
-The bisection brackets bound each unfinished stability score. We can skip a field once its largest possible product falls strictly below the current review boundary. \DXcost{} This counts model calls, with no assumption about elapsed time (S26).
+Bisection bounds let us skip a field once its best possible score falls strictly below the review boundary. Symmetric replay saved 3,660 of 13,078 calls (28.0\%, S26). Yet the live symmetric schedule took longer than incumbent-first and made more calls to the slower reader. Prioritizing refinements by potential gain per unit time reduced Medium calls from 4,358 to 3,054. Median times were 1,244\,s for cost-aware, 1,536\,s for incumbent-first and 1,606\,s for symmetric probing. All three preserved the exhaustive review weights (S35). These timings describe three runs per policy on a shared CPU.
 
 \section{Threats to Validity}
 \label{sec:threats}
@@ -433,7 +433,7 @@ A test that compares only accept or reject decisions would focus on 47 of 720 ca
 Run the schema check first and count missing roles as failures. On the same v6 predictions, a cutoff refit removed 30 wrong admissions before validation but just one after full validation. That last change also excluded 34 correct captures. Conditional risk moved from 14/510 to 13/475. A threshold decision therefore needs counts of lost correct admissions as well as errors avoided.
 
 \paragraph{Price the next regression found.}
-Start with native confidence and, if available, CTC token entropy. Neither requires extra recognition calls. Dual T4 adds up to 26 per disagreement, or 8,502 across the mobile v5 to v6 queue. Single-field T4 took $12.58\times$ base time on v5 and $14.16\times$ on v6 (H12). Joint T4 found 16 more regressions than confidence on mobile v4 to v5, but 18 fewer on the same upgrade direction on DocXPand. Before adopting it, measure additional verified regressions per CPU hour at the intended review budget.
+Measure yield against confidence and low token entropy before paying for up to 26 additional calls per disagreement. For v4 to v5, T4 found 16 more regressions than confidence on mobile. On DocXPand it found 18 fewer across nine layouts and four fewer without ID TD2 B. For v5 to Medium, omitting that same layout put T4 ahead of both comparators (S30). Report hits and review counts with and without influential layouts before selecting a ranking.
 
 \paragraph{Design benchmarks for replacement tests.}
 None of 19 sources screened met the independent mobile criteria (S14). We encourage benchmark authors to release filmed mock IDs with transcripts, card and field coordinates, and keys linking templates, physical copies, clips and frames. Documenting reuse rights and prior exposure would help teams reserve unseen templates and count how many independent designs contribute regressions.
@@ -441,13 +441,14 @@ None of 19 sources screened met the independent mobile criteria (S14). We encour
 \section{Conclusion}
 \label{sec:conclusion}
 
-Acceptance checks missed four new identifier discrepancies even ignoring case. On fixed v6 predictions, changing the cutoff added 30 errors before validation and one after it. Neither result identifies the failing OCR stage. \DXconclusion{} The v4 to v5 advantage over confidence on mobile reversed on synthetic identifiers. Mobile v5 to v6 remains unresolved. Release teams can sample changed values on unchanged admissions and measure yield against confidence before paying for probes.
+Acceptance checks missed four new discrepancies even ignoring case. On fixed v6 predictions, transferring the cutoff added 30 errors before validation and one after it. On DocXPand, excluding ID TD2 B narrowed the v4 to v5 deficit of joint T4 and reversed its ordering against both confidence and entropy for v5 to Medium. The layout intervals include zero. No ranking consistently led across these queues. Check changed values inside unchanged admissions and measure the cost per additional regression found on the intended workload.
 
 \paragraph{Data and artifact availability.}
-MIDV-500/2019~\cite{arlazarov2019midv500,bulatov2020midv2019}, MIDV-2020~\cite{bulatov2022midv2020} and DocXPand use mock documents. Reuse terms vary by component, including portraits and backgrounds. We distribute numeric evidence and hash-checked acquisition scripts. Images, transcriptions and model files require separate access. The \href{https://figshare.com/s/b390ba15b1eb5ce78a17}{anonymous Figshare record} accompanies S1--S36. See \texttt{RELEASE\_BOUNDARY.md} for replay limits.
+MIDV-500/2019~\cite{arlazarov2019midv500,bulatov2020midv2019}, MIDV-2020~\cite{bulatov2022midv2020} and DocXPand use mock documents. Component licences govern access to images, transcriptions and weights. For numeric results, acquisition scripts and replay limits (S1--S36), see the anonymous Figshare record\\
+\mbox{\url{https://figshare.com/s/b390ba15b1eb5ce78a17}}.
 
 \paragraph{AI assistance.}
-The human authors retain sole responsibility for the research questions, hypotheses, design, statistical interpretation, verification and final text. OpenAI ChatGPT and Codex (GPT-6 for this revision) assisted with code, analyses, experimental design, mock transcription, baseline implementations, LaTeX, TikZ and editing. Measurements derive from recorded executions. Simulations are identified separately.
+The authors are solely responsible for the research questions, hypotheses, design decisions, interpretation, verification and final manuscript. They used OpenAI ChatGPT and Codex to explore design options, implement baselines and verification scripts, analyze outputs, prepare figures and edit text. The S21/S23 reference used AI-assisted transcription and awaits independent human checks. Quantitative results derive from recorded runs or explicitly labelled simulations.
 
 % Activate the class's two-column bibliography balancing on the last page.
 \AddToHook{shipout/after}{\ifnum\value{page}=10\relax\ifdefined\balance\balance\fi\fi}

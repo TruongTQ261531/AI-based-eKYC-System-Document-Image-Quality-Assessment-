@@ -9,7 +9,7 @@ This study examines how changing an OCR engine affects admission errors and whic
 
 The v13 review package combines S1–S36, the historical tables and the 19-source screening records. It contains the score replay, source acquisition instructions and an explicit [list of verification limits](revision13/RELEASE_BOUNDARY.md).
 
-On mobile v4 to v5, dual probing found 28 regressions versus 12 for confidence at 81 reviews. On synthetic identifiers it found 26 versus 44 at 103 reviews. Excluding one layout reduced the budget to 66 and the gap to four hits. The [layout analysis](revision13/layouts.json) shows the effect of reordering the smaller queue.
+On mobile v4 to v5, dual probing found 28 regressions versus 12 for confidence at 81 reviews. On synthetic identifiers it found 26 versus 44 at 103 reviews. Excluding one layout reduced the budget to 66 and the gap to four hits. For v5 to Medium on the remaining eight layouts, joint T4 found 23 regressions, confidence 15 and low entropy 18. All layout jackknife intervals for these contrasts include zero. The [layout analysis](revision13/layouts.json) shows the effect of reordering the smaller queue.
 
 ## Study files
 

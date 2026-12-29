@@ -188,4 +188,32 @@ class Tests(unittest.TestCase):
         self.assertEqual((s['split_layout_error']['n'],s['split_layout_error']['errors']),(596,14))
         self.assertTrue(c['5M']['test']['rules']['joint_geo']['hits'][1]<c['5M']['test']['rules']['entropy']['hits'][1])
 
+    def test_pinned_idnet_catalog(self):
+        import io
+        from unittest.mock import patch
+        def lookup(url,timeout):
+            rec=url.split('/')[-1]
+            files=[{'key':c+'.zip','size':123,'checksum':'md5:'+'0'*32} for c in idnet.RECORDS[rec].split()]
+            return io.BytesIO(json.dumps(dict(id=rec,metadata={'title':'ID-Net v2'},files=files)).encode())
+        with patch('urllib.request.urlopen',side_effect=lookup):
+            files=idnet.catalog()
+            self.assertEqual(set(files),set(idnet.CODES))
+            self.assertEqual(len(files),20)
+            for c in ['SRB','AZE']:self.assertEqual(files[c][0],'13852263')
+        with patch('urllib.request.urlopen',return_value=io.BytesIO(b'{"id":1,"metadata":{"title":"unrelated"}}')):
+            with self.assertRaises(ValueError):idnet.catalog()
+
+    def test_paper_layout_qualifications(self):
+        layout=read(HERE/'layouts.json')
+        exact=[('v45','all',103,[26,44,45]),('v45','eight',66,[23,27,31]),
+               ('v56','all',101,[25,26,31]),('v56','eight',62,[23,15,18])]
+        for code,panel,k,hits in exact:
+            x=layout[code][panel]
+            self.assertEqual((x['k'],x['hits']),(k,hits))
+            for j in x['jack']:self.assertLess(j['lo'],0);self.assertGreater(j['hi'],0)
+        d=read(HERE/'diagnostics.json')['scheduler']
+        self.assertEqual([round(d[k]['median']) for k in ('cost','old','symmetric')],[1244,1536,1606])
+        self.assertEqual([d[k]['calls'][0][1] for k in ('symmetric','cost')],[4358,3054])
+
+
 if __name__=='__main__':unittest.main()

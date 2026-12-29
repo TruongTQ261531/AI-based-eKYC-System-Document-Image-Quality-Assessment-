@@ -46,10 +46,35 @@ def inspect(stem, main):
         assert all("Figure "+str(i)+":" in "".join(text) for i in range(1,5))
         if start==11:
             assert not re.search("[a-z]{4}",text[start-1].split("References")[0].split("\n")[-2])
-        assert any("figshare.com/s/b390ba15b1eb5ce78a17" in x.get("uri","") for page in d for x in page.get_links())
+        record="https://figshare.com/s/b390ba15b1eb5ce78a17"
+        riskblend="https://arxiv.org/abs/2608.27704"
+        for uri in (record,riskblend):
+            pages=[p.number for p in d if uri in text[p.number]]
+            assert len(pages)==1,uri
+            page=d[pages[0]]
+            targets=[link["from"] for link in page.get_links() if link.get("uri")==uri]
+            assert any(rect.intersects(word) for rect in targets for word in page.search_for(uri)),uri
+        assert record in text[9] and sum(t.count("2608.27704") for t in text)==1
+        refs=" ".join(" ".join(text[start-1:]).split())
+        assert "10.1002/stvr.430" in refs and "(2012), 67–120." in refs
+        assert not any(w[4]=="[" for w in d[-1].get_text("words"))
+        assert all(n in refs for n in ("Lerouge","Betmont","Bres","Stepankevich","Bergès"))
+        # Check the actual float, even if the build host places it on an adjacent page.
+        table_page,=[p for p in d if "Table 3: Cutoff transfer" in text[p.number]]
+        words=table_page.get_text("words")
+        note=next(w for w in words if w[4]=="Note.")
+        header=next(w for w in words if w[4]=="Population")
+        assert note[1]>header[1] and abs(note[0]-header[0])<1.0
+        result.update(figshare_visible_and_clickable_page=10,transfer_table_page=table_page.number+1,
+                      transfer_note_left_aligned=True,riskblend_link_verified=True)
         result["references_begin"]=start
         result["bibtex_advisories"]=warnings
     else:
+        headings=[30,31,34,36]
+        for i in headings:
+            assert sum(bool(re.search(rf"^S{i}\. ",t,re.M)) for t in text)==1
+            assert not any(re.search(rf"^\${i}\. ",t,re.M) for t in text)
+        result["verified_section_prefixes"]=headings
         assert all(f"S{i}" in "".join(text) for i in range(1,37)) and all(f"H{i}" in "".join(text) for i in range(1,15))
     return result
 
