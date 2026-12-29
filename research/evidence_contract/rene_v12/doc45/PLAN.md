@@ -1,0 +1,3 @@
+# Exploratory transport check after the v12 analysis
+
+Reuse all 1,800 DocXPand fronts from S24, the published v4 Chinese/English recognizer in the control panel and the pinned v5 Latin Mobile model. Fix all rectangles, references, input checks, probes and the 20% tie-aware disagreement budget as in S25. Measure retrieved exact-match regressions with joint T4, incumbent native confidence, low incumbent CTC entropy and incumbent T4. Include all double errors. Check v5 against the previously released results. Rerank after dropping each layout in turn. Report any direction. Nine layouts and previously examined data support descriptive comparisons only. This does not add independent templates or validate physical IDs. Keep the original ZIP unchanged.
