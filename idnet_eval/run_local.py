@@ -8,7 +8,8 @@ import subprocess
 import sys
 import venv
 
-ROOT=Path(__file__).resolve().parents[1]
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent.parent if HERE.parent.name=='optional' else HERE.parent
 
 
 def main():
@@ -33,9 +34,9 @@ def main():
     run('-m','pip','check')
     run('revision13/tests.py')
     if a.preflight:
-        run('-c',"import sys; sys.path.insert(0,'idnet_eval'); import evaluate as e; f=e.catalog(); print('Types',len(f),'Archive bytes',sum(r['size'] for _,r in f.values()))")
+        run('-c',"import sys; sys.path.insert(0,sys.argv[1]); import evaluate as e; f=e.catalog(); print('Types',len(f),'Archive bytes',sum(r['size'] for _,r in f.values()))",str(HERE))
         return
-    run('idnet_eval/evaluate.py',str(work))
+    run(str(HERE/'evaluate.py'),str(work))
     report=work/'report.json'
     print('Report SHA-256',hashlib.sha256(report.read_bytes()).hexdigest())
 

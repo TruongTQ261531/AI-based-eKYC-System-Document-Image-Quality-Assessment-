@@ -7,7 +7,7 @@ Read Ekyc.pdf and supplementary_results_ekyc.pdf together. RELEASE_BOUNDARY.md d
 From a fresh extraction and a Python 3.12 environment, install the dependencies and run the verifier. No accounts or images are needed for the score replay.
 
 ~~~sh
-python -m pip install -r reviewer_artifact_v12/requirements.lock psutil
+python -m pip install -r reviewer_artifact_v12/requirements.lock psutil PyMuPDF
 python -B verify.py
 ~~~
 
@@ -30,9 +30,9 @@ python -B revision13/schedule.py "$PRIVATE" > "$PRIVATE/logs/schedule.jsonl"
 python -B revision13/ingest.py "$PRIVATE/logs" "$PRIVATE/new"
 ~~~
 
-The measurement commands measure different quantities and can run concurrently after preparation. The original clock measurements shared a CPU quota with other jobs. Do not expect the same times or pilot ratios. Use fresh log directories for a new run. Only resume the same interrupted job with identical inputs. For the comparison of newly generated observations, use a separate working copy. Replace the eight JSON files in revision13 of that copy with the collected files. Under the statistics environment run baselines.py, diagnostics.py and render.py with --write, in that order, from revision13. Compare the regenerated values with the frozen files. This working copy no longer matches the original archive manifest.
+The commands above reproduce the earlier, concurrent measurements. The schedule.jsonl file is retained for historical checks only. Use the separate serial protocol below for the S35 timing table. Do not expect the same times or pilot ratios. Use fresh log directories for a new run. Only resume the same interrupted job with identical inputs. For the comparison of newly generated observations, use a separate working copy. Replace the eight JSON files in revision13 of that copy with the collected files. Under the statistics environment run baselines.py and diagnostics.py with --write, in that order, from revision13. Use the extended replay steps below before rendering the new tables. Compare the regenerated values with the frozen files. This working copy no longer matches the original archive manifest.
 
-The paired DocXPand interventions use the first 32 hash-ordered test fields per layout, permuted in nine blocks. The independent second run checks the ordinary batch contrast. For MIDV, use the 96 fixed windows from the limited S21 roster. The geometry diagnostic in revision13/view_probe.py takes the MIDV cache, a Python executable with NumPy 2.4.6 and OpenCV 4.11.0.86, and another with the same NumPy and OpenCV 5.0.0.93. Its expected result is warp.json. No local filenames or OCR text are needed in a report. See audit_s21_human/agreement.json for the S21/S23 local aggregate and audit_s21_human/README.md for the private and public checks. The historical guide predates these returns. IDNet is an optional unexecuted protocol.
+The paired DocXPand interventions use the first 32 hash-ordered test fields per layout, permuted in nine blocks. The independent second run checks the ordinary batch contrast. For MIDV, use the 96 fixed windows from the limited S21 roster. The geometry diagnostic in revision13/view_probe.py takes the MIDV cache, a Python executable with NumPy 2.4.6 and OpenCV 4.11.0.86, and another with the same NumPy and OpenCV 5.0.0.93. Its expected result is warp.json. No local filenames or OCR text are needed in a report. See audit_s21_human/agreement.json for the S21/S23 local aggregate and audit_s21_human/README.md for the private and public checks. The historical guide predates these returns. The optional folder isolates a protocol outside the study. It contributes no results.
 
 ## Numeric appendices for S31, S33 and S34
 
@@ -57,6 +57,7 @@ Each row has a field index and entries for v5, Small and Medium. An entry contai
 
 ~~~sh
 python -B revision13/temperature.py --write
+python -B revision13/sensitivity.py --write
 python -B revision13/render.py --write
 ~~~
 
@@ -65,3 +66,34 @@ The script verifies all 49 original combinations per reader and field to absolut
 ## Reference history
 
 The offline window_check.py reads the archived initial and corrected S21 flags and the S23 flags. To verify the single test-reference change with authorized private inputs, run `python -B revision13/window_check.py PRIVATE_CACHE` where the original and corrected files are named labels.initial and labels. The first-file digest comes from the legacy image guide. The human-to-initial comparison follows from this difference and both local matches to the corrected sequence. Neither the private strings nor their original order are distributed.
+
+## Sequential reproduction of S32, S34 and S35
+
+Use the private DocXPand test directory prepared above with the pinned v5, Small and Medium binaries. Finish all other inference first. In a Linux image environment, set CORE to one allowed logical CPU. Start each command only after the preceding command has succeeded. Use new destinations outside the release.
+
+~~~sh
+taskset -c "$CORE" python -B revision13/sequential.py "$PRIVATE" "$PRIVATE/serial"
+taskset -c "$CORE" python -B revision13/small_t2.py "$PRIVATE" "$PRIVATE/depth.jsonl"
+python -B revision13/collect_live.py "$PRIVATE/serial" "$PRIVATE/depth.jsonl" "$PRIVATE/new_serial"
+~~~
+
+The S35 queue contains 503 v5/Medium disagreements. The recorded order follows three permutations with seed 13035. Each policy starts with fresh streams after eight warm-ups and 24 pilot reads per reader. Measurements use perf_counter and process_time in seconds. The logs in serial_runs.json contain the actual order, per-call pilot means (wall, CPU), timed seconds, v5 and Medium calls and every review weight. Only the cost-aware rule uses the observed ratio. Selection weights must match exactly. A new host can change the pilot ratio, calls and times. The medians and ranges in serial_summary.json are ordered median, minimum, maximum. serial_host.json excludes machine identifiers.
+
+The 476 v5/Small disagreements are a separate queue. small_depth.json records the additional T2 times and scores for each side. depth_summary.json reports their sums and the overlap with the archived v5 traces. The three-pair table uses the original common T2 prefix times contained in test.json, not these separately timed reads.
+
+In a scratch copy replace the three numeric observations in revision13 with the files in new_serial. Use the scientific environment. The following order assumes that the stored validation and temperature inputs already match the copy.
+
+~~~sh
+python -B revision13/temperature.py --write
+python -B revision13/sensitivity.py --write
+python -B revision13/live_checks.py --write
+python -B revision13/render.py --write
+~~~
+
+The sensitivity file includes retained and omitted-layout results, validation-only loss values, fixed and tuned fits, and a comparison of old block AP with expected AP for the historical S32 and S34 cells. Test-only omission keeps all nine-layout decisions frozen. The second omission refits using eight layouts and recomputes the test anchors. Scores and inference are retrospective.
+
+The release verifier checks regenerated LaTeX against the frozen files and compares rows and linked paragraphs against both supplied PDFs with PyMuPDF. Fresh readings do not regenerate the archived PDFs. For a new build, use the manuscript sources in the author checkout and rerun the PDF checks before packaging.
+
+## Optional private checks
+
+See audit_s21_human/calibration_12/README.md for the separate pending human panel and tools/NUMERIC_EXPORT.md for historical score recovery. Filled forms, keys, caches and source documents must stay private. Neither activity is required by the offline verifier.

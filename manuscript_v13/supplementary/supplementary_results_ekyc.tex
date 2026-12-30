@@ -10,7 +10,17 @@
 \onecolumn
 \pagestyle{plain}
 \begin{center}{\Large\bfseries Supplementary Results: Testing OCR Replacements on Identity Documents: Admission Errors and Fixed-Budget Review}\\[4pt]{\normalsize Anonymous Companion Tables (S1--S36) for EASE 2027 RENE Review}\end{center}\par
-\noindent S1--S4 document sampling and measurement. S5--S8 cover the primary contrast and statistical checks. S9--S12 compare review policies. S13--S14 state the limits of linkage and external validation. S15--S19 give detailed sensitivity results. Historical tables H1--H14 preserve the original numerical panels and map directly to the files with the same number prefixed by S in \texttt{reference/}. For example, H8 uses the original S8 cases. S20 adds historical checks. S21--S22 report control runs. S23--S26 use recovered model files. S27 audits the private refit and geometry. S28 checks crop replay. S29--S36 cover cross-version results, layout influence, calibration, costs and audit boundaries. M519-REUSE is the second mobile sample.
+\noindent S1--S36 connect the three research questions to the underlying measurements. Historical tables H1--H14 retain the original panels and correspond to S1--S14 in the archive's \texttt{reference/} directory. M519-REUSE denotes the second mobile sample.
+\begin{center}
+\begin{tabular}{@{}p{.285\linewidth}p{.225\linewidth}p{.435\linewidth}@{}}
+\toprule
+Review question & Main paper & Supplementary evidence\\\midrule
+\textbf{RQ1} Release gates and cutoff transfer & Fig.~1, Tables 2--3, Sec.~4.1 & S5--S7, S13, S16--S17, S27, S33, S33a, S33b, H1, H5, H8, H11\\
+\textbf{RQ2} Triage, baselines and cost & Figs.~2--4, Table 4, Secs.~4.2--4.4 & S8--S12, S14--S15, S18--S26, S28--S30, S32, S34, S34a, S35, H2--H4, H6--H7, H9--H10, H12--H14\\
+\textbf{RQ3} Infrastructure and audit limits & Secs.~4.5 and 6 & S1--S4, S21--S23, S27--S28, S31, S36\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \section*{Table S1. Study populations and reuse}
 \begin{center}\begin{tabular}{@{}lrrll@{}}\toprule
@@ -41,7 +51,7 @@ Outcome & Released input & Reproduction boundary\\\midrule
 Capture admissions & counts and ID multiplicities & private refit in S27, no public checkpoint scores\\
 Standalone headroom and queues & de-identified paired scores & public reranking and private crop replay (S28)\\
 Streaming hybrid & historical summaries & missing per-field scores and development ranks\\
-CPU measurements & historical aggregates & no host identifier or raw timing series\\
+Historical batch CPU & aggregate timings & no host log or raw timing series\\
 \bottomrule\end{tabular}\end{center}
 \section*{S4. Normalization and matching}
 Probes preserve case after Unicode NFC, trimming and collapsing whitespace. Mobile exact matches use annotated boxes. Studio evaluation parses dates and removes internal whitespace in identifier predictions. Studio boxes require an emitted value aligned to OCR tokens. Missing alignment cannot establish detection failure. Development uses v6 boxes only. Padding is 14\% of box height on mobile and 8\% in studio. Shared uses the v6 box at intersection over union $\ge0.55$. All includes unmatched detections. The additional boxes contributed two more v5 to v6 regressions and ten repairs. Excluding case-only differences from the six application cases leaves four. Neither exercise harmonizes preprocessing. Raw predictions, geometry and reference text are unavailable for a common rescoring pass.

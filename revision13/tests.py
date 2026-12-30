@@ -3,7 +3,7 @@ from baselines import *
 import unittest
 import tempfile
 from zipfile import ZipFile
-sys.path[:0]=[str(HERE.parent/'audit_s21_human'),str(HERE.parent/'idnet_eval')]
+sys.path[:0]=[str(HERE.parent/'audit_s21_human'),str(HERE.parent/'idnet_eval'),str(HERE.parent/'optional/idnet_eval')]
 import compute_iaa as iaa
 import check_agreement as audit
 from unittest.mock import patch
@@ -139,7 +139,7 @@ class Tests(unittest.TestCase):
 
     def test_precision_ties(self):
         a=metrics([1,0,1,0],[1,1,1,1])
-        self.assertEqual(a['ap'],.5)
+        self.assertAlmostEqual(a['ap'],49/72)
         self.assertEqual(a['hits'],[.5,.5,.5])
         self.assertIsNone(metrics([0,0],[1,0])['ap'])
 
@@ -251,6 +251,141 @@ class Tests(unittest.TestCase):
         d=read(HERE/'diagnostics.json')['scheduler']
         self.assertEqual([round(d[k]['median']) for k in ('cost','old','symmetric')],[1244,1536,1606])
         self.assertEqual([d[k]['calls'][0][1] for k in ('symmetric','cost')],[4358,3054])
+
+
+    def test_tie_expectation_exhaustive(self):
+        from itertools import permutations,product
+        y=np.array([0,1,1,0,1,0,0])
+        exact=[]
+        for a,b in product(permutations(range(3)),permutations(range(4,7))):
+            truth=y[list(a)+[3]+list(b)]
+            exact.append((truth.cumsum()/np.arange(1,8))@truth/truth.sum())
+        self.assertAlmostEqual(metrics(y,[3,3,3,2,1,1,1])['ap'],np.mean(exact),14)
+        self.assertIsNone(metrics([0,0],[1,1])['ap'])
+
+    def test_expected_ap_and_ordering(self):
+        s=read(HERE/'sensitivity.json')['ranking']
+        original=read(HERE/'comparisons.json')
+        for key,item in s.items():
+            for name,(previous,now) in item['aps'].items():
+                if name!='joint_t2':
+                    self.assertEqual(now,original[key]['test']['rules'][name]['ap'])
+        self.assertEqual([v['flips'] for v in s.values()],
+                         [[['t4','joint_geo']],[],[['joint_geo','joint_t4']]])
+
+    def test_feature_settings(self):
+        from sensitivity import PENALTIES,FEATURES
+        s=read(HERE/'sensitivity.json')['ranking']
+        self.assertEqual(FEATURES['4'],[0,3,8,9])
+        for key,v in s.items():
+            fits=v['fits']
+            self.assertEqual([x['rank'] for x in fits.values()],[10,10,4])
+            self.assertEqual(fits['10']['fixed']['hits'][1],fits['11']['fixed']['hits'][1])
+            for spec,x in fits.items():
+                self.assertEqual(x['selected'],PENALTIES[np.argmin(x['cv_losses'])])
+                self.assertEqual(round(x['epv']*int(spec)),dict(zip(NAMES,[105,33,47]))[key])
+
+    def test_no_test_label_in_tuning(self):
+        import sensitivity
+        groups=np.repeat(np.arange(9),4)
+        x=np.arange(36,dtype=float)[:,None]
+        y=np.tile([0,1,1,0],9)
+        seen=[]
+        def capture(a,b,c):
+            seen.append((c,set(groups)-set(groups[a[:,0].astype(int)])))
+            self.assertEqual(len(a),32)
+            return fit(a,b,c)
+        with patch.object(sensitivity,'fit',capture):
+            sensitivity.choose(x,y,groups)
+        self.assertEqual(seen,[(c,{g}) for c in sensitivity.PENALTIES for g in range(9)])
+
+    def test_eight_layout_rankings(self):
+        s=read(HERE/'sensitivity.json')['ranking']
+        for k,expected in zip(NAMES,[(329,83,66),(283,20,57),(309,48,62)]):
+            a=s[k]['eight']
+            self.assertEqual((a['q'],a['events'],a['budgets'][1]),expected)
+        r=s['5S']['eight']['rules']
+        self.assertEqual([r[k]['hits'][1] for k in ('conf','entropy','joint_t4','fusion','joint_geo')],
+                         [2,2,4,10,4.625])
+
+    def test_eight_layout_risk(self):
+        s=read(HERE/'sensitivity.json')['admission']
+        for k,expected in zip(('Small','Medium'),[2.22,1.71]):
+            for mode in ('test_only','both'):
+                a=s[k][mode]
+                self.assertEqual(len(a),11)
+                self.assertEqual(round(a['split_layout_error']['deff'],2),expected)
+                for rule,v in a.items():
+                    self.assertEqual(v['coverage'],v['n']/1600)
+                    if v['n']:self.assertAlmostEqual(v['risk'],v['errors']/v['n'],7)
+                    if rule.startswith('wide'):self.assertGreater(v['risk'],.05)
+
+    def test_combined_audit(self):
+        with tempfile.TemporaryDirectory() as work:
+            t,c=Path(work)/'test',Path(work)/'cal'
+            for p,indices,ids,suffix in [(t,range(12,48),iaa.IDS,''),(c,range(12),iaa.CAL_IDS,'_cal')]:
+                p.mkdir()
+                order=list(reversed(indices))
+                (p/'private_order.json').write_text(json.dumps(order))
+                for name in 'AB':
+                    (p/f'annotator_{name}{suffix}.csv').write_text(
+                        'blind_id,transcription\n'+''.join(f'{i},sample-{j}\n' for i,j in zip(ids,order)))
+            self.assertEqual(iaa.evaluate(t)['n'],36)
+            a=iaa.evaluate(t,calibration=c)
+            self.assertEqual(a['calibration']['n'],12)
+            self.assertEqual(a['combined']['n'],48)
+            self.assertEqual(a['combined']['A_to_B']['exact'],1.)
+            self.assertFalse(a['A_reference_exact_all'])
+            self.assertNotIn('sample-',json.dumps(a))
+            (c/'private_order.json').write_text(json.dumps([0]*12))
+            with self.assertRaises(ValueError):iaa.evaluate(t,calibration=c)
+
+    def test_numeric_only(self):
+        sys.path.insert(0,str(HERE.parent/'tools'))
+        import export_private_numeric_only as ex
+        for x in (True,{},'private/file.jpg',b'PNG',float('nan'),-1e-9,1.1,float('inf')):
+            with self.assertRaises(ValueError):ex.check_tree([[],[x]])
+        d=[1e-7]*106+[0.]*3182
+        self.assertEqual(ex.differences(d),[1e-7]*106)
+        self.assertEqual(ex.differences([[x,0.] for x in d]),[1e-7]*106)
+        for rows in (d[:-1],d+[1.],d[1:]+[0.],[[0.,1.]]+d[1:]):
+            with self.assertRaises(ValueError):ex.differences(rows)
+        panels=[[[] for _ in ex.READERS] for _ in ex.PANELS]
+        scores=[[[0.]*20+[cut]*40,[1.]*40] for cut in (0.8693748584397717,0.9018063934947688)]
+        self.assertEqual(ex.validate([scores,d[:106],panels]),0)
+        scores[1][0][20]=.9
+        with self.assertRaises(ValueError):ex.validate([scores,d[:106],panels])
+
+    def test_s35_protocol(self):
+        from sequential import orders,POLICIES
+        from live_checks import summarize
+        self.assertEqual(orders(),orders())
+        self.assertEqual(len(orders()),3)
+        for order in orders():
+            self.assertCountEqual(order,POLICIES)
+        self.assertEqual(summarize([1,9,2]),[2,1,9])
+        for obs in [[1,2],[1,0,2],[1,2,np.nan]]:
+            with self.assertRaises(AssertionError):summarize(obs)
+
+    def test_s35_reject_tamper(self):
+        from live_checks import benchmark
+        host=read(HERE/'serial_host.json')
+        runs=read(HERE/'serial_runs.json')
+        with self.assertRaises(AssertionError):benchmark(host,runs[:-1])
+        with self.assertRaises(AssertionError):benchmark(dict(host,lanes=2),runs)
+        runs[0]['weights'][0]+=.01
+        with self.assertRaises(AssertionError):benchmark(host,runs)
+        runs[0]['calls'][1]-=1
+        runs[0]['weights'][0]-=.01
+        with self.assertRaises(AssertionError):benchmark(host,runs)
+
+    def test_t2_coverage(self):
+        from live_checks import depth_report
+        small=read(HERE/'small_depth.json')
+        data=depth_report(small)
+        self.assertEqual(len(small),476)
+        self.assertTrue(all(0<=v['ap']<=1 for v in data['scores']['5S'].values()))
+        with self.assertRaises(AssertionError):depth_report(small[::-1])
 
 
 if __name__=='__main__':unittest.main()

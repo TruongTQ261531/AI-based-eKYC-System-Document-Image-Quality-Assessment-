@@ -25,6 +25,9 @@ def load_zip(payload):
         return {p:z.read(p) for p in z.namelist()}
 
 
+OLD_LABEL='M519-'+'PROSP'
+
+
 def legacy():
     raw=ORIGINAL.read_bytes()
     assert sha(raw)=='009ba8bb7e8b19a572f4c4737e944bab7beb8c458e4ea41b2c4c83d8fa4c4bd5'
@@ -32,7 +35,7 @@ def legacy():
     hist='reviewer_artifact_v12/historical.zip'
     inner=load_zip(outer[hist])
     def fix(b):
-        return b.replace(b'M519-PROSP',b'M519-REUSE')
+        return b.replace(OLD_LABEL.encode(),b'M519-REUSE')
     orig=dict(inner)
     for p,b in inner.items():
         if p.endswith('.gz'):
@@ -69,7 +72,7 @@ if __name__=='__main__' and '--legacy' in sys.argv:
 
 DEST=ROOT/'research/evidence_contract/rene_v13/artifact'
 NAME='reviewer_artifact_v13.zip'
-BLOCK=re.compile(r'(?i)truongtq|261531@|truong[ _.-]+t[ _.-]*q|/home/|/workspace/|/Users/|[a-z]:[\\/]Users[\\/]|file://|M519-PROSP|\bmain\.pdf|supplementary_results\.pdf|S1(?:–|--|-)S28')
+BLOCK=re.compile(r'(?i)truongtq|261531@|truong[ _.-]+t[ _.-]*q|/home/|/workspace/|/Users/|[a-z]:[\\/]Users[\\/]|file://'+'|'+OLD_LABEL+r'|\bmain\.pdf|supplementary_results\.pdf|S1(?:–|--|-)S28')
 
 
 def inspect(entries,level=0):
@@ -93,14 +96,47 @@ def inspect(entries,level=0):
     return n
 
 
+def check_sources():
+    # The published H6/H13 functions are the reference definition.
+    import ast
+    def definitions(path):
+        return {n.name:ast.dump(n,include_attributes=False) for n in ast.parse(path.read_text()).body
+                if isinstance(n,ast.FunctionDef) and n.name in {'rank','ap'}}
+    reference=ROOT/'research/evidence_contract/rene_acceptance_strengthening/analysis/queue.py'
+    actual=definitions(HERE/'stats13.py')
+    assert len(actual)==2 and actual==definitions(reference)
+    count=0
+    for folder in (PAPER,HERE,ROOT/'audit_s21_human',ROOT/'tools',ROOT/'idnet_eval'):
+        for p in folder.rglob('*'):
+            if p.suffix not in ('.tex','.bib','.md','.py','.json','.csv'):
+                continue
+            s=p.read_text(encoding='utf-8-sig')
+            # The release scanner and author-side PDF validator describe forbidden tokens.
+            if p.name in ('package.py','check_pdfs.py'):
+                s='\n'.join(x for x in s.splitlines() if not x.strip().startswith(('BLOCK=re.compile(', 'private = re.compile(')))
+            assert not BLOCK.search(s),p.name
+            count+=1
+    print('Source hygiene verified for',count,'files')
+
+
 def release():
     items=legacy()
     previous=load_zip((D/'artifact/anonymous_supplement.zip').read_bytes())
     for path in ('screening/dataset_eligibility_matrix.csv','screening/dataset_discovery_log.csv'):
         items[path]=previous[path]
     for source,sub in [(D/'doc45','doc45'),(ROOT/'audit_s21_human','audit_s21_human'),
-                       (ROOT/'idnet_eval','idnet_eval'),(HERE,'revision13')]:
+                       (ROOT/'idnet_eval','optional/idnet_eval'),
+                       (ROOT/'audit_s21_human/calibration_12','audit_s21_human/calibration_12'),
+                       (ROOT/'tools','tools'),(HERE,'revision13')]:
         for p in source.iterdir():
+            if sub=='tools' and p.name not in ('export_private_numeric_only.py','NUMERIC_EXPORT.md'):
+                continue
+            if sub=='audit_s21_human/calibration_12':
+                if p.name not in ('README.md','annotator_A_cal.csv','annotator_B_cal.csv'):continue
+                if p.suffix=='.csv':
+                    blank=['blind_id,transcription']+[f'C{i:02},' for i in range(1,13)]
+                    if p.read_text(encoding='utf-8-sig').splitlines()!=blank:
+                        raise ValueError('Refusing to release calibration responses')
             if sub == 'audit_s21_human':
                 if p.name not in {'README.md', 'grid.py', 'compute_iaa.py', 'check_agreement.py',
                                    'agreement.json', 'annotator_A.csv', 'annotator_B.csv'}:
@@ -112,7 +148,7 @@ def release():
             if p.suffix not in ('.py','.csv','.json','.tex','.md') or p.name=='package.py':continue
             name=p.name if source==HERE and p.name in ('README.md','verify.py','RELEASE_BOUNDARY.md') else sub+'/'+p.name
             items[name]=p.read_bytes()
-    for sub in ['generated/findings.tex','generated/tab2_transfer.tex','supplementary/extension.tex']:
+    for sub in ['generated/cost.tex','generated/findings.tex','generated/tab2_transfer.tex','supplementary/extension.tex']:
         items['paper/'+sub]=(PAPER/sub).read_bytes()
     for sub in ['Ekyc.pdf','supplementary/supplementary_results_ekyc.pdf']:
         items[Path(sub).name]=(PAPER/sub).read_bytes()
@@ -129,6 +165,7 @@ def release():
 
 if __name__=='__main__' and '--legacy' not in sys.argv:
     if not __debug__: raise RuntimeError('Enable assertions')
+    check_sources()
     if '--check' in sys.argv:
         raw=(DEST/NAME).read_bytes()
         assert (DEST/'SHA256SUMS').read_text()==sha(raw)+'  '+NAME+'\n'
@@ -142,6 +179,7 @@ if __name__=='__main__' and '--legacy' not in sys.argv:
             elif name.startswith('screening/'):
                 assert load_zip((D/'artifact/anonymous_supplement.zip').read_bytes())[name]==b
                 continue
+            elif name.startswith('optional/'):src=ROOT/name[len('optional/'):]
             elif '/' in name:src=ROOT/name
             elif name in ('README.md','verify.py','RELEASE_BOUNDARY.md'):src=HERE/name
             else:continue

@@ -1,6 +1,6 @@
 # Local IDNet evaluation
 
-Cloud access to https://zenodo.org/api/records/13852757 returned curl 56, CONNECT tunnel failed, response 403. No IDNet outcomes or combined population estimates are reported. Obtain authorization under the source terms before downloading. This job can use hundreds of GB. Use Python 3.12, the CPU dependencies in reviewer_artifact_v12/image_check/requirements.lock and curl. From the repository or extracted root run
+This optional protocol is outside the paper. Archive scale and access constraints ruled out a study run. Additional synthetic renderings cannot establish physical-document independence. No dataset or outcome is included. In the extracted reviewer archive the scripts are under optional/idnet_eval. The paths below refer to the author checkout. Obtain authorization under the source terms before downloading. This job can use hundreds of GB. Use Python 3.12, the CPU dependencies in reviewer_artifact_v12/image_check/requirements.lock and curl. From the repository root run
 
 ~~~sh
 python -B idnet_eval/evaluate.py ../idnet-private

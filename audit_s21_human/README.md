@@ -29,3 +29,5 @@ python -B audit_s21_human/compute_iaa.py NEW_PRIVATE_FOLDER PRIVATE_CACHE
 ~~~
 
 The script reports normalized exact agreement, whole-string Cohen's kappa and edit distance divided by total reference length in each direction. Kappa is undefined for perfect chance agreement and may add little information for unique identifiers. Disagreement flags stay local. Never upload the grid, order key or human strings. This full-cache workflow is also available for follow-up of any discrepancies.
+
+For the outstanding calibration identifiers, see [the 12-item blind protocol](calibration_12/README.md). The combined audit uses both independent order keys and the original full reference digest. The published 36-item result remains separate.

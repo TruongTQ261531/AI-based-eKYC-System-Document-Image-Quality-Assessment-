@@ -1,4 +1,4 @@
-"""Independent fixed-budget statistics. AP groups all exactly tied scores."""
+"""Independent fixed-budget statistics. Uniform permutations within score ties."""
 from pathlib import Path
 import json
 import sys
@@ -29,15 +29,30 @@ def save(name,d):
     return out
 
 
+def rank(score):
+    order = np.argsort(-score, kind="stable")
+    values = score[order]
+    return order, np.r_[0, np.flatnonzero(np.diff(values))+1]
+
+
+def ap(y, ranking):
+    """Exact expected AP under a uniform permutation within each tied block."""
+    order, starts = ranking
+    pos = np.add.reduceat(y[order], starts)
+    n = np.diff(np.r_[starts, len(y)])
+    before = np.cumsum(pos)-pos
+    slope = (pos-1)/np.maximum(n-1, 1)
+    offset = np.arange(len(y))-np.repeat(starts, n)
+    expected = np.repeat(pos/n, n)*(np.repeat(before+1, n)+np.repeat(slope, n)*offset)
+    return (expected/np.arange(1, len(y)+1)).sum()/y.sum()
+
+
 def metrics(y,x):
     y=np.asarray(y,int)
     x=np.asarray(x,float)
-    order=np.argsort(-x,kind='stable')
-    end=np.r_[np.where(np.diff(x[order]))[0],len(y)-1]
-    tp=y[order].cumsum()[end]
-    ap=tp/(end+1)@np.diff(np.r_[0,tp])/y.sum() if y.sum() else None
+    expected=ap(y,rank(x)) if y.sum() else None
     hits=[weights(x,max(1,round(len(x)*b/10)))@y for b in (1,2,3)]
-    return dict(ap=ap,hits=hits,recall=[i/y.sum() if y.sum() else None for i in hits])
+    return dict(ap=expected,hits=hits,recall=[i/y.sum() if y.sum() else None for i in hits])
 
 
 def census(rows):

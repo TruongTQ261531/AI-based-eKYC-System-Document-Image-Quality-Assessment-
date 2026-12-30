@@ -20,7 +20,10 @@ On the expanded S33 grid, both global and two-temperature fits exceeded the 5% e
 | Current manuscript | [Build guide](manuscript_v13/README.md) · [PDF checks](manuscript_v13/GATE_RECEIPT.json) |
 | Reproduction | [Replay guide](revision13/README.md) · [Release checksum](research/evidence_contract/rene_v13/artifact/SHA256SUMS) |
 | S21/S23 reference check | [36/36 matches](audit_s21_human/agreement.json) · [Protocol and verification](audit_s21_human/README.md) |
-| IDNet | [Optional local runner, no data acquired](idnet_eval/README.md) |
+| Human calibration panel | [Blind kit for the remaining 12](audit_s21_human/calibration_12/README.md) |
+| Historical numeric evidence | [Private export guide](tools/NUMERIC_EXPORT.md) |
+| Sensitivity checks | [Layout, AP and feature analyses](revision13/sensitivity.json) · [T2 scores](revision13/depth_summary.json) |
+| Sequential timing | [Three-round comparison](revision13/serial_summary.json) · [Recorded passes](revision13/serial_runs.json) |
 | Earlier v12 evidence | [Sealed release record](research/evidence_contract/rene_v12/FINAL_V12_STATUS.md) · [Protocol](research/evidence_contract/rene_v12/PROTOCOL.md) |
 | Separate external study | [XFUND protocol](reviewer_artifact_v13/PROTOCOL.md) · [Simulation design](reviewer_artifact_v13/DESIGN_STRESS.md) |
 

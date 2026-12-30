@@ -20,7 +20,7 @@ def arrays(rows,j):
     return q,x,y
 
 
-def fit(x,y):
+def fit(x,y,C=1.):
     assert 0<sum(y)<len(y)
     mean=x.mean(0)
     sd=x.std(0)
@@ -28,7 +28,7 @@ def fit(x,y):
     z=np.column_stack([np.ones(len(y)),(x-mean)/sd])
     def obj(b):
         l=z@b
-        return (np.logaddexp(0,l)-y*l).sum()+b[1:]@b[1:]/2,z.T@(expit(l)-y)+np.r_[0,b[1:]]
+        return (np.logaddexp(0,l)-y*l).sum()+b[1:]@b[1:]/(2*C),z.T@(expit(l)-y)+np.r_[0,b[1:]/C]
     opt=minimize(obj,np.zeros(z.shape[1]),jac=True,method='L-BFGS-B',options=dict(ftol=1e-12))
     assert opt.success
     return mean,sd,opt.x
@@ -150,8 +150,9 @@ def calibration(train,test,j,decisions=None):
     limits['pooled']=bound(traincand,target,1)
     masks['pooled']=cand>=limits['pooled']
     levels=[bound(traincand[u==z],target[u==z],len(set(u))) for z in sorted(set(u))]
-    assert set(g)==set(range(len(levels)))
-    masks['mondrian']=cand>=np.asarray(levels)[g]
+    by_group=dict(zip(sorted(set(u)),levels,strict=True))
+    assert set(g)<=set(u)
+    masks['mondrian']=cand>=np.array([by_group[z] for z in g])
     limits['mondrian']=levels
     masks['split_error']=conformal(traincand,target,cand)
     conditional=np.zeros(len(cand),bool)

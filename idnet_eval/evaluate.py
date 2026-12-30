@@ -4,6 +4,7 @@ from zipfile import ZipFile
 import os,sys,json,hashlib,re,urllib.request,shutil,subprocess
 from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
+if ROOT.name=='optional': ROOT=ROOT.parent
 sys.path.insert(0,str(ROOT/'revision13'))
 from valid import sha,BASE
 sys.path.insert(0,str(BASE/"src"))
@@ -186,7 +187,14 @@ def bootstrap(groups,y,x,draws):
         for pct in (1,2,3):
             k=np.maximum(1,np.rint(n[:,-1]*pct/10))
             vals.append((hits*np.clip((k[:,None]-n+freq)/np.maximum(freq,1),0,1)).sum(1)/den)
-        vals.append((tp/np.maximum(n,1)*hits).sum(1)/den)
+        # Sum the historical uniform-tie formula for each resampled block.
+        # Conditional on a hit, preceding positives are linear in offset.
+        H=np.r_[0.,np.cumsum(1./np.arange(1,int(n.max())+1))]
+        before=n-freq
+        harmonic=H[n]-H[before]
+        slope=(hits-1)/np.maximum(freq-1,1)
+        gains=(tp-hits+1)*harmonic+slope*(freq-(before+1)*harmonic)
+        vals.append((hits/np.maximum(freq,1)*gains).sum(1)/den)
         results.extend(np.stack(vals,axis=1))
     return np.array(results)
 

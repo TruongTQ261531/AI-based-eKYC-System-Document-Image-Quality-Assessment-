@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import pymupdf as fitz
 
 base = Path(__file__).resolve().parent
@@ -22,6 +23,10 @@ def inspect(stem, main):
     assert not re.search(r"undefined|Warning:|Missing character|Overfull \\hbox|^!", log, re.M)
     fonts = subprocess.check_output(["pdffonts",str(path)], text=True).splitlines()[2:]
     assert fonts and all(line.split()[-5]=="yes" for line in fonts)
+    info = subprocess.check_output(["pdfinfo",str(path)], text=True)
+    assert not re.search(r"^(Author|Creator|Producer):[ \t]*\S",info,re.M)
+    poppler=subprocess.check_output(["pdftotext","-layout",str(path),"-"],text=True)
+    assert "??" not in poppler and "M519-"+"PROSP" not in poppler
     d = fitz.open(path)
     assert not any(d.metadata[k] for k in ("author","creator","producer")) and d.embfile_count()==0
     text = []
@@ -50,7 +55,8 @@ def inspect(stem, main):
             assert not re.search("[a-z]{4}",text[start-1].split("References")[0].split("\n")[-2])
         record="https://figshare.com/s/b390ba15b1eb5ce78a17"
         riskblend="https://arxiv.org/abs/2608.27704"
-        for uri in (record,riskblend,"https://arxiv.org/abs/2407.20662"):
+        for uri in (record,riskblend,"https://github.com/PaddlePaddle/PaddleOCR",
+                    "https://github.com/QuickSign/docxpand/releases/tag/v1.0.0","https://arxiv.org/abs/2407.20662"):
             pages=[p.number for p in d if uri in text[p.number]]
             assert len(pages)==1,uri
             page=d[pages[0]]
@@ -60,6 +66,9 @@ def inspect(stem, main):
         refs=" ".join(" ".join(text[start-1:]).split())
         assert all(value in refs for value in ("Jun Wan","177–188","474–485","Amit Kalita",
             "Namith Nishal Raphael","Yubo Zhang","Yanjun Ma","10.1109/CVPR46437.2021.01407","arXiv:2407.20662"))
+        assert "10.36548/jiip.2026.4.014" in refs and "1620–1644" in refs
+        assert "OpenAI ChatGPT and Codex" in full_text and "GPT-6" not in full_text and "IDNet" not in full_text
+        assert "Table 4: Batch CPU seconds per field on 750 M519-REUSE fields." in full_text
         assert "10.1002/stvr.430" in refs and "(2012), 67–120." in refs
         assert not any(w[4]=="[" for w in d[-1].get_text("words"))
         assert all(n in refs for n in ("Lerouge","Betmont","Bres","Stepankevich","Bergès"))
@@ -69,6 +78,11 @@ def inspect(stem, main):
         note=next(w for w in words if w[4]=="Note.")
         header=next(w for w in words if w[4]=="Population")
         assert note[1]>header[1] and abs(note[0]-header[0])<1.0
+        rules=[x["rect"] for x in table_page.get_drawings() if x["rect"].width>300 and
+               x["rect"].height<2 and header[1]<x["rect"].y1<note[1]]
+        gap=note[1]-max(r.y1 for r in rules)
+        assert gap>2,gap
+        result["table3_note_gap_pt"]=round(gap,2)
         result.update(figshare_visible_and_clickable_page=10,transfer_table_page=table_page.number+1,
                       transfer_note_left_aligned=True,riskblend_link_verified=True)
         result["references_begin"]=start
@@ -80,8 +94,11 @@ def inspect(stem, main):
         assert "35/36" in full_text and "1,521 pairs" in full_text
         assert "S34_geometry.csv" in full_text and "S31_width.csv" in full_text
         result["s21_s23_aggregate_present"] = True
-        headings=[30,31,34,36]
+        assert all(q in text[0] for q in ("RQ1","RQ2","RQ3"))
+        headings=[27,28,30,31,34,36]
         for i in headings:
+            assert len(re.findall(rf"^\s*S{i}\. ",poppler,re.M))==1
+            assert not re.search(rf"^\s*[$]{i}\. ",poppler,re.M)
             assert sum(bool(re.search(rf"^S{i}\. ",t,re.M)) for t in text)==1
             assert not any(re.search(rf"^\${i}\. ",t,re.M) for t in text)
         result["verified_section_prefixes"]=headings
@@ -99,6 +116,9 @@ if __name__ == "__main__":
                    primary_cfp_checked=True,cfp_basis="Archived EASE 2027 RENE call, lines 324-372",
                    cfp_sha256="a2782dc29ccfb1c6dce2e24b36ed3507a26fd3dd6c14ea30224a6fa9d78cee60", paper=inspect("Ekyc",True),
                    supplement=inspect("supplementary/supplementary_results_ekyc",False))
+    sys.path.insert(0,str(base.parent/'revision13'))
+    from pdf_audit import verify
+    receipt['verified_table_rows']=verify()
     print(json.dumps(receipt,indent=2))
     if args.record:
         (base/"GATE_RECEIPT.json").write_text(json.dumps(receipt,indent=2)+"\n")

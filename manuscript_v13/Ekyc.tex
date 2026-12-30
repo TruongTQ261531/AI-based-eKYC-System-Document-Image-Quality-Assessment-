@@ -217,7 +217,7 @@ Fixed test-time augmentation (NA-TTA) uses five perturbations plus the null quer
 
 \subsection{Statistical Analysis}
 
-\paragraph{Ranking metrics.} We report AUROC for correctness and area under the risk--coverage curve (AURC) for selection. Historical AURC, average precision (AP) and recall average over uniform tie orderings. S32 groups tied scores for AP. At $b\%$, review $\max(1,\operatorname{round}(bN/100))$ of $N$ disagreements, rounding halves to even. The historical queue bootstrap resamples represented clusters and excludes draws without regressions.
+\paragraph{Ranking metrics.} We report AUROC for correctness and area under the risk--coverage curve (AURC) for selection. We average AURC, average precision (AP) and recall over uniform orderings within each score tie. At $b\%$, review $\max(1,\operatorname{round}(bN/100))$ of $N$ disagreements, rounding halves to even. The historical queue bootstrap resamples represented clusters and excludes draws without regressions.
 
 \paragraph{Uncertainty and multiplicity.} Conditional on the frozen cutoffs and sampled type mix, the locked threshold contrast uses a stratified cluster $t$ interval, with physical IDs clustered within document types. For each ID we averaged the two capture differences in erroneous admission. With $n_j$ IDs and variance $s_j^2$ of ID means in type $j$, we used variance $\sum_j(n_j/360)^2 s_j^2/n_j$ and $350$ degrees of freedom. The overall count alone does not identify these variances. We reconstruct them from archived per-type counts and ID multiplicities (Table~S17). A paired bootstrap within type ($10{,}000$ valid draws) checks sensitivity and provides descriptive intervals for secondary outcomes. For multi-reader analyses we resample whole clusters~\cite{field2007} and request $B{=}5{,}000$ whole-cluster draws (template clusters on M519; physical-ID clusters on M20; seed 20261215), except for blur normalization (3,000 requested and valid). We omit undefined draws. For valid paired draws, let $n_-$ count differences $\Delta\le0$ and $n_+$ count differences $\Delta\ge0$. The two-sided tail estimate is
 \begin{equation}
@@ -298,7 +298,7 @@ On M519-REUSE, Streaming Hybrid T4 improved AUROC by 1.00--4.32\,pp over confide
 \paragraph{Studio results.}
 On Shared, standalone T4 fell from the native v6 AUROC of 0.8614 to 0.6341 ($-22.73$\,pp, $p_H=0.0040$). Only 18 errors across 14 IDs support this contrast. Removing up to three error-bearing IDs or correcting any two errors preserved its sign in all 622 checks (S20). On All-1644 the loss was $-11.17$\,pp ($p_H=0.0020$). Dataset, extraction and capture conditions changed together (Figure~\ref{fig:regime}b, H4).
 
-A delete-one-cluster jackknife preserved both negative estimates. After Holm correction over five readers, neither cleared 0.05 (Shared $p_H=0.0696$, All-1644 $p_H=0.0775$). The adjusted decisions depend on the inference method (S18).
+A delete-one-cluster jackknife preserved both negative estimates. Neither passed Holm correction across five readers. The adjusted $p$ values were 0.0696 for Shared and 0.0775 for All-1644 (S18).
 
 The private replay preserved the negative gap on the same crops. Switching to v5 boxes changed no Shared correctness flags (S28).
 
@@ -397,7 +397,7 @@ Changing blur or geometry~\cite{grc,kalita2026dcf} can preserve a systematic dat
 When regressions are rare, improving recall may retrieve very few extra cases. Yet probing costs time on every disagreement. Just 12 of 327 mobile v5 to v6 disagreements were regressions. A ten-point recall gain would find 1.2 more in expectation. At 65 reviews, joint T4 found one more than incumbent T4 and one fewer than native confidence. The interval permits both benefit and harm. On DocXPand, even the cheaper five-view score retrieved fewer v5 to Medium regressions than low token entropy. The cost-aware scheduler preserves the yield of T4. It cannot improve that yield.
 
 \paragraph{Calibration changes who gets reviewed.}
-For Medium, the original global fit cut coverage from 53.89\% to 13.72\% as risk fell from 4.33\% to 4.05\%. With the finer grid, coverage rose to 57.50\% and risk to 9.28\%. Two-temperature risk fell from 10.31\% to 6.96\%. Both extended fits exceeded the 5\% target. Recheck admission risk and coverage together whenever the calibration grid changes (S33).
+For Medium, the original global fit cut coverage from 53.89\% to 13.72\% as risk fell from 4.33\% to 4.05\%. With the finer grid, coverage rose to 57.50\% and risk to 9.28\%. Two-temperature risk fell from 10.31\% to 6.96\%. Both extended fits exceeded the 5\% target. The overruns persisted without ID TD2 B, although the design effect for layout-conditional selection fell from 13.23 to 1.71 (S33a).
 
 \input{generated/tab3_latency.tex}
 
@@ -407,7 +407,7 @@ For Medium, the original global fit cut coverage from 53.89\% to 13.72\% as risk
 On 100 historical mobile fields, T2 reduced v5 mean latency from 353 to 203\,ms and v6 from 1,624 to 926\,ms relative to T4 (H12). T2 still cost $7.23\times$ and $8.08\times$ base recognition, respectively, excluding detection and image loading.
 
 \paragraph{Reducing review cost.}
-Bisection bounds let us skip a field once its best possible score falls strictly below the review boundary. Symmetric replay saved 3,660 of 13,078 calls (28.0\%, S26). Yet the live symmetric schedule took longer than incumbent-first and made more calls to the slower reader. Prioritizing refinements by potential gain per unit time reduced Medium calls from 4,358 to 3,054. Median elapsed times were 1,244.3\,s for cost-aware, 1,606.1\,s for symmetric and 1,535.8\,s for incumbent-first probing. All three preserved the exhaustive review weights (S35). These timings describe three runs per policy on a shared CPU.
+\input{generated/cost}
 
 \section{Threats to Validity}
 \label{sec:threats}
@@ -421,9 +421,9 @@ Mobile crops come from annotated quadrilaterals, so detection failures are absen
 \paragraph{Conclusion validity.}
 For historical queue comparisons, we resampled templates or physical IDs and withheld intervals when either class appeared in fewer than ten clusters. Events remained sparse even at that threshold. The exploratory fixed-budget intervals in Figure~\ref{fig:forest} are unadjusted. They neither establish equivalence nor inherit the multiplicity correction used for AP. The sample-size projection depends on the pilot's error concentration, and repeated guard decisions share predictions.
 
-\paragraph{External validity.} The mobile samples reuse all templates and 43.0\% of clips. Shared is nested in All-1644 and both overlap M20-CAP. DocXPand supplies different synthetic designs but reuses scenes within its own splits. No study validates physical-ID independence in deployment. The two timing environments and historical batch averages do not predict deployment latency.
+\paragraph{External validity.} The mobile samples reuse all templates and 43.0\% of clips. Shared is nested in All-1644 and both overlap M20-CAP. DocXPand supplies different synthetic designs but reuses scenes within its own splits. No study validates physical-ID independence in deployment. These CPU timings and historical batch averages cannot predict deployment latency.
 
-\paragraph{Reproducibility.} The replay matched 3,287 of 3,288 correctness flags. Historical development checkpoints, hybrid ranks and per-field timing traces are unavailable. Two independent annotators each matched all 36 test identifiers shared by S21 and S23 (S36). The check excluded 12 calibration identifiers.
+\paragraph{Reproducibility.} The replay matched 3,287 of 3,288 correctness flags. Historical development checkpoints, hybrid ranks and per-field timing traces are unavailable. Two independent annotators each matched all 36 test identifiers shared by S21 and S23 (S36). The 12 calibration identifiers await separate readings.
 
 \section{Implications for Software Engineering}
 \paragraph{Inspect changed values inside unchanged admissions.}
@@ -448,7 +448,7 @@ MIDV-500/2019~\cite{arlazarov2019midv500,bulatov2020midv2019}, MIDV-2020~\cite{b
 \mbox{\url{https://figshare.com/s/b390ba15b1eb5ce78a17}}.
 
 \paragraph{AI assistance.}
-The authors made the research decisions and take responsibility for the results and citations. OpenAI ChatGPT and Codex (GPT-6 in this revision) assisted with analysis code, checks and \LaTeX{}/TikZ formatting. Two independent annotators checked the AI-assisted test transcriptions (S36).
+The authors made the research decisions and take responsibility for the results and citations. OpenAI ChatGPT and Codex assisted with analysis code, checks and \LaTeX{}/TikZ formatting. Two independent annotators checked the AI-assisted test transcriptions (S36).
 
 % Activate the class's two-column bibliography balancing on the last page.
 \AddToHook{shipout/after}{\ifnum\value{page}=10\relax\ifdefined\balance\balance\fi\fi}

@@ -6,7 +6,7 @@
   "cfp_basis": "Archived EASE 2027 RENE call, lines 324-372",
   "cfp_sha256": "a2782dc29ccfb1c6dce2e24b36ed3507a26fd3dd6c14ea30224a6fa9d78cee60",
   "paper": {
-    "sha256": "49fea6fc9c02134076402050eff49ed75808c419d1ed25b115bd2088848acab2",
+    "sha256": "cf936f7d18490c0e0892f8b24418092da3e9cd05e7cf182345b4802fad54deb5",
     "pages": 11,
     "fonts_embedded": 38,
     "author_field_blank": true,
@@ -14,8 +14,9 @@
     "producer_field_blank": true,
     "overfull_hboxes": 0,
     "overfull_vbox_pt": [],
-    "underfull_boxes": 12,
+    "underfull_boxes": 13,
     "unresolved_citations": 0,
+    "table3_note_gap_pt": 4.42,
     "figshare_visible_and_clickable_page": 10,
     "transfer_table_page": 7,
     "transfer_note_left_aligned": true,
@@ -26,8 +27,8 @@
     ]
   },
   "supplement": {
-    "sha256": "1c518fed297f471b3201511cd5a37d2c2face9d1f2970255126e1f8aee99a810",
-    "pages": 39,
+    "sha256": "802be5f81f25a7cadecc72399662670abe08c7ce1ff2759f3fcff64db2d474ea",
+    "pages": 41,
     "fonts_embedded": 22,
     "author_field_blank": true,
     "creator_field_blank": true,
@@ -38,10 +39,24 @@
     "unresolved_citations": 0,
     "s21_s23_aggregate_present": true,
     "verified_section_prefixes": [
+      27,
+      28,
       30,
       31,
       34,
       36
     ]
+  },
+  "verified_table_rows": {
+    "S30": 23,
+    "S31": 12,
+    "S32": 23,
+    "S33": 16,
+    "S33a": 22,
+    "S33b": 24,
+    "S34": 20,
+    "S34a": 18,
+    "S35": 20,
+    "S36": 11
   }
 }

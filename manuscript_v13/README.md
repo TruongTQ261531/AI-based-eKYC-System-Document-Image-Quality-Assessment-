@@ -23,7 +23,7 @@ The release workflow verifies the committed ZIP against both PDF files before re
 
 ## Outstanding human actions
 
-Confirm the disclosure, submission rules and references against publisher records. S36 reports the [two independent readings](../audit_s21_human/README.md) for all 36 test identifiers shared by S21 and S23. Retain completed forms and their original order key privately. Only the author uploads the exact release to Figshare and verifies a fresh anonymous download. The IDNet runner is optional and has been tested on synthetic fixtures only.
+Confirm the disclosure, submission rules and references against publisher records. S36 reports the [two independent readings](../audit_s21_human/README.md) for all 36 test identifiers shared by S21 and S23. Retain completed forms and their original order key privately. Only the author uploads the exact release to Figshare and verifies a fresh anonymous download. Use the [blind calibration kit](../audit_s21_human/calibration_12/README.md) for the separate pending set of 12. See the [private export guide](../tools/NUMERIC_EXPORT.md) for the optional historical evidence check.
 
 ### Check the anonymous download
 
@@ -40,6 +40,6 @@ The check compares a separate copy against the release digest and tests ZIP inte
 See the [citation review by current PDF number](REFERENCE_CHECK.md) for sources, conflicts and remaining publisher checks.
 
 * DocXPand-25k author order and title agree in the [July 30 index](https://github.com/JasmineAIGC/ArXiv_CV_Papers_Daily/blob/a9bf76c26f5977bbf14303f034b4e5f6bf7b0b03/data/2024-07/2024-07-30.md) and a [second index](https://github.com/TTXS123OK/CVPapers/blob/3ef8eb28d74bcc0326a2b71cf2fb22a25896c9d0/cs.CV/2024/07/20240730.md#L299-L306).
-* The [accepted LOCUS manuscript](https://github.com/Shikhar2004-prog/LOCUS-OCR-Verification/tree/c0965b84048204a10807c712221c25f4fe1a1989/accepted_paper) supersedes the status in the root README. The authors confirm acceptance in Journal of Innovative Image Processing. Its final issue, pages and DOI have not been verified.
+* The [accepted LOCUS manuscript](https://github.com/Shikhar2004-prog/LOCUS-OCR-Verification/tree/c0965b84048204a10807c712221c25f4fe1a1989/accepted_paper) supersedes the status in the root README. The authors confirm acceptance in Journal of Innovative Image Processing. For the final volume, issue, pages and DOI, the bibliography uses author-supplied publication metadata. The DOI resolver was unavailable.
 * The [Read-Alike Test citation](https://github.com/Hajime-Institute/read-alike-test/blob/feaf8ffdc66ab8fd14e493847d47d754ece83381/README.md#L306-L312) reports submission to IJDAR and review in progress.
 * The RiskBlend reference links the arXiv preprint once. Its [software repository](https://github.com/ST-Lab-Srinivasan/ML-Regression-Test-Prioritization) gives provisional proceedings metadata. Confirm the final CASCON record, including pagination, before submission.

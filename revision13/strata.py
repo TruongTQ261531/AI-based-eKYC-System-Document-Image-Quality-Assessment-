@@ -48,7 +48,7 @@ Population & Rule & Empty / 3 & Mean cov. (\%) & Excess (pp) & Empty / 3 & Mean 
 """+'\n\\addlinespace\n'.join('\n'.join(rows[i:i+2]) for i in range(0,8,2))+r"""
 \bottomrule
 \end{tabular*}
-\par\smallskip
+\par\medskip
 {\raggedright\footnotesize\noindent\textit{Note.} Guarded aligns scores and applies the T4 stop. H5 gives the historical average over ten directions.\par}
 \end{table*}
 """
