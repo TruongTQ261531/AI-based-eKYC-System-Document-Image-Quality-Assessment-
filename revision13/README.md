@@ -92,8 +92,53 @@ python -B revision13/render.py --write
 
 The sensitivity file includes retained and omitted-layout results, validation-only loss values, fixed and tuned fits, and a comparison of old block AP with expected AP for the historical S32 and S34 cells. Test-only omission keeps all nine-layout decisions frozen. The second omission refits using eight layouts and recomputes the test anchors. Scores and inference are retrospective.
 
-The release verifier checks regenerated LaTeX against the frozen files and compares rows and linked paragraphs against both supplied PDFs with PyMuPDF. Fresh readings do not regenerate the archived PDFs. For a new build, use the manuscript sources in the author checkout and rerun the PDF checks before packaging.
+The release verifier checks regenerated LaTeX against the frozen files and compares rows and linked paragraphs against both supplied PDFs with PyMuPDF. Fresh readings do not regenerate the archived PDFs. For a new build use the anonymous review sources below.
+
+## Reproduce the additional release checks
+
+Run the root verifier first. It checks the numeric input hashes, refits both 80% thresholds, regenerates the hybrid ranks, verifies the fixed-budget and disjoint controls and checks the new PDF tables. The inner archive predates the numeric return. Its earlier comments on unavailable development arrays are superseded by S27 and S36a.
+
+| Input in revision13 | Computation |
+| --- | --- |
+| numeric_only.json | Two sorted capture panels per reader, an empty distance list and ten sets of development CDF inputs. tools/NUMERIC_EXPORT.md specifies every position. refit.py regenerates midv_ranks.csv and the delete-one-cluster inference. Ordinals follow the filtered score file within each panel and reader. |
+| scene_groups.json | Two lists in valid and test order. Each integer represents a scene equality class. release_stats.py excludes every shared test scene and the held-out layout, then refits the fusion models and calibration rules. |
+| dev.json and probes.json | Validation confidence, T2/T4, call totals and durations for v5 and Medium. For test, per-reader base confidence, null indicator, edit distances and transformed-view confidence. probe_analysis.py reconstructs bisection from fixed grids and writes field_ranks.csv. The validation and test indices in each CSV row refer to separate rosters. |
+| passport.json | Pairs of visible-window and MRZ results in image and reader order. Columns are view index, reader index, exact, normalized, usable line, valid digit, visible agreement under the gate, and agreement with corrected reference under the gate. |
+
+Optional recognition uses the same two private caches as the earlier runs. Work in a scratch copy and a fresh output directory. Both split loaders validate archive and image digests. The MIDV cache must contain the pinned reference file. The view rows start with 72 alternating photo/scan windows and continue with all 1,800 test fields. The two readers are v5 then Medium. The first 16 samples per axis increase by 1/16. Two further samples give severities 1/3 and 2/3. For both five-view controls each pair contains normalized edit distance and confidence. Durations are acquisition diagnostics under shared load and are excluded from the policy benchmark.
+
+~~~sh
+mkdir "$PRIVATE/controls"
+python -B revision13/passport_run.py "$PRIVATE" "$MIDV" "$PRIVATE/controls/passport.json"
+python -B revision13/development_run.py "$PRIVATE" "$PRIVATE/controls"
+python -B revision13/probe_run.py "$PRIVATE" "$MIDV" "$PRIVATE/controls/probes.jsonl"
+~~~
+
+In the statistics environment of the scratch copy, regeneration will replace its frozen numeric traces. Ingestion checks the new scene grouping and passport outcome bits against the archive. Never put the private cache, filled forms, labels or images into a release.
+
+~~~sh
+python -B revision13/probe_analysis.py --ingest "$PRIVATE/controls" --write
+python -B revision13/release_stats.py --write
+python -B revision13/refit.py --write
+python -B revision13/release_tables.py --write
+~~~
+
+## Compile both PDFs from the anonymous sources
+
+These sources include the generated tables and TikZ coordinates. Compilation alone checks typesetting. Use verify.py for numeric replay. TeX Live needs acmart, latexmk, the TeX fonts and TikZ. Work from the root of the extracted artifact. The reference build used pdfTeX 1.40.26, LaTeX2e 2024-11-01 patch 2 and acmart 2.12. The fixed build timestamp below makes both PDF checksums reproducible on that toolchain. Other TeX distributions may change the PDF bytes.
+
+~~~sh
+export SOURCE_DATE_EPOCH=1798243200 FORCE_SOURCE_DATE=1
+cd paper
+for name in workflow ranking forest yield paired_headroom_figure; do
+  (cd figures && pdflatex -interaction=batchmode -halt-on-error "$name.tex") || exit 1
+done
+latexmk -pdf -interaction=nonstopmode -halt-on-error Ekyc.tex
+(cd supplementary && latexmk -pdf -interaction=nonstopmode -halt-on-error supplementary_results_ekyc.tex)
+cmp Ekyc.pdf ../Ekyc.pdf
+cmp supplementary/supplementary_results_ekyc.pdf ../supplementary_results_ekyc.pdf
+~~~
 
 ## Optional private checks
 
-See audit_s21_human/calibration_12/README.md for the separate pending human panel and tools/NUMERIC_EXPORT.md for historical score recovery. Filled forms, keys, caches and source documents must stay private. Neither activity is required by the offline verifier.
+See audit_s21_human/calibration_12/README.md for the separate calibration protocol and tools/NUMERIC_EXPORT.md for historical score recovery. Filled forms, keys, caches and source documents must stay private. Neither activity is required by the offline verifier.

@@ -249,19 +249,19 @@ def limits():
     page('S36. From a reported number to a reproducible check',
          r'\textbf{Two levels of verification.} The offline verifier recalculates statistics from numeric observations and reruns the selection algorithms on recorded probe traces. Fresh inference additionally requires the fixed model bytes and permitted datasets. For private numeric recovery, see \texttt{tools/NUMERIC\_EXPORT.md}. No private scores have been inferred from aggregates.')
     table('lll','Scope & Available check & What remains outside that check',[
-        ['Admissions','Reconstruct totals and stratified intervals','Missing 200 development and pilot confidences'],
-        ['Hybrid ranking','Inspect archived contrasts','Missing development ranks and empirical CDFs'],
+        ['Admissions','Refit both cutoffs from 200 means','Raw checkpoints remain local'],
+        ['Hybrid ranking','Refit CDFs and check 20 contrasts','Input provenance depends on local extraction'],
         ['Batch latency','Check aggregate arithmetic','No original host log or individual traces'],
         ['S21, S23','Check the aggregate or score private returns','Individual readings and order key are private'],
         ['S27, S28','Audit returned counts, hashes and control transform','Original batches and 106 T4 distances missing'],
         ['S29, S30','Recompute each deletion and interval','No independent physical-document population'],
-        ['S31--S34','Recompute padding, fit, risk and retrieval summaries','Known test layouts and partly shared scenes'],
+        ['S31--S34','Recompute padding, fit, risk and retrieval summaries','Disjoint sensitivity reuses known test rows'],
         ['S35','Replay bounds, calls and selection weights','Clock times depend on host load']])
     audit = read(ROOT/'audit_s21_human/agreement.json')
     a = audit['A_to_B']
     n = audit['n']
     assert audit['A_reference_exact_all'] and audit['B_reference_exact_all']
-    par(r'\textbf{Human check of the S21 and S23 references.} The two experiments share one set of mock identifiers. Two human annotators independently transcribed each identifier once from a photo and scan shown together in randomized row order. Each finalized all responses before seeing the other annotator’s answers, OCR predictions or historical references. The separate kit in \texttt{audit\_s21\_human/calibration\_12/} covers 12 calibration identifiers. These readings are pending. We normalized Unicode to NFC and collapsed whitespace while retaining case and punctuation. '
+    par(r'\textbf{Human check of the S21 and S23 references.} The two experiments share one set of mock identifiers. Two human annotators independently transcribed each identifier once from a photo and scan shown together in randomized row order. Each finalized all responses before seeing the other annotator’s answers, OCR predictions or historical references. The separate kit in \texttt{audit\_s21\_human/calibration\_12/} covers 12 calibration identifiers. Completion of that round was reported separately. Its aggregate was unavailable for verification, so the agreement statistics below cover only the test set. We normalized Unicode to NFC and collapsed whitespace while retaining case and punctuation. '
         +rf"The two returns agreed on {n-a['different']}/{n} test identifiers (whole-string Cohen's $\kappa={a['kappa']:.2f}$, character error rate {a['cer']:.2f}). "
         +r'The character error rate divides total edit distance by the character count in form A. All 36 identifiers were distinct, so we emphasize exact matches over $\kappa$.')
     par(r'\textbf{Reference comparison.} Both returns matched the ordered SHA-256 digest of the corrected test references. Comparing the two pinned reference files shows that the initial AI transcription differed from the corrected one on one test identifier. The single difference per annotator against that first version follows from these checks. Exact agreement refers to normalized strings. Raw keystrokes were not compared.')
@@ -291,12 +291,12 @@ def findings(out,d):
     z=sum(d[s][k]['residual']['changed'] for s in ['wide_midv','wide_doc'] for k in ['5','M'])
     assert z==0
     return (r'\paragraph{Size, calibration and ranking.} '
-      +f"Small read {a['new']:,} of 1,800 fields correctly and broke {a['events']} v5 readings. Its decoder still has 18,710 classes versus 504 for v5. At 20\\%, joint T2 found {joint['hits'][1]:g} of these regressions, joint T4 found {a['rules']['joint_t4']['hits'][1]:g} and low entropy found {a['rules']['entropy']['hits'][1]:g} (S32). "
-      +f"For Medium, the RiskBlend adaptation found {r['fusion']['hits'][1]:g} of 49 regressions, its tuned four-feature variant {compact['hits'][1]:g} and five-view geometric consensus {r['joint_geo']['hits'][1]:g} (S34, S34a). "
-      +f"Raw transfer and the original global and two-temperature fits gave {policy('raw')}, {policy('temp')} and {policy('step')}, respectively (errors/admissions, S33). "
+      +f"Small read {a['new']:,} of 1,800 fields correctly and broke {a['events']} v5 readings. Its decoder still has 18,710 classes versus 504 for v5. At 20\\%, joint T2 found {joint['hits'][1]:g} of these regressions, joint T4 found {a['rules']['joint_t4']['hits'][1]:g} and low entropy found {a['rules']['entropy']['hits'][1]:g}. "
+      +f"For Medium, the RiskBlend adaptation found {r['fusion']['hits'][1]:g} of 49 regressions, its tuned four-feature variant {compact['hits'][1]:g} and five-view geometric consensus {r['joint_geo']['hits'][1]:g}. "
+      +f"Raw transfer and the coarse global and two-temperature fits gave {policy('raw')}, {policy('temp')} and {policy('step')}, respectively (errors/admissions, S33). "
       +wide_result()+'\n\n'
       +r'\paragraph{Time at fixed yield.} '
-      +f"At the H12 cost ratio, symmetric probing costs {d['h12']['online']['extra_pct']:.1f}\\% more than incumbent-first despite using fewer calls. "
+      +f"At the mobile cost ratio, symmetric probing costs {d['h12']['online']['extra_pct']:.1f}\\% more than incumbent-first despite using fewer calls. "
       +r'With one OCR lane, median elapsed seconds over three rounds were '
       +', '.join(f(m[k]['wall'][0],1) for k in POLICY)
       +r' for exhaustive, incumbent-first, symmetric and cost-aware probing. All 12 passes matched all 503 exhaustive weights (S35).'+'\n')

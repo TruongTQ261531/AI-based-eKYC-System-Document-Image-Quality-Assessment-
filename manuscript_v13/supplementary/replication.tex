@@ -56,7 +56,7 @@ Scan & Detector & 10/12 & 36 & 36 & 0 & 34 & 28\\\bottomrule
 \par\noindent The trace schedule uses 692 more v6 calls but 1,557 fewer v5 calls than the incumbent-first schedule. Its call-count advantage over that comparator disappears in a linear cost model if a v6 call costs more than $1557/692=2.25$ v5 calls. The corresponding online crossover is $1533/614\approx 2.50$. Both save calls on each reader relative to exhaustive evaluation.
 
 \clearpage
-\section*{S27. Private refit and capture-to-crop linkage}
+\section*{S27. Refitting the admission cutoffs and linking captures to crops}
 \noindent\textbf{What the operator recovered.} The operator ran the archived recovery script against a private checkout. We checked ZIP integrity, the receipt digest, the reported script digest against its source and the reported G13 digest against the locked specification. All three recognition assets matched. This is a consistency check of an operator report. The public input omits raw checkpoints, images, text and private linkage keys.
 
 \par\noindent\textbf{Refit.} For each reader the script checked the ordered checkpoint hash chains for both development panels. It averaged token confidence within a capture, using zero for empty output. Among observed cutoffs it minimized the distance from 80\% coverage under the inclusive rule, preferring fewer admissions in a tie. Only after fitting did it check agreement with the locked cutoffs.
@@ -68,7 +68,7 @@ v5 Latin Mobile & 60 & 40 & 0.8693748584397717 & 80/100 & 1\\
 v6 Medium & 60 & 40 & 0.9018063934947688 & 80/100 & 1\\\bottomrule
 \end{tabular}
 \end{center}
-\noindent These are 200 reader checkpoints on 100 captures. The refit applies to the two document cutoffs. It does not recover development ranks for streaming hybrid scores or per-call timings.
+\noindent The reviewer can repeat this fit from 200 sorted means on 100 captures in \texttt{revision13/numeric\_only.json}. S36a checks the separate streaming distributions. The released means do not reveal which capture had a given score.
 
 \par\noindent\textbf{Outcome-blind keys in a retrospective audit.} The operator froze a manifest for both readers across 1,944 eligible fields on 720 captures before reading outcomes in the join. The mapping uses roster position, document identity and type, modality, role, box ownership and cache index. Of 3,888 reader--field positions, 3,136 had one match and 752 had none. The cache indices were checked for complete positional alignment. The original outcomes were already known to the study team.
 

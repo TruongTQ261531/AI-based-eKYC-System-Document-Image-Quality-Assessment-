@@ -9,7 +9,9 @@ The author maintains the private Figshare record. The public repository contains
 Use the pinned scientific environment in reviewer_artifact_v12/requirements.lock, Python 3.12, PyMuPDF, Poppler, TeX Live with acmart, latexmk and TikZ. Run from the checkout root.
 
 ~~~sh
+export SOURCE_DATE_EPOCH=1798243200 FORCE_SOURCE_DATE=1
 python revision13/render.py
+python revision13/release_tables.py
 cd manuscript_v13
 python update_tables.py
 python figures/draw.py --build

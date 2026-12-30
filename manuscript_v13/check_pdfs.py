@@ -47,6 +47,8 @@ def inspect(stem, main):
     full_text = " ".join(" ".join(text).split())
     if main:
         assert "all 36 test identifiers shared by S21 and S23" in full_text
+        assert full_text.index("OpenAI ChatGPT and Codex")<full_text.index("4.1 Replacement")
+        assert 'private refit' not in full_text.lower() and 'original study' not in full_text.lower()
         assert "Anonymous" in text[0]
         start = next(i+1 for i,t in enumerate(text) if "\nReferences\n" in t)
         assert 11<=len(d)<=12 and 10<=start<=11 and len(d)-start<2 and "[42]" in "".join(text)
@@ -66,6 +68,9 @@ def inspect(stem, main):
         refs=" ".join(" ".join(text[start-1:]).split())
         assert all(value in refs for value in ("Jun Wan","177–188","474–485","Amit Kalita",
             "Namith Nishal Raphael","Yubo Zhang","Yanjun Ma","10.1109/CVPR46437.2021.01407","arXiv:2407.20662"))
+        for doi in ('10.1109/TSE.2024.3350019','10.1145/3213846.3229503',
+                    '10.1109/ICSE43902.2021.00046','10.1145/3533767.3534375'):
+            assert doi in refs.replace(" ",""),doi
         assert "10.36548/jiip.2026.4.014" in refs and "1620–1644" in refs
         assert "OpenAI ChatGPT and Codex" in full_text and "GPT-6" not in full_text and "IDNet" not in full_text
         assert "Table 4: Batch CPU seconds per field on 750 M519-REUSE fields." in full_text

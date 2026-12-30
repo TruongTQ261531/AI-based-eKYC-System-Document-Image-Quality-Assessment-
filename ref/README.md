@@ -1,6 +1,6 @@
 # Recovery index
 
-The [last complete author checkout](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/db0495d84c40552dd532087a823d72fca1bbd576) preserves the source trees, old papers, evidence, protocols and CI configuration as they stood before this cleanup. The current [paper](../manuscript_v13/Ekyc.pdf), [supplement](../manuscript_v13/supplementary/supplementary_results_ekyc.pdf) and [v13 reviewer ZIP](../research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip) retain their original paths and contents.
+The [last complete author checkout](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/db0495d84c40552dd532087a823d72fca1bbd576) preserves the source trees, old papers, evidence, protocols and CI configuration as they stood before this cleanup. The current [paper](../manuscript_v13/Ekyc.pdf), [supplement](../manuscript_v13/supplementary/supplementary_results_ekyc.pdf) and [v13 reviewer ZIP](../research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip) retain their original paths. The [previous reviewer archive and PDFs](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/167f362623fb78d600b73b0b741e96d8d22d81af) remain recoverable by commit.
 
 ## Restore an earlier checkout
 
@@ -47,7 +47,7 @@ baba0989c9a09a95df9529af4103a91027a376b83599dfe801659e11cb93afba  research/evide
 f36605c09f9f7b62643343781fabb72bc15b0c93147a67bafcbfa2e910895e80  research/evidence_contract/rene_v12/artifact/anonymous_supplement.zip
 009ba8bb7e8b19a572f4c4737e944bab7beb8c458e4ea41b2c4c83d8fa4c4bd5  research/evidence_contract/rene_v12/artifact/reviewer_artifact_v12.zip
 49b586009bc45abacae9f11e886261838c8342b5dfae2b22d59648724d17824b  research/evidence_contract/rene_v12/local/Desktop12.zip
-512bceb244a157c7a46e05e7647e6956c7d6b402cab3fbcd7faa1f972a7c9049  research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip
+6e2282479d73db051c8796419033952f8fdb2e4f9f308147e11a6bf235117fa5  research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip
 da078780ee77075279d9045b8ba2cebfeb41acb6c159fb10f6be987c0fdfda1f  research/evidence_contract/rene_v9/reproducibility/reviewer_artifact_v9.zip
 ~~~
 

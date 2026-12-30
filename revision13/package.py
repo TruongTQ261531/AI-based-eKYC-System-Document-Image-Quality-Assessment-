@@ -182,8 +182,10 @@ def release():
             if p.suffix not in ('.py','.csv','.json','.tex','.md') or p.name=='package.py':continue
             name=p.name if source==HERE and p.name in ('README.md','verify.py','RELEASE_BOUNDARY.md') else sub+'/'+p.name
             items[name]=p.read_bytes()
-    for sub in ['generated/cost.tex','generated/findings.tex','generated/tab2_transfer.tex','supplementary/extension.tex']:
-        items['paper/'+sub]=(PAPER/sub).read_bytes()
+    # Include the complete review sources. No local auxiliary logs or author guides.
+    for pattern in ['*.tex','references.bib','generated/*.tex','figures/*.tex','supplementary/*.tex']:
+        for path in sorted(PAPER.glob(pattern)):
+            items['paper/'+path.relative_to(PAPER).as_posix()]=path.read_bytes()
     for sub in ['Ekyc.pdf','supplementary/supplementary_results_ekyc.pdf']:
         items[Path(sub).name]=(PAPER/sub).read_bytes()
     items['SHA256SUMS']=''.join(sha(b)+'  '+k+'\n' for k,b in sorted(items.items())).encode()

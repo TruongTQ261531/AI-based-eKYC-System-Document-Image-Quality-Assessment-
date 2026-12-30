@@ -8,9 +8,11 @@ How often does an OCR upgrade change a correct value while the application still
 
 The study compares OCR readers on MIDV-500/2019, MIDV-2020 and DocXPand-25k. It examines admission thresholds, regression detection and the cost of reviewing changed predictions.
 
-* **Check values even when the decision stays the same.** Six previously correct values became incorrect while the application continued to accept the capture.
+* **Check values even when the decision stays the same.** Four new errors on accepted captures remained after excluding two case-only differences.
 * **Compare rankings on the intended workload.** At a 20% review budget, joint optical probing found 28 of 35 regressions on the mobile v4 to v5 queue. Confidence found 12. On the synthetic queue the order reversed, with 26 versus 44 of 84. [Layout sensitivity](revision13/layouts.json)
 * **Measure cost by reader.** On 503 synthetic disagreements, cost-aware scheduling preserved all review weights and reduced median elapsed time by 19.2% relative to incumbent-first across three sequential rounds. [Timings](revision13/serial_summary.json)
+* **Hold review counts fixed.** On v5 to Medium, joint T4 and confidence found 25 and 26 regressions at 101 inspections with or without the influential layout. [Matched budgets and disjoint fits](revision13/release_stats.json)
+* **Refit both cutoffs.** The [numeric return](revision13/numeric_only.json) includes 200 confidence values and ten development distribution sets. [Replay](revision13/refit.py) reconstructs both cutoffs and all 20 hybrid AUROC contrasts. The 106 individual replay differences remain unavailable.
 
 The mobile panels share templates and clips. The synthetic layouts provide a separate sensitivity check. Independent validation on unseen physical documents remains open.
 

@@ -30,8 +30,9 @@ def verify():
     pages=[flat(t) for t in extra]
     count={}
     section=None
-    for line in (PAPER/'supplementary/extension.tex').read_text().splitlines():
-        title=re.search(r'section\*\{(S\d+[ab]?)\.',line)
+    for line in (text for name in ('extension','release_checks')
+                 for text in (PAPER/'supplementary'/(name+'.tex')).read_text().splitlines()):
+        title=re.search(r'section\*\{(S\d+[abc]?)\.',line)
         if title:
             section=title[1]
             count[section]=0
@@ -40,8 +41,8 @@ def verify():
         row=latex(line[:-2])
         assert row in pages[page],(section,row)
         count[section]+=1
-    assert all(count.get(k,0)>0 for k in ('S30','S31','S32','S33','S33a','S33b','S34','S34a','S35','S36'))
-    for name in ('findings','cost'):
+    assert all(count.get(k,0)>0 for k in ('S30','S31','S32','S33','S33a','S33b','S34','S34a','S35','S36','S30a','S33c','S36a','S36b','S32a','S32b','S36c'))
+    for name in ('findings','cost','probes'):
         s=(PAPER/'generated'/(name+'.tex')).read_text()
         for line in s.splitlines():
             segment=re.sub(r'^\\paragraph\{.*?\} ','',line)
@@ -51,7 +52,7 @@ def verify():
             assert expected in flat(body).replace('-',''),(name,expected)
     for expected in ('+18.71','+22.66','13.23 to 1.71','9.28%','6.96%','0.0696','0.0775'):
         assert flat(expected) in flat(body) and flat(expected.rstrip('%')) in flat(''.join(extra)),expected
-    print('Verified PDF table rows',sum(count.values()),count,'and both linked main-text blocks')
+    print('Verified PDF table rows',sum(count.values()),count,'and all linked main-text blocks')
     return count
 
 

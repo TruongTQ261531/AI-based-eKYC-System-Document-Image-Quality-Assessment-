@@ -49,6 +49,6 @@ Population & Rule & Empty / 3 & Mean cov. (\%) & Excess (pp) & Empty / 3 & Mean 
 \bottomrule
 \end{tabular*}
 \par\medskip
-{\raggedright\footnotesize\noindent\textit{Note.} Guarded aligns scores and applies the T4 stop. H5 gives the historical average over ten directions.\par}
+{\raggedright\footnotesize\noindent\textit{Note.} Guarded aligns scores and applies the T4 stop. Each average gives equal weight to the three upgrades.\par}
 \end{table*}
 """

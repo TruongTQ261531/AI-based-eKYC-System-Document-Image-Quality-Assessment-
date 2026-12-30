@@ -40,6 +40,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-extra texlive-fonts-recommended texlive-publishers texlive-science texlive-plain-generic poppler-utils
           python -m pip install -r reviewer_artifact_v12/requirements.lock PyMuPDF
           python revision13/render.py
+          python revision13/release_tables.py
           cd manuscript_v13
           python update_tables.py
           python figures/draw.py --build

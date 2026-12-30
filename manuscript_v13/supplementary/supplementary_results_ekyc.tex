@@ -10,14 +10,14 @@
 \onecolumn
 \pagestyle{plain}
 \begin{center}{\Large\bfseries Supplementary Results: Testing OCR Replacements on Identity Documents: Admission Errors and Fixed-Budget Review}\\[4pt]{\normalsize Anonymous Companion Tables (S1--S36) for EASE 2027 RENE Review}\end{center}\par
-\noindent S1--S36 connect the three research questions to the underlying measurements. Historical tables H1--H14 retain the original panels and correspond to S1--S14 in the archive's \texttt{reference/} directory. M519-REUSE denotes the second mobile sample.
+\noindent S1--S36 connect the three research questions to the underlying measurements. Detailed tables H1--H14 retain the original panels and correspond to S1--S14 in the archive's \texttt{reference/} directory. M519-REUSE denotes the second mobile sample.
 \begin{center}
 \begin{tabular}{@{}p{.285\linewidth}p{.225\linewidth}p{.435\linewidth}@{}}
 \toprule
 Review question & Main paper & Supplementary evidence\\\midrule
-\textbf{RQ1} Release gates and cutoff transfer & Fig.~1, Tables 2--3, Sec.~4.1 & S5--S7, S13, S16--S17, S27, S33, S33a, S33b, H1, H5, H8, H11\\
-\textbf{RQ2} Triage, baselines and cost & Figs.~2--4, Table 4, Secs.~4.2--4.4 & S8--S12, S14--S15, S18--S26, S28--S30, S32, S34, S34a, S35, H2--H4, H6--H7, H9--H10, H12--H14\\
-\textbf{RQ3} Infrastructure and audit limits & Secs.~4.5 and 6 & S1--S4, S21--S23, S27--S28, S31, S36\\
+\textbf{RQ1} Release gates and cutoff transfer & Fig.~1, Tables 2--3, Sec.~4.1 & S5--S7, S13, S16--S17, S27, S33--S33c, S36a, H1, H5, H8, H11\\
+\textbf{RQ2} Triage, baselines and cost & Figs.~2--4, Table 4, Secs.~4.2--4.4 & S8--S12, S14--S15, S18--S26, S28--S30a, S32--S32b, S33c, S34--S36b, H2--H4, H6--H7, H9--H10, H12--H14\\
+\textbf{RQ3} Infrastructure and audit limits & Secs.~4.5 and 6 & S1--S4, S21--S23, S27--S28, S31, S36--S36c\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -32,7 +32,7 @@ M519-TEST & 750 fields & 33 & template & distinct frames, shared templates\\
 M519-REUSE & 750 fields & 33 & template & 43.0\% clip overlap with TEST\\
 DocXPand-25k & 1,800 fields per split & 9 & synthetic layout & validation and test share all layouts and 433 scenes\\
 \bottomrule\end{tabular}\end{center}
-The historical MIDV field union contains 3,144 isolated fields or crops and 15,720 reader scores. Never sum Shared and All. The 76 IDs common to Shared and the extra boxes connect the two extraction strata. Deleting one template at a time in M519-REUSE gives joint minus incumbent T4 recall differences of 5.71--17.14\,pp for v4 to v5 and 0--10\,pp for v5 to v6 at 20\%. Clip keys are unavailable for exact clip deletion.
+The MIDV field union contains 3,144 isolated fields or crops and 15,720 reader scores. Never sum Shared and All. The 76 IDs common to Shared and the extra boxes connect the two extraction strata. Deleting one template at a time in M519-REUSE gives joint minus incumbent T4 recall differences of 5.71--17.14\,pp for v4 to v5 and 0--10\,pp for v5 to v6 at 20\%. Clip keys are unavailable for exact clip deletion.
 
 \section*{Table S2. Reader configurations and provenance}
 \begin{center}\begin{tabular}{@{}lll@{}}\toprule
@@ -48,10 +48,10 @@ Document confidence averages token scores (empty list zero, failed run missing).
 \section*{Table S3. Provenance by endpoint}
 \begin{center}\begin{tabular}{@{}lll@{}}\toprule
 Outcome & Released input & Reproduction boundary\\\midrule
-Capture admissions & counts and ID multiplicities & private refit in S27, no public checkpoint scores\\
+Capture admissions & counts, ID multiplicities and scores & both cutoffs refitted in S27\\
 Standalone headroom and queues & de-identified paired scores & public reranking and private crop replay (S28)\\
-Streaming hybrid & historical summaries & missing per-field scores and development ranks\\
-Historical batch CPU & aggregate timings & no host log or raw timing series\\
+Streaming hybrid & ten sets of development arrays & per-field ranks and jackknife in S36a\\
+Batch CPU & aggregate timings & no host log or raw timing series\\
 \bottomrule\end{tabular}\end{center}
 \section*{S4. Normalization and matching}
 Probes preserve case after Unicode NFC, trimming and collapsing whitespace. Mobile exact matches use annotated boxes. Studio evaluation parses dates and removes internal whitespace in identifier predictions. Studio boxes require an emitted value aligned to OCR tokens. Missing alignment cannot establish detection failure. Development uses v6 boxes only. Padding is 14\% of box height on mobile and 8\% in studio. Shared uses the v6 box at intersection over union $\ge0.55$. All includes unmatched detections. The additional boxes contributed two more v5 to v6 regressions and ten repairs. Excluding case-only differences from the six application cases leaves four. Neither exercise harmonizes preprocessing. Raw predictions, geometry and reference text are unavailable for a common rescoring pass.
@@ -155,7 +155,7 @@ Type & IDs & $D=0$ & $D=1/2$ & $D=1$ & $\sum D$ & $\sum D^2$ & Sample variance\\
 \inputrows ../generated/s17.tex
 \bottomrule\end{tabular}
 \end{center}
-\noindent The stratified estimate is 4.1667\,pp with standard error 0.6514\,pp. Resampling 36 IDs in each type gives a binomial count with probability equal to its affected fraction. Convolving the ten independent counts and dividing by 720 gives the same percentile endpoints as 10,000 valid draws (PCG64, seed 20261211, zeros first in each type). Neither calculation uses private development scores. S27 reports the separate refit.
+\noindent The stratified estimate is 4.1667\,pp with standard error 0.6514\,pp. Resampling 36 IDs in each type gives a binomial count with probability equal to its affected fraction. Convolving the ten independent counts and dividing by 720 gives the same percentile endpoints as 10,000 valid draws (PCG64, seed 20261211, zeros first in each type). Both calculations condition on fixed thresholds. S27 reports the separate refit.
 
 \par\noindent As a post-hoc check using only the total, $\sum D=15$ and $D^2\le D$. The variance is at most $36(15-15^2/360)/(35\cdot360^2)$ by minimizing the sum of squared type totals. The sharp discrete maximum places both errors together on 15 IDs, with one such ID in five types and two in each remaining type. Dynamic programming checks every allocation. The respective lower endpoints are 2.066 and 2.071\,pp under the historical $t_{350}$ formula. These bounds depend on the design and do not guarantee distribution-free coverage.
 
@@ -164,13 +164,13 @@ Type & IDs & $D=0$ & $D=1/2$ & $D=1$ & $\sum D$ & $\sum D^2$ & Sample variance\\
 \noindent Differences in correctness AUROC are in percentage points. $G$ counts clusters and $K$ counts clusters containing errors. Historical estimates use paired percentile intervals and uncentered sign tails. The sensitivity analysis deletes one template or physical ID at a time and uses the jackknife standard error with a $t_{G-1}$ reference. Both intervals are pointwise. Each method applies Holm separately to the five readers in each population. The final column compares decisions at 0.05. These panels overlap.
 \begin{center}
 \begin{tabular}{@{}llrrrrrrrr@{}}\toprule
-Population & Reader & $G$ & $K$ & Difference & Historical 95\% CI & $p_H$ & Jackknife 95\% CI & $p_H$ & Decision\\\midrule
+Population & Reader & $G$ & $K$ & Difference & Bootstrap 95\% CI & $p_H$ & Jackknife 95\% CI & $p_H$ & Decision\\\midrule
 \inputrows ../generated/s18.tex
 \bottomrule\end{tabular}
 \end{center}
-\noindent Adjusted decisions change for mobile Tesseract on M519-REUSE and studio v6 on both panels. The two studio estimates share observations. With few error-bearing IDs, a large effect can have a wide interval even when individual deletions preserve its sign. Neither calibration provides an exact test. The score export does not contain the full hybrid inputs. We cannot repeat this sensitivity analysis for the EasyOCR hybrid.
+\noindent Adjusted decisions change for mobile Tesseract on M519-REUSE and studio v6 on both panels. The two studio estimates share observations. With few error-bearing IDs, a large effect can have a wide interval even when individual deletions preserve its sign. Neither calibration provides an exact test. S36a repeats the hybrid check, including EasyOCR, using recovered development distributions.
 
-\par\noindent For A1 and A3 at 20\% on the two adjacent PP-OCR upgrades on M519-REUSE, basic bootstrap intervals using the full roster agreed with the historical percentile intervals about inclusion of zero. Both queues span all 33 templates. The interval construction changes. The statistical sensitivity CSV reports valid and omitted draws, including sparse queues without intervals.
+\par\noindent For A1 and A3 at 20\% on the two adjacent PP-OCR upgrades on M519-REUSE, basic bootstrap intervals using the full roster agreed with the percentile intervals about inclusion of zero. Both queues span all 33 templates. The interval construction changes. The statistical sensitivity CSV reports valid and omitted draws, including sparse queues without intervals.
 
 \clearpage
 \section*{Table S19a. Cost of probing among the eight historical orderings}
@@ -502,12 +502,12 @@ Tesseract v5.5 & 0.250 & 0.221 & 1.897 & 2.368 & 9.5$\times$\\
 \item \textbf{Sub-step NED interpolation:} Raw AB-CODH vs.\ discrete bisection adds $+0.07$ to $+0.41$\,pp AUROC on M519-REUSE ($+0.05$ to $+0.66$\,pp M519-TEST; $-1.56$ to $+2.51$\,pp M20-SHARED).
 \item \textbf{Global median centering:} Reduces the accuracy of classifying a regression by a positive headroom difference on 27/31 eligible two-way pairs (6/7 M519-REUSE, 7/8 TEST, 7/8 M20-SHARED, 7/8 M20-ALL1644).
 \end{itemize}
-\subsection*{Offline verification of the historical results}
-Run \texttt{python -B verify.py} from the extracted archive with the statistics dependencies. The root checksum list identifies the delivered files. The historical replay reads 15,720 score records from 3,144 crops and five engines. Its inner manifest covers the standardized mobile panel label and repacked files. For the separate image runs and limits of historical reconstruction, see S21--S28 and S36.
+\subsection*{Offline verification of the MIDV results}
+Run \texttt{python -B verify.py} from the extracted archive with the statistics dependencies. The root checksum list identifies the delivered files. The MIDV replay reads 15,720 score records from 3,144 crops and five engines. Its inner manifest covers the standardized mobile panel label and repacked files. For the separate image runs and limits of reconstruction, see S21--S28 and S36.
 
 \clearpage
 \section*{Table H10. Planning a new template-level comparison}
-\noindent We used the historical M519-REUSE v5 to v6 comparison to plan a separate study of A3, the change in Recall@20\% from incumbent T4 to joint T4.
+\noindent We used the M519-REUSE v5 to v6 comparison to plan a separate study of A3, the change in Recall@20\% from incumbent T4 to joint T4.
 Of 750 fields on 33 templates, 327 elicited different predictions. These comprised 12 regressions on ten templates, 65 recoveries and 250 disagreements with both readers wrong. At 65 reviews, joint T4, incumbent T4 and incumbent confidence retrieved 9, 8 and 10 regressions, respectively. A single additional hit changed recall by 8.33 percentage points (pp).
 
 \par \noindent
@@ -556,7 +556,7 @@ M519-REUSE & Tesseract to EasyOCR &750&5.6000&$-0.17263$&$-0.06754$\\\bottomrule
 
 \clearpage
 \section*{Table H12. Standalone CPU latency on historical mobile crops}
-We used the historical MIDV-500/2019 primary pool. We ordered frames
+We used the MIDV-500/2019 primary pool. We ordered frames
 by the SHA-256 digest of their encoded bytes, retained at most one
 eligible frame per clip and ordered eligible fields by key within
 each frame. Enrollment stopped at 101 fields from 22 frames in 22
@@ -636,4 +636,5 @@ Population & Engine & Native & Gated & Standalone T4 & Difference & 95\% CI\\\mi
 \input{replication.tex}
 \input{doc45.tex}
 \input{extension.tex}
+\input{release_checks.tex}
 \end{document}
