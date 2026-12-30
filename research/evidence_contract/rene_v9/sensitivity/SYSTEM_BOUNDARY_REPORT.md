@@ -1,7 +1,0 @@
-# Application versus crop
-
-Strict field correctness remains primary. The released categories support only alternative arithmetic that disregards selected labels, including case, whitespace and date mismatches. No private raw text or business equivalence contract was available for Unicode, identifier, digit or date re-scoring. Abstentions and missing fields stay failures. Two of the six hidden application discrepancies differ only in case. Of the four proxy-linked crop regressions, one has a case-only application discrepancy. Removing the case-only cases therefore changes the populations differently.
-
-Seven visually confusable substitutions appear in the historical high-headroom v6 group on both studio panels. Reclassifying those as unresolved changes the historical group from 9/12 to 2/12 on Shared and 9/16 to 2/16 on All. Removing those observations entirely gives 2/5 and 2/9. This classification is lexical. Truncations, omissions, parsing mismatches and other substitutions cannot locate a failure in a particular component.
-
-Shared includes five v5 to v6 regressions and seven recoveries. Additional boxes contribute two and ten. The public export does not partition those boxes by owner. The independent extraction paths cannot be compared on private card coordinates here. See application_crop_disagreement.csv for the six proxies and the separate marginal case. Both-wrong and both-correct agreements do not establish a detector failure.

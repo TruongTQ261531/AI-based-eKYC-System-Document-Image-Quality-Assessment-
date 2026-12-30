@@ -1,6 +1,22 @@
-# Recovery index · 2026-12-29
+# Recovery index
 
-[Full merged snapshot before cleanup](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4) contains both v12 and v13. All research tips below remain reachable through Git history. The application branch was left separate. This index depends on Git history. Keep a full clone for independent recovery.
+The [last complete author checkout](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/db0495d84c40552dd532087a823d72fca1bbd576) preserves the source trees, old papers, evidence, protocols and CI configuration as they stood before this cleanup. The current [paper](../manuscript_v13/Ekyc.pdf), [supplement](../manuscript_v13/supplementary/supplementary_results_ekyc.pdf) and [v13 reviewer ZIP](../research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip) retain their original paths and contents.
+
+## Restore an earlier checkout
+
+Run from a full clone. This creates a separate directory and leaves the current checkout untouched.
+
+~~~sh
+git fetch origin main
+git worktree add --detach ../ekyc-author-db0495d db0495d84c40552dd532087a823d72fca1bbd576
+~~~
+
+| Material | Where to recover it |
+| --- | --- |
+| v12 paper, experiments and original packaging tools | [v12 paper](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/db0495d84c40552dd532087a823d72fca1bbd576/manuscript_v12) and [evidence](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/db0495d84c40552dd532087a823d72fca1bbd576/research/evidence_contract/rene_v12) |
+| Earlier manuscripts and branch records | [Merged snapshot](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4) and [earlier index](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/blob/db0495d84c40552dd532087a823d72fca1bbd576/ref/README.md) |
+| Source data preparation and historical test inputs | [Research tree](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/db0495d84c40552dd532087a823d72fca1bbd576/research) and [replication files](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/db0495d84c40552dd532087a823d72fca1bbd576/replication) |
+| Application feasibility work | [Separate branch](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/research/application-algorithm-feasibility) |
 
 | Branch at consolidation | Commit |
 | --- | --- |
@@ -11,22 +27,17 @@
 | research/rene-v12-locked-replication | [d22a15c2ad1013475df87f37679cc2040d5bca55](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/d22a15c2ad1013475df87f37679cc2040d5bca55) |
 | research/rene-v13-external-power | [b57616134bd581c8f4ac63b3feb4ee009a3b3371](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/b57616134bd581c8f4ac63b3feb4ee009a3b3371) |
 
-## Historical builds
+## Archive integrity
 
-- [manuscript](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4/manuscript) · tree `21b4d976fdb127d7aa8b73fc7b2410cd30e3e425`
-- [manuscript_v10](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4/manuscript_v10) · tree `e4ab6e74ef17db007d2673ee7c0255dc3642e11b`
-- [manuscript_v11](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4/manuscript_v11) · tree `c08a0c05d2c4a4435fa8ec1d85ca0e79e48f9221`
-- [manuscript_v7](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4/manuscript_v7) · tree `a3da42eb2564f28bd7fa01f4fc6b087990155d54`
-- [manuscript_v8](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4/manuscript_v8) · tree `74c285ed3af117459a34df7053e564d14932fa41`
-- [manuscript_v9](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4/manuscript_v9) · tree `ea6c72dc377050056fc83331f87ee1ce0802cc0b`
+These digests identify all 11 preserved archives. The v13 reviewer ZIP is the current distribution. Older archives support replication and recovery. Author and desktop archives are private-workflow tools and must stay out of the review submission.
 
-[Original workflows](https://github.com/TruongTQ261531/AI-based-eKYC-System-Document-Image-Quality-Assessment-/tree/af8b2b39e7555bce0d84e9d119774cb247f3a0f4/.github/workflows) include v8–v11 builds tied to the archived manuscript paths. The 33 duplicate audit files and build receipts formerly under ref/history match the original paths in the merged snapshot byte for byte. Recover that directory from commit `93ff9d40e53370f4166796c735fb488ae6f7a431`. Historical paths in receipts refer to the original checkout.
+From the repository root, run the following check.
 
-## Artifact integrity
+~~~sh
+sed -n '/^[0-9a-f]\{64\}  /p' ref/README.md | sha256sum -c --strict
+~~~
 
-The following SHA-256 digests cover all ten ZIP files on main immediately before the branch cleanup. From the repository root, verify with `sed -n '/^[0-9a-f]\{64\}  /p' ref/README.md | sha256sum -c -`.
-
-```
+~~~text
 e05f740db5c71a00354650a8eb492aa9a0fa8d48c878dc98ab44c9f4df0f5d88  replication/EASE2027_RENE_v5_author_source.zip
 64e3c76eec2abad0a430fed929ea7a27f38d952cf64b4c5a91ab20c0e49a06d9  replication/ease2027_rene_artifact_v2.zip
 0f1d22d56e5b5d5d603a95749022c437169f3f522f2efdbfbcb8aa9cc32c6c81  research/evidence_contract/rene_acceptance_strengthening/artifact/reviewer_artifact_v8.zip
@@ -36,23 +47,10 @@ baba0989c9a09a95df9529af4103a91027a376b83599dfe801659e11cb93afba  research/evide
 f36605c09f9f7b62643343781fabb72bc15b0c93147a67bafcbfa2e910895e80  research/evidence_contract/rene_v12/artifact/anonymous_supplement.zip
 009ba8bb7e8b19a572f4c4737e944bab7beb8c458e4ea41b2c4c83d8fa4c4bd5  research/evidence_contract/rene_v12/artifact/reviewer_artifact_v12.zip
 49b586009bc45abacae9f11e886261838c8342b5dfae2b22d59648724d17824b  research/evidence_contract/rene_v12/local/Desktop12.zip
+512bceb244a157c7a46e05e7647e6956c7d6b402cab3fbcd7faa1f972a7c9049  research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip
 da078780ee77075279d9045b8ba2cebfeb41acb6c159fb10f6be987c0fdfda1f  research/evidence_contract/rene_v9/reproducibility/reviewer_artifact_v9.zip
-```
+~~~
 
-## Evidence to retain
+## Build dependencies
 
-- Historical reviewer notes and handoffs under research are inputs to archived checksum manifests. Keep them with the protocols when restoring experiments. The individual v10 through v13 branch names can be recreated from the table above.
-
-
-- Preserve reviewer_artifact_v8 through v12, replication and research/evidence_contract together. Older scripts may require the full historical checkout.
-- V10 covers evidence recovery. V11 records the empirical audit. V12 includes the locked replication, anonymous package and exploratory S29. Keep the Doc45 plan for provenance.
-- V13 preserves the XFUND roster, sources and prospective design. The design alone establishes no external result.
-
-## Restore without overwriting current work
-
-```sh
-git fetch origin main
-git worktree add --detach ../ekyc-before-cleanup af8b2b39e7555bce0d84e9d119774cb247f3a0f4
-```
-
-To recover one branch locally, run `git branch recovered-v13 b57616134bd581c8f4ac63b3feb4ee009a3b3371` or use another recorded research SHA.
+The v13 analysis still imports the selected v11 and v12 measurements, OCR helpers and locked inputs on main. The optional evaluator supports offline fixture tests. The four archived documents and launcher inputs are hash-checked when packaging. A full clone can recover them from the pinned commit if the ZIP is absent. Rebuild historical versions in their own worktrees.

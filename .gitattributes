@@ -1,16 +1,16 @@
-# Preserve byte-locked source, tables, receipts and archives on every platform.
-README.md text eol=lf
+# Keep pinned source and measurements byte-identical across platforms.
+*.md text eol=lf
+*.yml text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
-manuscript/** -text
-manuscript_v7/** -text
-manuscript_v8/** -text
-reviewer_artifact_v8/** -text
-replication/** -text
+audit_s21_human/** -text
+manuscript_v13/** -text
+optional/** -text
 research/evidence_contract/** -text
-research/results/** -text
-research/*.py text eol=lf
-ekyc/** -text
+reviewer_artifact_v11/** -text
+reviewer_artifact_v12/** -text
+revision13/** -text
+tools/** -text
 *.pdf binary
 *.zip binary
 *.gz binary

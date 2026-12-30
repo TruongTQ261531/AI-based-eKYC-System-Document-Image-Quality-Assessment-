@@ -17,11 +17,22 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r reviewer_artifact_v12/requirements.lock psutil
+      - name: Verify published archives
+        run: |
+          sed -n '/^[0-9a-f]\{64\}  /p' ref/README.md | sha256sum --check --strict
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: db0495d84c40552dd532087a823d72fca1bbd576
+          path: historical
       - name: Check historical data, release contents and sources
+        working-directory: historical
         run: |
           dir=research/evidence_contract/rene_v12
           python "$dir/verify.py"
           python "$dir/artifact/package.py"
+          cmp "$dir/artifact/reviewer_artifact_v12.zip" "../$dir/artifact/reviewer_artifact_v12.zip"
+          cmp "$dir/local/Desktop12.zip" "../$dir/local/Desktop12.zip"
       - name: Replay the sealed anonymous ZIP outside the checkout
         run: |
           unzip -q research/evidence_contract/rene_v12/artifact/reviewer_artifact_v12.zip -d "$RUNNER_TEMP"
@@ -34,6 +45,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: db0495d84c40552dd532087a823d72fca1bbd576
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

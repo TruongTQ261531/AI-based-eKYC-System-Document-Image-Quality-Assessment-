@@ -1,5 +1,0 @@
-# Guard screen
-
-The original prospective protocol and checked grid remain in ../../rene_followup/{PROTOCOL.md,protocol.json}. Vary candidate-only Gaussian sigma relative to crop height at 0, .015, .03, .045, .06, .08, .10, .13 and .16. Nonzero sigma has a 0.3 pixel minimum. Keep every severity. Do not choose levels from test losses. On new eligible inputs lock the enrollment and grid before evaluation, and use common source clusters for all conditions. The existing prospective runner covers confidence and T4. Adding T2 to a future study requires freezing its execution path before observing the new responses. No new OCR was run here.
-
-For the historical sensitivity, run system.py using the package driver. Apply the same strict change below −.02 and accuracy loss above 5 pp to all 80 ordered comparisons. The T2 extension is exploratory. Use 5,000 multinomial draws with seed 20261226 within each panel, preserving all fields of a sampled source. Band boundaries are descriptive. No cross-panel tests.

@@ -1,7 +1,0 @@
-# Baseline fidelity
-
-Case C applies to RiskBlend 0.1.0 and DeepGINI under the exported interface. No direct reproduction or branded adaptation is reported. See [requirements](riskblend_compatibility.md) and [reader matrix](riskblend_compatibility_matrix.csv).
-
-The shared [implementation](../analysis/queue.py) and [comparison](../analysis/regression_prioritization_comparison.csv) use identical queues, review percentages and resampling units for all rankings. Random ordering, incumbent confidence, candidate uncertainty, the product of incumbent confidence and candidate uncertainty, and the signed confidence drop require zero additional OCR calls. The two combinations are descriptive scores. Confidence scales may differ across engines. No independence or calibration assumption turns the product into a probability.
-
-The three optical comparators use incumbent depth four, joint depth two and joint depth four. The [cost table](../analysis/cost_effectiveness.csv) keeps query accounting separate from retrieval. Evaluation is POST_HOC_REANALYSIS. Tied blocks contribute expected yields, so retrieved counts can be fractional. The expected AP from a single-positive queue is descriptive only, distinct from the historical AP reporting rule. Recall differences have unadjusted paired intervals only for queues with adequate cluster support. Neither APFD nor sequential certification is a substitute for the fixed-budget estimand.

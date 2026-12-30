@@ -1,5 +1,0 @@
-# Clean-room verification
-
-The [sealed ZIP](artifact/reviewer_artifact_v8.zip) was extracted into a fresh temporary directory. A fresh CPython 3.12 environment installed the pinned dependencies, checked them, and disabled pip index access for replay. The system TeX installation is shared. The [machine-readable run](artifact/clean_room_results.json) records steps, durations, outputs and checksums. The [receipt](artifact/artifact_verification_receipt.json) binds all 75 members to the delivered bytes.
-
-Twenty tests passed. All four standalone PDF figures reproduced byte-for-byte on the same TeX installation. The 40 historical queues matched 5,276 keys with a maximum absolute difference of zero over 2,640 numeric cells. Planning, retrospective guards, the paired score audit, eight orderings, nine controls and sensitivity tables, studio influence and the three near-boundary cases were checked. S8 was checked against the de-identified score export. No OCR or raw input transfer occurred. The [coverage matrix](artifact/artifact_coverage_matrix.csv) records what needs private inputs.

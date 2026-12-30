@@ -1,5 +1,5 @@
 """Prepare a label-consistent copy, leaving every sealed historical input unchanged."""
-import sys,hashlib,re,gzip,json,io
+import sys,hashlib,re,gzip,json,io,subprocess
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 from pathlib import Path
 
@@ -75,6 +75,39 @@ NAME='reviewer_artifact_v13.zip'
 BLOCK=re.compile(r'(?i)truongtq|261531@|truong[ _.-]+t[ _.-]*q|/home/|/workspace/|/Users/|[a-z]:[\\/]Users[\\/]|file://'+'|'+OLD_LABEL+r'|\bmain\.pdf|supplementary_results\.pdf|S1(?:–|--|-)S28')
 
 
+# Historical notes and the unused launcher exist only in the sealed release.
+# Pin their contents separately so --check still detects changes to any of them.
+ARCHIVED = {
+    'revision13/PLAN.md': '45712ac4044a6eb803db93339cf76da132e5a55e4d0cc2b1729256c21d42a917',
+    'doc45/PLAN.md': '806910913e8d7f857de3d31bb1a89a7f67dba8d83d7a09099d95c21e0f240290',
+    'optional/idnet_eval/README.md': 'da9efe5f98627eeac689ef866d44e82c83727f59cdb71a2ba98c99c4003a6122',
+    'optional/idnet_eval/run_local.py': 'cfb3e06e24d397978071fba79ecf03a68df0199978d6aa2b7ebb4e1cbb02a89e',
+}
+
+
+def archived_entries(files):
+    frozen = {name: files[name] for name in ARCHIVED}
+    for name, data in frozen.items():
+        if sha(data) != ARCHIVED[name]:
+            raise ValueError(f'Changed archived entry: {name}')
+    return frozen
+
+
+def frozen_inputs():
+    # A fresh author build can recover the four exact inputs from local Git history.
+    # Shallow clones can instead reuse the same verified members of the released ZIP.
+    if (DEST/NAME).exists():
+        return archived_entries(load_zip((DEST/NAME).read_bytes()))
+    revision = "db0495d84c40552dd532087a823d72fca1bbd576"
+    files = {}
+    for name in ARCHIVED:
+        path = name.removeprefix("optional/")
+        if name.startswith("doc45/"):
+            path = "research/evidence_contract/rene_v12/" + name
+        files[name] = subprocess.check_output(["git", "show", revision + ":" + path], cwd=ROOT)
+    return archived_entries(files)
+
+
 def inspect(entries,level=0):
     import pymupdf as pdf
     n=0
@@ -106,7 +139,7 @@ def check_sources():
     actual=definitions(HERE/'stats13.py')
     assert len(actual)==2 and actual==definitions(reference)
     count=0
-    for folder in (PAPER,HERE,ROOT/'audit_s21_human',ROOT/'tools',ROOT/'idnet_eval'):
+    for folder in (PAPER,HERE,ROOT/'audit_s21_human',ROOT/'tools',ROOT/'optional/idnet_eval'):
         for p in folder.rglob('*'):
             if p.suffix not in ('.tex','.bib','.md','.py','.json','.csv'):
                 continue
@@ -121,11 +154,12 @@ def check_sources():
 
 def release():
     items=legacy()
+    items.update(frozen_inputs())
     previous=load_zip((D/'artifact/anonymous_supplement.zip').read_bytes())
     for path in ('screening/dataset_eligibility_matrix.csv','screening/dataset_discovery_log.csv'):
         items[path]=previous[path]
     for source,sub in [(D/'doc45','doc45'),(ROOT/'audit_s21_human','audit_s21_human'),
-                       (ROOT/'idnet_eval','optional/idnet_eval'),
+                       (ROOT/'optional/idnet_eval','optional/idnet_eval'),
                        (ROOT/'audit_s21_human/calibration_12','audit_s21_human/calibration_12'),
                        (ROOT/'tools','tools'),(HERE,'revision13')]:
         for p in source.iterdir():
@@ -170,16 +204,16 @@ if __name__=='__main__' and '--legacy' not in sys.argv:
         raw=(DEST/NAME).read_bytes()
         assert (DEST/'SHA256SUMS').read_text()==sha(raw)+'  '+NAME+'\n'
         files=load_zip(raw)
+        archived_entries(files)
         for p in ('Ekyc.pdf','supplementary/supplementary_results_ekyc.pdf'):
             assert (PAPER/p).read_bytes()==files[Path(p).name]
         for name,b in files.items():
-            if name.startswith('reviewer_artifact_v12/'): continue
+            if name in ARCHIVED or name.startswith('reviewer_artifact_v12/'): continue
             if name.startswith('paper/'):src=PAPER/name[6:]
             elif name.startswith('doc45/'):src=D/name
             elif name.startswith('screening/'):
                 assert load_zip((D/'artifact/anonymous_supplement.zip').read_bytes())[name]==b
                 continue
-            elif name.startswith('optional/'):src=ROOT/name[len('optional/'):]
             elif '/' in name:src=ROOT/name
             elif name in ('README.md','verify.py','RELEASE_BOUNDARY.md'):src=HERE/name
             else:continue

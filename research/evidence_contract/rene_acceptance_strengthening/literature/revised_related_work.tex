@@ -1,9 +1,0 @@
-% Candidate text for the introduction
-A model update can turn a correct prediction into an error even as overall accuracy improves~\cite{srivastava2020,yan2021pct}. For document readers, a newly wrong identifier may still satisfy every acceptance rule. We ask which such failures remain visible to a release test and how many an engineer can find with a fixed number of transcription checks.
-
-% Candidate related-work text
-\paragraph{Perturbation consistency.}
-The Decision Consistency Framework preprint reports weaker error detection than maximum softmax probability on clean images and gains over margin under some noise corruptions~\cite{kalita2026dcf}. Our question concerns the additional value of querying a second OCR version on the same field.
-
-\paragraph{Budgeted auditing.}
-RiskBlend combines probability and margin shifts with neighbourhood changes and past validation failures~\cite{riskblendtool}. DeepGini orders tests by the concentration of class probabilities~\cite{deepginitool}. The five-reader export contains scalar confidences and within-field equality codes but lacks aligned class probabilities and training neighbourhoods. We compare feasible controls at a common inspection budget. DISCERN studies certification of paired risk differences using disagreements~\cite{balachandran2026discern}. We count old-correct/new-incorrect fields found before review stops, retaining recoveries and changed errors in the queue.

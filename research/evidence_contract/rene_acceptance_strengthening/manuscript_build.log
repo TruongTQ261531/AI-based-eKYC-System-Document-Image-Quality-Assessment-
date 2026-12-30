@@ -1,7 +1,0 @@
-pdfLaTeX / BibTeX / ACM-Reference-Format, acmart v2.12
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-latexmk -pdf -interaction=nonstopmode -halt-on-error supplementary_results.tex
-Overfull \vbox (1.152pt too high) has occurred while \output is active []
-Output written on main.pdf (11 pages, 594035 bytes).
-You've used 40 entries,
-Output written on supplementary_results.pdf (11 pages, 409080 bytes).

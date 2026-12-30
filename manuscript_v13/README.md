@@ -1,4 +1,4 @@
-# EASE RENE review copy
+# Building and checking the paper
 
 [Paper](Ekyc.pdf) · [Supplementary results S1–S36 and H1–H14](supplementary/supplementary_results_ekyc.pdf) · [Reviewer ZIP](../research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip) · [Verification limits](../revision13/RELEASE_BOUNDARY.md)
 
@@ -21,9 +21,9 @@ python check_pdfs.py
 
 The release workflow verifies the committed ZIP against both PDF files before rebuilding. Use a separate directory for testing a fresh build. A machine-dependent PDF digest can change with the TeX distribution.
 
-## Outstanding human actions
+## Verification records
 
-Confirm the disclosure, submission rules and references against publisher records. S36 reports the [two independent readings](../audit_s21_human/README.md) for all 36 test identifiers shared by S21 and S23. Retain completed forms and their original order key privately. Only the author uploads the exact release to Figshare and verifies a fresh anonymous download. Use the [blind calibration kit](../audit_s21_human/calibration_12/README.md) for the separate pending set of 12. See the [private export guide](../tools/NUMERIC_EXPORT.md) for the optional historical evidence check.
+[PDF checks](GATE_RECEIPT.json) · [Citation checks](REFERENCE_CHECK.md) · [S21/S23 agreement](../audit_s21_human/agreement.json) · [Calibration forms](../audit_s21_human/calibration_12/README.md) · [Private numeric export](../tools/NUMERIC_EXPORT.md)
 
 ### Check the anonymous download
 
