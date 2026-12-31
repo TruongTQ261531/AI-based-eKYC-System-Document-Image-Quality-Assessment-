@@ -1,0 +1,130 @@
+% Standalone TikZ artwork compatible with both XeTeX (Tectonic) and pdfLaTeX.
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\definecolor{ink}{HTML}{182935}
+\definecolor{petrol}{HTML}{005579}
+\definecolor{rust}{HTML}{A04415}
+\definecolor{header}{HTML}{E1E7EB}
+\definecolor{guide}{HTML}{C7D0D6}
+\definecolor{slate}{HTML}{465A68}
+\tikzset{
+  head/.style={font=\bfseries\fontsize{9.5}{10.5}\selectfont},
+  note/.style={font=\fontsize{8}{9.5}\selectfont},
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink}}
+\newcommand{\canvas}{\begin{tikzpicture}[x=1pt,y=-1pt,font=\fontsize{9}{10.5}\selectfont]}
+\newcommand{\strip}[3]{%
+  \fill[header] (#1,0) rectangle (#2,18);
+  \draw[slate,line width=.45pt] (#1,18)--(#2,18);
+  \node[head] at ({(#1+#2)/2},9) {#3};}
+\begin{document}
+\canvas
+% Panel headers
+\strip{0}{242}{(a) $2\times 2$ Accuracy under Blur $\times$ Crop}
+\strip{254}{504}{(b) Medium Stability--Correctness ($\tau_{\mathrm{T4}}=0.405$)}
+
+% Panel A axes & grid (30..85%)
+\foreach \v in {30,45,60,75}{
+  \pgfmathsetmacro{\yy}{132-(\v-30)*(104/55)}
+  \draw[guide] (34,\yy)--(234,\yy);
+  \node[note,anchor=east] at (30,\yy) {\v\,\%};
+}
+\draw[ink,line width=.6pt] (34,26)--(34,132)--(234,132);
+\node[note] at (80,141) {No blur ($\sigma{=}0$)};
+\node[note] at (176,141) {Blur ($\sigma{=}0.13h$)};
+
+% Panel A interaction lines: Medium (solid), Small (dashed)
+\draw[petrol,line width=1.6pt] (80,49.30)--(176,77.95);
+\draw[rust,line width=1.6pt] (80,49.30)--(176,96.09);
+\draw[petrol,line width=1.1pt,densely dashed] (80,48.34)--(176,83.68);
+\draw[rust,line width=1.1pt,densely dashed] (80,50.25)--(176,110.42);
+
+\fill[petrol] (80,49.30) circle (2.7pt);
+\fill[petrol] (176,77.95) circle (2.7pt);
+\fill[rust] (80,49.30) circle (2.7pt);
+\fill[rust] (176,96.09) circle (2.7pt);
+\filldraw[draw=petrol,fill=white,line width=.9pt] (80,48.34) circle (2.3pt);
+\filldraw[draw=petrol,fill=white,line width=.9pt] (176,83.68) circle (2.3pt);
+\filldraw[draw=rust,fill=white,line width=.9pt] (80,50.25) circle (2.3pt);
+\filldraw[draw=rust,fill=white,line width=.9pt] (176,110.42) circle (2.3pt);
+
+% Non-overlapping value labels
+\node[note,anchor=east,text=petrol] at (74,41.30) {74.2 / 73.7};
+\node[note,anchor=east,text=rust] at (74,58.30) {73.2 / 73.7};
+\node[note,anchor=west,text=petrol] at (182,74.45) {58.6 (M)};
+\node[note,anchor=west,text=petrol] at (182,86.18) {55.6 (S)};
+\node[note,anchor=west,text=rust] at (182,96.59) {49.0 (M)};
+\node[note,anchor=west,text=rust] at (182,111.92) {41.4 (S)};
+
+% Interaction summary callout
+\node[note,anchor=west,text=slate] at (38,123) {Interaction: $-9.6$\,pp (Med), $-13.1$\,pp (Small)};
+
+% Panel A legend
+\draw[petrol,line width=1.6pt] (10,154)--(25,154);
+\node[note,anchor=west] at (29,154) {Centered (Med)};
+\draw[rust,line width=1.6pt] (98,154)--(113,154);
+\node[note,anchor=west] at (117,154) {Shifted (Med)};
+\draw[ink,line width=1.1pt,densely dashed] (182,154)--(197,154);
+\node[note,anchor=west] at (201,154) {Small};
+
+% Panel B stacked bars
+\node[anchor=east,font=\fontsize{8}{9}\selectfont] at (291.0,41.0) {C00};
+\fill[petrol] (296.0,34.0) rectangle (441.9,48.0);
+\fill[petrol!35] (441.9,34.0) rectangle (444.9,48.0);
+\fill[rust] (444.9,34.0) rectangle (463.3,48.0);
+\fill[slate!35] (463.3,34.0) rectangle (498.0,48.0);
+\draw[ink!40,line width=.35pt] (296.0,34.0) rectangle (498.0,48.0);
+\node[text=white,font=\fontsize{7.5}{8}\selectfont] at (368.9,41.0) {143};
+\node[text=white,font=\fontsize{7.2}{8}\selectfont] at (454.1,41.0) {18};
+\node[text=ink,font=\fontsize{7.5}{8}\selectfont] at (480.7,41.0) {34};
+\node[anchor=east,font=\fontsize{8}{9}\selectfont] at (291.0,65.0) {C01};
+\fill[petrol] (296.0,58.0) rectangle (438.8,72.0);
+\fill[petrol!35] (438.8,58.0) rectangle (444.9,72.0);
+\fill[rust] (444.9,58.0) rectangle (462.3,72.0);
+\fill[slate!35] (462.3,58.0) rectangle (498.0,72.0);
+\draw[ink!40,line width=.35pt] (296.0,58.0) rectangle (498.0,72.0);
+\node[text=white,font=\fontsize{7.5}{8}\selectfont] at (367.4,65.0) {140};
+\node[text=white,font=\fontsize{7.2}{8}\selectfont] at (453.6,65.0) {17};
+\node[text=ink,font=\fontsize{7.5}{8}\selectfont] at (480.1,65.0) {35};
+\node[anchor=east,font=\fontsize{8}{9}\selectfont] at (291.0,89.0) {C10};
+\fill[petrol] (296.0,82.0) rectangle (401.1,96.0);
+\fill[petrol!35] (401.1,82.0) rectangle (414.3,96.0);
+\fill[rust] (414.3,82.0) rectangle (435.8,96.0);
+\fill[slate!35] (435.8,82.0) rectangle (498.0,96.0);
+\draw[ink!40,line width=.35pt] (296.0,82.0) rectangle (498.0,96.0);
+\node[text=white,font=\fontsize{7.5}{8}\selectfont] at (348.5,89.0) {103};
+\node[text=ink,font=\fontsize{6.8}{7.5}\selectfont] at (407.7,89.0) {13};
+\node[text=white,font=\fontsize{7.2}{8}\selectfont] at (425.1,89.0) {21};
+\node[text=ink,font=\fontsize{7.5}{8}\selectfont] at (466.9,89.0) {61};
+\node[anchor=east,font=\fontsize{8}{9}\selectfont] at (291.0,113.0) {C11};
+\fill[petrol] (296.0,106.0) rectangle (385.8,120.0);
+\fill[petrol!35] (385.8,106.0) rectangle (395.0,120.0);
+\fill[rust] (395.0,106.0) rectangle (410.3,120.0);
+\fill[slate!35] (410.3,106.0) rectangle (498.0,120.0);
+\draw[ink!40,line width=.35pt] (296.0,106.0) rectangle (498.0,120.0);
+\node[text=white,font=\fontsize{7.5}{8}\selectfont] at (340.9,113.0) {88};
+\node[text=white,font=\fontsize{7.2}{8}\selectfont] at (402.6,113.0) {15};
+\node[text=ink,font=\fontsize{7.5}{8}\selectfont] at (454.1,113.0) {86};
+\foreach \v in {0,25,50,75,100}{
+  \pgfmathsetmacro{\xx}{296.0+(202.0/100)*\v}
+  \draw[guide] (\xx,122)--(\xx,127);
+  \node[note] at (\xx,136) {\v\,\%};
+}
+\node[note] at (397,145) {Share of $n=198$ paired fields (counts inside bars)};
+
+% Panel B legend (fits strictly within 254..504)
+\fill[petrol] (256,151) rectangle (265,157.5);
+\node[note,anchor=west] at (268,154.2) {Corr./Stable};
+\fill[petrol!35] (323,151) rectangle (332,157.5);
+\node[note,anchor=west] at (335,154.2) {Corr./Unst.};
+\fill[rust] (389,151) rectangle (398,157.5);
+\node[note,anchor=west] at (401,154.2) {Wrong/Stable};
+\fill[slate!35] (461,151) rectangle (470,157.5);
+\node[note,anchor=west] at (473,154.2) {W/Unst.};
+\end{tikzpicture}
+\end{document}

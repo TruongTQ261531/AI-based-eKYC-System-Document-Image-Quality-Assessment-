@@ -1,0 +1,163 @@
+\clearpage\section*{S30a. Hold the inspection count fixed}\noindent The two budgets for each replacement are the 20\% counts on the nine- and eight-layout queues. We apply each count to each queue after reranking. The third roster excludes just the 64 out-of-frame fields across the full test set. Fewer than 64 changes may disappear because some fields had matching predictions.
+\begin{center}\begin{tabular}{@{}llrrrrrrrr@{}}\toprule
+Replacement & Roster & Changes & Breaks & Reviews & Joint & Conf. & Entropy & J minus C (pp) & J minus E (pp)\\\midrule
+v4 $\to$ v5 & Nine layouts & 517 & 84 & 103 & 26.0 & 44.0 & 45.0 & -21.43 & -22.62\\
+v4 $\to$ v5 & Nine layouts & 517 & 84 & 66 & 17.0 & 27.0 & 31.0 & -11.90 & -16.67\\
+v4 $\to$ v5 & Omit ID TD2 B & 329 & 83 & 103 & 35.0 & 45.0 & 45.0 & -12.05 & -12.05\\
+v4 $\to$ v5 & Omit ID TD2 B & 329 & 83 & 66 & 23.0 & 27.0 & 31.0 & -4.82 & -9.64\\
+v4 $\to$ v5 & In frame & 455 & 84 & 103 & 31.0 & 44.0 & 45.0 & -15.48 & -16.67\\
+v4 $\to$ v5 & In frame & 455 & 84 & 66 & 21.0 & 27.0 & 31.0 & -7.14 & -11.90\\
+v5 $\to$ Small & Nine layouts & 476 & 21 & 95 & 5.0 & 7.0 & 8.0 & -9.52 & -14.29\\
+v5 $\to$ Small & Nine layouts & 476 & 21 & 57 & 4.0 & 2.0 & 2.0 & 9.52 & 9.52\\
+v5 $\to$ Small & Omit ID TD2 B & 283 & 20 & 95 & 6.0 & 7.0 & 8.0 & -5.00 & -10.00\\
+v5 $\to$ Small & Omit ID TD2 B & 283 & 20 & 57 & 4.0 & 2.0 & 2.0 & 10.00 & 10.00\\
+v5 $\to$ Small & In frame & 412 & 21 & 95 & 5.0 & 7.0 & 8.0 & -9.52 & -14.29\\
+v5 $\to$ Small & In frame & 412 & 21 & 57 & 4.0 & 2.0 & 2.0 & 9.52 & 9.52\\
+v5 $\to$ Medium & Nine layouts & 503 & 49 & 101 & 25.0 & 26.0 & 31.0 & -2.04 & -12.24\\
+v5 $\to$ Medium & Nine layouts & 503 & 49 & 62 & 17.0 & 15.0 & 18.0 & 4.08 & -2.04\\
+v5 $\to$ Medium & Omit ID TD2 B & 309 & 48 & 101 & 25.0 & 26.0 & 31.0 & -2.08 & -12.50\\
+v5 $\to$ Medium & Omit ID TD2 B & 309 & 48 & 62 & 23.0 & 15.0 & 18.0 & 16.67 & 10.42\\
+v5 $\to$ Medium & In frame & 440 & 49 & 101 & 25.0 & 26.0 & 31.0 & -2.04 & -12.24\\
+v5 $\to$ Medium & In frame & 440 & 49 & 62 & 17.0 & 15.0 & 18.0 & 4.08 & -2.04\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent The hit columns count regressions found by joint T4, high incumbent confidence and low incumbent entropy. Differences divide by the regression count on that roster. Neither comparison holds the identities of all available regressions fixed.
+\par\noindent \textbf{What changes the ordering?} With Small, moving between the two review limits reverses both gaps even with all layouts present. With Medium, removing the layout leaves all three hit counts unchanged at 101 reviews, yet changes the outcome at 62. Removing only out-of-frame boxes does not reproduce the latter change. For v4 to v5, joint T4 trails confidence in all six cells. These are descriptive checks on selected queues.
+\par\noindent \textbf{Separate mobile scenario.} At 3.67\% observed regressions among changes, a hypothetical ten-point recall gain corresponds to 1.2 expected hits per similar queue. Dividing the full 8502-call ceiling by this gain gives 7085 calls per additional hit. With ten hits already found, only 2 further hits are possible on these exact labels. A confidence interval on a population difference is not a forecast for this particular queue.
+\clearpage\section*{S32a. Dense perturbations and confidence on the same views}\noindent All 1,800 DocXPand test crops and 72 MIDV passport windows have a nonempty base reading for both readers. For each axis we evaluate 16 ordered severities from 1/16 to 1. A violation requires a mismatch followed by an exact recovery. We count each crop once per axis and once in the union for that reader.
+\begin{center}\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Panel & Reader & Crops & Blur & Scale & Contrast & Any axis & Any (\%)\\\midrule
+DocXPand & v5 & 1800 & 60 & 414 & 127 & 527 & 29.28\\
+DocXPand & Medium & 1800 & 88 & 442 & 112 & 545 & 30.28\\
+Photo & v5 & 36 & 2 & 10 & 1 & 12 & 33.33\\
+Photo & Medium & 36 & 0 & 8 & 1 & 9 & 25.00\\
+Scan & v5 & 36 & 0 & 11 & 2 & 12 & 33.33\\
+Scan & Medium & 36 & 0 & 12 & 0 & 12 & 33.33\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent On DocXPand, 297 of 503 changes and 42 of 49 breaks show a violation in at least one reader. Replaying bisection from these samples recovers all 3,744 T4 scores to absolute tolerance $10^{-10}$. A finite grid can miss further recoveries. Grid48 averages all match indicators. Prefix averages the fractions before the first departure on each axis. Grid6 and Grid12 use the H3 severity sets. Each grid and the prefix use a null gate.
+\begin{center}\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Score & Doc v5 & Doc M & MIDV v5 & MIDV M & Old hits & Joint hits & Old AP & Joint AP\\\midrule
+Native confidence & 0.895 & 0.897 & 0.979 & 0.993 & 26.00 & 2.00 & 0.3306 & 0.0746\\
+Low token entropy & 0.897 & 0.899 & 1.000 & 0.993 & 31.00 & 1.00 & 0.3432 & 0.0668\\
+T2 & 0.793 & 0.764 & 1.000 & 0.968 & 23.00 & 21.00 & 0.2297 & 0.2496\\
+T4 & 0.810 & 0.793 & 1.000 & 0.993 & 21.80 & 25.00 & 0.2157 & 0.2340\\
+TTA mean confidence & 0.894 & 0.897 & 1.000 & 1.000 & 27.00 & 1.00 & 0.3284 & 0.0696\\
+TTA edit similarity & 0.801 & 0.755 & 1.000 & 0.750 & 25.05 & 2.00 & 0.2467 & 0.0757\\
+TTA gated similarity & 0.801 & 0.755 & 1.000 & 0.750 & 25.05 & 2.00 & 0.2467 & 0.0757\\
+TTA gated exact & 0.797 & 0.752 & 1.000 & 0.750 & 25.05 & 18.94 & 0.2386 & 0.1781\\
+Warp mean confidence & 0.859 & 0.832 & 1.000 & 1.000 & 31.00 & 1.00 & 0.3118 & 0.0606\\
+Warp edit similarity & 0.795 & 0.738 & 1.000 & 0.714 & 23.00 & 5.00 & 0.2086 & 0.0798\\
+Warp gated similarity & 0.795 & 0.738 & 1.000 & 0.714 & 23.00 & 5.00 & 0.2086 & 0.0798\\
+Warp gated exact & 0.769 & 0.716 & 1.000 & 0.714 & 21.00 & 17.33 & 0.1919 & 0.1620\\
+Grid6 & 0.774 & 0.737 & 1.000 & 0.889 & 20.68 & 22.57 & 0.2457 & 0.2518\\
+Grid12 & 0.794 & 0.791 & 1.000 & 0.982 & 22.84 & 22.80 & 0.2510 & 0.2438\\
+Grid48 & 0.813 & 0.807 & 1.000 & 0.996 & 22.47 & 26.50 & 0.2588 & 0.2770\\
+Prefix & 0.819 & 0.824 & 1.000 & 0.979 & 20.25 & 25.00 & 0.2387 & 0.2773\\
+Streaming hybrid & 0.877 & 0.873 & --- & --- & 23.00 & 28.00 & 0.2934 & 0.2934\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent The first four columns give correctness AUROC. MIDV pools both views descriptively. Only two photo errors per reader and zero scan errors were observed. No hybrid was fitted for these windows. Hits and expected AP use only the DocXPand queue (101 reviews, 503 changes, 49 regressions). Old uses the v5 score. Joint multiplies it by one minus the Medium score. All ties receive their expected weight.
+\par\noindent Five mild views use blur, contrast, two rotations and resampling. Five other views use smooth random displacements on a $4\times9$ lattice, zero at the border nodes and bounded there and at interior nodes by 7\% of crop height per coordinate before bicubic interpolation (seed 1401). This is an adaptation. Mean confidence and ungated edit similarity use exactly the same five calls per reader. Gating adds one query.
+\clearpage\section*{S32b. Where the review slots go}\noindent We keep all 503 changes. Exactly 49 are regressions, 204 are repairs and 250 change one incorrect value into another. Each ranking receives 101 reviews. The first three count columns sum to 101 before rounding. The layout column overlaps all three categories. The last columns rerank the 309 changes remaining after removing ID TD2 B, which leaves 48 regressions.
+\begin{center}\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Signal & Rule & Breaks & Repairs & Both wrong & ID TD2 B & Breaks at 101 & Breaks at 62\\\midrule
+Confidence & old & 26.00 & 62.00 & 13.00 & 0.00 & 26.00 & 15.00\\
+Confidence & joint & 2.00 & 10.00 & 89.00 & 76.00 & 13.00 & 6.00\\
+Low entropy & old & 31.00 & 62.00 & 8.00 & 0.00 & 31.00 & 18.00\\
+Low entropy & joint & 1.00 & 6.00 & 94.00 & 88.00 & 11.00 & 3.00\\
+T4 & old & 21.80 & 66.60 & 12.60 & 2.00 & 22.00 & 18.00\\
+T4 & joint & 25.00 & 44.00 & 32.00 & 14.00 & 25.00 & 23.00\\
+Grid48 & old & 22.47 & 67.16 & 11.37 & 1.00 & 22.68 & 16.44\\
+Grid48 & joint & 26.50 & 47.50 & 27.00 & 11.00 & 29.00 & 22.00\\
+Hybrid & old & 23.00 & 69.00 & 9.00 & 0.00 & 23.00 & 18.00\\
+Hybrid & joint & 28.00 & 57.00 & 16.00 & 0.00 & 28.00 & 20.00\\
+TTA confidence & old & 27.00 & 66.00 & 8.00 & 0.00 & 27.00 & 14.00\\
+TTA confidence & joint & 1.00 & 10.00 & 90.00 & 80.00 & 13.00 & 3.00\\
+TTA similarity & old & 25.05 & 63.02 & 12.93 & 0.81 & 25.25 & 15.50\\
+TTA similarity & joint & 2.00 & 10.00 & 89.00 & 73.00 & 19.00 & 9.75\\
+Warp confidence & old & 31.00 & 62.00 & 8.00 & 0.00 & 31.00 & 18.00\\
+Warp confidence & joint & 1.00 & 14.00 & 86.00 & 69.00 & 6.00 & 2.00\\
+Warp similarity & old & 23.00 & 65.50 & 12.50 & 1.00 & 23.50 & 12.85\\
+Warp similarity & joint & 5.00 & 32.00 & 64.00 & 35.00 & 11.00 & 4.00\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Same views, different ranking.} The old rule uses the incumbent alone. The joint rule multiplies that score by one minus the candidate score. A weak candidate score can raise priority even when both predictions are wrong. The joint TTA confidence product allocates 90 slots to such changes. The incumbent mean allocates eight. This descriptive decomposition does not show that every low candidate score comes from an unreadable field.
+\par\noindent \textbf{Cost.} The incumbent mean requires five additional calls. Its joint version requires ten. Low incumbent entropy uses token probabilities from base recognition when exposed. On this queue, averaging incumbent confidence over smooth grid warps and sorting by low incumbent entropy both retrieve 31 breaks. Equal totals need not identify the same fields.
+\clearpage\section*{S33c. Predicting on held-out layouts after purging test scenes}\noindent We exclude all 485 validation fields sharing any of the 433 common scene identifiers with the test split. In fold $g$, we also remove layout $g$ from validation and evaluate only its 200 test fields. Every test row is held out exactly once. The released scene keys encode equality alone. The check is retrospective and does not add physical documents.
+\begin{center}\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Held-out layout & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\midrule
+Fitting fields & 1179 & 1170 & 1169 & 1182 & 1150 & 1159 & 1158 & 1179 & 1174\\
+Fitting scenes & 1041 & 1029 & 1023 & 1041 & 1002 & 1022 & 1017 & 1037 & 1031\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Fixed local review.} Each layout receives the nearest integer to 20\% of its disagreements. No cross-fold comparison of fitted scores is required. Both fits use the 11-feature S34 model with $C=1$, standardized within the fitting set. The full fit uses all validation rows. The holdout fit excludes both shared scenes and the target layout.
+\begin{center}\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Replacement & Changes & Breaks & Reviews & Conf. & Entropy & Joint T4 & Full fit & Holdout fit\\\midrule
+v4 $\to$ v5 & 517 & 84 & 103 & 31 & 35 & 22 & 29.0 & 29.0\\
+v5 $\to$ Small & 476 & 21 & 96 & 3 & 3 & 3 & 7.0 & 6.0\\
+v5 $\to$ Medium & 503 & 49 & 99 & 10 & 11 & 16 & 16.0 & 17.0\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Cutoff transfer.} We fit the expanded temperature grid separately for source and target on the allowed validation fields, then transfer the v5 cutoff selected at 5\% empirical risk. Counts are pooled across the nine held-out layouts. The reference column uses the full validation fit. Grid order breaks exact loss ties. The two-temperature model splits after the fourth emitted token.
+\begin{center}\begin{tabular}{@{}llrrrrr@{}}\toprule
+Candidate & Rule & Full err./adm. & Risk (\%) & Holdout err./adm. & Coverage (\%) & Risk (\%)\\\midrule
+Small & Raw & 46/999 & 4.60 & 41/914 & 50.78 & 4.49\\
+Small & Global & 95/1146 & 8.29 & 101/1156 & 64.22 & 8.74\\
+Small & Two temperatures & 65/943 & 6.89 & 101/1156 & 64.22 & 8.74\\
+Medium & Raw & 42/970 & 4.33 & 35/872 & 48.44 & 4.01\\
+Medium & Global & 96/1035 & 9.28 & 99/1050 & 58.33 & 9.43\\
+Medium & Two temperatures & 54/776 & 6.96 & 99/1044 & 58.00 & 9.48\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent Both temperature rules exceed the empirical target for each candidate under the exclusion. Removing scene and layout overlap from fitting is insufficient to guarantee risk control. The nine training sets overlap one another. Their fitted models are not nine independent replications.
+\clearpage\section*{S36a. Refit and rerank from the released numeric arrays}\noindent The two ordered lists per reader contain 60 development and 40 pilot means. The inclusive 80th highest observation yields the S27 cutoff. Separately, each development set for a panel and reader contains sorted confidence, null-gated T4 and T2 values. These marginal lists contain no transcriptions or original row links.
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Reader & Cutoff & DEV accepted & Pilot accepted & Total accepted\\\midrule
+v5 & 0.8694 & 46 & 34 & 80\\
+Medium & 0.9018 & 47 & 33 & 80\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent For each test score, take the fraction of development observations strictly below it plus half the tied fraction. Average the confidence and headroom ranks. All 20 T4 differences against confidence agree with the earlier summaries within $10^{-8}$ pp. The paired jackknife deletes a template or ID from the evaluation while keeping the development arrays fixed. We adjust within each panel and depth across five readers.
+\begin{center}\begin{tabular}{@{}llrrrrrrrr@{}}\toprule
+Panel & Reader & Fields & C AUROC & Hybrid T4 & Gain (pp) & Lower & Upper & Holm $p$ & T2 gain (pp)\\\midrule
+M519-TEST & v4 & 750 & 0.8544 & 0.9028 & 4.84 & 2.90 & 6.78 & below 0.0001 & 4.48\\
+M519-TEST & v5 & 750 & 0.9509 & 0.9619 & 1.09 & -0.15 & 2.34 & 0.0838 & 1.16\\
+M519-TEST & v6 & 750 & 0.9266 & 0.9464 & 1.98 & 0.31 & 3.65 & 0.0656 & 2.06\\
+M519-TEST & EasyOCR & 750 & 0.9549 & 0.9640 & 0.91 & 0.04 & 1.79 & 0.0818 & 0.84\\
+M519-TEST & Tesseract & 750 & 0.9298 & 0.9513 & 2.14 & 1.01 & 3.28 & 0.0022 & 1.93\\
+M519-REUSE & v4 & 750 & 0.8696 & 0.9128 & 4.32 & 2.43 & 6.20 & 0.0003 & 3.99\\
+M519-REUSE & v5 & 750 & 0.9565 & 0.9703 & 1.39 & 0.46 & 2.31 & 0.0134 & 1.42\\
+M519-REUSE & v6 & 750 & 0.9411 & 0.9639 & 2.28 & 0.46 & 4.10 & 0.0155 & 2.23\\
+M519-REUSE & EasyOCR & 750 & 0.9641 & 0.9741 & 1.00 & 0.30 & 1.71 & 0.0137 & 0.82\\
+M519-REUSE & Tesseract & 750 & 0.9363 & 0.9635 & 2.72 & 1.54 & 3.90 & 0.0003 & 2.33\\
+M20-SHARED & v4 & 1492 & 0.5567 & 0.5440 & -1.27 & -3.58 & 1.04 & 0.5613 & 3.47\\
+M20-SHARED & v5 & 1492 & 0.8824 & 0.8220 & -6.04 & -14.31 & 2.24 & 0.4561 & -5.43\\
+M20-SHARED & v6 & 1492 & 0.8614 & 0.7641 & -9.72 & -19.28 & -0.17 & 0.1844 & -15.23\\
+M20-SHARED & EasyOCR & 1492 & 0.7277 & 0.7895 & 6.18 & 4.09 & 8.26 & below 0.0001 & 3.05\\
+M20-SHARED & Tesseract & 1492 & 0.9231 & 0.9239 & 0.09 & -1.58 & 1.76 & 0.9168 & -0.43\\
+M20-ALL & v4 & 1644 & 0.6247 & 0.6150 & -0.97 & -2.96 & 1.02 & 1.0000 & 3.39\\
+M20-ALL & v5 & 1644 & 0.9399 & 0.9230 & -1.69 & -5.31 & 1.94 & 1.0000 & -1.38\\
+M20-ALL & v6 & 1644 & 0.9266 & 0.8848 & -4.18 & -8.83 & 0.47 & 0.3122 & -6.53\\
+M20-ALL & EasyOCR & 1644 & 0.7597 & 0.8071 & 4.73 & 2.86 & 6.61 & below 0.0001 & 2.02\\
+M20-ALL & Tesseract & 1644 & 0.9275 & 0.9335 & 0.59 & -0.82 & 2.01 & 1.0000 & 0.08\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent Limits are pointwise 95\% jackknife intervals for the T4 gain. T2 uses its own development array. \texttt{midv\_ranks.csv} records each transform by within-panel order. The 1,492 shared crops recur in the full studio roster. Reproducing the summaries checks consistency with the extracted scores. It cannot authenticate the original images or recover the 106 S28 distances.
+\clearpage\section*{S36b. Fixed windows and a second source of document-number evidence}\noindent The 36 test passports each have two views. Using the same rectification and visible-number window per template, we also read a separate strip for line two of the machine-readable zone (MRZ). Reviewers need the permitted source images for new recognition. The released binary traces contain neither zone text nor visible values.
+\par\noindent On the $1000\times690$ rectified image the horizontal interval is $[26,974)$. The vertical intervals are $[591,634)$, $[608,651)$ and $[601,650)$ for Azerbaijan, Latvia and Serbia. We fixed the bands using gradients on calibration images. The two reads use the same OCR engine and may share errors.
+\par\noindent We uppercase and remove whitespace. A usable second line must contain 44 characters, a parsable nine-symbol document number and a decimal check digit in position ten. Multiply digits, letters valued 10--35 and zero-valued fillers by repeating weights 7, 3, 1. The sum modulo ten must equal the digit. Admission requires both this check and exact agreement with the padded visible number. We do not check the composite digit, validate authenticity or replace the visible value.
+\begin{center}\begin{tabular}{@{}llrrrrrrrr@{}}\toprule
+Reader & View & Fields & Raw correct & Folded & Usable & Valid digit & Accepted & Wrong accepted & Correct lost\\\midrule
+v5 & Photo & 36 & 34 & 34 & 36 & 36 & 34 & 0 & 0\\
+v5 & Scan & 36 & 36 & 36 & 35 & 35 & 35 & 0 & 1\\
+Medium & Photo & 36 & 34 & 34 & 36 & 36 & 34 & 0 & 0\\
+Medium & Scan & 36 & 36 & 36 & 36 & 36 & 36 & 0 & 0\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent The two visible photo errors per reader remain after normalization. In each case the second line has the correct number and passes its digit check, so disagreement blocks admission. The v5 scan loss arises from an unusable line. No scan errors are available for correctness AUROC. This small selected comparison gives no estimate for ID cards.
+\par\noindent \textbf{Different population.} The six unchanged admissions on M20-CAP involve five Spanish ID captures and one Finnish ID capture. Excluding two case-only discrepancies leaves three Spanish changes to digits and one Finnish change to other characters. This classification is a replay of the recorded difference categories. It is not an MRZ replay on those cards.
+\clearpage\section*{S36c. Validation replay and a reference-digit sensitivity check}\noindent For DocXPand, we obtain confidence and headroom from all validation crops for each of two readers. Source and candidate use separate reference distributions. Field ranks are computed without test labels. The per-field durations in this run describe acquisition under shared load and do not enter the S35 timing comparison.
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Reader & Extra DEV calls & Own cutoff & Validation errors/admitted & Test at own cutoff & Test at v5 cutoff\\\midrule
+v5 & 23388 & 0.996009 & 38/765 & 40/744 & ---\\
+Medium & 23400 & 0.994711 & 51/1022 & 53/1014 & 42/970\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent The cutoff accepts the largest whole-tie prefix with at least 12 fields and at most 5\% empirical error. The test at the v5 cutoff on Medium reproduces the raw transfer decision. The sorted marginal lists in S36a pertain to a different experiment. This replay reads the DocXPand source images again.
+\par\noindent \textbf{Reference-digit sensitivity.} On synthetic fronts with a 36- or 44-character annotated second line, require the first nine symbols to encode the reference field and to pass the recorded document-number check digit. We then compare the predicted field digit against this known digit. This is an oracle check. Unlike S36b, it assumes a correct digit and does not recognize the MRZ. A collision can leave an incorrect value admissible.
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Reader & Eligible fields & Exact errors & After folding & Wrong with matching digit\\\midrule
+v5 & 1000 & 480 & 478 & 43\\
+Medium & 1000 & 352 & 352 & 25\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Scope of replay.} The source bundle exposes perturbation distances and five-view confidence values, base correctness and check outcomes, with no identity strings. The verifier replays bisection, computes rankings and reconstructs admissions. Recognition additionally requires the image and model bytes under their respective terms. Rebuilding the PDFs from the released tables is a separate check from regenerating their statistical inputs.

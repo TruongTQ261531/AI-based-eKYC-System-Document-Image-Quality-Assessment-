@@ -1,0 +1,177 @@
+\clearpage
+\section*{A1. What the labels and builds hold fixed}
+\par\medskip\noindent\textbf{Recognition packages}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Reader & Language or pack & File bytes & Stored elements & Outputs & SHA-256 prefix \\\midrule
+v4 & Chinese + English & 10,857,958 & 2,690,352 & 6,625 & \texttt{48fc40f24f6d2a20} \\
+Latin v5 & Latin & 7,904,513 & 1,949,593 & 504 & \texttt{b20bd37c168a570f} \\
+Tiny & multilingual & 4,489,813 & 1,104,524 & 6,906 & \texttt{e16e242de5937ad9} \\
+Small & multilingual & 21,159,378 & 5,267,681 & 18,710 & \texttt{5435fd747c9e0efe} \\
+Medium & multilingual & 76,554,979 & 19,115,212 & 18,710 & \texttt{9c09abf0957f7968} \\
+Registry Medium & multilingual & 76,629,984 & 19,115,214 & 18,710 & \texttt{eef444829dbbe18d} \\
+EasyOCR & English Gen2 & 15,143,997 & 3,781,345 & 97 & \texttt{e2272681d9d67a04} \\
+Tesseract & English fast 5.5.0 & 4,113,088 & 385,807 & 111 & \texttt{7d4322bd2a774972} \\
+\bottomrule\end{tabular}\end{center}
+\noindent For ONNX we count floating initializers and tensor constants including folded values, for EasyOCR float parameters, and for Tesseract serialized LSTM weights. Tesseract has 111 recoded outputs and 112 unicharset entries. Small and both Medium exports share the exact same 18,710 ordered decoder entries. The Tiny model has a different output space. The two Medium files are distinct builds; their hashes alone cannot predict disagreement.
+\par\medskip\noindent\textbf{New DocXPand field populations after excluding validation scenes}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Field & Supplied & No box & Crosses frame & Scored & v5 correct & Medium correct & Changes & Regressions & Event scenes \\\midrule
+number & 959 & 0 & 27 & 932 & 619 & 717 & 239 & 14 & 14 \\
+birth & 959 & 93 & 0 & 866 & 822 & 841 & 40 & 6 & 6 \\
+expiry & 960 & 0 & 7 & 953 & 895 & 931 & 48 & 1 & 1 \\
+MRZ & 1007 & 0 & 36 & 971 & 219 & 713 & 718 & 3 & 3 \\
+pooled & 3885 & 93 & 70 & 3722 & 2555 & 3202 & 1045 & 24 & 24 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Removing 1,887 images sharing any validation scene or image hash (5,946 validation files; excluding the 433 scenes shared with recognition fronts) from the 3,446-image classification/localization split leaves 1,559 images in 366 scenes (1,322 outside the recognition test split). The 24 regressions span 7 layout sides; under an independent-event conditional two-sided exact sign test ($\alpha{=}0.05$, $+10$\,pp gain), planning power is 5.6\%, 6.3\%, and 5.8\% for discordance $d{=}0.2, 0.4, 0.6$ (illustrative only; layouts remain shared).
+
+\clearpage
+\section*{A2. Vocabulary and language controls}
+\par\medskip\noindent\textbf{Same vocabulary (18,710 ordered classes), different capacity}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Population & Fields & Small correct & Medium correct & Changes & Regressions & Fixes \\\midrule
+Doc & 1800 & 1341 & 1335 & 338 & 83 & 77 \\
+MIDV & 72 & 70 & 70 & 1 & 0 & 0 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Training history and architecture remain uncontrolled. The 72 passport windows include two views per test ID.
+\par\medskip\noindent\textbf{English-only controls on printable ASCII references}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Population & Fields & v4 & v5 & Small & Medium & EasyOCR & Tesseract \\\midrule
+Doc & 1800 & 1133 & 1180 & 1341 & 1335 & 294 & 577 \\
+MIDV & 72 & 70 & 70 & 70 & 70 & 12 & 49 \\
+\bottomrule\end{tabular}\end{center}
+\par\medskip\noindent\textbf{Sensitivity to large cross-engine losses (ASCII controls, 8/8 stops)}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Corpus & Source & Target & Accuracy change (pp) & Mean conf.\ shift & Mean T4 shift & Conf.\ stop & T4 stop \\\midrule
+Doc & v5 & Easy & -49.22 & -0.3795 & -0.1963 & yes & yes \\
+Doc & v5 & Tess & -33.50 & -0.3930 & -0.1374 & yes & yes \\
+Doc & Medium & Easy & -57.83 & -0.4229 & -0.2518 & yes & yes \\
+Doc & Medium & Tess & -42.11 & -0.4364 & -0.1929 & yes & yes \\
+MIDV & v5 & Easy & -80.56 & -0.5328 & -0.3199 & yes & yes \\
+MIDV & v5 & Tess & -29.17 & -0.3624 & -0.2196 & yes & yes \\
+MIDV & Medium & Easy & -80.56 & -0.5371 & -0.3554 & yes & yes \\
+MIDV & Medium & Tess & -29.17 & -0.3667 & -0.2551 & yes & yes \\
+\bottomrule\end{tabular}\end{center}
+\par\medskip\noindent\textbf{Small to Medium subset sensitivity on DocXPand}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Subset & Changes & Events & Slots & Hits C / J & AP C / J & Hits C / J at 68 \\\midrule
+Full & 338 & 83 & 68 & 48 / 32 & 0.622 / 0.437 & 48 / 32 \\
+Inside & 288 & 82 & 58 & 42 / 29 & 0.626 / 0.470 & 48 / 35 \\
+Eight layouts & 181 & 79 & 36 & 24 / 21 & 0.649 / 0.554 & 48 / 40 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Inside drops 64 out-of-frame boxes; Eight layouts drops ID TD2 B. Removing one layout at a time, Confidence found more regressions in 9/9 omissions at fixed $k{=}68$ (post-hoc diagnostic with overlapping subsets; see S38 for exact 4-way overlap and whole-scene bootstrap).
+
+\clearpage
+\section*{A3. From pixels to review order (build, OpenCV, and tensor-width diagnostics)}
+\par\medskip\noindent\textbf{Build and input interventions (A to B: width 320$\to$480, OpenCV 4.11$\to$5.0, or Medium$\to$registry Medium)}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.0pt}\begin{tabular}{@{}lrrrrrrrrrrr@{}}\toprule
+Set & Change & Reader & N & Flips & Labels & A & B & Max $\lvert\Delta c\rvert$ & Mean $\lvert\Delta T4\rvert$ & Stable & Decisions \\\midrule
+Doc & width & v4 & 1800 & 201 & 1800 & 1133 & 1169 & 0.189 & 0.0345 & 908 & 101 \\
+Doc & width & v5 & 1800 & 227 & 1800 & 1180 & 1176 & 0.378 & 0.0305 & 911 & 86 \\
+Doc & width & Small & 1800 & 138 & 1800 & 1341 & 1320 & 0.232 & 0.0277 & 1003 & 104 \\
+Doc & width & Medium & 1800 & 140 & 1800 & 1335 & 1324 & 0.159 & 0.0286 & 946 & 81 \\
+Doc & opencv & v4 & 1800 & 36 & 1800 & 1133 & 1131 & 0.306 & 0.00807 & 513 & 12 \\
+Doc & opencv & v5 & 1800 & 45 & 1800 & 1180 & 1179 & 0.0719 & 0.00726 & 467 & 18 \\
+Doc & opencv & Medium & 1800 & 13 & 1800 & 1335 & 1335 & 0.0856 & 0.00593 & 499 & 20 \\
+Doc & onnx & Medium & 1800 & 0 & 1800 & 1335 & 1335 & $4.01\times 10^{-7}$ & 0 & 0 & 0 \\
+MIDV & width & v4 & 72 & 1 & 72 & 70 & 70 & 0.0918 & 0.0111 & 40 & 16 \\
+MIDV & width & v5 & 72 & 1 & 72 & 70 & 70 & 0.0419 & 0.00705 & 44 & 7 \\
+MIDV & width & Small & 72 & 1 & 72 & 70 & 70 & 0.0498 & 0.00907 & 37 & 8 \\
+MIDV & width & Medium & 72 & 0 & 72 & 70 & 70 & 0.036 & 0.00662 & 41 & 6 \\
+MIDV & opencv & v4 & 48 & 8 & 45 & 3 & 3 & 0.0406 & 0.0244 & 23 & 0 \\
+MIDV & opencv & v5 & 48 & 15 & 45 & 1 & 1 & 0.316 & 0.0208 & 19 & 0 \\
+MIDV & opencv & Medium & 48 & 8 & 45 & 5 & 5 & 0.135 & 0.0343 & 21 & 0 \\
+MIDV & onnx & Medium & 72 & 0 & 72 & 70 & 70 & $4.64\times 10^{-8}$ & 0 & 0 & 0 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Stable counts unchanged raw strings with $|\Delta T4|>10^{-7}$. Decisions count field acceptances switching at a frozen confidence cutoff.
+\par\medskip\noindent\textbf{Queue ordering stability on common disagreements (width 320$\to$480) and OpenCV pixel diffs}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Corpus & Pair & Changes A & Changes B & Entered & Left & Common & Spearman & Slots & Turnover \\\midrule
+Doc & 4 to 5 & 517 & 490 & 46 & 73 & 444 & 0.606 & 89 & 0.348 \\
+Doc & 5 to S & 476 & 480 & 51 & 47 & 429 & 0.645 & 86 & 0.337 \\
+Doc & 5 to M & 503 & 491 & 40 & 52 & 451 & 0.737 & 90 & 0.267 \\
+Doc & S to M & 338 & 342 & 52 & 48 & 290 & 0.607 & 58 & 0.466 \\
+\bottomrule\end{tabular}\end{center}
+\noindent OpenCV 4.11 vs.\ 5.0 inverse warps on identical decoded arrays altered pixels on all 1,800 DocXPand crops (peak shift 6, channel mean 0.0879, total L1 7,929,208) and all 48 MIDV synthetic warps (peak shift 3, channel mean 0.0460, total L1 1,303,198).
+
+\clearpage
+\section*{A4. Separating clipping from layout exclusion}
+\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}llrrrrrrr@{}}\toprule
+Swap & Subset & Changes & Events & Slots & Hits & AP & APFD & AURC \\\midrule
+v4$\to$v5 & full & 517 & 84 & 103 & 26.0 & 0.2465 & 0.6100 & 0.1180 \\
+v4$\to$v5 & inside & 455 & 84 & 91 & 27.0 & 0.2799 & 0.6039 & 0.1376 \\
+v4$\to$v5 & eight & 329 & 83 & 66 & 23.0 & 0.3218 & 0.5582 & 0.2158 \\
+v5$\to$S & full & 476 & 21 & 95 & 5.0 & 0.0497 & 0.4963 & 0.0392 \\
+v5$\to$S & inside & 412 & 21 & 82 & 4.0 & 0.0516 & 0.4455 & 0.0550 \\
+v5$\to$S & eight & 283 & 20 & 57 & 4.0 & 0.0662 & 0.3917 & 0.0994 \\
+v5$\to$M & full & 503 & 49 & 101 & 25.0 & 0.2340 & 0.6868 & 0.0462 \\
+v5$\to$M & inside & 440 & 49 & 88 & 24.0 & 0.2373 & 0.6516 & 0.0633 \\
+v5$\to$M & eight & 309 & 48 & 62 & 23.0 & 0.2705 & 0.6007 & 0.1169 \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}
+\begin{tikzpicture}[x=3.9cm,y=2.3cm,font=\scriptsize]
+\draw[->] (0,0)--(1.04,0); \draw[->] (0,0)--(0,1.05);
+\node[above] at (.5,1.06){v4 to v5};
+\foreach \y/\lbl in {0.2/20,0.4/40,0.6/60,0.8/80,1.0/100}{\draw[black!20](0,\y)--(1,\y);\node[left] at (0,\y){\lbl};}
+\foreach \x/\lbl in {0.2/10,0.4/20,0.6/30,0.8/40,1.0/50}{\node[below] at (\x,0){\lbl};}
+\draw[thick,black] plot coordinates {(0.100,0.08333) (0.140,0.10714) (0.180,0.16667) (0.240,0.20238) (0.300,0.25000) (0.400,0.30952) (0.500,0.40476) (0.660,0.45238) (0.760,0.53571) (0.860,0.63095) (1.000,0.69048)};
+\draw[thick,blue!70!black,dashed] plot coordinates {(0.100,0.08333) (0.140,0.14286) (0.180,0.16667) (0.240,0.20238) (0.300,0.26190) (0.400,0.32143) (0.500,0.40476) (0.660,0.44048) (0.760,0.50000) (0.860,0.59524) (1.000,0.67857)};
+\draw[thick,red!70!black,dotted] plot coordinates {(0.100,0.07229) (0.140,0.09639) (0.180,0.14458) (0.240,0.18072) (0.300,0.20482) (0.400,0.27711) (0.500,0.31325) (0.660,0.42169) (0.760,0.43373) (0.860,0.49398) (1.000,0.59036)};
+\end{tikzpicture}\hspace{1.2cm}
+\begin{tikzpicture}[x=3.9cm,y=2.3cm,font=\scriptsize]
+\draw[->] (0,0)--(1.04,0); \draw[->] (0,0)--(0,1.05);
+\node[above] at (.5,1.06){v5 to Small};
+\foreach \y/\lbl in {0.2/20,0.4/40,0.6/60,0.8/80,1.0/100}{\draw[black!20](0,\y)--(1,\y);\node[left] at (0,\y){\lbl};}
+\foreach \x/\lbl in {0.2/10,0.4/20,0.6/30,0.8/40,1.0/50}{\node[below] at (\x,0){\lbl};}
+\draw[thick,black] plot coordinates {(0.100,0.04762) (0.140,0.09524) (0.180,0.14286) (0.240,0.19048) (0.360,0.23810) (0.500,0.28571) (0.940,0.28571) (0.980,0.42857) (1.000,0.42857)};
+\draw[thick,blue!70!black,dashed] plot coordinates {(0.100,0.04762) (0.160,0.09524) (0.200,0.14286) (0.260,0.19048) (0.420,0.23810) (0.560,0.28571) (1.000,0.28571)};
+\draw[thick,red!70!black,dotted] plot coordinates {(0.100,0.05000) (0.160,0.10000) (0.220,0.15000) (0.280,0.20000) (0.460,0.25000) (0.640,0.30000) (1.000,0.30000)};
+\end{tikzpicture}\hspace{1.2cm}
+\begin{tikzpicture}[x=3.9cm,y=2.3cm,font=\scriptsize]
+\draw[->] (0,0)--(1.04,0); \draw[->] (0,0)--(0,1.05);
+\node[above] at (.5,1.06){v5 to Medium};
+\foreach \y/\lbl in {0.2/20,0.4/40,0.6/60,0.8/80,1.0/100}{\draw[black!20](0,\y)--(1,\y);\node[left] at (0,\y){\lbl};}
+\foreach \x/\lbl in {0.2/10,0.4/20,0.6/30,0.8/40,1.0/50}{\node[below] at (\x,0){\lbl};}
+\draw[thick,black] plot coordinates {(0.100,0.12245) (0.140,0.20408) (0.200,0.24490) (0.260,0.38776) (0.300,0.46939) (0.400,0.51020) (0.600,0.55102) (0.680,0.59184) (0.900,0.65306) (1.000,0.71429)};
+\draw[thick,blue!70!black,dashed] plot coordinates {(0.100,0.12245) (0.160,0.20408) (0.200,0.22449) (0.280,0.34694) (0.340,0.46939) (0.460,0.51020) (0.680,0.55102) (0.780,0.59184) (0.980,0.63265) (1.000,0.63265)};
+\draw[thick,red!70!black,dotted] plot coordinates {(0.100,0.06250) (0.140,0.12500) (0.200,0.20833) (0.300,0.29167) (0.360,0.41667) (0.400,0.47917) (0.560,0.52083) (0.840,0.56250) (0.960,0.60417) (1.000,0.60417)};
+\end{tikzpicture}
+\end{center}
+\noindent Joint T4 recall (vertical, \%) across review budgets (horizontal, \%): solid = full 1,800 fields, dashed = inside (omits 64 clipped boxes), dotted = eight layouts (omits ID TD2 B). APFD weights all events equally; AURC averages residual regression risk across nonempty unreviewed subsets under uniform tie averaging (\texttt{antigravity\_delta/data/recall.csv}).
+
+\clearpage
+\section*{A5. Which failure does each control test?}
+\begin{center}\small
+\begin{tabular}{@{}p{.22\linewidth}p{.30\linewidth}p{.43\linewidth}@{}}
+\toprule
+Work & Observable & Implication for a release test\\\midrule
+BICR \& visual grounding (Khanmohammadi et al.\ 2026; Karamolegkou et al.\ 2026) & Output without image evidence & A prior can produce the correct answer. Setting every exact null match to zero collapses distinct risks into one tie; check calibration on this group before rejecting it.\\
+DISCERN (Balachandran 2026) & Disagreement mass $\rho$ and sequential risk verdict & Under exact match, two different wrong outputs consume review effort with zero loss difference. The single-correct fraction $\rho_1 \le \rho$; ordering individual regressions is a separate objective.\\
+Gurram (2026) & Clusters, refitting, and ties & Common layouts limit the information in each additional field. Keep fitting on validation, report scene overlap, and distinguish cutoff ties from fractional review ties.\\
+DCF (Kalita \& Singh 2026) & Small logit margin relative to displacement & The class bound applies before sequence decoding. A product of two stabilities inherits both readers' margin dependence and gives no guarantee about CTC string orderings.\\
+RiskBlend \& GRC (Srinivasan \& Raphael 2026; Gong et al.\ 2026) & Fitted combinations and geometric agreement & At 101 reviews (v5$\to$Medium), Joint T4 buys one expected hit beyond geometric agreement for up to 16 more reads per change; fusion and low entropy recover four and six more (fusion needs validation labels).\\
+RAT, Read-Alike \& LOCUS (Yan \& Weng 2025; Hotta 2026; Dubey \& Saxena 2026) & Radius search, reader-matched degradation, string alternatives & Bisection can miss recoveries; exhaustive optical changes can preserve a systematic substitution or date convention. String-level tests examine competing characters directly.\\
+ExtractConf \& FiReIQ (Kumar 2026; Liu et al.\ 2026) & Multiple readings or field-level evidence & The 40-stump control combines image, confidence, and lexical features on one prediction (\texttt{controls.csv}); it cannot test independently prompted extraction or field-aligned reasoning.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Field-selection AUROC and AURC summaries (\texttt{antigravity\_delta/data/controls.csv}) cannot be inverted to obtain review hits on individual disagreements.
+
+\clearpage
+\section*{A6. G4 Single-Session CPU Timing Audit (INCOMPLETE: 6/10 Blocks) and Open Blockers}
+\noindent\textbf{Status: INCOMPLETE (6/10 same-session blocks in git; validator preserved unmodified).} The G4 single-lane CPU protocol (\texttt{antigravity\_delta/g4/}) schedules ten fresh process starts permuted with seed $271031{+}\text{block}$ on one pinned logical CPU (1 ORT/BLAS/OpenCV thread) across the frozen 503-disagreement DocXPand \textbf{v5 $\to$ Medium} queue at $k{=}101$ reviews (strictly distinct from P1's Small$\to$Medium $k{=}68$ queue and distinct from the earlier 3-round timing in S35). At commit time, \texttt{events.txt} verifies \textbf{6/10 complete same-session blocks} (blocks 5--10, 24 schedule passes). Same-session repeats of blocks 1--4 (including a reported 7th Cloud block whose log is not yet committed) remain pending external Cloud handoff; \texttt{antigravity\_delta/g4/report.py} intentionally rejects incomplete runs without modification.
+
+\par\medskip\noindent\textbf{Preliminary 6-block same-session wall times (blocks 5--10 in \texttt{events.txt}; NOT final 10-block statistics).}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Schedule (v5$\to$M, $Q{=}503$, $k{=}101$) & Blocks & Median (s) & Q1 (s) & Q3 (s) & Min--Max (s) & Paired saving vs.\ Exhaustive \\\midrule
+Exhaustive (\texttt{full}) & 6 (5--10) & 860.6 & 860.0 & 866.3 & 858.6--868.9 & --- \\
+Symmetric (\texttt{symmetric}) & 6 (5--10) & 589.8 & 588.3 & 591.2 & 585.3--594.1 & --- \\
+Incumbent-first (\texttt{old}) & 6 (5--10) & 545.8 & 545.5 & 547.5 & 542.5--548.9 & --- \\
+Cost-aware (\texttt{cost}) & 6 (5--10) & 449.9 & 449.3 & 451.1 & 448.8--452.3 & 47.7\% [47.7\%, 48.0\%] \\
+\bottomrule\end{tabular}\end{center}
+\noindent Paired median reductions of \texttt{cost} on blocks 5--10 are 17.6\% vs.\ \texttt{old} and 23.7\% vs.\ \texttt{symmetric}. Separate earlier-epoch measurements in \texttt{antigravity\_delta/g4/prior.csv} (4 blocks across 2 prior epochs: \texttt{full} 890.3--1,086.6\,s, \texttt{old} 558.2--593.1\,s, \texttt{symmetric} 603.5--672.0\,s, \texttt{cost} 458.6--524.9\,s; 2 interrupted blocks excluded) are archived separately and \textbf{never pooled} with blocks 5--10.
+
+\par\medskip\noindent\textbf{Unrounded batch mobile CPU seconds per field (M519-REUSE, 750 fields; archival audit).}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Reader & Base OCR (s) & T4 total (s) & Unrounded ratio \\\midrule
+PP-OCRv4 & 0.05564 & 0.55600 & 9.993$\times$ \\
+PP-OCRv5 & 0.03683 & 0.45184 & 12.270$\times$ \\
+PP-OCRv6 Medium & 0.15526 & 1.82392 & 11.748$\times$ \\
+EasyOCR & 0.07040 & 0.88723 & 12.603$\times$ \\
+Tesseract 5.5.0 & 0.25041 & 2.36810 & 9.457$\times$ \\
+\bottomrule\end{tabular}\end{center}
+
+\par\medskip\noindent\textbf{Additional open/blocked items (tracked honestly).} (1) \textbf{G4 blocks 1--4 (and Cloud's 7th block log):} pending external Cloud handoff to complete the 10-block single-session run. (2) \textbf{Separate MIDV-2020 operator kit (\texttt{antigravity\_delta/local/midv.py} $\to$ \texttt{midv\_aggregates.json}):} NOT RUN / BLOCKED on authorized operator execution with private MIDV-2020 tarballs; completing the separate MIDV-500/2019 factorial (S37) does not close this kit. (3) \textbf{12-item calibration aggregate:} absent in the release archive and excluded from agreement statistics.

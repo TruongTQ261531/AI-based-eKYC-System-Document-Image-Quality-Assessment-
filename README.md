@@ -2,7 +2,8 @@
 
 How often does an OCR upgrade change a correct value while the application still accepts the document? Which changed fields should a team inspect when its review budget is fixed?
 
-**[Paper](manuscript_v13/Ekyc.pdf) · [Supplementary results](manuscript_v13/supplementary/supplementary_results_ekyc.pdf) · [Reviewer artifact](research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip) · [SHA-256](research/evidence_contract/rene_v13/artifact/SHA256SUMS)**
+**[Released Paper (v13)](manuscript_v13/Ekyc.pdf) · [Released Supplement (v13)](manuscript_v13/supplementary/supplementary_results_ekyc.pdf) · [Reviewer artifact](research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip) · [SHA-256](research/evidence_contract/rene_v13/artifact/SHA256SUMS)**  
+**[Unified Internal Candidate Paper](manuscript_unified/Ekyc.pdf) · [Unified Candidate Supplement](manuscript_unified/supplementary/supplementary_results_ekyc.pdf) · [Factorial & Paired Overlap](antigravity_factorial/README.md) · [G4 Timing (INCOMPLETE 6/10)](antigravity_delta/g4/README.md)**
 
 ## Study
 

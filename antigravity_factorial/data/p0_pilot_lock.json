@@ -1,0 +1,93 @@
+{
+  "pilot_n_fields": 45,
+  "pilot_dev_pids": [
+    1,
+    4,
+    6,
+    7,
+    8,
+    11,
+    13,
+    23,
+    36,
+    37,
+    39,
+    40,
+    45,
+    46,
+    48
+  ],
+  "pad_frac": 0.25,
+  "arms_summary": {
+    "blur_0.00": {
+      "n": 45,
+      "small_acc_pct": 73.33333333333333,
+      "medium_acc_pct": 75.55555555555556,
+      "small_cer": 0.10069757403090737,
+      "medium_cer": 0.10827333160666494,
+      "disagreements": 6,
+      "regressions": 0,
+      "median_lap_var": 101.6775312174818
+    },
+    "blur_0.05": {
+      "n": 45,
+      "small_acc_pct": 73.33333333333333,
+      "medium_acc_pct": 73.33333333333333,
+      "small_cer": 0.09448674782008114,
+      "medium_cer": 0.09753259086592421,
+      "disagreements": 8,
+      "regressions": 0,
+      "median_lap_var": 37.97409200529993
+    },
+    "blur_0.09": {
+      "n": 45,
+      "small_acc_pct": 64.44444444444444,
+      "medium_acc_pct": 64.44444444444444,
+      "small_cer": 0.11436760770094102,
+      "medium_cer": 0.11181775015108347,
+      "disagreements": 10,
+      "regressions": 2,
+      "median_lap_var": 12.300611997788224
+    },
+    "blur_0.13": {
+      "n": 45,
+      "small_acc_pct": 51.11111111111111,
+      "medium_acc_pct": 48.888888888888886,
+      "small_cer": 0.16749892083225412,
+      "medium_cer": 0.14473797807131142,
+      "disagreements": 19,
+      "regressions": 3,
+      "median_lap_var": 5.522213359401891
+    },
+    "shift_0.14_0.14": {
+      "n": 45,
+      "small_acc_pct": 73.33333333333333,
+      "medium_acc_pct": 75.55555555555556,
+      "small_cer": 0.11343045843045843,
+      "medium_cer": 0.10728567728567727,
+      "disagreements": 8,
+      "regressions": 1
+    },
+    "shift_0.20_0.20": {
+      "n": 45,
+      "small_acc_pct": 66.66666666666666,
+      "medium_acc_pct": 75.55555555555556,
+      "small_cer": 0.11785806785806786,
+      "medium_cer": 0.11084693084693084,
+      "disagreements": 12,
+      "regressions": 0
+    }
+  },
+  "locked_parameters": {
+    "pad_frac": 0.25,
+    "blur_sigma_frac": 0.13,
+    "shift_x_frac": 0.2,
+    "shift_y_frac": 0.2,
+    "t4_stability_threshold": 0.405,
+    "t4_threshold_youden_j": 0.5204412719013627,
+    "selection_rule_blur": "First nonzero blur_sigma_frac in {0.05, 0.09, 0.13} producing a 10-35 pp Small accuracy drop on the 15-ID pilot (fallback 0.09).",
+    "selection_rule_shift": "Largest tested non-clipping shift within pad_frac=0.25 with containment_ratio==1.0 on all pilot fields.",
+    "selection_rule_t4_threshold": "Youden-J optimum on pooled Small+Medium pilot C00 readings (supplemented by continuous T4 analysis)."
+  },
+  "elapsed_seconds": 107.22413780004717
+}

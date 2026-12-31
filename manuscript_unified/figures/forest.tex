@@ -1,0 +1,37 @@
+\input{style}
+\newcommand{\swap}[6]{%
+  \node[head] at (32,#1-6){#2 $\to$ #3};
+  \node[note] at (32,#1+6){#4 / #5};
+  \node at (469,#1){#6};}
+\newcommand{\effect}[9]{%
+  \node[anchor=west] at (69,#1){#9};
+  \draw[slate,line width=.85pt,|-|] (#5,#1)--(#6,#1);
+  \draw[petrol,line width=3pt] (#3,#1)--(#4,#1);
+  \filldraw[draw=white,line width=.6pt,fill=ink] (#2,#1) circle (3.4pt);
+  \node at (366,#1){$#7$};
+  \node at (412,#1){$#8$};}
+\begin{document}
+\canvas
+\strip{0}{62}{Swap}
+\strip{63}{139}{Incumbent}
+\strip{140}{351}{Recall gap at 20\% review (pp)}
+\strip{352}{389}{Gap}
+\strip{390}{434}{Holm $p$}
+\strip{435}{504}{Reviews}
+\fill[wash] (0,69) rectangle (504,115);
+\draw[guide] (0,68.5)--(504,68.5);
+\foreach \x in {62.5,139.5,351.5,389.5,434.5}{\draw[guide] (\x,20)--(\x,115);}
+\foreach \v in {-100,-50,0,50,100}{
+  \pgfmathsetmacro{\x}{247+.95*\v}
+  \draw[guide] (\x,20)--(\x,116);
+  \ticktext{\x}{123}{\v}}
+\draw[ink,densely dashed] (247,20)--(247,116);
+\input{forest-values}
+\draw[petrol,line width=3pt] (9,141)--(29,141);
+\node[anchor=west] at (35,141){Pointwise bootstrap};
+\draw[slate,line width=.85pt,|-|] (128,141)--(150,141);
+\node[anchor=west] at (157,141){Simultaneous jackknife};
+\fill[ink] (273,141) circle (3pt);
+\node[anchor=west] at (281,141){Joint T4 minus incumbent score};
+\end{tikzpicture}
+\end{document}

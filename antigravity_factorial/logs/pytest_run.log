@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-9.1.1, pluggy-1.7.0 -- <PYTHON>
+cachedir: .pytest_cache
+rootdir: <REPO_ROOT>
+configfile: ..\..\pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 17 items
+
+antigravity_factorial/tests/test_factorial_and_p1.py::test_identity_transformations PASSED [  5%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_blur_and_crop_factorial_properties PASSED [ 11%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_partial_clip_guard_blocks_excessive_shift PASSED [ 17%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_out_of_frame_flag_detected PASSED [ 23%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_cer_and_error_classification PASSED [ 29%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_factorial_effects_algebra PASSED [ 35%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_ground_truth_invariance_helper PASSED [ 41%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_tie_handling_matches_bruteforce_permutations[y_list0-s_list0-3] PASSED [ 47%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_tie_handling_matches_bruteforce_permutations[y_list1-s_list1-2] PASSED [ 52%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_tie_handling_matches_bruteforce_permutations[y_list2-s_list2-2] PASSED [ 58%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_edge_cases_empty_zero_and_all_regressions PASSED [ 64%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_bootstrap_seed_determinism_and_cluster_pairing PASSED [ 70%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_p1_alignment_reproduction_and_whole_scene_bootstrap PASSED [ 76%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_p0_records_completeness_invariants_and_no_pii PASSED [ 82%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_p0_summary_csvs_and_latex_tables_reproduce_from_saved_records PASSED [ 88%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_g4_preliminary_six_blocks_and_incomplete_status PASSED [ 94%]
+antigravity_factorial/tests/test_factorial_and_p1.py::test_public_repo_privacy_no_private_paths PASSED [100%]
+
+============================= 17 passed in 6.51s ==============================

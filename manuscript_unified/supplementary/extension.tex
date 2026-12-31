@@ -1,0 +1,305 @@
+\clearpage\section*{S30. How a single layout changes the review queue}\noindent Each field has one reference. $Q$ counts changed strings, $R$ newly wrong, $F$ newly correct and $D$ changed but wrong under both readers. Thus $Q=R+F+D$. Outside counts fields with any annotated corner outside the image. Medium is the v6 reader from S24.
+\begin{center}\begin{tabular}{@{}lrrrrrll@{}}\toprule
+Layout & Fields & Outside & Correct v4 & v5 & Medium & v4 to v5: $Q/R/F/D$ & v5 to Medium: $Q/R/F/D$\\\midrule
+ID TD1 A & 200 & 0 & 166 & 167 & 174 & 15 / 6 / 7 / 2 & 11 / 2 / 9 / 0\\
+ID TD1 B & 200 & 0 & 130 & 145 & 159 & 45 / 7 / 22 / 16 & 39 / 7 / 21 / 11\\
+ID TD2 A & 200 & 0 & 125 & 159 & 181 & 55 / 5 / 39 / 11 & 32 / 4 / 26 / 2\\
+ID TD2 B & 200 & 64 & 1 & 2 & 22 & 188 / 1 / 2 / 185 & 194 / 1 / 21 / 172\\
+PP TD3 A & 200 & 0 & 130 & 140 & 153 & 51 / 12 / 22 / 17 & 45 / 11 / 24 / 10\\
+PP TD3 B & 200 & 0 & 158 & 164 & 178 & 36 / 10 / 16 / 10 & 37 / 7 / 21 / 9\\
+PP TD3 C & 200 & 0 & 67 & 55 & 114 & 95 / 25 / 13 / 57 & 107 / 3 / 62 / 42\\
+RP TD1 & 200 & 0 & 186 & 178 & 179 & 20 / 13 / 5 / 2 & 26 / 12 / 13 / 1\\
+RP TD2 & 200 & 0 & 170 & 170 & 175 & 12 / 5 / 5 / 2 & 12 / 2 / 7 / 3\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}llrrrrll@{}}\toprule
+Migration & Sample & $Q$ & $R$ & Reviews & Random hits & Hits J / C / E & Lift J / C / E\\\midrule
+v4 $\to$ v5 & 9 layouts & 517 & 84 & 103 & 16.74 & 26 / 44 / 45 & 1.55 / 2.63 / 2.69\\
+v4 $\to$ v5 & 8 layouts & 329 & 83 & 66 & 16.65 & 23 / 27 / 31 & 1.38 / 1.62 / 1.86\\
+v4 $\to$ v5 & In frame & 455 & 84 & 91 & 16.80 & 27 / 41 / 41 & 1.61 / 2.44 / 2.44\\
+v5 $\to$ Medium & 9 layouts & 503 & 49 & 101 & 9.84 & 25 / 26 / 31 & 2.54 / 2.64 / 3.15\\
+v5 $\to$ Medium & 8 layouts & 309 & 48 & 62 & 9.63 & 23 / 15 / 18 & 2.39 / 1.56 / 1.87\\
+v5 $\to$ Medium & In frame & 440 & 49 & 88 & 9.80 & 24 / 23 / 26 & 2.45 / 2.35 / 2.65\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent J is joint T4, C incumbent confidence, E low incumbent token entropy. Lift divides hits by $kR/Q$ for $k$ uniformly chosen reviews. Eight layouts excludes ID TD2 B. In frame drops only the 64 flagged fields. Both rerank the retained queue at 20\%.
+\begin{center}\begin{tabular}{@{}lllrrlr@{}}\toprule
+Migration & Sample & J minus & Recall gap (pp) & SE & 95\% interval & Two-sided $p$\\\midrule
+v4 $\to$ v5 & 9 layouts & Confidence & -21.43 & 18.20 & $[-63.39, 20.54]$ & 0.273\\
+v4 $\to$ v5 & 9 layouts & Entropy & -22.62 & 14.62 & $[-56.34, 11.10]$ & 0.161\\
+v4 $\to$ v5 & 8 layouts & Confidence & -4.82 & 6.49 & $[-20.16, 10.52]$ & 0.482\\
+v4 $\to$ v5 & 8 layouts & Entropy & -9.64 & 4.51 & $[-20.31, 1.03]$ & 0.070\\
+v5 $\to$ Medium & 9 layouts & Confidence & -2.04 & 18.99 & $[-45.83, 41.75]$ & 0.917\\
+v5 $\to$ Medium & 9 layouts & Entropy & -12.24 & 22.87 & $[-64.98, 40.49]$ & 0.607\\
+v5 $\to$ Medium & 8 layouts & Confidence & 16.67 & 19.81 & $[-30.18, 63.51]$ & 0.428\\
+v5 $\to$ Medium & 8 layouts & Entropy & 10.42 & 15.38 & $[-25.96, 46.79]$ & 0.520\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent Delete each remaining layout and recompute the budget, ties and recall. With $G$ layouts the standard error is $\sqrt{(G-1)\sum_g(\Delta_{-g}-\bar\Delta)^2/G}$. Intervals and unadjusted tests use $t_{G-1}$ (8 or 7 df). These few, related designs support sensitivity checks only. ID TD2 B supplies 36.4\% of v4 to v5 changes, 61.3\% of changed double errors and 1.2\% of regressions. Removing only out-of-frame boxes leaves 91 reviews and a 14-hit confidence lead. The full layout effect also includes in-frame failures. For v5 to Medium the changes in the two gaps are $+18.71$ and $+22.66$\,pp. These compare two reranked queues with different denominators.
+\clearpage\section*{S31. Distinguishing width padding from batch execution}\noindent For each reader, process the same crops three ways. A runs a singleton at its own width. B uses the normal batch of up to 32. C runs singletons with the maximum width that B would use for that set of active inputs. The minimum tensor width is 320 pixels at height 48. We recompute the null image, adaptive perturbations and gate in each arm. A change in a base reading can therefore also change its later probes.
+\begin{center}\begin{tabular}{@{}llrlll@{}}\toprule
+Ordinary width & Reader & Fields & A vs B, strings / T4 & A vs C, strings / T4 & C vs B, strings / T4\\\midrule
+DocXPand & v5 & 288 & 0 / 0 & 0 / 0 & 0 / 0\\
+DocXPand & Medium & 288 & 0 / 0 & 0 / 0 & 0 / 0\\
+MIDV & v5 & 96 & 0 / 0 & 0 / 0 & 0 / 0\\
+MIDV & Medium & 96 & 0 / 0 & 0 / 0 & 0 / 0\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent Strings counts different normalized base strings. T4 counts absolute differences above $10^{-7}$. Quantiles and bins below describe only A vs C differences above this threshold under forced padding. Edges are $10^{-7},0.01,0.05,0.10,0.25,0.50,1$ (left closed, final upper endpoint included). The two outcomes can overlap. C changes width without changing the number of images sent to the inference kernel. The contrasts need not add.
+\par\noindent \textbf{Sampling.} Take 32 hash-ordered test fields per DocXPand layout. For the S21 MIDV control, use every fixed photo and scan window from 48 mock documents, including the development subset. Shuffle each panel with seed 1313 and retain blocks of 32. No transcription is needed. The DocXPand A vs B contrast was repeated independently and compared field by field.
+\par\noindent \textbf{Did width actually change?} All 384 ordinary input tensors were 320 pixels wide in both modes. Thus matching the ordinary batch width makes no intervention. As a post-hoc check, repeat the first shuffled block per corpus with a forced minimum width of 480 in B and C. A remains 320. The recognizer adds padding without stretching the text. The contrast C vs B holds this wider canvas fixed.
+\begin{center}\begin{tabular}{@{}llrlll@{}}\toprule
+Forced width & Reader & Fields & A vs B, string / T4 & A vs C, string / T4 & C vs B, string / T4\\\midrule
+DocXPand & v5 & 32 & 3 / 23 & 3 / 23 & 0 / 0\\
+DocXPand & Medium & 32 & 3 / 17 & 3 / 17 & 0 / 0\\
+MIDV & v5 & 32 & 0 / 19 & 0 / 19 & 0 / 0\\
+MIDV & Medium & 32 & 0 / 19 & 0 / 19 & 0 / 0\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}llrrrrl@{}}\toprule
+Forced width, A vs C & Reader & Min & Median & P95 & Max & Bin counts\\\midrule
+DocXPand & v5 & 0.00099 & 0.00521 & 0.04337 & 0.06019 & 12 / 10 / 1 / 0 / 0 / 0\\
+DocXPand & Medium & 0.00189 & 0.00568 & 0.23194 & 0.25231 & 10 / 3 / 2 / 1 / 1 / 0\\
+MIDV & v5 & 0.00046 & 0.00463 & 0.01917 & 0.02500 & 16 / 3 / 0 / 0 / 0 / 0\\
+MIDV & Medium & 0.00231 & 0.00463 & 0.01667 & 0.02083 & 14 / 5 / 0 / 0 / 0 / 0\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Historical limit.} S28 used different crops. The archived comparisons omit the 106 individual differences, original batches and allocation to fields. The new distributions quantify sensitivity under these controls. They cannot partition the S28 mismatches between batching, geometry and other changes. See \texttt{S31\_width.csv} for every paired contrast.
+\clearpage\section*{S32. Reader size and regression retrieval on the same 1,800 test fronts}\noindent The same field rectangles and exact-match labels apply to each pair. A smaller v6 conversion reduces the file-size difference from v5. Neither v6 model matches the v5 vocabulary. File bytes and decoder classes describe the executed binaries. They do not count trainable parameters. Full SHA-256 values appear in \texttt{revision13/models.json}.
+\begin{center}\begin{tabular}{@{}lrrl@{}}\toprule
+Reader & ONNX bytes & Classes & Digest prefix\\\midrule
+v4 & 10857958 & 6625 & \texttt{48fc40f24f6d2a20}\\
+v5 Latin Mobile & 7904513 & 504 & \texttt{b20bd37c168a570f}\\
+v6 Small & 21159378 & 18710 & \texttt{5435fd747c9e0efe}\\
+v6 Medium & 76554979 & 18710 & \texttt{9c09abf0957f7968}\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}lrrrrrrrrl@{}}\toprule
+Migration & Old correct & New correct & Old \% & New \% & Changed & Regressions & Repairs & Both wrong, changed & Budgets\\\midrule
+v4 $\to$ v5 & 1133 & 1180 & 62.94 & 65.56 & 517 & 84 & 131 & 302 & 52 / 103 / 155\\
+v5 $\to$ Small & 1180 & 1341 & 65.56 & 74.50 & 476 & 21 & 182 & 273 & 48 / 95 / 143\\
+v5 $\to$ Medium & 1180 & 1335 & 65.56 & 74.17 & 503 & 49 & 204 & 250 & 50 / 101 / 151\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}llrlrlr@{}}\toprule
+Score & v4 to v5 recall & AP & v5 to Small recall & AP & v5 to Medium recall & AP\\\midrule
+Confidence & 29.8 / 52.4 / 73.8 & 0.4548 & 9.5 / 33.3 / 47.6 & 0.0715 & 28.6 / 53.1 / 73.5 & 0.3306\\
+Minimum posterior & 26.2 / 46.4 / 61.9 & 0.3895 & 4.8 / 19.0 / 28.6 & 0.0558 & 24.5 / 44.9 / 61.2 & 0.2926\\
+Low entropy & 34.5 / 53.6 / 75.0 & 0.4558 & 9.5 / 38.1 / 66.7 & 0.0825 & 30.6 / 63.3 / 83.7 & 0.3432\\
+Margin & 28.6 / 52.4 / 72.6 & 0.4534 & 9.5 / 28.6 / 47.6 & 0.0684 & 28.6 / 49.0 / 71.4 & 0.3171\\
+Low token Gini & 29.8 / 56.0 / 75.0 & 0.4612 & 9.5 / 28.6 / 66.7 & 0.0771 & 28.6 / 55.1 / 81.6 & 0.3410\\
+Joint confidence & 0.0 / 0.0 / 0.0 & 0.1073 & 4.8 / 4.8 / 4.8 & 0.0391 & 2.0 / 4.1 / 6.1 & 0.0746\\
+Joint entropy & 0.0 / 0.0 / 0.0 & 0.1058 & 4.8 / 4.8 / 4.8 & 0.0386 & 2.0 / 2.0 / 2.0 & 0.0668\\
+RiskBlend adaptation & 28.6 / 50.0 / 67.9 & 0.4437 & 47.6 / 52.4 / 57.1 & 0.1370 & 28.6 / 59.2 / 83.7 & 0.3369\\
+Incumbent T4 & 17.9 / 31.0 / 47.6 & 0.2883 & 9.5 / 9.5 / 38.1 & 0.0550 & 28.6 / 44.5 / 63.3 & 0.2157\\
+Joint geometry & 21.4 / 36.4 / 45.4 & 0.2930 & 9.5 / 28.6 / 33.3 & 0.0488 & 35.9 / 49.0 / 54.7 & 0.2382\\
+Incumbent T2 & 15.1 / 29.8 / 42.9 & 0.2528 & 14.3 / 26.5 / 55.1 & 0.0749 & 28.6 / 46.9 / 70.2 & 0.2297\\
+Joint T2 & 13.1 / 22.6 / 39.3 & 0.2041 & 14.3 / 28.6 / 28.6 & 0.0591 & 28.6 / 42.9 / 61.2 & 0.2496\\
+Joint T4 & 16.7 / 31.0 / 42.9 & 0.2465 & 14.3 / 23.8 / 28.6 & 0.0497 & 24.5 / 51.0 / 55.1 & 0.2340\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent Recall at 10, 20 and 30\% gives tied boundary cases equal weight. AP averages over uniform permutations within each tie (H6, H13). Joint scores multiply incumbent reliability by one minus candidate reliability. For entropy and Gini use one minus the statistic. S34 documents the separate Small T2 run.
+\par\noindent \textbf{AP sensitivity.} Replacing precision at the end of each tie block by expected AP changed two orders in the previous comparisons. Joint geometry overtook incumbent T4 for v4 to v5 and joint T4 for v5 to Medium. No Small ordering changed. Budgeted hits were unaffected.
+\begin{center}\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Without ID TD2 B & Changes & Regressions & Reviews & Confidence & Low entropy & Joint T4 & RiskBlend & Joint geometry\\\midrule
+v4 $\to$ v5 & 329 & 83 & 66 & 27.00 & 31.00 & 23.00 & 29.00 & 24.77\\
+v5 $\to$ Small & 283 & 20 & 57 & 2.00 & 2.00 & 4.00 & 10.00 & 4.62\\
+v5 $\to$ Medium & 309 & 48 & 62 & 15.00 & 18.00 & 23.00 & 20.00 & 21.64\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Hits at 20\%.} Freeze validation fits, omit one test layout and rerank (S30). For Small, joint T4 retrieves more regressions than confidence and low entropy but fewer than the fitted ranking. Geometry can give fractional hits. These are exploratory comparisons on eight familiar layouts.
+\clearpage\section*{S33. Calibration and selective admission at a 5\% target}\noindent Use 1,800 official validation fronts for fitting and 1,800 test fronts for reporting. There are no shared filenames, document keys or identifier values across these splits, but they share all layouts and 433 scenes. Validation and test are not independent samples of designs. We apply transfer to all fields, including agreements.
+\begin{center}\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Selector & Small $n$ & Errors & Cov. \% & Risk \% & DEFF & Medium $n$ & Errors & Cov. \% & Risk \% & DEFF\\\midrule
+Raw transfer & 999 & 46 & 55.50 & 4.60 & 6.46 & 970 & 42 & 53.89 & 4.33 & 4.18\\
+Agreed anchors & 745 & 12 & 41.39 & 1.61 & 2.34 & 743 & 13 & 41.28 & 1.75 & 3.99\\
+Anchors plus T4 guard & 745 & 12 & 41.39 & 1.61 & 2.34 & 743 & 13 & 41.28 & 1.75 & 3.99\\
+Temperature & 306 & 14 & 17.00 & 4.58 & 0.73 & 247 & 10 & 13.72 & 4.05 & 1.14\\
+Two temperatures & 1219 & 102 & 67.72 & 8.37 & 6.34 & 1125 & 116 & 62.50 & 10.31 & 5.14\\
+Pooled binomial & 0 & 0 & 0.00 & --- & --- & 0 & 0 & 0.00 & --- & ---\\
+Layout binomial & 0 & 0 & 0.00 & --- & --- & 0 & 0 & 0.00 & --- & ---\\
+Error conformal & 848 & 24 & 47.11 & 2.83 & 3.68 & 807 & 23 & 44.83 & 2.85 & 3.82\\
+Layout error conformal & 372 & 30 & 20.67 & 8.06 & 25.33 & 596 & 14 & 33.11 & 2.35 & 13.23\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{v5 $\to$ Small.} Mean T4 change $0.0495$. Fitted temperatures (global, early, late) in reader order: (2.0 / 3.0 / 2.0), (2.0 / 2.0 / 2.0).
+\par\noindent \textbf{v5 $\to$ Medium.} Mean T4 change $0.0555$. Fitted temperatures (global, early, late) in reader order: (2.0 / 3.0 / 2.0), (2.0 / 2.0 / 2.0).
+\par\noindent \textbf{Transfer.} For v5 take the largest whole-tie prefix with at least 12 cases and at most 5\% errors on validation. Apply its cutoff to the candidate. For the anchor control, match the fraction below the source cutoff by candidate quantile on nonempty agreeing test outputs without references. The T4 guard stops below a mean shift of $-0.02$. Temperature controls rescale each emitted posterior by $p^{1/T}$ and renormalize, then average maxima. Minimize validation field log loss separately by reader over $T\in\{0.5,0.75,1,1.25,1.5,2,3\}$, globally or separately for tokens 1--4 and the rest, and transfer the calibrated source cutoff.
+\par\noindent \textbf{Separate risk targets.} Binomial selectors use candidate validation labels. Choose the first passing confidence threshold in 0.50 to 1.00 by 0.01 with at least 12 cases and a one-sided Clopper--Pearson upper bound at most 5\%. Bonferroni correct at 0.05 across 51 cutoffs, also across nine layouts for layout-specific decisions. The split conformal selectors admit if $(1+\#\{c_{\rm err}\ge c\})/(1+n_{\rm err})\le0.05$ among validation errors, pooled or within layout (Mondrian). This targets acceptance given error under exchangeability, distinct from error given acceptance. None guarantees test risk under clustering.
+\par\noindent \textbf{Design effect.} For $n$ admissions at risk $p$, with $e_g$ errors among $n_g$ admissions, use $G\sum_g(e_g-pn_g)^2/[(G-1)np(1-p)]$ with $G=9$. Dashes indicate zero coverage or undefined variance. Large values flag concentrated errors. Nine layouts give noisy estimates.
+\par\noindent \textbf{Post-hoc grid sensitivity.} The original v5 early-token fit reached 3. We repeated recognition on the same images and searched 39 temperatures from 0.50 to 10.00 by 0.25, with 1,521 pairs per reader. All 529,200 original temperature scores agreed within $10^{-12}$. We optimized only validation loss and refitted the source cutoff. This changes resolution as well as range. Neither fit is an independent replication.
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Reader & Global & Early & Late & Global log loss & Two-temperature log loss\\\midrule
+v5 & 2.5 & 2.5 & 2.25 & 0.432748 & 0.431076\\
+Small & 2.0 & 2.0 & 2.0 & 0.346125 & 0.346125\\
+Medium & 2.0 & 2.0 & 2.0 & 0.389445 & 0.389445\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Candidate & Extended fit & v5 cutoff & Admitted & Errors & Coverage (\%) & Risk (\%) & DEFF\\\midrule
+Small & Global & 0.860536 & 1146 & 95 & 63.67 & 8.29 & 5.20\\
+Small & Two temperatures & 0.889646 & 943 & 65 & 52.39 & 6.89 & 5.68\\
+Medium & Global & 0.860536 & 1035 & 96 & 57.50 & 9.28 & 4.98\\
+Medium & Two temperatures & 0.889646 & 776 & 54 & 43.11 & 6.96 & 3.60\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \texttt{S33\_loss.csv} lists all validation losses. \texttt{S33\_decisions.csv} records the eleven selectors on each test field. The two \texttt{s33} JSON arrays preserve the early and late sums for refitting. All four extended fits exceeded the target, even though none reached the new grid boundary.
+\clearpage\section*{S33a. Removing ID TD2 B from the admission experiment}\noindent Each column block evaluates 1,600 test fields with $G=8$ layouts. On the left, retain the decisions made with all nine layouts and filter the test rows. On the right, omit the layout from both splits before fitting, including the validation cutoffs, temperature search and unlabeled test anchors. Use eight layout-specific multiplicity terms. Neither column uses the retained test labels to fit a selector.
+\begin{center}\begin{tabular}{@{}llrrrrrrrrrr@{}}\toprule
+Reader & Selector & Test only $n$ & Errors & Cov. \% & Risk \% & DEFF & Both $n$ & Errors & Cov. \% & Risk \% & DEFF\\\midrule
+Small & Raw transfer & 999 & 46 & 62.44 & 4.60 & 6.57 & 999 & 46 & 62.44 & 4.60 & 6.57\\
+Small & Agreed anchors & 745 & 12 & 46.56 & 1.61 & 2.38 & 745 & 12 & 46.56 & 1.61 & 2.38\\
+Small & Anchors and guard & 745 & 12 & 46.56 & 1.61 & 2.38 & 745 & 12 & 46.56 & 1.61 & 2.38\\
+Small & Temperature & 306 & 14 & 19.12 & 4.58 & 0.75 & 306 & 14 & 19.12 & 4.58 & 0.75\\
+Small & Two temperatures & 1219 & 102 & 76.19 & 8.37 & 6.44 & 1219 & 102 & 76.19 & 8.37 & 6.44\\
+Small & Pooled binomial & 0 & 0 & 0.00 & --- & --- & 0 & 0 & 0.00 & --- & ---\\
+Small & Layout binomial & 0 & 0 & 0.00 & --- & --- & 0 & 0 & 0.00 & --- & ---\\
+Small & Error conformal & 848 & 24 & 53.00 & 2.83 & 3.74 & 727 & 9 & 45.44 & 1.24 & 2.23\\
+Small & Layout error conformal & 348 & 6 & 21.75 & 1.72 & 2.22 & 348 & 6 & 21.75 & 1.72 & 2.22\\
+Small & Extended global & 1146 & 95 & 71.62 & 8.29 & 5.29 & 1146 & 95 & 71.62 & 8.29 & 5.29\\
+Small & Extended two & 943 & 65 & 58.94 & 6.89 & 5.77 & 943 & 65 & 58.94 & 6.89 & 5.77\\
+Medium & Raw transfer & 970 & 42 & 60.62 & 4.33 & 4.24 & 970 & 42 & 60.62 & 4.33 & 4.24\\
+Medium & Agreed anchors & 743 & 13 & 46.44 & 1.75 & 4.06 & 743 & 13 & 46.44 & 1.75 & 4.06\\
+Medium & Anchors and guard & 743 & 13 & 46.44 & 1.75 & 4.06 & 743 & 13 & 46.44 & 1.75 & 4.06\\
+Medium & Temperature & 247 & 10 & 15.44 & 4.05 & 1.16 & 247 & 10 & 15.44 & 4.05 & 1.16\\
+Medium & Two temperatures & 1125 & 116 & 70.31 & 10.31 & 5.22 & 1125 & 116 & 70.31 & 10.31 & 5.22\\
+Medium & Pooled binomial & 0 & 0 & 0.00 & --- & --- & 0 & 0 & 0.00 & --- & ---\\
+Medium & Layout binomial & 0 & 0 & 0.00 & --- & --- & 0 & 0 & 0.00 & --- & ---\\
+Medium & Error conformal & 807 & 23 & 50.44 & 2.85 & 3.88 & 716 & 13 & 44.75 & 1.82 & 3.99\\
+Medium & Layout error conformal & 583 & 2 & 36.44 & 0.34 & 1.71 & 583 & 2 & 36.44 & 0.34 & 1.71\\
+Medium & Extended global & 1035 & 96 & 64.69 & 9.28 & 5.05 & 1035 & 96 & 64.69 & 9.28 & 5.05\\
+Medium & Extended two & 776 & 54 & 48.50 & 6.96 & 3.66 & 776 & 54 & 48.50 & 6.96 & 3.66\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Concentration and calibration.} Layout error conformal DEFF falls under either deletion, Small from 25.33 to 2.22, Medium from 13.23 to 1.71. The extended global and two-temperature risks still exceed 5\% for both readers. The large design effects are sensitive to one layout, while the extended-grid overruns persist across the remaining mixture. Removing a layout also changes typography and case mix. This comparison cannot isolate clipping as the cause.
+\par\noindent Dashes denote undefined risk or variance. Extended selectors use the 39-point grid in S33. The original grid is shown separately. Admission counts include agreements as well as disagreements.
+\clearpage\section*{S33b. Separate historical transfer tests by replacement type}\noindent PP upgrades are v4 to v5, v4 to v6 and v5 to v6. Large losses replace v5 or v6 with EasyOCR or Tesseract. Other cross-engine directions replace either external reader with v6 or EasyOCR with Tesseract. No admission means risk is undefined (---). C is native confidence. H is optical headroom. Coverage averages all directions in a row. Excess is the maximum positive risk overrun among nonempty selections in percentage points.
+\begin{center}\begin{tabular}{@{}llrlrrrrrr@{}}\toprule
+Population & Group & Pairs & Rule & C empty & C cov. \% & C excess & H empty & H cov. \% & H excess\\\midrule
+M519-REUSE & PP upgrades & 3 & Raw & 0 & 39.78 & 2.72 & 0 & 41.60 & 0.06\\
+M519-REUSE & PP upgrades & 3 & Guarded & 0 & 16.44 & 1.02 & 0 & 34.53 & 0.00\\
+M519-REUSE & Large losses & 4 & Raw & 2 & 1.13 & 0.00 & 0 & 1.10 & 95.00\\
+M519-REUSE & Large losses & 4 & Guarded & 4 & 0.00 & --- & 4 & 0.00 & ---\\
+M519-REUSE & Other cross-engine & 3 & Raw & 3 & 0.00 & --- & 3 & 0.00 & ---\\
+M519-REUSE & Other cross-engine & 3 & Guarded & 3 & 0.00 & --- & 3 & 0.00 & ---\\
+M519-TEST & PP upgrades & 3 & Raw & 0 & 40.18 & 4.14 & 0 & 42.71 & 3.88\\
+M519-TEST & PP upgrades & 3 & Guarded & 0 & 16.76 & 1.79 & 0 & 35.64 & 2.63\\
+M519-TEST & Large losses & 4 & Raw & 2 & 1.33 & 0.00 & 1 & 1.40 & 25.00\\
+M519-TEST & Large losses & 4 & Guarded & 4 & 0.00 & --- & 4 & 0.00 & ---\\
+M519-TEST & Other cross-engine & 3 & Raw & 3 & 0.00 & --- & 3 & 0.00 & ---\\
+M519-TEST & Other cross-engine & 3 & Guarded & 3 & 0.00 & --- & 3 & 0.00 & ---\\
+M20-SHARED & PP upgrades & 3 & Raw & 2 & 33.33 & 0.00 & 2 & 33.33 & 0.00\\
+M20-SHARED & PP upgrades & 3 & Guarded & 2 & 33.22 & 0.00 & 2 & 33.33 & 0.00\\
+M20-SHARED & Large losses & 4 & Raw & 0 & 98.49 & 17.32 & 0 & 97.60 & 17.32\\
+M20-SHARED & Large losses & 4 & Guarded & 4 & 0.00 & --- & 4 & 0.00 & ---\\
+M20-SHARED & Other cross-engine & 3 & Raw & 1 & 65.82 & 0.00 & 0 & 86.15 & 0.00\\
+M20-SHARED & Other cross-engine & 3 & Guarded & 0 & 51.03 & 0.00 & 0 & 57.44 & 0.00\\
+M20-ALL1644 & PP upgrades & 3 & Raw & 2 & 33.33 & 0.00 & 2 & 33.33 & 0.00\\
+M20-ALL1644 & PP upgrades & 3 & Guarded & 2 & 32.93 & 0.00 & 2 & 33.31 & 0.00\\
+M20-ALL1644 & Large losses & 4 & Raw & 0 & 97.96 & 20.00 & 0 & 97.02 & 20.00\\
+M20-ALL1644 & Large losses & 4 & Guarded & 4 & 0.00 & --- & 4 & 0.00 & ---\\
+M20-ALL1644 & Other cross-engine & 3 & Raw & 1 & 65.23 & 0.00 & 0 & 85.16 & 0.00\\
+M20-ALL1644 & Other cross-engine & 3 & Guarded & 0 & 50.00 & 0.00 & 0 & 56.08 & 0.00\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Mechanism.} Every large-loss direction stopped before threshold application under the guard. In contrast, the guard allowed all same-family upgrades to proceed. The two empty PP selections on Shared result from cutoff transfer. Combining these two paths to zero coverage obscures whether a release alarm actually fired. All-1644 is nested with Shared and is shown as a sensitivity check only.
+\clearpage\section*{S34. What a fitted ranking and five geometric probes cost}\noindent The RiskBlend adaptation uses a validation-only logistic regression on disagreements. The label is a regression. We center and standardize each feature on the training rows and minimize summed log loss plus half the squared coefficient norm with an unpenalized intercept. The model uses no archived failure history or neighborhood embeddings. It is an adaptation, not a replay of the original implementation.
+\begin{center}\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Feature & v4 to v5 $b$ & SD & Sign & v5 to Small $b$ & SD & Sign & v5 to Medium $b$ & SD & Sign\\\midrule
+Old confidence & 0.652 & 0.186 & 9 & 0.662 & 0.126 & 9 & 0.728 & 0.120 & 9\\
+New confidence & 0.308 & 0.041 & 9 & 0.370 & 0.165 & 9 & 0.356 & 0.125 & 9\\
+Old minus new confidence & 0.236 & 0.125 & 8 & 0.650 & 0.133 & 9 & 0.703 & 0.156 & 9\\
+Old entropy & -0.999 & 0.272 & 9 & -0.601 & 0.190 & 9 & -0.928 & 0.097 & 9\\
+New entropy & 0.008 & 0.062 & 4 & -0.792 & 0.118 & 9 & -0.857 & 0.099 & 9\\
+Old margin & 0.032 & 0.120 & 7 & 0.874 & 0.100 & 9 & 0.801 & 0.170 & 9\\
+New margin & 0.666 & 0.211 & 9 & 0.108 & 0.220 & 6 & 0.069 & 0.192 & 6\\
+Old minimum & -0.129 & 0.074 & 8 & -0.372 & 0.094 & 9 & -0.184 & 0.095 & 9\\
+New minimum & -0.898 & 0.163 & 9 & -0.905 & 0.172 & 9 & -1.198 & 0.098 & 9\\
+Normalized edit distance & -0.454 & 0.140 & 9 & -0.704 & 0.138 & 9 & -1.232 & 0.211 & 9\\
+Absolute length gap & 0.017 & 0.098 & 5 & -1.030 & 0.168 & 9 & -0.688 & 0.054 & 9\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent Validation regressions / disagreements in column order: 105 / 525, 33 / 501, 47 / 501. SD is across nine refits, each omitting one validation layout. Sign counts agreements with the full fit out of nine. The confidence drop is a linear combination of the confidence features. Regularization chooses one allocation of weights. Coefficients have no causal interpretation.
+\begin{center}\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Migration & Changes & Base (s) & Extra decoder & Geometry (s) & T2 (s) & T4 (s) & Geom./base & T4/base\\\midrule
+v4 $\to$ v5 & 517 & 69.2 & 0 & 332.3 & 477.4 & 874.5 & 5.81 & 13.65\\
+v5 $\to$ Small & 476 & 74.7 & 0 & 342.8 & 491.4 & 902.6 & 5.59 & 13.08\\
+v5 $\to$ Medium & 503 & 219.5 & 0 & 1087.3 & 1517.3 & 2805.9 & 5.95 & 13.79\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Five-view comparator.} Shift by $\pm5\%$ of field height along either axis, then separately zoom by 1.05 about the center. Use bilinear interpolation and white fill. For each reader, count the fraction of the five views agreeing with its unperturbed string. Rank by incumbent fraction times one minus candidate fraction. This GRC-style control uses ten additional reads per pair. S32 reports recall and AP. See \texttt{S34\_geometry.csv} for the paired fractions, products, outcomes and elapsed seconds per disagreement.
+\par\noindent \textbf{Timing.} Sum elapsed per-field times across each disagreement queue for both readers. Base includes decoding and token summaries. Geometry, T2 depth and T4 columns exclude base time. Ratios add it back. T2 times in this table are nested prefixes of T4 for all three pairs. Decoder signals require zero extra reads. Fitting, fusion arithmetic and calibration overhead are excluded. Three concurrent workers share CPU time, so sums need not equal elapsed queue time. See S35 for direct queue measurements.
+\par\noindent \textbf{Small T2 check.} A separate sequential run on the 476 disagreements produced the T2 scores in S32. Outside base inference, v5 and Small took 67.5 and 90.1\,s (157.6\,s total) for 3332 and 3332 probes. The v5 scores agreed within $10^{-10}$ on all 424 changes shared with the Medium queue. This run has a different timing protocol from the table above.
+\begin{center}\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Migration & Five-view rule & Changes & Regressions & Hits at 10\% & Hits at 20\% & Hits at 30\% & AP\\\midrule
+v4 $\to$ v5 & Incumbent geometry & 517 & 84 & 18.909 & 37.455 & 49.574 & 0.3343\\
+v4 $\to$ v5 & Joint geometry & 517 & 84 & 18.000 & 30.560 & 38.100 & 0.2930\\
+v5 $\to$ Small & Incumbent geometry & 476 & 21 & 2.286 & 4.500 & 8.045 & 0.0629\\
+v5 $\to$ Small & Joint geometry & 476 & 21 & 2.000 & 6.000 & 7.000 & 0.0488\\
+v5 $\to$ Medium & Incumbent geometry & 503 & 49 & 12.105 & 23.792 & 30.587 & 0.2280\\
+v5 $\to$ Medium & Joint geometry & 503 & 49 & 17.579 & 24.000 & 26.824 & 0.2382\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent Fractional hits average over tied scores at the review boundary. These are geometric consistency controls adapted to OCR, not a reproduction of the full GRC method.
+\clearpage\section*{S34a. Feature redundancy and validation-only penalty selection}\noindent We refit the S34 logistic ranking at fixed $C=1$ and with $C$ selected by cross-validation (CV). The penalty is $\|b\|^2/(2C)$ on standardized slopes. Holding out one validation layout at a time, we recompute the scaling and coefficients on the other eight. We minimize pooled out-of-fold log loss over $C\in\{0.01,0.1,1,10\}$, preferring smaller values on ties. Refit on all validation disagreements and evaluate once per specification on the unchanged test queues.
+\begin{center}\begin{tabular}{@{}lrrrlrrrrrr@{}}\toprule
+Migration & Features & Rank & EPV & Penalty & $C$ & R10 (\%) & R20 (\%) & R30 (\%) & AP & Hits at 20\%\\\midrule
+v4 $\to$ v5 & 11 & 10 & 9.55 & Fixed & 1.00 & 28.57 & 50.00 & 67.86 & 0.4437 & 42.0\\
+v4 $\to$ v5 & 11 & 10 & 9.55 & CV & 0.10 & 30.95 & 51.19 & 65.48 & 0.4629 & 43.0\\
+v4 $\to$ v5 & 10 & 10 & 10.50 & Fixed & 1.00 & 28.57 & 50.00 & 67.86 & 0.4440 & 42.0\\
+v4 $\to$ v5 & 10 & 10 & 10.50 & CV & 0.10 & 30.95 & 51.19 & 65.48 & 0.4627 & 43.0\\
+v4 $\to$ v5 & 4 & 4 & 26.25 & Fixed & 1.00 & 29.76 & 51.19 & 64.29 & 0.4577 & 43.0\\
+v4 $\to$ v5 & 4 & 4 & 26.25 & CV & 10.00 & 28.57 & 51.19 & 67.86 & 0.4606 & 43.0\\
+v5 $\to$ Small & 11 & 10 & 3.00 & Fixed & 1.00 & 47.62 & 52.38 & 57.14 & 0.1370 & 11.0\\
+v5 $\to$ Small & 11 & 10 & 3.00 & CV & 1.00 & 47.62 & 52.38 & 57.14 & 0.1370 & 11.0\\
+v5 $\to$ Small & 10 & 10 & 3.30 & Fixed & 1.00 & 47.62 & 52.38 & 57.14 & 0.1370 & 11.0\\
+v5 $\to$ Small & 10 & 10 & 3.30 & CV & 1.00 & 47.62 & 52.38 & 57.14 & 0.1370 & 11.0\\
+v5 $\to$ Small & 4 & 4 & 8.25 & Fixed & 1.00 & 42.86 & 47.62 & 61.90 & 0.1154 & 10.0\\
+v5 $\to$ Small & 4 & 4 & 8.25 & CV & 10.00 & 42.86 & 52.38 & 61.90 & 0.1193 & 11.0\\
+v5 $\to$ Medium & 11 & 10 & 4.27 & Fixed & 1.00 & 28.57 & 59.18 & 83.67 & 0.3369 & 29.0\\
+v5 $\to$ Medium & 11 & 10 & 4.27 & CV & 1.00 & 28.57 & 59.18 & 83.67 & 0.3369 & 29.0\\
+v5 $\to$ Medium & 10 & 10 & 4.70 & Fixed & 1.00 & 28.57 & 59.18 & 81.63 & 0.3406 & 29.0\\
+v5 $\to$ Medium & 10 & 10 & 4.70 & CV & 1.00 & 28.57 & 59.18 & 81.63 & 0.3406 & 29.0\\
+v5 $\to$ Medium & 4 & 4 & 11.75 & Fixed & 1.00 & 26.53 & 57.14 & 79.59 & 0.3333 & 28.0\\
+v5 $\to$ Medium & 4 & 4 & 11.75 & CV & 10.00 & 32.65 & 61.22 & 83.67 & 0.3320 & 30.0\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Specifications.} Rank is the centered validation design rank. EPV divides validation regressions by nominal slope count. The 10-feature fit removes the redundant confidence difference. The four features are incumbent confidence and token entropy, candidate minimum posterior and normalized edit distance. R10, R20 and R30 use S32 review budgets. AP uses the same uniform tie expectation.
+\par\noindent \textbf{At 20\% review.} Dropping the redundant feature at fixed penalty preserves 42 / 11 / 29 hits in migration order. The compact model retrieves 43 / 10 / 28 at fixed penalty and 43 / 11 / 30 after CV. Its tuned AP improves over the original fit only for v4 to v5. Fewer features raise EPV but do not ensure more stable generalization across layouts. These comparisons are exploratory.
+\clearpage\section*{S35. Sequential timing at identical review weights}\noindent \textbf{Cost projection.} Divide H12 rounded mean T4 increments by 13, giving 25.03 and 116.09 ms per v5 and Medium call. This 4.64$\times$ ratio is a sensitivity scenario from a different host and crop set. All costs exclude both base predictions.
+\begin{center}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Schedule & v5 calls & Medium calls & Total & Weighted seconds & Crossover & Excess over old-first (\%)\\\midrule
+Exhaustive & 6539 & 6539 & 13078 & 922.74 & --- & ---\\
+Incumbent first & 6539 & 3744 & 10283 & 598.27 & --- & ---\\
+Symmetric trace & 4982 & 4436 & 9418 & 639.64 & 2.25 & 6.91\\
+Symmetric online & 5006 & 4358 & 9364 & 631.19 & 2.50 & 5.50\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Sequential experiment.} One CPU lane executed three seeded permutations of the four policies (seed 13035). Cache base predictions once on 503 disagreements. Before each pass, warm up each reader on eight fields and measure 24 further reads to estimate the Medium/v5 wall-time ratio. Recreate all probe streams. Time the search and fresh inference with elapsed and process CPU clocks, excluding image loading, setup, base reads, warm-up and pilot.
+\begin{center}\begin{tabular}{@{}rrlrrrrrr@{}}\toprule
+Round & Order & Policy & Pilot ratio & v5 calls & Medium calls & Wall (s) & CPU (s) & Exact weights\\\midrule
+1 & 1 & Symmetric & 6.237 & 5006 & 4358 & 620.73 & 619.41 & 503/503\\
+1 & 2 & Exhaustive & 6.309 & 6539 & 6539 & 900.59 & 899.33 & 503/503\\
+1 & 3 & Cost aware & 6.036 & 5543 & 3054 & 472.92 & 472.54 & 503/503\\
+1 & 4 & Incumbent first & 5.993 & 6539 & 3744 & 585.07 & 584.56 & 503/503\\
+2 & 1 & Symmetric & 6.313 & 5006 & 4358 & 628.10 & 627.60 & 503/503\\
+2 & 2 & Incumbent first & 6.192 & 6539 & 3744 & 571.87 & 571.32 & 503/503\\
+2 & 3 & Exhaustive & 6.187 & 6539 & 6539 & 893.32 & 892.30 & 503/503\\
+2 & 4 & Cost aware & 6.127 & 5543 & 3054 & 469.61 & 469.09 & 503/503\\
+3 & 1 & Exhaustive & 5.760 & 6539 & 6539 & 922.10 & 921.06 & 503/503\\
+3 & 2 & Incumbent first & 5.934 & 6539 & 3744 & 586.34 & 585.57 & 503/503\\
+3 & 3 & Cost aware & 6.444 & 5543 & 3054 & 475.99 & 475.44 & 503/503\\
+3 & 4 & Symmetric & 6.034 & 5006 & 4358 & 624.23 & 623.41 & 503/503\\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Policy & Wall median (s) & Min & Max & CPU median (s) & Min & Max\\\midrule
+Exhaustive & 900.59 & 893.32 & 922.10 & 899.33 & 892.30 & 921.06\\
+Incumbent first & 585.07 & 571.87 & 586.34 & 584.56 & 571.32 & 585.57\\
+Symmetric & 624.23 & 620.73 & 628.10 & 623.41 & 619.41 & 627.60\\
+Cost aware & 472.92 & 469.61 & 475.99 & 472.54 & 469.09 & 475.44\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Stopping.} Refine the highest upper bound until it falls strictly below the 101st completed product. For reader bounds $[l_r,u_r]$, the product spans $[l_o(1-u_n),u_o(1-l_n)]$. Symmetric probing refines the wider interval. Cost-aware probing compares $(u_o-l_o)(1-l_n)/c_o$ and $(u_n-l_n)u_o/c_n$ and refines the larger, incumbent on ties. These are potential reductions. All runs matched the exhaustive weights including ties.
+\par\noindent \textbf{Environment.} AMD EPYC 9V74 80-Core Processor, 4-core quota, 32 GiB limit, affinity to one logical CPU. Debian GNU/Linux 13 (trixie), Linux 6.18.64, Python 3.12.14, ONNX Runtime CPU 1.22.1, RapidOCR ONNXRuntime 1.4.4, OpenCV 4.11.0 and NumPy 2.3.5. One thread each for intra-op, inter-op and OpenCV. This replaces the concurrent timing comparison. Other host activity remains possible. Three runs per policy describe this workload only.
+\clearpage\section*{S36. From a reported number to a reproducible check}\noindent \textbf{Two levels of verification.} The offline verifier recalculates statistics from numeric observations and reruns the selection algorithms on recorded probe traces. Fresh inference additionally requires the fixed model bytes and permitted datasets. For private numeric recovery, see \texttt{tools/NUMERIC\_EXPORT.md}. No private scores have been inferred from aggregates.
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule
+Scope & Available check & What remains outside that check\\\midrule
+Admissions & Refit both cutoffs from 200 means & Raw checkpoints remain local\\
+Hybrid ranking & Refit CDFs and check 20 contrasts & Input provenance depends on local extraction\\
+Batch latency & Check aggregate arithmetic & No original host log or individual traces\\
+S21, S23 & Check the aggregate or score private returns & Individual readings and order key are private\\
+S27, S28 & Audit returned counts, hashes and control transform & Original batches and 106 T4 distances missing\\
+S29, S30 & Recompute each deletion and interval & No independent physical-document population\\
+S31--S34 & Recompute padding, fit, risk and retrieval summaries & Disjoint sensitivity reuses known test rows\\
+S35 & Replay bounds, calls and selection weights & Clock times depend on host load\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Human check of the S21 and S23 references.} The two experiments share one set of mock identifiers. Two human annotators independently transcribed each identifier once from a photo and scan shown together in randomized row order. Each finalized all responses before seeing the other annotator’s answers, OCR predictions or historical references. The separate kit in \texttt{audit\_s21\_human/calibration\_12/} covers 12 calibration identifiers. Completion of that round was reported separately. Its aggregate was unavailable for verification, so the agreement statistics below cover only the test set. We normalized Unicode to NFC and collapsed whitespace while retaining case and punctuation. The two returns agreed on 36/36 test identifiers (whole-string Cohen's $\kappa=1.00$, character error rate 0.00). The character error rate divides total edit distance by the character count in form A. All 36 identifiers were distinct, so we emphasize exact matches over $\kappa$.
+\par\noindent \textbf{Reference comparison.} Both returns matched the ordered SHA-256 digest of the corrected test references. Comparing the two pinned reference files shows that the initial AI transcription differed from the corrected one on one test identifier. The single difference per annotator against that first version follows from these checks. Exact agreement refers to normalized strings. Raw keystrokes were not compared.
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Comparison & Matched & Different & $\kappa$ & CER\\\midrule
+Annotator A vs B & 36/36 & 0 & 1.00 & 0.00\\
+A vs initial AI, B vs initial AI (each) & 35/36 & 1 & --- & ---\\
+A vs corrected, B vs corrected (each) & 36/36 & 0 & --- & ---\\
+\bottomrule\end{tabular}\end{center}
+\par\noindent \textbf{Photo windows.} The S21 traces give three errors per reader before correction and two after. Both corrected errors were shared by v3 and v4. The S23 v5 and Medium traces also have two errors per reader, both shared within that pair. Neither replacement produced a regression in these 36 windows. The public verifier recounts these outcomes. Recomputing human agreement requires both private forms and their order key.
+\par\noindent \textbf{Scope.} We excluded the synthetic diffusion corpus IDNet (arXiv:2408.01690) because of archive scale and access constraints. Additional synthetic designs could test transfer across renderers. They cannot supply the unseen physical documents, capture histories and exposure records required by S14.
+\par\noindent \textbf{Operational lesson.} Preserve immutable weight and vocabulary hashes, a reference pixel output, transformation flags, batch membership and validation scores. With only the migrated model name and a matching source photograph, even a successful decode leaves multiple explanations for a changed prediction.

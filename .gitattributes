@@ -1,16 +1,4 @@
-# Keep pinned source and measurements byte-identical across platforms.
-*.md text eol=lf
-*.yml text eol=lf
-.gitignore text eol=lf
-.gitattributes text eol=lf
-audit_s21_human/** -text
-manuscript_v13/** -text
-optional/** -text
-research/evidence_contract/** -text
-reviewer_artifact_v11/** -text
-reviewer_artifact_v12/** -text
-revision13/** -text
-tools/** -text
-*.pdf binary
-*.zip binary
-*.gz binary
+antigravity_delta/local/confirmatory_lock.json text eol=lf
+antigravity_delta/g4/*.csv text eol=lf
+antigravity_delta/g4/*.txt text eol=lf
+antigravity_delta/g4/*.json text eol=lf

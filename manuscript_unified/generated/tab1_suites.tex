@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\caption{Evaluation cohorts and normalized exact field match (\%). Groups are physical IDs for MIDV-2020 and M519-FACT, templates for M519-TEST/REUSE, and layouts (1,568 whole scenes on test) for DocXPand. S and M denote PP-OCRv6 Small and Medium (identical 18,710-class vocab). M519-FACT reports clean centered baseline (\texttt{C00}; 198 paired fields across 33 disjoint evaluation IDs). Dashes denote untested cells.}\label{tab:suites}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+Population & Fields & Groups & v4 & v5 & S & M & EasyOCR & Tesseract \\\midrule
+M20-CAP (720 captures) & 1,944 & 360 & -- & 78.0 & -- & 81.4 & -- & -- \\
+M519-TEST (GT crops) & 750 & 33 & 38.3 & 49.1 & -- & 56.5 & 16.0 & 23.1 \\
+M519-REUSE (repeat, 43\% clips) & 750 & 33 & 39.2 & 48.0 & -- & 55.1 & 17.5 & 23.1 \\
+M519-FACT (\texttt{C00} clean, 6 clips/ID) & 198 & 33 & -- & 62.6 & 74.2 & 73.7 & -- & -- \\
+M20-SHARED (runtime boxes) & 1,492 & 319 & 90.9 & 98.7 & -- & 98.8 & 77.7 & 85.3 \\
+M20-ALL1644 (incl.\ Shared) & 1,644 & 328 & 89.2 & 97.0 & -- & 97.6 & 75.0 & 83.8 \\
+DocXPand valid (shared 433 scenes) & 1,800 & 9 & 64.8 & 66.1 & 76.1 & 76.0 & -- & -- \\
+DocXPand test (1,568 whole scenes) & 1,800 & 9 & 62.9 & 65.6 & 74.5 & 74.2 & 16.3 & 32.1 \\
+\bottomrule\end{tabular*}
+\end{table*}

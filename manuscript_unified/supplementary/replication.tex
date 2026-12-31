@@ -1,0 +1,100 @@
+\clearpage
+\section*{S23. Recovering the two recognizers and repeating the paired extraction check}
+\noindent\textbf{Provenance.} We located byte-identical copies of the archived recognition assets in two public source trees. The release code fetches immutable revisions, verifies the three full SHA-256 digests against the historical lock and creates the v6 character list from the checked configuration. A mismatched download stops the run. The current registry entry for v6 Medium starts with \texttt{eef44482} and would fail this test. No mirror code is executed.
+
+\begin{center}
+\begin{tabular}{@{}lllr@{}}\toprule
+File & Mirror revision prefix & Historical SHA-256 prefix & Bytes\\\midrule
+v5 Latin Mobile ONNX & \texttt{0843554d4916} & \texttt{b20bd37c168a570f} & 7,904,513\\
+v6 Medium ONNX & \texttt{001bbd93a027} & \texttt{9c09abf0957f7968} & 76,554,979\\
+v6 configuration & \texttt{001bbd93a027} & \texttt{991b700facf5b50a} & 150,580\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The paired replay uses the same images, split, windows and corrected references as S21. The 36 test identifiers were checked once for both experiments (S36). Both recognizers process identical field crops, singly on CPU with ONNX Runtime 1.22.1. There are 504 output classes for v5 and 18,710 for v6. The treatment changes capacity and language settings. These files recover the recognition stage. The historical quality gate, document detector, application extraction, development checkpoint chain and original timing traces are outside this replay.
+
+\begin{center}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+ & & & \multicolumn{2}{c}{Correct / 36} & & \multicolumn{2}{c}{v6 admitted / 36}\\
+Acquisition & Box & DEV accepted / found & v5 & v6 & Disagree & v5 cutoff & v6 cutoff\\\midrule
+Photo & Template & 10/12 & 34 & 34 & 2 & 34 & 33\\
+Photo & Detector & 8/10 & 36 & 36 & 0 & 35 & 31\\
+Scan & Template & 10/12 & 36 & 36 & 0 & 32 & 24\\
+Scan & Detector & 10/12 & 36 & 36 & 0 & 34 & 28\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The same two window errors recur for all four recognizers. Both photo disagreements change one wrong answer into another. No eligible regression exists for a recall comparison. A different box restores both readings. We refit the nearest whole-tie 80\% cutoff separately for each reader and cell on the available DEV fields. Neither cutoff admitted a wrong test reading in any cell. The change in coverage depends on extraction and calibration. The two missed calibration photos are retained in the detection denominator. These field thresholds cannot recover the document-level cutoffs of 0.8694 and 0.9018.
+
+\clearpage
+\section*{S24. Transfer to a second document generator}
+\noindent\textbf{Design fixed before inference.} The DocXPand-25k v1.0.0 release from QuickSign supplies a separate text-field recognition test split with known references. We retained all 1,800 front sides and the printed document number on each. No sampling based on confidence, readability, labels or agreement was used. We ordered documents by SHA-256 of their keys within layout, joining each image and annotation before either prediction. The primary outcome is the exact paired accuracy difference after NFC and whitespace normalization. A positive difference surviving every single-layout deletion is called robust to that deletion only. We make no population test across nine layouts.
+
+\par\noindent\textbf{Source reuse.} The publisher's 11,091 training fronts and 1,800 validation fronts share no document key, filename or document number with the test fronts. All nine layouts and 1,472 of the 1,568 distinct test scene keys appear in training or validation. We did not fit either model. We cannot inspect original model-training exposure. This is a separate synthetic corpus, with no assurance of independence at the level of physical documents or recording devices.
+
+\input{dx-layouts.tex}
+\par\noindent\textbf{Box quality.} Only 2/200 v5 and 22/200 v6 readings were correct on ID TD2 B. Inspection of the first eight crops after scoring showed cut-off characters and neighboring text. All 64 fields extending outside the image were from this layout. We retained the supplied positions. The endpoint measures recognition conditional on those crops, including annotation and clipping effects.
+
+\clearpage
+\section*{S25. Decoder comparisons, labels and box sensitivity}
+\noindent The complete disagreement queue includes changes between incorrect readings. The budget is the nearest integer to 20\% of its size, rounding half to even. Each cell is the expected number of regressions retrieved with uniform tie allocation at the boundary. From greedy CTC emissions we form the same token summaries as S22. Entropy and Gini are converted to certainty by subtracting from one. A1 compares joint T4 with incumbent confidence. A3 compares joint T4 with incumbent T4. The reported estimates are descriptive. The code never uses truth to form the queue or choose its boundary.
+\input{dx-ranks.tex}
+\par\noindent\textbf{Numerical check.} A v6 posterior row summed to 1.0000204 in single precision, tripping a validation guard at field 601. We retained the first 600 observations and all remaining fields. The guard now sums in double precision with absolute tolerance 0.0001. Scores use unchanged probabilities. No threshold or ranking rule changed.
+
+\clearpage
+\section*{S26. Exact review weights under bounded probing}
+\noindent\textbf{Invariant.} Each active axis uses four bisections. After each round the next bracket is a subset of the previous one. The terminal interpolated score belongs to that bracket because normalized edit distance lies in $[0,1]$. This property holds even if the recognition response is nonmonotone. Averaging the three lower and upper endpoints therefore bounds the final headroom. A null match or empty base fixes it at zero. For incumbent bounds $[l_o,u_o]$ and candidate bounds $[l_n,u_n]$, the joint product belongs to
+\[
+[l_o(1-u_n),\ u_o(1-l_n)].
+\]
+\noindent\textbf{Schedule.} Maintain the $k$th highest fully evaluated product. Until there are $k$ such products, use a floor below zero. Pick the unfinished item with the highest upper bound and refine its wider reader interval, breaking ties in favor of the incumbent. First request the null reading, then one round on all three axes at a time. A zero upper bound fixes the product even when one side remains unknown. Otherwise continue until the exact score is available or a different item has a larger bound. Stop only when every remaining upper bound is strictly below the current boundary, with a conservative numerical tolerance. Any skipped product has zero selection weight, and all boundary ties have been resolved. Thus the full set of review weights is preserved.
+
+\par\noindent\textbf{Comparison.} The incumbent-first rule in S19c completes all incumbent headrooms before looking at candidates in decreasing order of incumbent score. The progressive rule can stop on either reader. Neither rule requires ground truth. We replayed the full query trajectories to count calls, checking exact equality of the entire vector of selection weights. We then ran the online scheduler directly on the images of all 503 disagreements with newly downloaded, hash-checked models. The scheduler recomputed both base readings, confirmed disagreement and queried each reader on demand. All selection weights matched. The online run made 24 more v5 calls and 78 fewer v6 calls than trace replay. A smaller software check takes one disagreement per layout. Neither check contributes new observations.
+\input{dx-cost.tex}
+\par\noindent The online implementation averages three upper endpoints. Trace replay adds a common interval width to the lower mean. These operations agree mathematically, but rounding can break width ties differently. Reconstructing the online order of operations from the trace reproduces both online counts exactly.
+
+\par\noindent The trace schedule uses 692 more v6 calls but 1,557 fewer v5 calls than the incumbent-first schedule. Its call-count advantage over that comparator disappears in a linear cost model if a v6 call costs more than $1557/692=2.25$ v5 calls. The corresponding online crossover is $1533/614\approx 2.50$. Both save calls on each reader relative to exhaustive evaluation.
+
+\clearpage
+\section*{S27. Refitting the admission cutoffs and linking captures to crops}
+\noindent\textbf{What the operator recovered.} The operator ran the archived recovery script against a private checkout. We checked ZIP integrity, the receipt digest, the reported script digest against its source and the reported G13 digest against the locked specification. All three recognition assets matched. This is a consistency check of an operator report. The public input omits raw checkpoints, images, text and private linkage keys.
+
+\par\noindent\textbf{Refit.} For each reader the script checked the ordered checkpoint hash chains for both development panels. It averaged token confidence within a capture, using zero for empty output. Among observed cutoffs it minimized the distance from 80\% coverage under the inclusive rule, preferring fewer admissions in a tie. Only after fitting did it check agreement with the locked cutoffs.
+
+\begin{center}
+\begin{tabular}{@{}lrrlrr@{}}\toprule
+Reader & DEV & Pilot & Refit cutoff & Accepted & At boundary\\\midrule
+v5 Latin Mobile & 60 & 40 & 0.8693748584397717 & 80/100 & 1\\
+v6 Medium & 60 & 40 & 0.9018063934947688 & 80/100 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent The reviewer can repeat this fit from 200 sorted means on 100 captures in \texttt{revision13/numeric\_only.json}. S36a checks the separate streaming distributions. The released means do not reveal which capture had a given score.
+
+\par\noindent\textbf{Outcome-blind keys in a retrospective audit.} The operator froze a manifest for both readers across 1,944 eligible fields on 720 captures before reading outcomes in the join. The mapping uses roster position, document identity and type, modality, role, box ownership and cache index. Of 3,888 reader--field positions, 3,136 had one match and 752 had none. The cache indices were checked for complete positional alignment. The original outcomes were already known to the study team.
+
+\begin{center}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Application group & Metadata box & Correct to error & Both wrong & Both correct & Error to correct & Lower T4\\\midrule
+Six hidden discrepancies & 6 shared & 4 & 1 & 1 & 0 & 0\\
+One marginal case & 1 v6 only & 0 & 0 & 0 & 1 & ---\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent Both readers can be run on a v6-only crop, but the marginal case has no matched v5 detection. The six hidden cases are distinct from the 30 extra erroneous admissions before validation. Two hidden discrepancies are case-only at application level. Their overlap with the four crop regressions cannot be determined from the aggregate receipt.
+
+\par\noindent\textbf{Geometry replay.} A first attempt with OpenCV 4.11.0 failed a view digest check. The second used OpenCV 5.0.0 and NumPy 2.4.6 as locked. The two returns agree on the frozen manifest digest, thresholds and linkage counts. The second run checked each source image against its roster hash and checked the observation payload and provenance. Using the stored inverse transform, all 720 rectified views matched the SHA-256 digests in the geometry and both reader records. No fallback was needed. Several software versions changed between attempts, so the cause of the first mismatch remains uncertain.
+
+\par\noindent\textbf{Box reconstruction.} Reapplying the overlap rule to stored tokens and predictions reproduced the count, order, role and ownership of 1,644 boxes across captures. Each shared box contributes two reader links and each exclusive box one. Thus $3{,}136-1{,}644=1{,}492$ boxes were shared and 152 exclusive. This check covers the six metadata matches above. It did not compare each crop with an archived pixel digest or independently validate the original overlap values.
+
+\par\noindent\textbf{Verification boundary.} The table reports existing cached predictions. The second receipt covers geometry only. S28 reports the subsequent OCR run. The cache and the score proxy share historical data. The public verifier checks both reporting scripts and the consistency of the aggregate receipts. It cannot establish the origin of cached readings or attribute an application failure to a specific stage.
+
+\clearpage
+\section*{S28. Recognition replay on historical studio crops}
+\noindent\textbf{Scope.} A third operator return matched the earlier manifest, refits, model digests and geometry preflight. The operator reconstructed all 720 views and ran both readers on the 1,644 reference crops. Shared (1,492) is nested in All. The original code grouped up to 32 crops per recognition batch. Replay processed crops singly. We did not isolate the effect of batching. Localization, extraction decisions and application gates were not rerun.
+
+\par\noindent\textbf{Agreement with cache.} Of 3,288 reference readings, 3,276 normalized strings (99.64\%) and 3,287 correctness flags (99.97\%) matched. For 3,182 readings (96.78\%) the absolute difference in null-anchored T4 was below $10^{-7}$. The receipt gives no distribution of the other 106 differences. Counts can overlap. The public analysis reconstructs archive rows from paired scores and checks the private aggregates. It cannot recompute fresh scores without private inputs.
+
+\input{dx-replay.tex}
+
+\par\noindent\textbf{Which outcomes changed?} On Shared the counts for both correct, break, repair and both wrong were $(1467,5,7,13)$ in the archive and $(1466,5,8,13)$ on replay. Exactly one correctness flag changed across both readers and all crops. Assuming the frozen cache corresponds to the archived export, only a previously correct pair becoming a repair can yield these changes. Thus the same five Shared breaks remained, including the four linked in S27. Individual strings and T4 differences for these cases are unavailable.
+
+\par\noindent\textbf{Box choice.} Both box policies covered all 1,492 Shared fields. Neither reader gained or lost a correct reading under the v5 box. All reported summary cells agreed. The code reused outputs for identical padded boxes. The receipt gives no count of distinct alternatives. This check cannot isolate capture conditions or rule out detection and selection effects.

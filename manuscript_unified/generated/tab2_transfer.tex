@@ -1,0 +1,13 @@
+\begin{table*}[t]
+\caption{Cutoff transfer coverage / accepted error risk (\%) at the 5\% target across individual PP-OCR upgrades (no averaging over empty selections; a dash denotes undefined risk at 0\% coverage; H5a gives M519-TEST and All-1644).}\label{tab:transfer}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}\toprule
+ & & \multicolumn{4}{c}{Native confidence} & \multicolumn{4}{c}{Optical headroom (T4)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Population & Rule & 4$\to$5 & 5$\to$M & 4$\to$M & Cov.\ range & 4$\to$5 & 5$\to$M & 4$\to$M & Cov.\ range \\\midrule
+M519-REUSE & Raw & 31.9/5.86 & 44.9/7.72 & 42.5/7.52 & 31.9--44.9 & 34.3/5.06 & 45.6/4.39 & 44.9/4.15 & 34.3--45.6 \\
+ & Guard & 6.9/0.00 & 35.5/6.02 & 6.9/0.00 & 6.9--35.5 & 32.7/4.90 & 36.4/2.93 & 34.5/2.70 & 32.7--36.4 \\
+M20-SHARED & Raw & 0.0/-- & 100.0/1.21 & 0.0/-- & 0.0--100.0 & 0.0/-- & 100.0/1.21 & 0.0/-- & 0.0--100.0 \\
+ & Guard & 0.0/-- & 99.7/0.87 & 0.0/-- & 0.0--99.7 & 0.0/-- & 100.0/1.21 & 0.0/-- & 0.0--100.0 \\
+\bottomrule\end{tabular*}
+\end{table*}

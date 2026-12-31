@@ -1,0 +1,26 @@
+{
+  "n_fields": 198,
+  "n_physical_ids": 33,
+  "n_distinct_clips": 198,
+  "sources": {
+    "midv500": 198
+  },
+  "overlap_summary": {
+    "pilot_dev_pid_overlap": 0,
+    "m519_test_uid_overlap": 0,
+    "m519_reuse_uid_overlap": 0,
+    "m519_test_clip_overlap": 33,
+    "m519_reuse_clip_overlap": 33
+  },
+  "locked_parameters": {
+    "pad_frac": 0.25,
+    "blur_sigma_frac": 0.13,
+    "shift_x_frac": 0.2,
+    "shift_y_frac": 0.2,
+    "t4_stability_threshold": 0.405,
+    "t4_threshold_youden_j": 0.5204412719013627,
+    "selection_rule_blur": "First nonzero blur_sigma_frac in {0.05, 0.09, 0.13} producing a 10-35 pp Small accuracy drop on the 15-ID pilot (fallback 0.09).",
+    "selection_rule_shift": "Largest tested non-clipping shift within pad_frac=0.25 with containment_ratio==1.0 on all pilot fields.",
+    "selection_rule_t4_threshold": "Youden-J optimum on pooled Small+Medium pilot C00 readings (supplemented by continuous T4 analysis)."
+  }
+}

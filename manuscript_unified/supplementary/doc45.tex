@@ -1,0 +1,41 @@
+\clearpage
+\section*{S29. Does the mobile v4 to v5 advantage recur on synthetic identifiers?}
+
+\noindent\textbf{Exploratory comparison.} We reused the 1,800 S24 crops and compared the RapidOCR PP-OCRv4 recognizer from the control panel with v5 Latin Mobile. All 1,800 v5 correctness flags and five confidence and decoder scores per field matched the v5 run in S24. This check uses the published v4 control model. It cannot establish the exact bytes of the historical mobile v4 installation. The layouts, references and v5 outcomes were already known. The v4 to v5 queue was newly computed. We changed no eligibility rules or review budgets.
+
+\begin{center}
+\begin{tikzpicture}[x=.095cm,y=.48cm,font=\small\sffamily]
+\definecolor{dxteal}{HTML}{126260}
+\definecolor{dxrust}{HTML}{954621}
+\node[anchor=west,font=\small\sffamily\bfseries] at (-93,1.1){Upgrade and sample};
+\node[font=\small\sffamily\bfseries] at (0,1.1){Joint T4 minus confidence (recall, pp)};
+\node[anchor=west,font=\small\sffamily\bfseries] at (57,1.1){Hits at equal budget};
+\draw[black!35] (0,.6)--(0,-3.5);
+\foreach \y/\pair/\label/\gap/\colorname/\hits in
+{0/4/M519-REUSE/45.7/dxteal/{28 vs. 12 in 81},
+-1/4/DocXPand/-21.4/dxrust/{26 vs. 44 in 103},
+-2/5/M519-REUSE/-8.3/dxrust/{9 vs. 10 in 65},
+-3/5/DocXPand/-2.0/dxrust/{25 vs. 26 in 101}}{
+\pgfmathtruncatemacro{\nextreader}{\pair+1}
+\node[anchor=west] at (-93,\y){v\pair{} to v\nextreader\quad \label};
+\draw[line width=3pt,\colorname] (0,\y)--(\gap,\y);
+\ifdim\gap pt>0pt
+\node[anchor=west] at (\gap,\y){$+\gap$};
+\else
+\node[anchor=east] at (\gap,\y){$\gap$};
+\fi
+\node[anchor=west] at (57,\y){\hits};}
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{One queue per row.} Of 517 changed v4 to v5 predictions, 84 regressed, 131 recovered and 302 remained wrong. Each deletion reranks the remaining disagreements and resets the budget to the nearest 20\%, averaging boundary ties. Layout numbers follow the order in S24. The last four columns count retrieved regressions using incumbent confidence, low incumbent token entropy, incumbent T4 and joint T4. No extra recognition calls are required for the first two when decoder probabilities are available.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Population & Fields & v4 correct & v5 correct & Changed & Reviews & Regressions & Confidence & Entropy & Old T4 & Joint T4\\\midrule
+\inputrows doc45_rows.tex
+\bottomrule\end{tabular}
+\end{center}
+\noindent\textbf{Interpretation.} Both low entropy and confidence retrieved more regressions than joint T4 after each deletion. The one-hit difference between entropy and confidence in the full queue changed direction across deletions. Nine layouts cannot establish a population ordering. Acquisition, field mix and model configuration differ across the two benchmarks.
+
+\par\noindent\textbf{Reproduction.} Run \texttt{python -B doc45/report.py} in the extracted review package. It verifies all ten panels and the shared v5 measurements.
