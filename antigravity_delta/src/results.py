@@ -1,6 +1,6 @@
 """All narrative values here are rendered from the same machine-readable reviews."""
 from paths import *
-from tables import table,row,write
+from delta_tables import table,row,write
 def sec(name,body):
     return '\\clearpage\n\\section*{'+name+'}\n'+body+'\n'
 def simple(title,head,content,note=''):

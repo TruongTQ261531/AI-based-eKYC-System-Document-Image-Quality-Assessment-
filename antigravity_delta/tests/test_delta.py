@@ -105,3 +105,34 @@ def test_provenance():
     assert sha(AG/'local/confirmatory_lock.json')=='e6945488679400b6ae1725fb83a0e09e8a2ae40965e99332ab804f0882fc332e'
     assert all(len(e)==2 and all(len(x)==3 for x in e) for e in lines(OUT/'en.jsonl') if e)
     assert len(lines(OUT/'en.jsonl'))==1896
+
+def test_quantiles():
+    from timing import stats
+    q=stats(range(1,11))
+    assert (q['q1'],q['median'],q['q3'],q['iqr'])==(3.25,5.5,7.75,4.5)
+    for bad in ([1]*9,[1]*9+[float('inf')],[1]*9+[0]):
+        with pytest.raises(AssertionError):stats(bad)
+
+def test_partial_block_rejected():
+    from timing import summarize,SEED
+    h=dict(seed=SEED,blocks=10,warmup=8,affinity=1,inter=1,intra=1,lanes=1,opencv_threads=1)
+    with pytest.raises(AssertionError):summarize(dict(host=h,observations=[]))
+
+def test_locked_latency():
+    groups=read(OUT/'archive.json')['latency']
+    assert len(groups)==5
+    for x,y,z in groups.values():assert math.isclose(y/x,z,rel_tol=1e-12)
+    assert round(groups['rapid_v4'][2],3)==9.993
+
+def test_proportions():
+    rows=read(OUT/'planning.json')
+    for r in rows:
+        assert 0<=r['actual_size']<=r['alpha']+1e-13 and 0<=r['power']<=1
+    assert {r['n'] for r in rows if r['arm']=='pooled'}=={24}
+
+def test_separation():
+    p=read(OUT/'purge.json')
+    assert p['test']==p['retained']+p['excluded']
+    assert p['scene_overlap']==p['image_overlap']==0
+    assert p['recognition_overlap']==433 and p['validation_hashes']==5946
+    assert len(p['manifest'])==4 and all(len(v)==64 for v in p['manifest'].values())

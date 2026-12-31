@@ -81,4 +81,10 @@ if __name__=='__main__':
     else:
         dest.mkdir(exist_ok=True)
         for r in range(1,11):
+            files=[dest/f'{r:02}_{i}.json' for i in range(len(POLICIES))]
+            if all(p.exists() for p in files):
+                assert [read(p)['policy'] for p in files]==order(r)
+                continue
+            if any(p.exists() for p in files):
+                raise RuntimeError('Move the interrupted block outside the timing folder and restart this entire block')
             subprocess.run([sys.executable,'-B',__file__,root,dest,str(r)],check=True)

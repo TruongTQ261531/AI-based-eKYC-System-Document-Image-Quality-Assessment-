@@ -6,13 +6,15 @@ from analyze import weights
 def collect(dest):
     rows=[read(p) for p in sorted(dest.glob('*.json')) if p.name!='host.json']
     hp=read(dest/'host.json')
-    save(OUT/'timing_raw.json',dict(host=hp,observations=rows))
+    candidate=dict(host=hp,observations=rows)
+    summarize(candidate)
+    save(OUT/'timing_raw.json',candidate)
 def stats(xs):
-    assert len(xs)==10 and min(xs)>0
+    assert len(xs)==10 and min(xs)>0 and np.all(np.isfinite(xs))
     x=np.quantile(xs,[0,.25,.5,.75,1],method='linear')
     return dict(min=x[0],q1=x[1],median=x[2],q3=x[3],max=x[4],iqr=x[3]-x[1])
-def summarize():
-    d=read(OUT/'timing_raw.json')
+def summarize(d=None):
+    if d is None:d=read(OUT/'timing_raw.json')
     h=d['host']
     assert h['seed']==SEED and h['blocks']==10 and h['warmup']==8
     assert h['affinity']==h['inter']==h['intra']==h['lanes']==h['opencv_threads']==1
@@ -21,7 +23,7 @@ def summarize():
     for r in d['observations']:
         k=r['policy'];i=r['block']; assert 1<=i<=10
         if 'slot' in r:
-            assert order(i)[r['slot']]==k
+            assert 0<=r['slot']<7 and order(i)[r['slot']]==k
             assert all(x>0 for z in r['pilot'] for x in z)
         if k in ('T2','T4','base'):
             engines=['v5','Medium'] if 'slot' in r else ['v4','Easy','Tess']
@@ -43,7 +45,7 @@ def summarize():
         calls=[]
         for i,r in v.items():
             assert np.array_equal(ref,r['weights'])
-            assert all(0<x<=6539 for x in r['calls'])
+            assert len(r['calls'])==2 and all(type(x)==int and 0<x<=6539 for x in r['calls'])
             if k=='full':assert r['calls']==[6539]*2
             calls.append(r['calls'])
         sched[k]=dict(wall=stats([r['wall'] for r in v.values()]),cpu=stats([r['cpu'] for r in v.values()]),
