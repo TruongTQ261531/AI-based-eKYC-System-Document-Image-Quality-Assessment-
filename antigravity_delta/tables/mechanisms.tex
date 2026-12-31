@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\caption{What each test can establish about a replacement.}\label{ag:mechanism}
+\centering\small
+\begin{tabular}{@{}p{.20\linewidth}p{.31\linewidth}p{.44\linewidth}@{}}
+\toprule
+Work & Observable & Implication for a release test\\\midrule
+BICR and visual grounding~\cite{agBICR,agKaramolegkou} & Output without image evidence & A prior can produce the correct answer. Setting every exact null match to zero collapses distinct risks into one tie. Check calibration on this group before rejecting it.\\
+DISCERN~\cite{balachandran2026discern} & Disagreement mass $\rho$ and a sequential risk verdict & For exact match, two different wrong outputs consume review effort with zero difference in loss. The fraction with one correct output, denoted here by $\rho_1$, satisfies $\rho_1\leq\rho$. Ordering individual regressions is a separate objective.\\
+Gurram~\cite{gurram2026risk} & Clusters, refitting and ties & Common layouts limit the information in each additional field. Keep fitting on validation, report scene overlap and distinguish complete cutoff ties from fractional review ties.\\
+DCF~\cite{kalita2026dcf} & A class flip requires a small enough logit margin relative to displacement & The class bound applies before sequence decoding. A product of two stabilities can inherit both readers' margin dependence. It gives no guarantee about the ordering of CTC strings.\\
+RiskBlend and GRC~\cite{srinivasan2026riskblend,grc} & Fitted combinations and geometric agreement & At 101 reviews, joint T4 buys one expected hit beyond geometric agreement for up to 16 more reads per change. Fusion and low entropy recover four and six more than T4. Fusion requires validation labels.\\
+RAT, Read-Alike and LOCUS~\cite{yan2025rat,readalike,locus} & Radius search, reader-matched degradation and string alternatives & Bisection can miss recoveries. Even exhaustive optical changes can preserve a systematic date convention. A string-level test can examine competing characters directly.\\
+ExtractConf and FiReIQ~\cite{agKumar,agLiu} & Multiple readings or field-level evidence & The 40-stump control combines image, confidence and lexical features on one prediction. It cannot test the value of independently prompted extraction or field-aligned reasoning.\\
+\bottomrule
+\end{tabular}
+\end{table*}

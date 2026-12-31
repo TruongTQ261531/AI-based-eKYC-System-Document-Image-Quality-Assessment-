@@ -1,0 +1,233 @@
+{
+ "accuracy": {
+  "M20-ALL1644": [
+   [
+    1467,
+    1644
+   ],
+   [
+    1594,
+    1644
+   ],
+   [
+    1604,
+    1644
+   ],
+   [
+    1233,
+    1644
+   ],
+   [
+    1377,
+    1644
+   ]
+  ],
+  "M20-SHARED": [
+   [
+    1356,
+    1492
+   ],
+   [
+    1472,
+    1492
+   ],
+   [
+    1474,
+    1492
+   ],
+   [
+    1159,
+    1492
+   ],
+   [
+    1273,
+    1492
+   ]
+  ],
+  "M519-REUSE": [
+   [
+    294,
+    750
+   ],
+   [
+    360,
+    750
+   ],
+   [
+    413,
+    750
+   ],
+   [
+    131,
+    750
+   ],
+   [
+    173,
+    750
+   ]
+  ],
+  "M519-TEST": [
+   [
+    287,
+    750
+   ],
+   [
+    368,
+    750
+   ],
+   [
+    424,
+    750
+   ],
+   [
+    120,
+    750
+   ],
+   [
+    173,
+    750
+   ]
+  ]
+ },
+ "coverage_ranges": [
+  {
+   "arm": "raw_transfer",
+   "maximum": 0.452,
+   "minimum": 0.324,
+   "population": "M519-TEST",
+   "signal": "native_conf"
+  },
+  {
+   "arm": "raw_transfer",
+   "maximum": 0.4653333333333333,
+   "minimum": 0.3586666666666667,
+   "population": "M519-TEST",
+   "signal": "na_codh_t4_bin"
+  },
+  {
+   "arm": "guarded_uaha",
+   "maximum": 0.37333333333333335,
+   "minimum": 0.064,
+   "population": "M519-TEST",
+   "signal": "native_conf"
+  },
+  {
+   "arm": "guarded_uaha",
+   "maximum": 0.372,
+   "minimum": 0.348,
+   "population": "M519-TEST",
+   "signal": "na_codh_t4_bin"
+  },
+  {
+   "arm": "raw_transfer",
+   "maximum": 0.4493333333333333,
+   "minimum": 0.31866666666666665,
+   "population": "M519-REUSE",
+   "signal": "native_conf"
+  },
+  {
+   "arm": "raw_transfer",
+   "maximum": 0.456,
+   "minimum": 0.3426666666666667,
+   "population": "M519-REUSE",
+   "signal": "na_codh_t4_bin"
+  },
+  {
+   "arm": "guarded_uaha",
+   "maximum": 0.3546666666666667,
+   "minimum": 0.06933333333333333,
+   "population": "M519-REUSE",
+   "signal": "native_conf"
+  },
+  {
+   "arm": "guarded_uaha",
+   "maximum": 0.364,
+   "minimum": 0.32666666666666666,
+   "population": "M519-REUSE",
+   "signal": "na_codh_t4_bin"
+  },
+  {
+   "arm": "raw_transfer",
+   "maximum": 1.0,
+   "minimum": 0.0,
+   "population": "M20-SHARED",
+   "signal": "native_conf"
+  },
+  {
+   "arm": "raw_transfer",
+   "maximum": 1.0,
+   "minimum": 0.0,
+   "population": "M20-SHARED",
+   "signal": "na_codh_t4_bin"
+  },
+  {
+   "arm": "guarded_uaha",
+   "maximum": 0.9966487935656837,
+   "minimum": 0.0,
+   "population": "M20-SHARED",
+   "signal": "native_conf"
+  },
+  {
+   "arm": "guarded_uaha",
+   "maximum": 1.0,
+   "minimum": 0.0,
+   "population": "M20-SHARED",
+   "signal": "na_codh_t4_bin"
+  },
+  {
+   "arm": "raw_transfer",
+   "maximum": 1.0,
+   "minimum": 0.0,
+   "population": "M20-ALL1644",
+   "signal": "native_conf"
+  },
+  {
+   "arm": "raw_transfer",
+   "maximum": 1.0,
+   "minimum": 0.0,
+   "population": "M20-ALL1644",
+   "signal": "na_codh_t4_bin"
+  },
+  {
+   "arm": "guarded_uaha",
+   "maximum": 0.9878345498783455,
+   "minimum": 0.0,
+   "population": "M20-ALL1644",
+   "signal": "native_conf"
+  },
+  {
+   "arm": "guarded_uaha",
+   "maximum": 0.9993917274939172,
+   "minimum": 0.0,
+   "population": "M20-ALL1644",
+   "signal": "na_codh_t4_bin"
+  }
+ ],
+ "latency": {
+  "easyocr_en_g2": [
+   0.07039932453337436,
+   0.8872278639999374,
+   12.602789442664713
+  ],
+  "pp_v6": [
+   0.15525794720005553,
+   1.8239177784000058,
+   11.747661303609927
+  ],
+  "rapid_v4": [
+   0.055636338933371006,
+   0.5560016260000411,
+   9.993497714971825
+  ],
+  "rapid_v5": [
+   0.03682559146670004,
+   0.4518387033333226,
+   12.269693040555856
+  ],
+  "tesseract_v5": [
+   0.25040983586665244,
+   2.368101999200027,
+   9.456904881568159
+  ]
+ }
+}

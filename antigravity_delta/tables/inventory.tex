@@ -1,0 +1,22 @@
+\clearpage
+\section*{A1. What the labels and builds hold fixed}
+\par\medskip\noindent\textbf{Recognition packages}\par\smallskip\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Reader & Language or pack & File bytes & Stored elements & Outputs & SHA-256 prefix \\\midrule
+v4 & Chinese + English & 10,857,958 & 2,690,352 & 6,625 & \texttt{48fc40f24f6d2a20} \\
+Latin v5 & Latin & 7,904,513 & 1,949,593 & 504 & \texttt{b20bd37c168a570f} \\
+Tiny & multilingual & 4,489,813 & 1,104,524 & 6,906 & \texttt{e16e242de5937ad9} \\
+Small & multilingual & 21,159,378 & 5,267,681 & 18,710 & \texttt{5435fd747c9e0efe} \\
+Medium & multilingual & 76,554,979 & 19,115,212 & 18,710 & \texttt{9c09abf0957f7968} \\
+Registry Medium & multilingual & 76,629,984 & 19,115,214 & 18,710 & \texttt{eef444829dbbe18d} \\
+EasyOCR & English Gen2 & 15,143,997 & 3,781,345 & 97 & \texttt{e2272681d9d67a04} \\
+Tesseract & English fast 5.5.0 & 4,113,088 & 385,807 & 111 & \texttt{7d4322bd2a774972} \\
+\bottomrule\end{tabular}\end{center}
+\noindent For ONNX we count floating initializers and tensor constants including folded values, for EasyOCR float parameters, and for Tesseract serialized LSTM weights. Tesseract has 111 recoded outputs and 112 unicharset entries. Small and both Medium exports have the same ordered decoder inventory. The Tiny model has a different output space. The two Medium files are distinct builds. Their hashes alone cannot predict disagreement.\par\par\medskip\noindent\textbf{New field populations after excluding validation scenes}\par\smallskip\begin{center}\small\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Field & Supplied & No box & Crosses frame & Scored & v5 correct & Medium correct & Changes & Regressions & Event scenes \\\midrule
+number & 959 & 0 & 27 & 932 & 619 & 717 & 239 & 14 & 14 \\
+birth & 959 & 93 & 0 & 866 & 822 & 841 & 40 & 6 & 6 \\
+expiry & 960 & 0 & 7 & 953 & 895 & 931 & 48 & 1 & 1 \\
+MRZ & 1007 & 0 & 36 & 971 & 219 & 713 & 718 & 3 & 3 \\
+pooled & 3885 & 93 & 70 & 3722 & 2555 & 3202 & 1045 & 24 & 24 \\
+\bottomrule\end{tabular}\end{center}
+\noindent The classification and localization split supplies 3446 test images. Removing 1887 images leaves 1559 in 366 scenes, including 1322 files outside the recognition test split. No retained scene or image hash intersects either validation set (5946 distinct validation files). This excludes the 433 overlapping scenes identified among the recognition fronts. The birth-date exclusions are missing positions on ID TD1 B. Dates retain their printed format. For a multi-line MRZ we divide the annotated block into equal-height lines and require every line to match. A regression here is a normalized field match lost at upgrade. A field and a physical ID are different units.\par\paragraph{Resolution.} The 24 regressions involve 7 layout sides. As a planning illustration, suppose each regression independently gives one method an exclusive hit with total probability $d$ and a difference of 0.10 in favor of the first. Averaging a two-sided exact sign test at 5\% over the binomial discordance count gives power of 5.6\%, 6.3\%, 5.8\% for $d=0.2,0.4,0.6$. This conditional calculation supplies no test of equivalence or inference to unseen templates.

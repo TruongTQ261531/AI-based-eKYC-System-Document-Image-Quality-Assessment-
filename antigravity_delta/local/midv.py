@@ -206,7 +206,7 @@ def historical(root,index,roster,meta,engines):
     assert len(scores)==1644 and sum(x for x,_ in scores)==1492
     return {label:width_summary([row for flag,row in scores if flag or all_]) for label,all_ in [('shared',False),('all',True)]}
 def weights(v):
-    k=math.ceil(len(v)/5)
+    k=max(1,round(len(v)/5))
     t=np.sort(v)[-k]
     return (v>t).astype(float)+(v==t)*(k-sum(v>t))/sum(v==t)
 def width_summary(rows):

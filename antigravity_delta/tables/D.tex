@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\caption{DocXPand changes. Expected hits / recall (\%) / AP at uniform tie order. Review slots use 20\% of each queue. AP uses the entire queue. Calls are extra OCR reads per change, at most.}\label{ag:triage}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcrrr@{}}\toprule
+Ranking & Calls & v4 to v5 (84 events) & v5 to S (21 events) & v5 to M (49 events) \\ &  & 103 reviews & 95 reviews & 101 reviews \\\midrule
+Old confidence & 0 & 44 / 52.4 / 0.455 & 7 / 33.3 / 0.072 & 26 / 53.1 / 0.331 \\
+Low entropy & 0 & 45 / 53.6 / 0.456 & 8 / 38.1 / 0.083 & 31 / 63.3 / 0.343 \\
+Margin & 0 & 44 / 52.4 / 0.453 & 6 / 28.6 / 0.068 & 24 / 49.0 / 0.317 \\
+Low token Gini & 0 & 47 / 56.0 / 0.461 & 6 / 28.6 / 0.077 & 27 / 55.1 / 0.341 \\
+GRC, five views & 10 & 30.6 / 36.4 / 0.293 & 6 / 28.6 / 0.049 & 24 / 49.0 / 0.238 \\
+RiskBlend fit & 0 & 42 / 50.0 / 0.444 & 11 / 52.4 / 0.137 & 29 / 59.2 / 0.337 \\
+Joint T2 & 14 & 19 / 22.6 / 0.204 & 6 / 28.6 / 0.059 & 21 / 42.9 / 0.250 \\
+Joint T4 & 26 & 26 / 31.0 / 0.247 & 5 / 23.8 / 0.050 & 25 / 51.0 / 0.234 \\
+\bottomrule\end{tabular*}
+
+\end{table*}

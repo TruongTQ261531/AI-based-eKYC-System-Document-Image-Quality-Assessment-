@@ -1,0 +1,92 @@
+{
+ "4": {
+  "bytes": 10857958,
+  "classes": 6625,
+  "constant": 2690352,
+  "initializer": 0,
+  "method": "float initializer + Constant elements",
+  "ordered_dictionary": "2ca57a031d4cc5777aa812b66fbdeb1a3461d9212b7b7258e562742fada2804a",
+  "package": "Chinese + English",
+  "parameters": 2690352,
+  "sha256": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b"
+ },
+ "5": {
+  "bytes": 7904513,
+  "classes": 504,
+  "constant": 0,
+  "initializer": 1949593,
+  "method": "float initializer + Constant elements",
+  "ordered_dictionary": "6f012f717a1b241df0d443093e6bedbaa13c5f2d86a0e6c209db535e5f2880db",
+  "package": "Latin",
+  "parameters": 1949593,
+  "sha256": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+ },
+ "Easy": {
+  "bytes": 15143997,
+  "classes": 97,
+  "method": "torch parameters, float",
+  "ordered_dictionary": "2838ccc3074f08f74b42f424b4c27b64ff98458b4dc9f6b135b24cdcb8b62e30",
+  "package": "English Gen2",
+  "parameters": 3781345,
+  "sha256": "e2272681d9d67a04e2dff396b6e95077bc19001f8f6d3593c307b9852e1c29e8"
+ },
+ "M": {
+  "bytes": 76554979,
+  "classes": 18710,
+  "constant": 0,
+  "initializer": 19115212,
+  "keys_sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
+  "method": "float initializer + Constant elements",
+  "ordered_dictionary": "e41e95fa4e12cc4e971e2ec4ab32a205a700056bc8a46e0803cd3f59f4d93dcf",
+  "package": "multilingual",
+  "parameters": 19115212,
+  "sha256": "9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba",
+  "yaml_sha256": "991b700facf5b50a7de193468207d5f4255b538dde0d312ae3b7c7a9b6873129"
+ },
+ "RapidM": {
+  "bytes": 76629984,
+  "classes": 18710,
+  "constant": 0,
+  "initializer": 19115214,
+  "method": "float initializer + Constant elements",
+  "ordered_dictionary": "e41e95fa4e12cc4e971e2ec4ab32a205a700056bc8a46e0803cd3f59f4d93dcf",
+  "package": "multilingual",
+  "parameters": 19115214,
+  "sha256": "eef444829dbbe18d7fea59a3f6eb75647518d2b3a9568d27c92e42940204894b"
+ },
+ "S": {
+  "bytes": 21159378,
+  "classes": 18710,
+  "constant": 0,
+  "initializer": 5267681,
+  "keys_sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
+  "method": "float initializer + Constant elements",
+  "ordered_dictionary": "e41e95fa4e12cc4e971e2ec4ab32a205a700056bc8a46e0803cd3f59f4d93dcf",
+  "package": "multilingual",
+  "parameters": 5267681,
+  "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634",
+  "yaml_sha256": "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1"
+ },
+ "Tess": {
+  "bytes": 4113088,
+  "classes": 111,
+  "lstm_sha256": "78637462a335f887f7acc052f34fc5bf60c8015908352587e638a69ea4ca2756",
+  "method": "LSTM serialized Series weights",
+  "package": "English fast 5.5.0",
+  "parameters": 385807,
+  "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "unichars": 112,
+  "unicharset_sha256": "3a18fb4e5d2df0ffa66092609a4b07434c23160c90c2b9a315e3992e389a95fa"
+ },
+ "Tiny": {
+  "bytes": 4489813,
+  "classes": 6906,
+  "constant": 0,
+  "initializer": 1104524,
+  "method": "float initializer + Constant elements",
+  "ordered_dictionary": "0f3750b57403381b88fd04126b7a1c7f7893fb227e371662ad54b4d6acea45a7",
+  "package": "multilingual",
+  "parameters": 1104524,
+  "sha256": "e16e242de5937ad92609223f19bc2aff3727ee40b095f996907c24749bad251b"
+ }
+}
