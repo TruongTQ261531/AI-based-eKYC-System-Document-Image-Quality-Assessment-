@@ -30,14 +30,28 @@ def check(folder):
                 assert len(refs)==1 and 10<=refs[0]<=11 and len(pages)-refs[0]<2,refs
                 assert any('Data and artifact availability' in t for t in pages[:10])
                 results.update(reference_start=refs[0],references=(folder/'Ekyc.bbl').read_text().count(r'\bibitem'))
-                assert results['references']>=42
+                assert results['references']==54
+                assert 'Mean cov.' not in raw and 'Empty / 3' not in raw
+                assert (folder/'delta/transfer.tex').read_bytes()==(AG/'tables/transfer.tex').read_bytes()
+                assert 'Coverage / risk' in raw and 'New scenes.' in raw
+                assert 'swapping the Medium export' in raw
+                assert 'Table 5' in raw
                 for name in ('Normalized exact field match','Common validation.','Composition.','Expected hits','Joint T2'):
                     assert name in unicodedata.normalize('NFKC',raw),name
             else:
                 for s in (27,28,30,31,34,36):
                     assert re.search(r'\bS'+str(s)+r'\.',raw),s
                     assert '$'+str(s)+'.' not in raw
-                assert 'Separating clipping' in raw
+                for heading in ['Separating clipping','Vocabulary and language controls','From pixels to review order','Which failure does the control test']:
+                    assert heading in raw,heading
+                if (OUT/'timing.json').exists():
+                    assert 'Timing distributions' in raw
+                    for k,policy in read(OUT/'timing.json')['schedule'].items():
+                        for met in ('wall','cpu'):
+                            for q in ('q1','median','q3'):
+                                n=f"{policy[met][q]:.1f}"
+                                assert n in raw,(k,met,q,n)
+                assert 'Inside' in raw and '48 / 35' in raw
         results[part]={'pages':len(pages),'largest_overflow_pt':max(map(float,boxes),default=0),'sha256':sha(pdf)}
     return results
 if __name__=='__main__':print(json.dumps(check(Path(sys.argv[1])),indent=2))

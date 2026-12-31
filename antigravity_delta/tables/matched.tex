@@ -1,0 +1,30 @@
+\clearpage
+\section*{A2. Vocabulary and language controls}
+\par\medskip\noindent\textbf{Same vocabulary, different capacity}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Population & Fields & Small correct & Medium correct & Changes & Regressions & Fixes \\\midrule
+Doc & 1800 & 1341 & 1335 & 338 & 83 & 77 \\
+MIDV & 72 & 70 & 70 & 1 & 0 & 0 \\
+\bottomrule\end{tabular}\end{center}
+\noindent These two readers have identical decoder entries. Training history and architecture remain uncontrolled. The passport windows include two views per test ID.\par\par\medskip\noindent\textbf{English-only controls on printable ASCII references}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Population & Fields & v4 & v5 & Small & Medium & EasyOCR & Tesseract \\\midrule
+Doc & 1800 & 1133 & 1180 & 1341 & 1335 & 294 & 577 \\
+MIDV & 72 & 70 & 70 & 70 & 70 & 12 & 49 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Counts are normalized exact matches on identical fields. These are additional identifier controls. They cannot reconstruct language-matched results on the original mixed-script mobile fields.\par\par\medskip\noindent\textbf{Sensitivity to large cross-engine losses}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Corpus & Source & Target & Accuracy change (pp) & Mean confidence shift & Mean T4 shift & Confidence stop & T4 stop \\\midrule
+Doc & v5 & Easy & -49.22 & -0.3795 & -0.1963 & yes & yes \\
+Doc & v5 & Tess & -33.50 & -0.3930 & -0.1374 & yes & yes \\
+Doc & Medium & Easy & -57.83 & -0.4229 & -0.2518 & yes & yes \\
+Doc & Medium & Tess & -42.11 & -0.4364 & -0.1929 & yes & yes \\
+MIDV & v5 & Easy & -80.56 & -0.5328 & -0.3199 & yes & yes \\
+MIDV & v5 & Tess & -29.17 & -0.3624 & -0.2196 & yes & yes \\
+MIDV & Medium & Easy & -80.56 & -0.5371 & -0.3554 & yes & yes \\
+MIDV & Medium & Tess & -29.17 & -0.3667 & -0.2551 & yes & yes \\
+\bottomrule\end{tabular}\end{center}
+\noindent Losses exceeding five percentage points define degradation. Each rule stops at a mean shift below $-0.02$. Directions share inputs. English Gen2 uses single-crop greedy reads and no low-contrast retries. Tesseract uses English line mode.\par\par\medskip\noindent\textbf{Small to Medium after changing the sample}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Subset & Changes & Events & Slots & Hits C / J & AP C / J & Hits C / J at 68 \\\midrule
+Full & 338 & 83 & 68 & 48 / 32 & 0.622 / 0.437 & 48 / 32 \\
+Inside & 288 & 82 & 58 & 42 / 29 & 0.626 / 0.470 & 48 / 35 \\
+Eight layouts & 181 & 79 & 36 & 24 / 21 & 0.649 / 0.554 & 48 / 40 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Confidence (C) ranks by the incumbent score. Joint T4 (J) combines the incumbent and candidate. Slots use 20\% of changes rounded to the nearest review. The last column fixes the full-sample budget. Inside drops 64 boxes. Eight layouts drops ID TD2 B. With one layout removed at a time, confidence found more regressions in 9/9 comparisons at the fixed budget. This is a post-hoc diagnostic with overlapping subsets.\par

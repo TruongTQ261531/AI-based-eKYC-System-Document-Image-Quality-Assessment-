@@ -22,6 +22,9 @@ def stage(dest):
     edit(210,r"""Our pixel filter marks a crop as flat if Laplacian variance is below 2.0 or grayscale contrast $(P_{95}-P_5)/\max(1,P_{95}+P_5)$ is below 0.05. We apply it before bisection or directly to confidence.""")
     edit(212,r'\paragraph{Alternative rankings.}')
     edit(213,r"""For synthetic identifiers, we rank by the old reader's margin, negative token Gini or negative entropy, by joint five-view geometric agreement~\cite{grc}, or by an eleven-feature logistic RiskBlend adaptation fitted on validation only~\cite{srinivasan2026riskblend}. We use five shifts or zooms per reader. The separate field-selection controls are in the supplement~\cite{li2018cgdiqa}.""")
+    assert lines[292]==r'\input{generated/tab2_transfer.tex}'
+    slot(293,'transfer')
+    slot(355,'expanded')
     edit(314,r"""No PP upgrade triggered the stop. Both studio transfers from v4 selected nothing because no development cutoff met the risk and support requirements. The v5 cutoff of zero admitted everyone under raw transfer. The mean of these extremes describes no individual policy (Table~\ref{tab:transfer}).""")
     edit(348,r"""Table~\ref{ag:triage} compares all three queues. For v5 to Medium, joint T4 found one more regression than five-view agreement but four fewer than fitted fusion and six fewer than low entropy. The latter two required no additional reads. Only nine layouts contribute.""")
     slot(349,'D');slot(407,'latency')

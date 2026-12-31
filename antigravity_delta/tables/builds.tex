@@ -1,0 +1,38 @@
+\clearpage
+\section*{A3. From pixels to review order}
+\par\medskip\noindent\textbf{Build and input interventions}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrrrrrrr@{}}\toprule
+Set & Change & Reader & N & Flips & Labels & A & B & Max $\lvert\Delta c\rvert$ & Mean $\lvert\Delta T4\rvert$ & Stable & Decisions \\\midrule
+Doc & width & v4 & 1800 & 201 & 1800 & 1133 & 1169 & 0.189 & 0.0345 & 908 & 101 \\
+Doc & width & v5 & 1800 & 227 & 1800 & 1180 & 1176 & 0.378 & 0.0305 & 911 & 86 \\
+Doc & width & Small & 1800 & 138 & 1800 & 1341 & 1320 & 0.232 & 0.0277 & 1003 & 104 \\
+Doc & width & Medium & 1800 & 140 & 1800 & 1335 & 1324 & 0.159 & 0.0286 & 946 & 81 \\
+Doc & opencv & v4 & 1800 & 36 & 1800 & 1133 & 1131 & 0.306 & 0.00807 & 513 & 12 \\
+Doc & opencv & v5 & 1800 & 45 & 1800 & 1180 & 1179 & 0.0719 & 0.00726 & 467 & 18 \\
+Doc & opencv & Medium & 1800 & 13 & 1800 & 1335 & 1335 & 0.0856 & 0.00593 & 499 & 20 \\
+Doc & onnx & Medium & 1800 & 0 & 1800 & 1335 & 1335 & $4.01\times 10^{-7}$ & 0 & 0 & 0 \\
+MIDV & width & v4 & 72 & 1 & 72 & 70 & 70 & 0.0918 & 0.0111 & 40 & 16 \\
+MIDV & width & v5 & 72 & 1 & 72 & 70 & 70 & 0.0419 & 0.00705 & 44 & 7 \\
+MIDV & width & Small & 72 & 1 & 72 & 70 & 70 & 0.0498 & 0.00907 & 37 & 8 \\
+MIDV & width & Medium & 72 & 0 & 72 & 70 & 70 & 0.036 & 0.00662 & 41 & 6 \\
+MIDV & opencv & v4 & 48 & 8 & 45 & 3 & 3 & 0.0406 & 0.0244 & 23 & 0 \\
+MIDV & opencv & v5 & 48 & 15 & 45 & 1 & 1 & 0.316 & 0.0208 & 19 & 0 \\
+MIDV & opencv & Medium & 48 & 8 & 45 & 5 & 5 & 0.135 & 0.0343 & 21 & 0 \\
+MIDV & onnx & Medium & 72 & 0 & 72 & 70 & 70 & $4.64\times 10^{-8}$ & 0 & 0 & 0 \\
+\bottomrule\end{tabular}\end{center}
+\noindent A and B give correct counts on labeled fields. Flips count raw string changes. Stable counts unchanged raw strings with $|\Delta T4|>10^{-7}$. Decisions count field acceptances that switch at a frozen confidence cutoff. On DocXPand the largest validation coverage meeting 5\% risk and minimum support 12 sets the cutoff. On MIDV the 19th largest of 24 calibration confidences sets it. These are field diagnostics. The 48 artificial warps include calibration observations and three images without reference labels. Width and ONNX use 72 separate test windows. A to B is 320 to 480 minimum width, OpenCV 4.11 to 5.0, or Medium to registry Medium.\par\par\medskip\noindent\textbf{Ordering on common disagreements}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Corpus & Pair & Changes A & Changes B & Entered & Left & Common & Spearman & Slots & Turnover \\\midrule
+Doc & 4 to 5 & 517 & 490 & 46 & 73 & 444 & 0.606 & 89 & 0.348 \\
+Doc & 5 to S & 476 & 480 & 51 & 47 & 429 & 0.645 & 86 & 0.337 \\
+Doc & 5 to M & 503 & 491 & 40 & 52 & 451 & 0.737 & 90 & 0.267 \\
+Doc & S to M & 338 & 342 & 52 & 48 & 290 & 0.607 & 58 & 0.466 \\
+MIDV & 4 to 5 & 2 & 2 & 0 & 0 & 2 & 1.000 & 0 & -- \\
+MIDV & 5 to S & 2 & 2 & 0 & 0 & 2 & 1.000 & 0 & -- \\
+MIDV & 5 to M & 2 & 2 & 0 & 0 & 2 & 1.000 & 0 & -- \\
+MIDV & S to M & 1 & 1 & 0 & 0 & 1 & -- & 0 & -- \\
+\bottomrule\end{tabular}\end{center}
+\noindent Turnover is half the absolute change in joint T4 inclusion weights divided by the slot count. A dash indicates an empty budget or undefined correlation.\par\par\medskip\noindent\textbf{Inverse warps on identical decoded arrays}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Corpus & Images & Pixel changes & Changed crops & Peak absolute shift & Channel mean & Total L1 \\\midrule
+Doc & 1800 & 1800 & 1800 & 6 & 0.0879343 & 7929208 \\
+MIDV & 48 & 48 & 48 & 3 & 0.0460306 & 1303198 \\
+\bottomrule\end{tabular}\end{center}
+\noindent The passport diagnostic warps the page and then samples the identifier. The synthetic arm directly warps the annotated field. All downstream inference uses one pinned build.\par

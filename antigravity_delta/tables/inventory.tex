@@ -1,6 +1,6 @@
 \clearpage
 \section*{A1. What the labels and builds hold fixed}
-\par\medskip\noindent\textbf{Recognition packages}\par\smallskip\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+\par\medskip\noindent\textbf{Recognition packages}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrr@{}}\toprule
 Reader & Language or pack & File bytes & Stored elements & Outputs & SHA-256 prefix \\\midrule
 v4 & Chinese + English & 10,857,958 & 2,690,352 & 6,625 & \texttt{48fc40f24f6d2a20} \\
 Latin v5 & Latin & 7,904,513 & 1,949,593 & 504 & \texttt{b20bd37c168a570f} \\
@@ -11,7 +11,7 @@ Registry Medium & multilingual & 76,629,984 & 19,115,214 & 18,710 & \texttt{eef4
 EasyOCR & English Gen2 & 15,143,997 & 3,781,345 & 97 & \texttt{e2272681d9d67a04} \\
 Tesseract & English fast 5.5.0 & 4,113,088 & 385,807 & 111 & \texttt{7d4322bd2a774972} \\
 \bottomrule\end{tabular}\end{center}
-\noindent For ONNX we count floating initializers and tensor constants including folded values, for EasyOCR float parameters, and for Tesseract serialized LSTM weights. Tesseract has 111 recoded outputs and 112 unicharset entries. Small and both Medium exports have the same ordered decoder inventory. The Tiny model has a different output space. The two Medium files are distinct builds. Their hashes alone cannot predict disagreement.\par\par\medskip\noindent\textbf{New field populations after excluding validation scenes}\par\smallskip\begin{center}\small\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+\noindent For ONNX we count floating initializers and tensor constants including folded values, for EasyOCR float parameters, and for Tesseract serialized LSTM weights. Tesseract has 111 recoded outputs and 112 unicharset entries. Small and both Medium exports have the same ordered decoder inventory. The Tiny model has a different output space. The two Medium files are distinct builds. Their hashes alone cannot predict disagreement.\par\par\medskip\noindent\textbf{New field populations after excluding validation scenes}\par\smallskip\begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
 Field & Supplied & No box & Crosses frame & Scored & v5 correct & Medium correct & Changes & Regressions & Event scenes \\\midrule
 number & 959 & 0 & 27 & 932 & 619 & 717 & 239 & 14 & 14 \\
 birth & 959 & 93 & 0 & 866 & 822 & 841 & 40 & 6 & 6 \\

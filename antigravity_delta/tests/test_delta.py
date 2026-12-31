@@ -136,3 +136,57 @@ def test_separation():
     assert p['scene_overlap']==p['image_overlap']==0
     assert p['recognition_overlap']==433 and p['validation_hashes']==5946
     assert len(p['manifest'])==4 and all(len(v)==64 for v in p['manifest'].values())
+
+@pytest.mark.parametrize('name,n',[('Doc',1800),('MIDV',72)])
+def test_medium_export(name,n):
+    x=read(OUT/'impact.json')[name]['onnx']
+    assert x['n']==x['reference']==n
+    assert x['raw']==x['normalized']==x['flips']==x['t4_max']==0
+    assert x['confidence_max']<1e-6 and x['t4_rho']==pytest.approx(1.)
+
+def test_capacity_axis():
+    d=read(OUT/'impact.json')['Doc']
+    x=d['matched']
+    assert (x['small'],x['medium'],x['regressions'],x['fixes'])==(1341,1335,83,77)
+    assert x['medium']==x['small']+x['fixes']-x['regressions']
+    s=d['sensitivity']
+    assert len(s)==11
+    for name,c,j in [('full',48,32),('inside',48,35),('omit_ID_CARD_TD2_B',48,40)]:
+        a=s[name]
+        assert (a['conf']['fixed_hits'],a['joint']['fixed_hits'])==(c,j)
+        assert a['conf']['fixed_k']==a['joint']['fixed_k']==68
+    assert sum(z['conf']['fixed_hits']>z['joint']['fixed_hits'] for k,z in s.items() if k.startswith('omit_'))==9
+
+def test_width_queue():
+    d=read(OUT/'impact.json')['Doc']
+    assert [(r['raw'],r['stable_shift'],r['flips']) for r in d['width']]==[(201,908,101),(227,911,86),(138,1003,104),(140,946,81)]
+    for r in d['rankings']:
+        assert r['before']-r['exit']==r['joined']==r['after']-r['enter']
+        assert r['k']==round(r['joined']/5) and 0<=r['turnover']<=1
+    s=d['rankings'][2]
+    assert (s['before'],s['after'],s['joined'])==(503,491,451)
+    assert s['turnover']==pytest.approx(24/90)
+
+def test_warp_impact():
+    d=read(OUT/'impact.json')
+    for name,n,labels,flips in [('MIDV',48,45,[8,15,8]),('Doc',1800,1800,[36,45,13])]:
+        a=d[name]
+        assert a['pixels']['n']==a['pixels']['changed']==n
+        assert [r['raw'] for r in a['opencv']]==flips
+        assert all(r['reference']==labels for r in a['opencv'])
+        assert 0<a['pixels']['mean']<=a['pixels']['peak']
+
+def test_breaker():
+    for key,d in read(OUT/'impact.json').items():
+        a=d['ascii']
+        assert a['n']==d['matched']['n']
+        assert a['correct']==[v['correct_before'] for v in d['width']]+({'Doc':[294,577],'MIDV':[12,49]}[key])
+        assert len(a['swaps'])==4 and all(r['degradation'] and r['stop'] for r in a['swaps'])
+
+@pytest.mark.parametrize('file,n',[('width',1896),('warp',1848),('en',1896),('extended',1559)])
+def test_numeric_only(file,n):
+    def numeric(x):
+        if isinstance(x,list):return all(numeric(v) for v in x)
+        return x is None or (type(x) in (int,float) and math.isfinite(x))
+    a=lines(OUT/(file+'.jsonl'))
+    assert numeric(a) and len(a)==n

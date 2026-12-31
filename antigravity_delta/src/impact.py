@@ -27,7 +27,7 @@ def order(rows,j):
     return dict(before=int(sum(m[:,0])),after=int(sum(m[:,1])),joined=int(keep.sum()),
         enter=int(sum(m[:,1]>m[:,0])),exit=int(sum(m[:,1]<m[:,0])),rho=rho(x,y),k=b,
         turnover=float(abs(weights(x,b)-weights(y,b)).sum()/(2*b)) if b else None)
-def axis(rows):
+def axis(rows,fixed=None):
     old,new=np.array([[r[2][k][2] for k in (2,3)] for r in rows],int).T
     mask=np.array([bool(r[3][0][3]) for r in rows])
     y=old*(1-new)
@@ -37,7 +37,12 @@ def axis(rows):
     if sum(y):
         c,t=np.array([[r[2][2][4],r[2][2][5]*(1-r[2][3][5])] for r in rows])[mask].T
         if y.sum()<mask.sum():
-            out.update(conf=trajectory(y[mask],c)[0],joint=trajectory(y[mask],t)[0])
+            for key,x in [('conf',c),('joint',t)]:
+                rec,h=trajectory(y[mask],x)
+                if fixed is not None:
+                    assert 0<fixed<=len(h)
+                    rec.update(fixed_k=fixed,fixed_hits=float(h[fixed-1]))
+                out[key]=rec
     return out
 def breaker(rows,en):
     pairs=[(r,z) for r,z in zip(rows,en,strict=True) if r[0] and z]
@@ -76,6 +81,14 @@ def numbers():
             pixels=dict(n=len(g),changed=sum(r[0]>0 for r in g),crop_changed=sum(r[3] for r in g),
                peak=max(r[0] for r in g),mean=sum(r[1] for r in g)/sum(r[2] for r in g),l1=sum(r[1] for r in g)),
             opencv=[compare([r[4][j] for r in g],cuts[k]) for j,k in enumerate([0,1,3])])
+    doc=read(B/'results/doc_scores.json')
+    idx=[(x,z) for x,z in zip(width[96:],doc,strict=True)]
+    k=out['Doc']['matched']['conf']['k']
+    groups=sorted({z['template'] for _,z in idx})
+    checks={'full':axis(width[96:],k),'inside':axis([x for x,z in idx if not z['outside']],k)}
+    for name in groups:checks['omit_'+name]=axis([x for x,z in idx if z['template']!=name],k)
+    assert len(checks)==11 and checks['inside']['n']==1736
+    out['Doc']['sensitivity']=checks
     assert out['MIDV']['pixels']['changed']==48
     return out
 def extension():

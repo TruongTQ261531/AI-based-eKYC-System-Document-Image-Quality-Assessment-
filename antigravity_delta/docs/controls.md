@@ -37,3 +37,7 @@ Ten fresh processes each permute seven conditions with seed 271031 plus block nu
 ## Planning illustration
 
 The 24 observed losses in the extended analysis include different field types. The hypothetical independent-event calculation in planning.json conditions on the number of regressions. For a paired exclusive-hit probability d, draw a binomial number of discordant events with parameters N and d. On these events the probability of favoring the first method is (1 + 0.10/d)/2. The script integrates both rejection tails of the exact two-sided conditional sign test over the discordance count. It reports null size as well as power. Correlation, shared layouts and sample selection limit the interpretation. No power calculation turns a reused ID or a repeated scene into independent evidence.
+
+## Additional diagnostic on a fixed vocabulary
+
+Use the original field ordering to join each Small to Medium change to its layout and out-of-frame flag. Keep the same review weights for ties and recompute the queue after filtering. Compare both 20% rounded to the nearest slot and 68 reviews in every subset. The leave-one-layout-out sets are descriptive omissions with no training. This comparison was added after seeing the full-sample gap. It has no prespecified superiority test. The 83 losses here are events on a different replacement from the 49 losses on v5 to Medium and cannot be added to them as independent events.
