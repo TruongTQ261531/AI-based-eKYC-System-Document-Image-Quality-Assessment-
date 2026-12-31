@@ -34,15 +34,21 @@ The released `manuscript_v13/` reviewer artifact ZIP and Figshare URL remain str
   - Per-layout net hits: Confidence wins `7/9` layouts, ties `ID_CARD_TD1_A (0)`, trails only `ID_CARD_TD2_B (−2)`.
 - **Scope note:** While Confidence outperforms Joint T4 in this comparison, Joint T4 still retrieves 9 distinct regressions missed by Confidence; this finding is specific to this cohort and does not generalize universally across all OCR engines or datasets.
 
+### S33c Budget-Allocation Reversal & Reverse-Direction Control (`src/p1_budget_and_reverse.py`, Appendix `S39`)
+- **S33c (`v5 → Medium`, `Q = 503`, `R = 49`):** One pooled queue retrieves **`31` (LowEnt) vs. `25` (Joint T4)** at both `k = 101` and `k = 99` (`OldConf = 26` / `24`). Pre-allocating 20% quotas across 9 layouts (summing to the exact same `k = 99` slots) reverses the winner to **`11` vs. `16`** (`OldConf = 10`, `Full fit = 16`, `Holdout fit = 17`) because `60/99` slots lock into `ID_CARD_TD2_B` (`39` slots, `1` regression) and `PP_TD3_C` (`21` slots, `3` regressions) while starving `PP_TD3_A` from `20` pooled LowEnt slots down to `9` local slots (`Joint T4 = 6` vs. `LowEnt = 1`). Because `Conf`, `LowEnt`, and `Joint T4` use zero validation rows, budget partitioning alone drives the reversal.
+- **Reverse `Medium → Small` (net `+6` improvement, `Q = 338`, `R = 77`, `k = 68`, `0` tie splits):** `Medium Conf` retrieves **`27/77`** (`AP 0.3703`, `7/68` double-failure slots) vs. **`17/77`** (`AP 0.2679`, `46/68` double-failure slots) for reversed `Joint T4` (`7` both, `20` Conf-only, **`10` Joint-T4-only**, `40` missed; `+12.99 pp`). Whole-scene bootstrap (`1,568` intact scenes, `B = 10,000`, seed `20261231`): 95% CI **`[+1.45, +26.47] pp`** (`p = 0.0200`) at 20% and **`[+1.49, +26.76] pp`** (`p = 0.0182`) at fixed `k = 68`.
+
 ## 2. Directory Inventory
 - `src/factorial_core.py` — 2×2 dimension-preserving crop/blur engine, CER, error taxonomy, exact tie-averaged queue evaluator, whole-cluster paired bootstrap.
-- `src/p1_paired_hits.py` — P1 alignment verification, 4-way overlap, and whole-scene bootstrap (`B = 10,000`).
+- `src/p1_paired_hits.py` — Forward `Small → Medium` alignment verification, 4-way overlap, and whole-scene bootstrap (`B = 10,000`).
+- `src/p1_budget_and_reverse.py` — Frozen-data reproduction of S33c pooled vs. per-layout `99`-slot reversal and reverse `Medium → Small` whole-scene bootstrap (`B = 10,000`), rendering `tab_s33c_reverse.tex` and `supp_s39_budget_and_reverse.tex`.
+- `src/build_unified_reviewer_zip.py` — Builds and clean-room verifies the synchronized anonymous `manuscript_unified/artifact/reviewer_artifact_unified.zip` + `SHA256SUMS`.
 - `src/p0_pilot_calibrate.py` — Disjoint 15-ID `M519-DEV` pilot calibration and parameter lock (dataset/model paths configured via `RENE_*` environment variables or CLI flags).
 - `src/p0_factorial_run.py` — Resumable multiprocessing runner (`198` paired fields × `4` conditions × `3` models + separate `n=33` partial-clip arm).
 - `src/p0_factorial_analyze.py` — Deterministic paired 33-ID bootstrap (`B = 10,000`), stability–correctness quadrants, failure mechanisms, and triage evaluator.
 - `src/render_latex_assets.py` — Deterministic generator for `tab_factorial.tex`, `factorial_gap.tex`, and `supp_factorial_and_p1.tex`.
 - `data/` — Numeric JSON/CSV/JSONL records (`0` raw images, `0` OCR text/PII, `0` model weights).
-- `tests/test_factorial_and_p1.py` & `logs/pytest_run.log` — 17/17 unit, reproducibility, G4 status, and public-repo privacy tests passing.
+- `tests/test_factorial_and_p1.py` & `logs/pytest_run.log` — 18/18 unit, reproducibility, S33c/reverse, G4 status, and public-repo privacy tests passing.
 - `latex/` — Rendered LaTeX assets mirrored byte-for-byte into `manuscript_unified/`.
 
 ## 3. Verification

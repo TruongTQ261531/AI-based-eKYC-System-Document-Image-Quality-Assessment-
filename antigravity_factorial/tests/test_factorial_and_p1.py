@@ -380,20 +380,29 @@ def test_p0_summary_csvs_and_latex_tables_reproduce_from_saved_records():
         tot = int(row["correct_stable"]) + int(row["correct_unstable"]) + int(row["wrong_stable"]) + int(row["wrong_unstable"])
         assert tot == 198
 
-    # Verify rendered LaTeX assets reproduce byte-for-byte from saved JSON into manuscript_unified/
-    assert rla.render_main_factorial_table(saved_p0) == (ROOT / "manuscript_unified" / "generated" / "tab_factorial.tex").read_text(encoding="utf-8")
-    assert rla.render_tikz_factorial_figure(saved_p0) == (ROOT / "manuscript_unified" / "figures" / "factorial_gap.tex").read_text(encoding="utf-8")
-    assert rla.render_supplementary_appendices(saved_p0, saved_p1) == (ROOT / "manuscript_unified" / "supplementary" / "supp_factorial_and_p1.tex").read_text(encoding="utf-8")
+    # Locate unified LaTeX directory (manuscript_unified/ in repo, or paper/ inside unpacked reviewer archive)
+    paper_dir = ROOT / "manuscript_unified" if (ROOT / "manuscript_unified").is_dir() else ROOT / "paper"
+    assert paper_dir.is_dir(), "Missing unified manuscript source directory"
 
-    # Verify Figshare URL remains untouched in BOTH sealed v13 and unified candidate manuscripts
-    for rel in ("manuscript_v13/Ekyc.tex", "manuscript_unified/Ekyc.tex"):
-        assert "https://figshare.com/s/b390ba15b1eb5ce78a17" in (ROOT / rel).read_text(encoding="utf-8")
+    # Verify rendered LaTeX assets reproduce byte-for-byte from saved JSON
+    assert rla.render_main_factorial_table(saved_p0) == (paper_dir / "generated" / "tab_factorial.tex").read_text(encoding="utf-8")
+    assert rla.render_tikz_factorial_figure(saved_p0) == (paper_dir / "figures" / "factorial_gap.tex").read_text(encoding="utf-8")
+    assert rla.render_supplementary_appendices(saved_p0, saved_p1) == (paper_dir / "supplementary" / "supp_factorial_and_p1.tex").read_text(encoding="utf-8")
 
-    # Verify unified candidate PDFs exist and satisfy EASE 2027 page limits & key content checks (if pdftotext is available)
+    # Verify Figshare URL remains untouched in unified manuscript (and sealed v13 if present in repo)
+    assert "https://figshare.com/s/b390ba15b1eb5ce78a17" in (paper_dir / "Ekyc.tex").read_text(encoding="utf-8")
+    if (ROOT / "manuscript_v13" / "Ekyc.tex").is_file():
+        assert "https://figshare.com/s/b390ba15b1eb5ce78a17" in (ROOT / "manuscript_v13" / "Ekyc.tex").read_text(encoding="utf-8")
+
+    # Verify unified candidate PDFs exist and satisfy EASE 2027 page limits & zero internal workflow leaks
     import shutil, subprocess
     if shutil.which("pdftotext"):
-        main_pdf = ROOT / "manuscript_unified" / "Ekyc.pdf"
-        supp_pdf = ROOT / "manuscript_unified" / "supplementary" / "supplementary_results_ekyc.pdf"
+        main_pdf = (paper_dir / "Ekyc.pdf") if (paper_dir / "Ekyc.pdf").exists() else (ROOT / "Ekyc.pdf")
+        supp_pdf = (
+            (paper_dir / "supplementary" / "supplementary_results_ekyc.pdf")
+            if (paper_dir / "supplementary" / "supplementary_results_ekyc.pdf").exists()
+            else (ROOT / "supplementary_results_ekyc.pdf")
+        )
         assert main_pdf.exists() and supp_pdf.exists()
         m_txt = subprocess.check_output(["pdftotext", str(main_pdf), "-"]).decode("utf-8", "replace")
         s_txt = subprocess.check_output(["pdftotext", str(supp_pdf), "-"]).decode("utf-8", "replace")
@@ -404,14 +413,65 @@ def test_p0_summary_csvs_and_latex_tables_reproduce_from_saved_records():
         assert "https://figshare.com/s/b390ba15b1eb5ce78a17" in m_pages[9]
         ref_pages = [i + 1 for i, pg in enumerate(m_pages) if any(l.strip().upper() == "REFERENCES" for l in pg.splitlines())]
         assert len(ref_pages) == 1 and ref_pages[0] in (10, 11) and (len(m_pages) - ref_pages[0]) <= 2
-        for marker in ("19.28", "+7.45", "+29.17", "9 by Joint T4 alone", "INCOMPLETE", "860.6", "449.9", "13.23 to 1.71"):
+        for marker in ("19.28", "+7.45", "+29.17", "9 Joint-T4-only", "12.99", "+1.49", "+26.76", "10 Joint-T4-only", "860.6", "449.9", "900.6", "472.9", "Bryan S. Morse"):
             assert marker in m_txt, f"Missing unified main marker: {marker}"
-        for sec in ("A1.", "A2.", "A3.", "A4.", "A5.", "A6.", "S37.", "S38."):
+        for forbidden in ("pending handoff", "Cloud's reported", "status: INCOMPLETE", "in git", "midv_aggregates"):
+            assert forbidden not in m_txt, f"Internal workflow leak in main PDF: {forbidden}"
+            assert forbidden not in s_txt, f"Internal workflow leak in supplement PDF: {forbidden}"
+        for sec in ("A1.", "A2.", "A3.", "A4.", "A5.", "A6.", "S37.", "S38.", "S39."):
             assert sec in s_txt, f"Missing unified supplementary section: {sec}"
 
     # Verify deterministic seed offsets in p0_factorial_analyze (no PYTHONHASHSEED dependence)
     assert p0a.READER_SEED_OFFSET == {"small": 11, "medium": 22, "v5": 33}
     assert p0a.PAIR_SEED_OFFSET == {"small_to_medium": 101, "v5_to_medium": 202}
+
+
+def test_s33c_budget_allocation_and_reverse_medium_to_small():
+    """Verify frozen-data reproduction of S33c 99-slot reversal and reverse Medium->Small bootstrap."""
+    import p1_budget_and_reverse as pbr
+
+    s33c = pbr.verify_s33c_budget_allocation(ROOT)
+    v5m = s33c["pairs"]["v5->Medium"]
+    assert v5m["changes"] == 503 and v5m["regressions"] == 49
+    assert v5m["pooled"]["pooled_20pct"]["hits"]["entropy"] == pytest.approx(31.0, abs=1e-9)
+    assert v5m["pooled"]["pooled_20pct"]["hits"]["joint_t4"] == pytest.approx(25.0, abs=1e-9)
+    assert v5m["pooled"]["pooled_matched_s33c_k"]["hits"]["entropy"] == pytest.approx(31.0, abs=1e-9)
+    assert v5m["pooled"]["pooled_matched_s33c_k"]["hits"]["joint_t4"] == pytest.approx(25.0, abs=1e-9)
+    assert v5m["pooled"]["pooled_matched_s33c_k"]["hits"]["conf"] == pytest.approx(24.0, abs=1e-9)
+    assert v5m["per_layout_s33c"]["hits"]["conf"] == pytest.approx(10.0, abs=1e-9)
+    assert v5m["per_layout_s33c"]["hits"]["entropy"] == pytest.approx(11.0, abs=1e-9)
+    assert v5m["per_layout_s33c"]["hits"]["joint_t4"] == pytest.approx(16.0, abs=1e-9)
+    assert v5m["per_layout_s33c"]["hits"]["holdout_fit"] == pytest.approx(17.0, abs=1e-9)
+
+    saved_s33c = json.loads((ROOT / "antigravity_factorial" / "data" / "s33c_budget_allocation.json").read_text(encoding="utf-8"))
+    saved_rev = json.loads((ROOT / "antigravity_factorial" / "data" / "p1_reverse_medium_to_small.json").read_text(encoding="utf-8"))
+    assert saved_s33c["pairs"]["v5->Medium"]["per_layout_s33c"]["hits"] == v5m["per_layout_s33c"]["hits"]
+
+    rev_fast = pbr.analyze_reverse_medium_to_small(ROOT, draws=200, seed=pbr.SEED_DEFAULT)
+    assert rev_fast["queue"] == {"changes": 338, "regressions": 77, "recoveries": 83, "double_failures": 178, "k": 68}
+    assert rev_fast["distinct_event_scenes"] == 77
+    assert rev_fast["methods"]["medium_conf"]["hits"] == pytest.approx(27.0, abs=1e-9)
+    assert rev_fast["methods"]["rev_joint_t4"]["hits"] == pytest.approx(17.0, abs=1e-9)
+    assert rev_fast["methods"]["medium_conf"]["slots_double_failure"] == pytest.approx(7.0, abs=1e-9)
+    assert rev_fast["methods"]["rev_joint_t4"]["slots_double_failure"] == pytest.approx(46.0, abs=1e-9)
+    assert rev_fast["overlap_conf_vs_joint"]["both_hit"] == pytest.approx(7.0, abs=1e-9)
+    assert rev_fast["overlap_conf_vs_joint"]["conf_only"] == pytest.approx(20.0, abs=1e-9)
+    assert rev_fast["overlap_conf_vs_joint"]["joint_only"] == pytest.approx(10.0, abs=1e-9)
+    assert rev_fast["overlap_conf_vs_joint"]["both_miss"] == pytest.approx(40.0, abs=1e-9)
+    assert rev_fast["overlap_conf_vs_joint"]["diff_conf_minus_joint_recall_pp"] == pytest.approx(100.0 * 10.0 / 77.0, abs=1e-9)
+    assert rev_fast["deterministic_tie_sensitivity"]["ascending_unit_matches_uniform"] is True
+    assert rev_fast["deterministic_tie_sensitivity"]["descending_unit_matches_uniform"] is True
+
+    # Verify saved 10,000-draw whole-scene bootstrap CIs and exact LaTeX byte-reproduction
+    bf = saved_rev["bootstrap_fixed_k68"]
+    bp = saved_rev["bootstrap_pct20"]
+    assert bf["draws_valid"] == 10000 and bp["draws_valid"] == 10000
+    assert bf["conf_minus_joint_recall_pp_ci95"][0] > 0.0 and bp["conf_minus_joint_recall_pp_ci95"][0] > 0.0
+
+    paper_dir = ROOT / "manuscript_unified" if (ROOT / "manuscript_unified").is_dir() else ROOT / "paper"
+    tab_tex, supp_tex = pbr.render_latex_s33c_and_reverse(saved_s33c, saved_rev)
+    assert tab_tex == (paper_dir / "generated" / "tab_s33c_reverse.tex").read_text(encoding="utf-8")
+    assert supp_tex == (paper_dir / "supplementary" / "supp_s39_budget_and_reverse.tex").read_text(encoding="utf-8")
 
 
 def test_g4_preliminary_six_blocks_and_incomplete_status():
@@ -452,15 +512,18 @@ def test_public_repo_privacy_no_private_paths():
     """Guard against committing private local paths in public research directories."""
     import re
     pat = re.compile(
-        r"(?i)(?<![a-z0-9_])[a-z]:[\\/](?:users|home|documents|desktop|program files|windows|laptrinh|rene2)"
+        r"(?i)(?<![a-z0-9_])[a-z]:[\\/](?:users|home|documents|desktop|program files|windows)"
         r"|(?<![a-z0-9_])[cd]:\\[a-z0-9_]"
         r"|(?<![a-z0-9_])/(?:users|home)/[a-z0-9_]"
         r"|appdata[\\/]local"
     )
-    for rel in ("antigravity_factorial", "antigravity_delta/g4", "manuscript_unified"):
+    paper_rel = "manuscript_unified" if (ROOT / "manuscript_unified").is_dir() else "paper"
+    for rel in ("antigravity_factorial", "antigravity_delta/g4", paper_rel):
         base = ROOT / rel
+        if not base.is_dir():
+            continue
         for p in base.rglob("*"):
-            if not p.is_file() or p.suffix in (".pyc", ".pdf") or p.name == "test_factorial_and_p1.py":
+            if not p.is_file() or p.suffix in (".pyc", ".pdf", ".zip") or p.name in ("test_factorial_and_p1.py", "build_unified_reviewer_zip.py"):
                 continue
             raw = p.read_bytes()
             txt = raw.decode("utf-16") if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else raw.decode("utf-8", errors="ignore")

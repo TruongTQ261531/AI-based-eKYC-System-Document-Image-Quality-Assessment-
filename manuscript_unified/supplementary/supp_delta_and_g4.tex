@@ -149,10 +149,10 @@ ExtractConf \& FiReIQ (Kumar 2026; Liu et al.\ 2026) & Multiple readings or fiel
 \noindent Field-selection AUROC and AURC summaries (\texttt{antigravity\_delta/data/controls.csv}) cannot be inverted to obtain review hits on individual disagreements.
 
 \clearpage
-\section*{A6. G4 Single-Session CPU Timing Audit (INCOMPLETE: 6/10 Blocks) and Open Blockers}
-\noindent\textbf{Status: INCOMPLETE (6/10 same-session blocks in git; validator preserved unmodified).} The G4 single-lane CPU protocol (\texttt{antigravity\_delta/g4/}) schedules ten fresh process starts permuted with seed $271031{+}\text{block}$ on one pinned logical CPU (1 ORT/BLAS/OpenCV thread) across the frozen 503-disagreement DocXPand \textbf{v5 $\to$ Medium} queue at $k{=}101$ reviews (strictly distinct from P1's Small$\to$Medium $k{=}68$ queue and distinct from the earlier 3-round timing in S35). At commit time, \texttt{events.txt} verifies \textbf{6/10 complete same-session blocks} (blocks 5--10, 24 schedule passes). Same-session repeats of blocks 1--4 (including a reported 7th Cloud block whose log is not yet committed) remain pending external Cloud handoff; \texttt{antigravity\_delta/g4/report.py} intentionally rejects incomplete runs without modification.
+\section*{A6. Preliminary Single-Lane CPU Timing Series (6/10 Same-Session Blocks) and Unexecuted Checks}
+\noindent\textbf{Scope and preliminary status (6 of 10 planned same-session blocks completed).} Whereas S35 reports the completed 3-round serial CPU measurement used as our primary timing baseline, a follow-up single-lane CPU protocol (\texttt{antigravity\_delta/g4/}) schedules ten fresh process starts permuted with seed $271031{+}\text{block}$ on one pinned logical CPU (1 ORT/BLAS/OpenCV thread) across the frozen 503-disagreement DocXPand \textbf{v5 $\to$ Medium} queue at $k{=}101$ reviews (distinct from the Small$\to$Medium $k{=}68$ queue in S38--S39). Six same-session blocks (blocks 5--10; 24 schedule passes matching all 503 exhaustive weights) are verified; the remaining four same-session blocks are not yet completed, so the completeness validator (\texttt{antigravity\_delta/g4/report.py}) intentionally rejects the partial series rather than reporting final 10-block statistics.
 
-\par\medskip\noindent\textbf{Preliminary 6-block same-session wall times (blocks 5--10 in \texttt{events.txt}; NOT final 10-block statistics).}
+\par\medskip\noindent\textbf{Preliminary 6-block same-session wall times (blocks 5--10; NOT final 10-block statistics).}
 \begin{center}\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrrr@{}}\toprule
 Schedule (v5$\to$M, $Q{=}503$, $k{=}101$) & Blocks & Median (s) & Q1 (s) & Q3 (s) & Min--Max (s) & Paired saving vs.\ Exhaustive \\\midrule
@@ -161,7 +161,7 @@ Symmetric (\texttt{symmetric}) & 6 (5--10) & 589.8 & 588.3 & 591.2 & 585.3--594.
 Incumbent-first (\texttt{old}) & 6 (5--10) & 545.8 & 545.5 & 547.5 & 542.5--548.9 & --- \\
 Cost-aware (\texttt{cost}) & 6 (5--10) & 449.9 & 449.3 & 451.1 & 448.8--452.3 & 47.7\% [47.7\%, 48.0\%] \\
 \bottomrule\end{tabular}\end{center}
-\noindent Paired median reductions of \texttt{cost} on blocks 5--10 are 17.6\% vs.\ \texttt{old} and 23.7\% vs.\ \texttt{symmetric}. Separate earlier-epoch measurements in \texttt{antigravity\_delta/g4/prior.csv} (4 blocks across 2 prior epochs: \texttt{full} 890.3--1,086.6\,s, \texttt{old} 558.2--593.1\,s, \texttt{symmetric} 603.5--672.0\,s, \texttt{cost} 458.6--524.9\,s; 2 interrupted blocks excluded) are archived separately and \textbf{never pooled} with blocks 5--10.
+\noindent Paired median reductions of \texttt{cost} on blocks 5--10 are 17.6\% vs.\ \texttt{old} and 23.7\% vs.\ \texttt{symmetric}. Four earlier-epoch blocks across two prior sessions (\texttt{full} 890.3--1,086.6\,s, \texttt{old} 558.2--593.1\,s, \texttt{symmetric} 603.5--672.0\,s, \texttt{cost} 458.6--524.9\,s; 2 interrupted blocks excluded) are archived separately and \textbf{never pooled} with blocks 5--10.
 
 \par\medskip\noindent\textbf{Unrounded batch mobile CPU seconds per field (M519-REUSE, 750 fields; archival audit).}
 \begin{center}\small\setlength{\tabcolsep}{4pt}
@@ -174,4 +174,4 @@ EasyOCR & 0.07040 & 0.88723 & 12.603$\times$ \\
 Tesseract 5.5.0 & 0.25041 & 2.36810 & 9.457$\times$ \\
 \bottomrule\end{tabular}\end{center}
 
-\par\medskip\noindent\textbf{Additional open/blocked items (tracked honestly).} (1) \textbf{G4 blocks 1--4 (and Cloud's 7th block log):} pending external Cloud handoff to complete the 10-block single-session run. (2) \textbf{Separate MIDV-2020 operator kit (\texttt{antigravity\_delta/local/midv.py} $\to$ \texttt{midv\_aggregates.json}):} NOT RUN / BLOCKED on authorized operator execution with private MIDV-2020 tarballs; completing the separate MIDV-500/2019 factorial (S37) does not close this kit. (3) \textbf{12-item calibration aggregate:} absent in the release archive and excluded from agreement statistics.
+\par\medskip\noindent\textbf{Remaining unexecuted or excluded items.} (1) \textbf{Single-lane CPU timing blocks 1--4:} four same-session blocks remain unexecuted; S35 therefore serves as the primary completed CPU timing evidence. (2) \textbf{Separate external MIDV-2020 local re-scoring kit (\texttt{antigravity\_delta/local/midv.py}):} not executed (requires licensed local MIDV-2020 archives); completing the separate MIDV-500/2019 factorial (S37) does not satisfy this kit. (3) \textbf{12-item human calibration aggregate:} absent from the archive and excluded from inter-annotator agreement statistics.

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\caption{DocXPand budget-allocation reversal (v5$\to$M, $Q{=}503$, $R{=}49$) and matched-vocabulary direction check ($Q{=}338$, $k{=}68$, 1,568 whole scenes).}
+\label{tab:s33c_reverse}
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrl@{}}\toprule
+Setting (DocXPand) & $k$ & Conf & Ent & JT4 & Gap / 95\% CI \\\midrule
+\multicolumn{6}{@{}l}{\emph{(a) Budget allocation on identical v5$\to$M queue ($R{=}49$, S33c/S39)}}\\
+Pooled queue (20\%) & 101 & 26 & 31 & 25 & Ent $+6$ ($+12.2$\,pp) \\
+Pooled queue ($k{=}99$) & 99 & 24 & 31 & 25 & Ent $+6$ ($+12.2$\,pp) \\
+9-layout 20\% quota & 99 & 10 & 11 & 16 & \textbf{JT4 $+5$} (Hold.\ 17) \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{(b) Matched-vocabulary direction check (18,710 classes, $k{=}68$, S38/S39)}}\\
+S$\to$M ($R{=}83$, $-6$) & 68 & 48 & 47 & 32 & $+19.3$\,pp $[+7.45,+29.17]$ \\
+M$\to$S ($R{=}77$, $+6$) & 68 & 27 & 25 & 17 & $+13.0$\,pp $[+1.49,+26.76]$ \\
+\bottomrule\end{tabular}
+\end{table}

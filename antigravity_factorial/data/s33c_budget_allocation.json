@@ -1,0 +1,859 @@
+{
+  "shared_scenes_valid_test": 433,
+  "purged_validation_rows": 485,
+  "note": "OldConf, LowEnt, and Joint T4 use zero validation rows; therefore purging 485 overlapping validation rows has zero effect on their scores. Reversal on v5->Medium (31 vs 25 pooled at k=99 -> 11 vs 16 per-layout at k=99) is driven solely by pre-allocating 20% review quotas within each layout (which forces 39/99 slots onto ID_CARD_TD2_B [1 regression] and 21/99 onto PP_TD3_C [3 regressions], starving high-regression layouts such as PP_TD3_A from 20 pooled LowEnt slots down to 9 local slots).",
+  "pairs": {
+    "v4->v5": {
+      "changes": 517,
+      "regressions": 84,
+      "k_pooled_20pct": 103,
+      "k_per_layout_sum": 103,
+      "pooled": {
+        "pooled_20pct": {
+          "k": 103,
+          "hits": {
+            "conf": 44.0,
+            "entropy": 45.0,
+            "joint_t4": 26.0,
+            "full_fit": 42.0
+          },
+          "recall_pp": {
+            "conf": 52.381,
+            "entropy": 53.5714,
+            "joint_t4": 30.9524,
+            "full_fit": 50.0
+          },
+          "slots_by_layout": {
+            "conf": {
+              "ID_CARD_TD1_A": 9.0,
+              "ID_CARD_TD1_B": 20.0,
+              "ID_CARD_TD2_A": 13.0,
+              "ID_CARD_TD2_B": 1.0,
+              "PP_TD3_A": 14.0,
+              "PP_TD3_B": 8.0,
+              "PP_TD3_C": 16.0,
+              "RP_CARD_TD1": 11.0,
+              "RP_CARD_TD2": 11.0
+            },
+            "entropy": {
+              "ID_CARD_TD1_A": 9.0,
+              "ID_CARD_TD1_B": 15.0,
+              "ID_CARD_TD2_A": 3.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 21.0,
+              "PP_TD3_B": 16.0,
+              "PP_TD3_C": 12.0,
+              "RP_CARD_TD1": 15.0,
+              "RP_CARD_TD2": 12.0
+            },
+            "joint_t4": {
+              "ID_CARD_TD1_A": 4.0,
+              "ID_CARD_TD1_B": 10.0,
+              "ID_CARD_TD2_A": 12.0,
+              "ID_CARD_TD2_B": 21.0,
+              "PP_TD3_A": 16.0,
+              "PP_TD3_B": 6.0,
+              "PP_TD3_C": 23.0,
+              "RP_CARD_TD1": 4.0,
+              "RP_CARD_TD2": 7.0
+            },
+            "full_fit": {
+              "ID_CARD_TD1_A": 5.0,
+              "ID_CARD_TD1_B": 16.0,
+              "ID_CARD_TD2_A": 10.0,
+              "ID_CARD_TD2_B": 1.0,
+              "PP_TD3_A": 22.0,
+              "PP_TD3_B": 10.0,
+              "PP_TD3_C": 20.0,
+              "RP_CARD_TD1": 11.0,
+              "RP_CARD_TD2": 8.0
+            }
+          }
+        },
+        "pooled_matched_s33c_k": {
+          "k": 103,
+          "hits": {
+            "conf": 44.0,
+            "entropy": 45.0,
+            "joint_t4": 26.0,
+            "full_fit": 42.0
+          },
+          "recall_pp": {
+            "conf": 52.381,
+            "entropy": 53.5714,
+            "joint_t4": 30.9524,
+            "full_fit": 50.0
+          },
+          "slots_by_layout": {
+            "conf": {
+              "ID_CARD_TD1_A": 9.0,
+              "ID_CARD_TD1_B": 20.0,
+              "ID_CARD_TD2_A": 13.0,
+              "ID_CARD_TD2_B": 1.0,
+              "PP_TD3_A": 14.0,
+              "PP_TD3_B": 8.0,
+              "PP_TD3_C": 16.0,
+              "RP_CARD_TD1": 11.0,
+              "RP_CARD_TD2": 11.0
+            },
+            "entropy": {
+              "ID_CARD_TD1_A": 9.0,
+              "ID_CARD_TD1_B": 15.0,
+              "ID_CARD_TD2_A": 3.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 21.0,
+              "PP_TD3_B": 16.0,
+              "PP_TD3_C": 12.0,
+              "RP_CARD_TD1": 15.0,
+              "RP_CARD_TD2": 12.0
+            },
+            "joint_t4": {
+              "ID_CARD_TD1_A": 4.0,
+              "ID_CARD_TD1_B": 10.0,
+              "ID_CARD_TD2_A": 12.0,
+              "ID_CARD_TD2_B": 21.0,
+              "PP_TD3_A": 16.0,
+              "PP_TD3_B": 6.0,
+              "PP_TD3_C": 23.0,
+              "RP_CARD_TD1": 4.0,
+              "RP_CARD_TD2": 7.0
+            },
+            "full_fit": {
+              "ID_CARD_TD1_A": 5.0,
+              "ID_CARD_TD1_B": 16.0,
+              "ID_CARD_TD2_A": 10.0,
+              "ID_CARD_TD2_B": 1.0,
+              "PP_TD3_A": 22.0,
+              "PP_TD3_B": 10.0,
+              "PP_TD3_C": 20.0,
+              "RP_CARD_TD1": 11.0,
+              "RP_CARD_TD2": 8.0
+            }
+          }
+        }
+      },
+      "per_layout_s33c": {
+        "k": 103,
+        "hits": {
+          "conf": 31.0,
+          "entropy": 35.0,
+          "joint_t4": 22.0,
+          "full_fit": 29.0,
+          "holdout_fit": 29.0
+        },
+        "recall_pp": {
+          "conf": 36.9048,
+          "entropy": 41.6667,
+          "joint_t4": 26.1905,
+          "full_fit": 34.5238,
+          "holdout_fit": 34.5238
+        },
+        "by_layout": [
+          {
+            "layout_idx": 0,
+            "layout": "ID_CARD_TD1_A",
+            "changes": 15,
+            "regressions": 6,
+            "local_slots": 3,
+            "conf": 2.0,
+            "entropy": 2.0,
+            "joint_t4": 2.0,
+            "full_fit": 3.0,
+            "holdout_fit": 3.0,
+            "pooled_matched_slots_conf": 9.0,
+            "pooled_matched_slots_entropy": 9.0,
+            "pooled_matched_slots_joint_t4": 4.0
+          },
+          {
+            "layout_idx": 1,
+            "layout": "ID_CARD_TD1_B",
+            "changes": 45,
+            "regressions": 7,
+            "local_slots": 9,
+            "conf": 2.0,
+            "entropy": 2.0,
+            "joint_t4": 3.0,
+            "full_fit": 1.0,
+            "holdout_fit": 1.0,
+            "pooled_matched_slots_conf": 20.0,
+            "pooled_matched_slots_entropy": 15.0,
+            "pooled_matched_slots_joint_t4": 10.0
+          },
+          {
+            "layout_idx": 2,
+            "layout": "ID_CARD_TD2_A",
+            "changes": 55,
+            "regressions": 5,
+            "local_slots": 11,
+            "conf": 1.0,
+            "entropy": 4.0,
+            "joint_t4": 1.0,
+            "full_fit": 1.0,
+            "holdout_fit": 2.0,
+            "pooled_matched_slots_conf": 13.0,
+            "pooled_matched_slots_entropy": 3.0,
+            "pooled_matched_slots_joint_t4": 12.0
+          },
+          {
+            "layout_idx": 3,
+            "layout": "ID_CARD_TD2_B",
+            "changes": 188,
+            "regressions": 1,
+            "local_slots": 38,
+            "conf": 1.0,
+            "entropy": 1.0,
+            "joint_t4": 0.0,
+            "full_fit": 1.0,
+            "holdout_fit": 1.0,
+            "pooled_matched_slots_conf": 1.0,
+            "pooled_matched_slots_entropy": 0.0,
+            "pooled_matched_slots_joint_t4": 21.0
+          },
+          {
+            "layout_idx": 4,
+            "layout": "PP_TD3_A",
+            "changes": 51,
+            "regressions": 12,
+            "local_slots": 10,
+            "conf": 4.0,
+            "entropy": 5.0,
+            "joint_t4": 3.0,
+            "full_fit": 3.0,
+            "holdout_fit": 3.0,
+            "pooled_matched_slots_conf": 14.0,
+            "pooled_matched_slots_entropy": 21.0,
+            "pooled_matched_slots_joint_t4": 16.0
+          },
+          {
+            "layout_idx": 5,
+            "layout": "PP_TD3_B",
+            "changes": 36,
+            "regressions": 10,
+            "local_slots": 7,
+            "conf": 2.0,
+            "entropy": 3.0,
+            "joint_t4": 3.0,
+            "full_fit": 3.0,
+            "holdout_fit": 3.0,
+            "pooled_matched_slots_conf": 8.0,
+            "pooled_matched_slots_entropy": 16.0,
+            "pooled_matched_slots_joint_t4": 6.0
+          },
+          {
+            "layout_idx": 6,
+            "layout": "PP_TD3_C",
+            "changes": 95,
+            "regressions": 25,
+            "local_slots": 19,
+            "conf": 15.0,
+            "entropy": 13.0,
+            "joint_t4": 7.0,
+            "full_fit": 12.0,
+            "holdout_fit": 11.0,
+            "pooled_matched_slots_conf": 16.0,
+            "pooled_matched_slots_entropy": 12.0,
+            "pooled_matched_slots_joint_t4": 23.0
+          },
+          {
+            "layout_idx": 7,
+            "layout": "RP_CARD_TD1",
+            "changes": 20,
+            "regressions": 13,
+            "local_slots": 4,
+            "conf": 3.0,
+            "entropy": 3.0,
+            "joint_t4": 2.0,
+            "full_fit": 4.0,
+            "holdout_fit": 4.0,
+            "pooled_matched_slots_conf": 11.0,
+            "pooled_matched_slots_entropy": 15.0,
+            "pooled_matched_slots_joint_t4": 4.0
+          },
+          {
+            "layout_idx": 8,
+            "layout": "RP_CARD_TD2",
+            "changes": 12,
+            "regressions": 5,
+            "local_slots": 2,
+            "conf": 1.0,
+            "entropy": 2.0,
+            "joint_t4": 1.0,
+            "full_fit": 1.0,
+            "holdout_fit": 1.0,
+            "pooled_matched_slots_conf": 11.0,
+            "pooled_matched_slots_entropy": 12.0,
+            "pooled_matched_slots_joint_t4": 7.0
+          }
+        ]
+      }
+    },
+    "v5->Small": {
+      "changes": 476,
+      "regressions": 21,
+      "k_pooled_20pct": 95,
+      "k_per_layout_sum": 96,
+      "pooled": {
+        "pooled_20pct": {
+          "k": 95,
+          "hits": {
+            "conf": 7.0,
+            "entropy": 8.0,
+            "joint_t4": 5.0,
+            "full_fit": 11.0
+          },
+          "recall_pp": {
+            "conf": 33.3333,
+            "entropy": 38.0952,
+            "joint_t4": 23.8095,
+            "full_fit": 52.381
+          },
+          "slots_by_layout": {
+            "conf": {
+              "ID_CARD_TD1_A": 6.0,
+              "ID_CARD_TD1_B": 15.0,
+              "ID_CARD_TD2_A": 15.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 22.0,
+              "PP_TD3_B": 11.0,
+              "PP_TD3_C": 6.0,
+              "RP_CARD_TD1": 12.0,
+              "RP_CARD_TD2": 8.0
+            },
+            "entropy": {
+              "ID_CARD_TD1_A": 7.0,
+              "ID_CARD_TD1_B": 15.0,
+              "ID_CARD_TD2_A": 14.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 26.0,
+              "PP_TD3_B": 9.0,
+              "PP_TD3_C": 3.0,
+              "RP_CARD_TD1": 11.0,
+              "RP_CARD_TD2": 10.0
+            },
+            "joint_t4": {
+              "ID_CARD_TD1_A": 4.0,
+              "ID_CARD_TD1_B": 16.0,
+              "ID_CARD_TD2_A": 10.0,
+              "ID_CARD_TD2_B": 22.0,
+              "PP_TD3_A": 17.0,
+              "PP_TD3_B": 8.0,
+              "PP_TD3_C": 8.0,
+              "RP_CARD_TD1": 7.0,
+              "RP_CARD_TD2": 3.0
+            },
+            "full_fit": {
+              "ID_CARD_TD1_A": 4.0,
+              "ID_CARD_TD1_B": 17.0,
+              "ID_CARD_TD2_A": 11.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 26.0,
+              "PP_TD3_B": 11.0,
+              "PP_TD3_C": 11.0,
+              "RP_CARD_TD1": 10.0,
+              "RP_CARD_TD2": 5.0
+            }
+          }
+        },
+        "pooled_matched_s33c_k": {
+          "k": 96,
+          "hits": {
+            "conf": 7.0,
+            "entropy": 8.0,
+            "joint_t4": 5.0,
+            "full_fit": 11.0
+          },
+          "recall_pp": {
+            "conf": 33.3333,
+            "entropy": 38.0952,
+            "joint_t4": 23.8095,
+            "full_fit": 52.381
+          },
+          "slots_by_layout": {
+            "conf": {
+              "ID_CARD_TD1_A": 6.0,
+              "ID_CARD_TD1_B": 15.0,
+              "ID_CARD_TD2_A": 15.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 22.0,
+              "PP_TD3_B": 11.0,
+              "PP_TD3_C": 7.0,
+              "RP_CARD_TD1": 12.0,
+              "RP_CARD_TD2": 8.0
+            },
+            "entropy": {
+              "ID_CARD_TD1_A": 7.0,
+              "ID_CARD_TD1_B": 15.0,
+              "ID_CARD_TD2_A": 15.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 26.0,
+              "PP_TD3_B": 9.0,
+              "PP_TD3_C": 3.0,
+              "RP_CARD_TD1": 11.0,
+              "RP_CARD_TD2": 10.0
+            },
+            "joint_t4": {
+              "ID_CARD_TD1_A": 4.0,
+              "ID_CARD_TD1_B": 16.0,
+              "ID_CARD_TD2_A": 10.0,
+              "ID_CARD_TD2_B": 23.0,
+              "PP_TD3_A": 17.0,
+              "PP_TD3_B": 8.0,
+              "PP_TD3_C": 8.0,
+              "RP_CARD_TD1": 7.0,
+              "RP_CARD_TD2": 3.0
+            },
+            "full_fit": {
+              "ID_CARD_TD1_A": 4.0,
+              "ID_CARD_TD1_B": 17.0,
+              "ID_CARD_TD2_A": 11.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 26.0,
+              "PP_TD3_B": 11.0,
+              "PP_TD3_C": 12.0,
+              "RP_CARD_TD1": 10.0,
+              "RP_CARD_TD2": 5.0
+            }
+          }
+        }
+      },
+      "per_layout_s33c": {
+        "k": 96,
+        "hits": {
+          "conf": 3.0,
+          "entropy": 3.0,
+          "joint_t4": 3.0,
+          "full_fit": 7.0,
+          "holdout_fit": 6.0
+        },
+        "recall_pp": {
+          "conf": 14.2857,
+          "entropy": 14.2857,
+          "joint_t4": 14.2857,
+          "full_fit": 33.3333,
+          "holdout_fit": 28.5714
+        },
+        "by_layout": [
+          {
+            "layout_idx": 0,
+            "layout": "ID_CARD_TD1_A",
+            "changes": 10,
+            "regressions": 2,
+            "local_slots": 2,
+            "conf": 0.0,
+            "entropy": 0.0,
+            "joint_t4": 0.0,
+            "full_fit": 0.0,
+            "holdout_fit": 0.0,
+            "pooled_matched_slots_conf": 6.0,
+            "pooled_matched_slots_entropy": 7.0,
+            "pooled_matched_slots_joint_t4": 4.0
+          },
+          {
+            "layout_idx": 1,
+            "layout": "ID_CARD_TD1_B",
+            "changes": 38,
+            "regressions": 4,
+            "local_slots": 8,
+            "conf": 1.0,
+            "entropy": 1.0,
+            "joint_t4": 1.0,
+            "full_fit": 4.0,
+            "holdout_fit": 4.0,
+            "pooled_matched_slots_conf": 15.0,
+            "pooled_matched_slots_entropy": 15.0,
+            "pooled_matched_slots_joint_t4": 16.0
+          },
+          {
+            "layout_idx": 2,
+            "layout": "ID_CARD_TD2_A",
+            "changes": 26,
+            "regressions": 2,
+            "local_slots": 5,
+            "conf": 0.0,
+            "entropy": 0.0,
+            "joint_t4": 0.0,
+            "full_fit": 0.0,
+            "holdout_fit": 0.0,
+            "pooled_matched_slots_conf": 15.0,
+            "pooled_matched_slots_entropy": 15.0,
+            "pooled_matched_slots_joint_t4": 10.0
+          },
+          {
+            "layout_idx": 3,
+            "layout": "ID_CARD_TD2_B",
+            "changes": 193,
+            "regressions": 1,
+            "local_slots": 39,
+            "conf": 0.0,
+            "entropy": 0.0,
+            "joint_t4": 0.0,
+            "full_fit": 0.0,
+            "holdout_fit": 0.0,
+            "pooled_matched_slots_conf": 0.0,
+            "pooled_matched_slots_entropy": 0.0,
+            "pooled_matched_slots_joint_t4": 23.0
+          },
+          {
+            "layout_idx": 4,
+            "layout": "PP_TD3_A",
+            "changes": 49,
+            "regressions": 3,
+            "local_slots": 10,
+            "conf": 0.0,
+            "entropy": 0.0,
+            "joint_t4": 0.0,
+            "full_fit": 2.0,
+            "holdout_fit": 1.0,
+            "pooled_matched_slots_conf": 22.0,
+            "pooled_matched_slots_entropy": 26.0,
+            "pooled_matched_slots_joint_t4": 17.0
+          },
+          {
+            "layout_idx": 5,
+            "layout": "PP_TD3_B",
+            "changes": 32,
+            "regressions": 0,
+            "local_slots": 6,
+            "conf": 0.0,
+            "entropy": 0.0,
+            "joint_t4": 0.0,
+            "full_fit": 0.0,
+            "holdout_fit": 0.0,
+            "pooled_matched_slots_conf": 11.0,
+            "pooled_matched_slots_entropy": 9.0,
+            "pooled_matched_slots_joint_t4": 8.0
+          },
+          {
+            "layout_idx": 6,
+            "layout": "PP_TD3_C",
+            "changes": 99,
+            "regressions": 5,
+            "local_slots": 20,
+            "conf": 1.0,
+            "entropy": 1.0,
+            "joint_t4": 0.0,
+            "full_fit": 1.0,
+            "holdout_fit": 1.0,
+            "pooled_matched_slots_conf": 7.0,
+            "pooled_matched_slots_entropy": 3.0,
+            "pooled_matched_slots_joint_t4": 8.0
+          },
+          {
+            "layout_idx": 7,
+            "layout": "RP_CARD_TD1",
+            "changes": 18,
+            "regressions": 3,
+            "local_slots": 4,
+            "conf": 1.0,
+            "entropy": 1.0,
+            "joint_t4": 2.0,
+            "full_fit": 0.0,
+            "holdout_fit": 0.0,
+            "pooled_matched_slots_conf": 12.0,
+            "pooled_matched_slots_entropy": 11.0,
+            "pooled_matched_slots_joint_t4": 7.0
+          },
+          {
+            "layout_idx": 8,
+            "layout": "RP_CARD_TD2",
+            "changes": 11,
+            "regressions": 1,
+            "local_slots": 2,
+            "conf": 0.0,
+            "entropy": 0.0,
+            "joint_t4": 0.0,
+            "full_fit": 0.0,
+            "holdout_fit": 0.0,
+            "pooled_matched_slots_conf": 8.0,
+            "pooled_matched_slots_entropy": 10.0,
+            "pooled_matched_slots_joint_t4": 3.0
+          }
+        ]
+      }
+    },
+    "v5->Medium": {
+      "changes": 503,
+      "regressions": 49,
+      "k_pooled_20pct": 101,
+      "k_per_layout_sum": 99,
+      "pooled": {
+        "pooled_20pct": {
+          "k": 101,
+          "hits": {
+            "conf": 26.0,
+            "entropy": 31.0,
+            "joint_t4": 25.0,
+            "full_fit": 29.0
+          },
+          "recall_pp": {
+            "conf": 53.0612,
+            "entropy": 63.2653,
+            "joint_t4": 51.0204,
+            "full_fit": 59.1837
+          },
+          "slots_by_layout": {
+            "conf": {
+              "ID_CARD_TD1_A": 6.0,
+              "ID_CARD_TD1_B": 15.0,
+              "ID_CARD_TD2_A": 16.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 16.0,
+              "PP_TD3_B": 14.0,
+              "PP_TD3_C": 12.0,
+              "RP_CARD_TD1": 15.0,
+              "RP_CARD_TD2": 7.0
+            },
+            "entropy": {
+              "ID_CARD_TD1_A": 6.0,
+              "ID_CARD_TD1_B": 12.0,
+              "ID_CARD_TD2_A": 16.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 22.0,
+              "PP_TD3_B": 13.0,
+              "PP_TD3_C": 6.0,
+              "RP_CARD_TD1": 16.0,
+              "RP_CARD_TD2": 10.0
+            },
+            "joint_t4": {
+              "ID_CARD_TD1_A": 4.0,
+              "ID_CARD_TD1_B": 15.0,
+              "ID_CARD_TD2_A": 13.0,
+              "ID_CARD_TD2_B": 14.0,
+              "PP_TD3_A": 13.0,
+              "PP_TD3_B": 17.0,
+              "PP_TD3_C": 11.0,
+              "RP_CARD_TD1": 10.0,
+              "RP_CARD_TD2": 4.0
+            },
+            "full_fit": {
+              "ID_CARD_TD1_A": 4.0,
+              "ID_CARD_TD1_B": 20.0,
+              "ID_CARD_TD2_A": 10.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 13.0,
+              "PP_TD3_B": 16.0,
+              "PP_TD3_C": 15.0,
+              "RP_CARD_TD1": 18.0,
+              "RP_CARD_TD2": 5.0
+            }
+          }
+        },
+        "pooled_matched_s33c_k": {
+          "k": 99,
+          "hits": {
+            "conf": 24.0,
+            "entropy": 31.0,
+            "joint_t4": 25.0,
+            "full_fit": 29.0
+          },
+          "recall_pp": {
+            "conf": 48.9796,
+            "entropy": 63.2653,
+            "joint_t4": 51.0204,
+            "full_fit": 59.1837
+          },
+          "slots_by_layout": {
+            "conf": {
+              "ID_CARD_TD1_A": 6.0,
+              "ID_CARD_TD1_B": 15.0,
+              "ID_CARD_TD2_A": 15.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 15.0,
+              "PP_TD3_B": 14.0,
+              "PP_TD3_C": 12.0,
+              "RP_CARD_TD1": 15.0,
+              "RP_CARD_TD2": 7.0
+            },
+            "entropy": {
+              "ID_CARD_TD1_A": 6.0,
+              "ID_CARD_TD1_B": 12.0,
+              "ID_CARD_TD2_A": 16.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 20.0,
+              "PP_TD3_B": 13.0,
+              "PP_TD3_C": 6.0,
+              "RP_CARD_TD1": 16.0,
+              "RP_CARD_TD2": 10.0
+            },
+            "joint_t4": {
+              "ID_CARD_TD1_A": 4.0,
+              "ID_CARD_TD1_B": 15.0,
+              "ID_CARD_TD2_A": 12.0,
+              "ID_CARD_TD2_B": 14.0,
+              "PP_TD3_A": 13.0,
+              "PP_TD3_B": 16.0,
+              "PP_TD3_C": 11.0,
+              "RP_CARD_TD1": 10.0,
+              "RP_CARD_TD2": 4.0
+            },
+            "full_fit": {
+              "ID_CARD_TD1_A": 4.0,
+              "ID_CARD_TD1_B": 18.0,
+              "ID_CARD_TD2_A": 10.0,
+              "ID_CARD_TD2_B": 0.0,
+              "PP_TD3_A": 13.0,
+              "PP_TD3_B": 16.0,
+              "PP_TD3_C": 15.0,
+              "RP_CARD_TD1": 18.0,
+              "RP_CARD_TD2": 5.0
+            }
+          }
+        }
+      },
+      "per_layout_s33c": {
+        "k": 99,
+        "hits": {
+          "conf": 10.0,
+          "entropy": 11.0,
+          "joint_t4": 16.0,
+          "full_fit": 16.0,
+          "holdout_fit": 17.0
+        },
+        "recall_pp": {
+          "conf": 20.4082,
+          "entropy": 22.449,
+          "joint_t4": 32.6531,
+          "full_fit": 32.6531,
+          "holdout_fit": 34.6939
+        },
+        "by_layout": [
+          {
+            "layout_idx": 0,
+            "layout": "ID_CARD_TD1_A",
+            "changes": 11,
+            "regressions": 2,
+            "local_slots": 2,
+            "conf": 0.0,
+            "entropy": 0.0,
+            "joint_t4": 0.0,
+            "full_fit": 0.0,
+            "holdout_fit": 0.0,
+            "pooled_matched_slots_conf": 6.0,
+            "pooled_matched_slots_entropy": 6.0,
+            "pooled_matched_slots_joint_t4": 4.0
+          },
+          {
+            "layout_idx": 1,
+            "layout": "ID_CARD_TD1_B",
+            "changes": 39,
+            "regressions": 7,
+            "local_slots": 8,
+            "conf": 2.0,
+            "entropy": 2.0,
+            "joint_t4": 3.0,
+            "full_fit": 2.0,
+            "holdout_fit": 2.0,
+            "pooled_matched_slots_conf": 15.0,
+            "pooled_matched_slots_entropy": 12.0,
+            "pooled_matched_slots_joint_t4": 15.0
+          },
+          {
+            "layout_idx": 2,
+            "layout": "ID_CARD_TD2_A",
+            "changes": 32,
+            "regressions": 4,
+            "local_slots": 6,
+            "conf": 0.0,
+            "entropy": 0.0,
+            "joint_t4": 1.0,
+            "full_fit": 2.0,
+            "holdout_fit": 2.0,
+            "pooled_matched_slots_conf": 15.0,
+            "pooled_matched_slots_entropy": 16.0,
+            "pooled_matched_slots_joint_t4": 12.0
+          },
+          {
+            "layout_idx": 3,
+            "layout": "ID_CARD_TD2_B",
+            "changes": 194,
+            "regressions": 1,
+            "local_slots": 39,
+            "conf": 0.0,
+            "entropy": 0.0,
+            "joint_t4": 0.0,
+            "full_fit": 0.0,
+            "holdout_fit": 0.0,
+            "pooled_matched_slots_conf": 0.0,
+            "pooled_matched_slots_entropy": 0.0,
+            "pooled_matched_slots_joint_t4": 14.0
+          },
+          {
+            "layout_idx": 4,
+            "layout": "PP_TD3_A",
+            "changes": 45,
+            "regressions": 11,
+            "local_slots": 9,
+            "conf": 0.0,
+            "entropy": 1.0,
+            "joint_t4": 6.0,
+            "full_fit": 4.0,
+            "holdout_fit": 4.0,
+            "pooled_matched_slots_conf": 15.0,
+            "pooled_matched_slots_entropy": 20.0,
+            "pooled_matched_slots_joint_t4": 13.0
+          },
+          {
+            "layout_idx": 5,
+            "layout": "PP_TD3_B",
+            "changes": 37,
+            "regressions": 7,
+            "local_slots": 7,
+            "conf": 2.0,
+            "entropy": 2.0,
+            "joint_t4": 2.0,
+            "full_fit": 3.0,
+            "holdout_fit": 3.0,
+            "pooled_matched_slots_conf": 14.0,
+            "pooled_matched_slots_entropy": 13.0,
+            "pooled_matched_slots_joint_t4": 16.0
+          },
+          {
+            "layout_idx": 6,
+            "layout": "PP_TD3_C",
+            "changes": 107,
+            "regressions": 3,
+            "local_slots": 21,
+            "conf": 0.0,
+            "entropy": 0.0,
+            "joint_t4": 0.0,
+            "full_fit": 1.0,
+            "holdout_fit": 2.0,
+            "pooled_matched_slots_conf": 12.0,
+            "pooled_matched_slots_entropy": 6.0,
+            "pooled_matched_slots_joint_t4": 11.0
+          },
+          {
+            "layout_idx": 7,
+            "layout": "RP_CARD_TD1",
+            "changes": 26,
+            "regressions": 12,
+            "local_slots": 5,
+            "conf": 5.0,
+            "entropy": 5.0,
+            "joint_t4": 4.0,
+            "full_fit": 3.0,
+            "holdout_fit": 3.0,
+            "pooled_matched_slots_conf": 15.0,
+            "pooled_matched_slots_entropy": 16.0,
+            "pooled_matched_slots_joint_t4": 10.0
+          },
+          {
+            "layout_idx": 8,
+            "layout": "RP_CARD_TD2",
+            "changes": 12,
+            "regressions": 2,
+            "local_slots": 2,
+            "conf": 1.0,
+            "entropy": 1.0,
+            "joint_t4": 0.0,
+            "full_fit": 1.0,
+            "holdout_fit": 1.0,
+            "pooled_matched_slots_conf": 7.0,
+            "pooled_matched_slots_entropy": 10.0,
+            "pooled_matched_slots_joint_t4": 4.0
+          }
+        ]
+      }
+    }
+  }
+}
