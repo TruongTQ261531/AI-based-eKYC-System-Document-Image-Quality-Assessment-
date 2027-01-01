@@ -5,11 +5,17 @@ How often does an OCR upgrade change a correct value while the application still
 **[Released Paper (v13)](manuscript_v13/Ekyc.pdf) · [Released Supplement (v13)](manuscript_v13/supplementary/supplementary_results_ekyc.pdf) · [Reviewer artifact](research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip) · [SHA-256](research/evidence_contract/rene_v13/artifact/SHA256SUMS)**  
 **[Unified Internal Candidate Paper](manuscript_unified/Ekyc.pdf) · [Unified Candidate Supplement](manuscript_unified/supplementary/supplementary_results_ekyc.pdf) · [Previous candidate ZIP (fb5a212)](manuscript_unified/artifact/reviewer_artifact_unified.zip) · [Previous ZIP checksum](manuscript_unified/artifact/SHA256SUMS) · [Factorial, S33c & Reverse Controls](antigravity_factorial/README.md)**
 
-## Latest candidate evidence
+## Round 3 candidate
+
+[Reproduce the sensitivity analyses](round3/README.md) · [Verified results](round3/reproducibility/round3_results.json) · [Fusion candidates](round3/reproducibility/round3_cycle2_candidates.json)
+
+S41 separates observed changes from bootstrap means and simulated power. After excluding validation scenes, the Medium to Small recall difference spans zero. Deleting ID TD2 B reverses the ranking at proportional review but preserves the confidence lead at fixed volume. No tested fusion improves the descriptive total over confidence or entropy. The two candidate PDFs are current. The earlier archive and hosted record are unchanged.
+
+## Round 2 evidence
 
 [Round 2 checks and limits](round2/README.md) · [17 budget settings](round2/out/ledger.csv) · [34 extra-query comparisons](round2/out/paid.csv) · [Paired bootstrap](round2/out/bootstrap.csv)
 
-The candidate adds S40 and updates A6 to eight of ten same-session blocks. S35 remains the completed timing study. The linked candidate ZIP predates these additions. Both archives and the hosted record are unchanged.
+Round 2 added S40 and updated A6 to eight of ten same-session blocks. S35 remains the completed timing study. The linked candidate ZIP predates these additions. Both archives and the hosted record are unchanged.
 
 ## Study
 

@@ -1,5 +1,27 @@
 name: Round 2 cache checks
-on: [push, pull_request, workflow_dispatch]
+# Recompute only on changes to the Round 2 analysis or its inputs.
+# Round 3 separately checks the frozen hashes and both PDF files.
+on:
+  workflow_dispatch:
+  push:
+    paths: &inputs
+      - 'round2/audit.py'
+      - 'round2/ledger.py'
+      - 'round2/partial.py'
+      - 'round2/sensitivity.py'
+      - 'round2/geometry.py'
+      - 'round2/render.py'
+      - 'round2/test_audit.py'
+      - 'round2/*.json'
+      - 'round2/SHA256SUMS'
+      - 'round2/out/**'
+      - 'antigravity_delta/**'
+      - 'antigravity_factorial/**'
+      - 'revision13/**'
+      - 'reviewer_artifact_v12/**'
+      - 'research/evidence_contract/**'
+  pull_request:
+    paths: *inputs
 permissions:
   contents: read
 jobs:

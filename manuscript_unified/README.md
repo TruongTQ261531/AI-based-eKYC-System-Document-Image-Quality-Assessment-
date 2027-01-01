@@ -1,6 +1,6 @@
 # Unified Internal Candidate Manuscript (EASE 2027 RENE)
 
-**[Unified Manuscript Candidate (12 pages: 10-page body + 2-page references only)](Ekyc.pdf) · [Unified Supplementary Results (61 pages, S1–S40, H1–H14, A1–A6)](supplementary/supplementary_results_ekyc.pdf) · [Earlier archive (fb5a212)](artifact/reviewer_artifact_unified.zip) · [SHA-256](artifact/SHA256SUMS)**
+**[Unified Manuscript Candidate (12 pages: 10-page body + 2-page references only)](Ekyc.pdf) · [Unified Supplementary Results (64 pages, S1–S41, H1–H14, A1–A6)](supplementary/supplementary_results_ekyc.pdf) · [Earlier archive (fb5a212)](artifact/reviewer_artifact_unified.zip) · [SHA-256](artifact/SHA256SUMS)**
 
 ## Purpose and Release Boundary
 
@@ -16,9 +16,11 @@ This directory contains the **unified internal candidate manuscript** and a pres
 
 5. [Round 2 checks](../round2/README.md) cover the additional screen, cluster bootstrap, field composition, width support, ROC sensitivity and two recovered same-session timing blocks.
 
+6. [Round 3 checks](../round3/README.md) add S41 on validation-scene exclusion, layout deletion, budget allocation, failed combinations and simulated planning power. The new figure is generated from the comparison records.
+
 ## Release boundary
 
-The archive and SHA-256 here belong to the earlier six-block build at `fb5a212`. They predate S40 and the revised A6. The [anonymous record](https://figshare.com/s/b390ba15b1eb5ce78a17) has not been updated in this revision. Do not use the earlier ZIP as a synchronized copy of these PDFs.
+The archive and SHA-256 here belong to the earlier six-block build at `fb5a212`. They predate S40, S41 and the revised A6. The [anonymous record](https://figshare.com/s/b390ba15b1eb5ce78a17) has not been updated in this revision. Do not use the earlier ZIP as a synchronized copy of these PDFs.
 
 ## Build the papers
 

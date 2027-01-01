@@ -53,7 +53,7 @@ def inspect(path, n):
             assert token in text, token
     else:
         assert "8/10 Same-Session" in text
-        assert all("S40" in page for page in pages[-3:])
+        assert all("S40" in page for page in pages[58:61])
         for token in [
             "39/15/14",
             "25/24/19",
@@ -84,7 +84,7 @@ def main():
         .startswith(r"\documentclass[sigconf,review,anonymous]{acmart}")
     )
     inspect(MAIN / "Ekyc.pdf", 12)
-    inspect(SUPP / "supplementary_results_ekyc.pdf", 61)
+    inspect(SUPP / "supplementary_results_ekyc.pdf", 64)
     print(
         "PASS cache replay, tables, S40, paper layout, anonymous URL and PDF metadata"
     )
