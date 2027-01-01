@@ -67,9 +67,8 @@ def manifest(base, pins):
     return len(records)
 
 
-def full_replay(inputs, projected=False):
-    if not projected:
-        assert manifest(inputs, HERE / "INPUTS.sha256") == 5
+def full_replay(inputs):
+    assert manifest(inputs, HERE / "INPUTS.sha256") == 5
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(
             [sys.executable, "-B", REP / "round3_rene_validation.py"],
@@ -82,6 +81,9 @@ def full_replay(inputs, projected=False):
             {k: v for k, v in ref.items() if k != "meta"},
         )
         assert n == 2899
+        assert (Path(tmp) / "round3_summary_tables.csv").read_bytes() == (
+            REP / "round3_summary_tables.csv"
+        ).read_bytes()
         pd.testing.assert_frame_equal(
             pd.read_csv(Path(tmp) / "round3_summary_tables.csv"),
             pd.read_csv(REP / "round3_summary_tables.csv"),
@@ -90,13 +92,13 @@ def full_replay(inputs, projected=False):
         )
         print(
             "PASS",
-            "cache projection" if projected else "5 original CSV hashes",
+            "5 original CSV hashes",
             n,
             "numeric or Boolean leaves, plus summary CSV",
         )
 
 
-def source(csv_parse=True):
+def source():
     val, test = read(ROOT / "revision13/scene_groups.json")
     doc = read(ROOT / "reviewer_artifact_v12/results/doc_scores.json")
     rows = read(ROOT / "revision13/test.json")
@@ -132,8 +134,6 @@ def source(csv_parse=True):
         df[a + "_to_" + b + "_disagree_w320"] = [x[3][0][i] for x in data]
     df["seen"] = df.scene_group.isin(val)
     assert df.seen.sum() == 481 and df.outside.sum() == 64
-    if not csv_parse:
-        return df
     return pd.read_csv(io.StringIO(df.to_csv(index=False)))
 
 

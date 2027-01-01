@@ -2,6 +2,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from project import project
 from validate import (
     HERE,
     compare,
@@ -17,6 +18,11 @@ from validate import (
 
 
 class Round3(unittest.TestCase):
+    def test_five_original_digests(self):
+        with TemporaryDirectory() as temp:
+            project(Path(temp))
+            self.assertEqual(manifest(Path(temp), HERE / "INPUTS.sha256"), 5)
+
     def test_ties(self):
         self.assertEqual(
             hits(np.array([1, 0, 1, 1]), np.array([4.0, 2.0, 2.0, 1.0]), 2), 1.5

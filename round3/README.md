@@ -12,9 +12,9 @@ python -B round3/test_validation.py
 python -B round3/verify.py
 ~~~
 
-The default check builds temporary, deidentified CSV projections from existing repository rows. It runs the supplied Round 3 script, matches all 2,765 numeric leaves within absolute error strictly below 0.000001, compares 134 Boolean flags exactly, checks the summary CSV, and independently checks the purge resampling, all 27 layout deletions, allocation and five candidate rows. Platform metadata can differ. The supplied summary has 109 data rows and covers phase 1A. The JSON contains the additional analyses. The log records an earlier execution. We replaced absolute directory prefixes in the log and script with relative defaults. The script's calculations are unchanged.
+The default check builds all five original deidentified CSVs in a temporary directory from existing repository rows. It runs the supplied Round 3 script, matches all 2,765 numeric leaves within absolute error strictly below 0.000001, compares 134 Boolean flags exactly, checks the summary CSV byte for byte, and independently checks the purge resampling, all 27 layout deletions, allocation and five candidate rows. Platform metadata can differ. The supplied summary has 109 data rows and covers phase 1A. The JSON contains the additional analyses. The log records an earlier execution. We replaced absolute directory prefixes in the log and script with relative defaults. The script's calculations are unchanged.
 
-[INPUTS.sha256](INPUTS.sha256) contains the five original file hashes from the report. The original CSV files were not among the six attachments. The projected files have different column sets and are never asserted to be byte-identical. If the original inputs are available, use `python -B round3/verify.py --inputs DIRECTORY` to require all five names and hashes before replay. A missing input or hash mismatch fails this mode. The default run verifies the preserved input evidence and [Round 3 digests](SHA256SUMS) separately. Use `--static` for paper and hash checks alone.
+[INPUTS.sha256](INPUTS.sha256) contains the five original file hashes from the report. All five separately supplied originals matched those pins. The default check regenerates them byte for byte from the pinned sources, including CSV field order, anonymous group ordinals, empty image rows and CRLF line endings. To verify an existing export directly, use `python -B round3/verify.py --inputs DIRECTORY` to require all five names and hashes before replay. A missing input or hash mismatch fails this mode. The default run verifies the preserved input evidence and [Round 3 digests](SHA256SUMS) separately. Use `--static` for paper and hash checks alone.
 
 ### Input lineage
 
@@ -22,7 +22,7 @@ The default check builds temporary, deidentified CSV projections from existing r
 |---|---|---|
 | 03 | `revision13/{test,scene_groups}.json`, `antigravity_delta/data/width.jsonl`, `reviewer_artifact_v12/results/doc_scores.json`, frozen dimensions | Match 1,800 field positions, scene groups and nine layouts. Preserve pandas CSV parsing for floating-point score ties. |
 | 04 | `antigravity_factorial/data/p0_factorial_records.jsonl` | Expand the four recorded conditions of 198 fields. Only the regression taxonomy audit uses cached error categories. |
-| 05 | `antigravity_delta/data/extended.jsonl` | Preserve 180 images with no fields as image-only rows excluded from scoring. 3,885 annotations include 93 invalid and 70 outside fields. 1,379 images contribute 3,722 scored fields. |
+| 05 | `antigravity_delta/data/extended.jsonl` | Preserve the 180 explicit `no_field` rows excluded from scoring. 3,885 annotations include 93 invalid and 70 outside fields. 1,379 images contribute 3,722 scored fields. |
 | 06 | Frozen v11 deidentified score records inside the reviewer artifact | Preserve within-field equality and ordered cluster membership, without transcriptions. |
 | 07 | All 14 frozen `round2/out/*.csv` files | Read 860 existing records. No Round 2 runner is invoked. |
 

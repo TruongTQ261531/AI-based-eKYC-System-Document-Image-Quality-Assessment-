@@ -1,99 +1,171 @@
-"""Build only columns read by the supplied Round 3 script from repository sources.
-Temporary projections are not the original CSV byte streams.
-"""
+"""Regenerate the five deidentified input CSVs from existing public records."""
 
+import csv
 import gzip
 import json
 import zipfile
 
-import pandas as pd
-from validate import ROOT, lines, pairs, read, source
+from validate import HERE, ROOT, lines, manifest, pairs, read
 
 
-def project(tmp):
-    d = source(csv_parse=False)
-    d["scene_seen_in_validation"] = d.pop("seen").astype(int)
-    d["outside_frame"] = d.pop("outside").astype(int)
-    d["projected_width_at_h48"] = [
-        48 * w / h for _, w, h in read(ROOT / "round2/dimensions.json")
-    ]
-    rows = lines(ROOT / "antigravity_delta/data/width.jsonl")[96:]
-    for i, r in enumerate(["v4", "v5", "small", "medium"]):
-        for key, j in [
-            ("string_changed_width", 0),
-            ("confidence_w480", 6),
-            ("t4_w480", 7),
-        ]:
-            d[r + "_" + key] = [x[2][i][j] for x in rows]
-    for i, (a, b) in enumerate(pairs[:4]):
-        d[a + "_to_" + b + "_disagree_w480"] = [x[3][1][i] for x in rows]
-    d.to_csv(tmp / "03_DocXPand_1800_fields.csv", index=False)
-    facts = []
-    for x in lines(ROOT / "antigravity_factorial/data/p0_factorial_records.jsonl"):
-        for c, v in x["conditions"].items():
-            f = {
-                "condition": c,
-                "id_group": x["physical_id"],
+def ranks(keys):
+    return {k: i for i, k in enumerate(sorted(set(keys)), 1)}
+
+
+def write(path, records):
+    entries = list(records)
+    columns = list(dict.fromkeys(k for row in entries for k in row))
+    with path.open("w", newline="", encoding="utf-8") as f:
+        out = csv.DictWriter(f, fieldnames=columns, lineterminator="\r\n")
+        out.writeheader()
+        for row in entries:
+            out.writerow({k: int(v) if type(v) is bool else v for k, v in row.items()})
+
+
+def fronts():
+    val, groups = read(ROOT / "revision13/scene_groups.json")
+    scenes = ranks(groups)
+    seen = set(val)
+    doc = read(ROOT / "reviewer_artifact_v12/results/doc_scores.json")
+    test = read(ROOT / "revision13/test.json")
+    widths = lines(ROOT / "antigravity_delta/data/width.jsonl")[96:]
+    dims = read(ROOT / "round2/dimensions.json")
+    for i, (x, g, d, t, (idx, w, h)) in enumerate(
+        zip(widths, groups, doc, test, dims, strict=True)
+    ):
+        assert i == idx == d["unit"] == t["i"]
+        row = {
+            "field_ordinal": i,
+            "scene_group": scenes[g],
+            "layout_group": t["g"] + 1,
+            "scene_seen_in_validation": g in seen,
+            "outside_frame": d["outside"],
+            "padded_crop_w": w,
+            "padded_crop_h": h,
+            "projected_width_at_h48": 48 * w / h,
+        }
+        for name, raw, base in zip(
+            ["v4", "v5", "small", "medium"], x[2], t["r"], strict=True
+        ):
+            keys = [
+                "string_changed_width",
+                "fold_changed_width",
+                "correct_w320",
+                "correct_w480",
+                "confidence_w320",
+                "t4_w320",
+                "confidence_w480",
+                "t4_w480",
+            ]
+            for key, value in zip(keys, raw, strict=True):
+                row[name + "_" + key] = value
+            for key in ["entropy", "gini", "margin", "minimum", "empty"]:
+                row[name + "_" + key] = base[key]
+        for j, (a, b) in enumerate(pairs[:4]):
+            for k, width in enumerate([320, 480]):
+                row[f"{a}_to_{b}_disagree_w{width}"] = x[3][k][j]
+        yield row
+
+
+def factorial():
+    records = lines(ROOT / "antigravity_factorial/data/p0_factorial_records.jsonl")
+    ids = ranks(x["physical_id"] for x in records)
+    for x in records:
+        for c, v in sorted(x["conditions"].items()):
+            row = {
                 "field_ordinal": x["field_id"],
+                "id_group": ids[x["physical_id"]],
+                "condition": c,
+                "reference_length": x["ref_len"],
+                "reference_ascii": x["ref_is_ascii"],
             }
-            for m, z in v["readers"].items():
+            for k in [
+                "field_w",
+                "field_h",
+                "pad_px",
+                "out_w",
+                "out_h",
+                "dx_px",
+                "dy_px",
+                "sigma_px",
+                "target_fully_inside",
+                "containment_ratio",
+                "quad_in_frame",
+                "all_in_frame",
+            ]:
+                row[k] = x["geometry"][k]
+            for k in [
+                "crop_h",
+                "crop_w",
+                "lap_var",
+                "tenengrad",
+                "rms_contrast",
+                "michelson",
+                "brightness",
+            ]:
+                row[k] = v["visual"][k]
+            for m in ["v5", "small", "medium"]:
                 for key in [
-                    "conf",
                     "ok",
+                    "cer",
+                    "empty",
+                    "pred_len",
+                    "len_diff",
+                    "conf",
                     "entropy",
+                    "margin",
+                    "gini",
+                    "minimum",
                     "t2",
                     "t4",
-                    "pred_len",
-                    "cer",
+                    "t4_raw",
+                    "null_fixed_point",
+                    "ocr_calls_total",
                     "ocr_calls_extra",
+                    "changed_from_C00",
+                    "edit_dist_from_C00",
                 ]:
-                    f[m + "_" + key] = z[key]
-            for m, z in v["pairs"].items():
-                for key in ["disagree", "regression", "recovery", "double_failure"]:
-                    f[m + "_" + key] = z[key]
-            facts.append(f)
-    pd.DataFrame(facts).to_csv(tmp / "04_MIDV_factorial_792_rows.csv", index=False)
+                    row[m + "_" + key] = v["readers"][m][key]
+            for pair in ["small_to_medium", "v5_to_medium"]:
+                for key in [
+                    "disagree",
+                    "regression",
+                    "recovery",
+                    "double_failure",
+                    "both_correct",
+                    "inter_model_edit_dist",
+                ]:
+                    row[pair + "_" + key] = v["pairs"][pair][key]
+            yield row
+
+
+def extended():
     kinds = ["number", "birth_date", "expiry_date", "MRZ"]
-    fields = []
     for i, (side, scene, items) in enumerate(
         lines(ROOT / "antigravity_delta/data/extended.jsonl")
     ):
+        common = {"image_ordinal": i, "layout_side_group": side, "scene_group": scene}
         if not items:
-            # Preserve an empty image as an unscored image-only record. No field or outcome.
-            fields.append(
-                {
-                    "image_ordinal": i,
-                    "layout_side_group": side,
-                    "scene_group": scene,
-                    "outside_or_invalid": 1,
-                }
-            )
-        for kind, flag, *scores in items:
+            yield dict(**common, field_kind="no_field", outside_or_invalid=1)
+        for j, (kind, flag, *scores) in enumerate(items):
             assert flag or len(scores) == 3
             a, b, q = scores if scores else (None, None, None)
-            fields.append(
-                {
-                    "image_ordinal": i,
-                    "layout_side_group": side,
-                    "scene_group": scene,
-                    "field_kind": kinds[kind],
-                    "outside_or_invalid": flag,
-                    "v5_correct": a,
-                    "medium_correct": b,
-                    "strings_disagree": q,
-                }
+            yield dict(
+                **common,
+                field_ordinal_within_image=j,
+                field_kind=kinds[kind],
+                outside_or_invalid=flag,
+                v5_correct=a,
+                medium_correct=b,
+                strings_disagree=q,
             )
-    expanded = pd.DataFrame(fields)
-    assert expanded.field_kind.isna().sum() == 180 and len(expanded) == 4065
-    assert (
-        (expanded.outside_or_invalid == 1) & expanded.field_kind.notna()
-    ).sum() == 70
-    assert (expanded.outside_or_invalid == -1).sum() == 93
-    expanded.to_csv(tmp / "05_DocXPand_extended_labels.csv", index=False)
+
+
+def mobile():
     with zipfile.ZipFile(
         ROOT / "research/evidence_contract/rene_v11/artifact/reviewer_artifact_v11.zip"
     ) as f:
-        mobile = pd.DataFrame(
+        records = list(
             map(
                 json.loads,
                 gzip.decompress(
@@ -103,29 +175,39 @@ def project(tmp):
                 ).splitlines(),
             )
         )
-    mobile = mobile.rename(
-        columns={"pred_equiv_group": "pred_equiv_group_within_field"}
-    )
-    for k in ["field", "cluster"]:
-        mobile[k + "_group"] = pd.factorize(mobile[k + "_id"], sort=True)[0]
-    mobile[
-        [
-            "suite",
-            "reader",
-            "field_group",
-            "cluster_group",
-            "pred_equiv_group_within_field",
-            "is_correct",
-            "in_m20_shared",
-            "native_conf",
-            "h_opt_t2",
-            "h_opt_t4",
-        ]
-    ].to_csv(tmp / "06_MIDV_deidentified_score_records.csv", index=False)
-    tables = [
-        pd.read_csv(p).assign(source_table=p.name)
-        for p in sorted((ROOT / "round2/out").glob("*.csv"))
+    fields, clusters = [
+        ranks((r["suite"], r[key]) for r in records)
+        for key in ["field_id", "cluster_id"]
     ]
-    pd.concat(tables, ignore_index=True).to_csv(
-        tmp / "07_Round2_verified_tables.csv", index=False
-    )
+    for r in records:
+        s = r["suite"]
+        yield {
+            "suite": s,
+            "field_group": fields[s, r["field_id"]],
+            "cluster_group": clusters[s, r["cluster_id"]],
+            "reader": r["reader"],
+            "pred_equiv_group_within_field": int(r["pred_equiv_group"]) + 1,
+            "is_correct": r["is_correct"],
+            "native_conf": r["native_conf"],
+            "h_opt_t2": r["h_opt_t2"],
+            "h_opt_t4": r["h_opt_t4"],
+            "in_m20_shared": r["in_m20_shared"],
+        }
+
+
+def frozen():
+    for path in sorted((ROOT / "round2/out").glob("*.csv")):
+        with path.open(newline="") as f:
+            for i, r in enumerate(csv.DictReader(f), 1):
+                yield dict(source_table=path.name, source_row=i, **r)
+
+
+def project(tmp):
+    names = [
+        r.split("  ", 1)[1] for r in (HERE / "INPUTS.sha256").read_text().splitlines()
+    ]
+    for name, fn in zip(
+        names, [fronts, factorial, extended, mobile, frozen], strict=True
+    ):
+        write(tmp / name, fn())
+    assert manifest(tmp, HERE / "INPUTS.sha256") == 5

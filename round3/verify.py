@@ -128,10 +128,12 @@ def main():
     if args.inputs:
         full_replay(args.inputs)
     else:
-        print("Original CSV hashes not tested in projected mode.")
+        print(
+            "Rebuilding all five CSVs from the checkout and checking original SHA-256 pins."
+        )
         with TemporaryDirectory() as temp:
             project(Path(temp))
-            full_replay(Path(temp), projected=True)
+            full_replay(Path(temp))
     checks()
 
 
