@@ -1,0 +1,225 @@
+OFFLINE socket creation denied (EPERM), inherited by children
+PASS manifest and exact file set 344
+python -B audit_s21_human/check_agreement.py
+Checked published aggregate only. Private responses were not read.
+python -B revision13/window_check.py
+S21 initial, corrected and S23 photo-window errors [old, new, shared] [3, 3, 3] [2, 2, 2] [2, 2, 2]
+python -B doc45/report.py
+Verified shared v5 outputs and ten DocXPand panels
+python -B revision13/tests.py
+...................................
+----------------------------------------------------------------------
+Ran 35 tests in 2.047s
+
+OK
+python -B revision13/stats13.py
+v45 {'n': 200, 'old': 1, 'new': 2, 'q': 188, 'events': 1, 'fixes': 2, 'double': 185, 'outside': 64}
+all [26.0, 44.0, 45.0] [{'estimate': -21.4285714, 'se': 18.1985596, 'lo': -63.3945252, 'hi': 20.5373823, 'p': 0.2728413}, {'estimate': -22.6190476, 'se': 14.6242077, 'lo': -56.342531, 'hi': 11.1044358, 'p': 0.1605251}]
+eight [23.0, 27.0, 31.0] [{'estimate': -4.8192771, 'se': 6.4865868, 'lo': -20.1576175, 'hi': 10.5190633, 'p': 0.4816899}, {'estimate': -9.6385542, 'se': 4.5109461, 'lo': -20.3052467, 'hi': 1.0281383, 'p': 0.0699741}]
+v56 {'n': 200, 'old': 2, 'new': 22, 'q': 194, 'events': 1, 'fixes': 21, 'double': 172, 'outside': 64}
+all [25.0, 26.0, 31.0] [{'estimate': -2.0408163, 'se': 18.9894342, 'lo': -45.8305302, 'hi': 41.7488976, 'p': 0.9170616}, {'estimate': -12.244898, 'se': 22.8700136, 'lo': -64.9832438, 'hi': 40.4934479, 'p': 0.6069234}]
+eight [23.0, 15.0, 18.0] [{'estimate': 16.6666667, 'se': 19.8118246, 'lo': -30.1808544, 'hi': 63.5141877, 'p': 0.4280079}, {'estimate': 10.4166667, 'se': 15.3839738, 'lo': -25.9606508, 'hi': 46.7939842, 'p': 0.5200772}]
+python -B revision13/baselines.py
+
+python -B revision13/diagnostics.py
+
+python -B revision13/temperature.py
+
+python -B revision13/sensitivity.py
+
+python -B revision13/live_checks.py
+
+python -B revision13/release_tests.py
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.228s
+
+OK
+python -B revision13/refit.py
+Max absolute gap (pp) 3.550824079212589e-10
+python -B revision13/release_stats.py
+
+python -B revision13/probe_analysis.py
+
+python -B reviewer_artifact_v12/verify.py
+Verified input roster, complete denominators, score summaries and scheduler fixture.
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.194s
+
+OK
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 0.106s
+
+OK
+Verified manifest, JSON, score schema, populations, transitions, ranking, guard and timing claims.
+Six unique matches, four crop regressions, one wrong agreement, one correct agreement, zero headroom decreases.
+Reconstructed S1c, S2–S9, S13–S14, replay and cutoff transfer.
+All four figure inputs match exactly.
+40 queues, 5000 draws each {"keys_checked": 5276, "numeric_cells": 2640, "max_abs_difference": 0.0}
+Verified planning and historical guard.
+Verified studio influence and retrospective guard intervals.
+39 eligible queues, 23 paired bootstrap comparisons, 936 rows per report.
+Verified 9 control and sensitivity tables.
+{'input_sha256': 'e0486b51c79830e81d040a2054880fc1078f3933ff4eea719939d982f19b71df', 'n': 1492, 'errors': 18, 'error_ids': 14, 'auroc_t4': 0.6340833710236695, 'auroc_confidence': 0.8613749434644957, 'delta_pp': -22.72915724408262, 'label_counts': {'historical_endpoint': 0, 'exclude_case_only': 2, 'exclude_whitespace_only': 0, 'exclude_date_format': 0, 'exclude_case_and_whitespace': 2, 'exclude_formatting_group': 2}, 'scope': 'Post hoc empirical ranges only. No refitting or causal attribution.', 'drop_1_error_ids': {'count': 14, 'min_pp': -25.595238095238095, 'max_pp': -16.392431972789122, 'nonnegative': 0}, 'drop_2_error_ids': {'count': 91, 'min_pp': -27.38566552901024, 'max_pp': -11.497155858930608, 'nonnegative': 0}, 'drop_3_error_ids': {'count': 364, 'min_pp': -29.317915690866514, 'max_pp': -6.170694466382354, 'nonnegative': 0}, 'relabel_any_two_errors': {'count': 153, 'min_pp': -25.876524390243905, 'max_pp': -15.262957317073166, 'nonnegative': 0}, 'minimum_arbitrary_error_to_correct_changes_to_erase_negative_sign': 13}
+138 5
+[{'panel': 'M519-REUSE', 'src': 'rapid_v5', 'tgt': 'pp_v6', 'pct': 20, 'contrast': 'A1', 'm': 33, 'events': 12, 'event_clusters': 10, 'delta': -8.333333, 'se': 20.75669, 'p': 0.690737633, 'holm': 1.0, 'lo': -91.1094, 'hi': 74.4427}, {'panel': 'M519-REUSE', 'src': 'rapid_v5', 'tgt': 'pp_v6', 'pct': 20, 'contrast': 'A3', 'm': 33, 'events': 12, 'event_clusters': 10, 'delta': 8.333333, 'se': 8.753301, 'p': 0.348221975, 'holm': 1.0, 'lo': -26.5742, 'hi': 43.2408}]
+Verified paired
+Verified initial
+Verified render
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.144s
+
+OK
+{"hidden": {"group": "hidden", "digits": 4, "scores": "v5_h+v6_h+v5_tok_conf+v6_tok_conf", "pool": 1492, "collision_groups": 105, "colliding_fields": 263, "matched_once": 6, "ambiguous": 0, "missing": 0, "candidates": "1|1|1|1|1|1", "injective_maps": 1, "reg_min": 4, "reg_max": 4, "drop_min": 0, "drop_max": 0}, "marginal": {"group": "marginal", "digits": 4, "scores": "v6_h+v6_tok_conf", "pool": 152, "collision_groups": 18, "colliding_fields": 72, "matched_once": 1, "ambiguous": 0, "missing": 0, "candidates": "1", "injective_maps": 1, "reg_min": 0, "reg_max": 0, "drop_min": 0, "drop_max": 0}, "status": "PROXY_ONLY", "evidence": "RETROSPECTIVE_SENSITIVITY", "independent_links": 0, "independent_ambiguities": null, "missing_independent_keys": 7}
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.196s
+
+OK
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.132s
+
+OK
+SYNTHETIC_VALIDATION 33 clusters x 5 rows, two-sided unadjusted jackknife t: 22/500 below .05
+{"hidden": {"group": "hidden", "digits": 4, "scores": "v5_h+v6_h+v5_tok_conf+v6_tok_conf", "pool": 1492, "collision_groups": 105, "colliding_fields": 263, "matched_once": 6, "ambiguous": 0, "missing": 0, "candidates": "1|1|1|1|1|1", "injective_maps": 1, "reg_min": 4, "reg_max": 4, "drop_min": 0, "drop_max": 0}, "marginal": {"group": "marginal", "digits": 4, "scores": "v6_h+v6_tok_conf", "pool": 152, "collision_groups": 18, "colliding_fields": 72, "matched_once": 1, "ambiguous": 0, "missing": 0, "candidates": "1", "injective_maps": 1, "reg_min": 0, "reg_max": 0, "drop_min": 0, "drop_max": 0}, "status": "PROXY_ONLY", "evidence": "RETROSPECTIVE_SENSITIVITY", "independent_links": 0, "independent_ambiguities": null, "missing_independent_keys": 7}
+{'policy': 'none', 'evidence': 'LOCKED_CONFIRMATORY', 'estimate': 0.041666666666666664, 'stratified_cluster_se': 0.006514466333088097, 'df': 350, 'lo': 0.028854242270415487, 'hi': 0.054479091062917845} {'draws': 10000, 'valid': 10000, 'omitted': 0, 'seed': 20261211, 'rng': 'PCG64', 'numpy': '2.4.6', 'order': 'type then zero before half', 'exact_law_percentiles': [0.029166666666666667, 0.05416666666666667], 'simulated_percentiles': [0.029166666666666667, 0.05416666666666667], 'original_order_available': False, 'archived_percentiles': [0.029166666666666674, 0.05416666666666667], 'endpoints_agree': True} {'continuous': {'variance': 0.0001140873015873016, 'se': 0.010681165741027596, 'lower': 0.02065932369742738}, 'discrete': {'variance': 0.00011353615520282187, 'se': 0.010655334588966312, 'lower': 0.020710127503285165}}
+Verified 38 v9 tables, summaries and TeX inputs.
+20 batch AUROCs reproduced, 240 relabeling bounds and 60 extraction cells.
+40 queues, 23 with paired draws, 3510 v9 cost and yield checks passed.
+exclude_case_and_whitespace [4, 0] [4, 5]
+exclude_case_only [5, 2] [2, 4]
+exclude_date_format [1, 2] [2, 8]
+exclude_formatting_group [1, 1] [5, 10]
+exclude_whitespace_only [4, 0] [3, 4]
+historical_endpoint [5, 2] [0, 2]
+templates,fields,queue,events,template event-rate variance,field range 33 750 327 12 0.0007697811447811448 5 45
+Verified 25 v10 outputs.
+python -B antigravity_delta/g4/test_report.py
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.184s
+
+OK
+python -B antigravity_delta/g4/report.py
+Four prior blocks verified in two separate epochs. Two interrupted blocks excluded.
+No completed ten-block run is present.
+PASS rejection of incomplete G4. Round 2 checks 8/10. S35 primary.
+python -B -m pytest -p no:cacheprovider -q antigravity_delta/tests
+................................................                         [100%]
+48 passed in 0.80s
+python -B -m pytest -p no:cacheprovider -q antigravity_factorial/tests
+..................                                                       [100%]
+18 passed in 2.38s
+python -B round2/verify.py
+reuse_45 406 35 81 gate drops 3 hits {'J_CONF': 3.0, 'OldConf': 12.0, 'JointT4': 28.0, 'Gate50': 27.0, 'S19c': 27.0, 'Drop': 6.0, 'JointT2': 28.0, 'OldH_T2': 23.5, 'OldH_T4': 24.333333333333332}
+reuse_5M 327 12 65 gate drops 0 hits {'J_CONF': 0.0, 'OldConf': 10.0, 'JointT4': 9.0, 'Gate50': 9.0, 'S19c': 9.0, 'Drop': 4.0, 'JointT2': 8.0, 'OldH_T2': 9.0, 'OldH_T4': 8.0}
+doc_45 517 84 103 gate drops 6 hits {'J_CONF': 0.0, 'OldConf': 44.0, 'JointT4': 26.0, 'Gate50': 35.0, 'S19c': 36.0, 'Drop': 2.0, 'LowEnt': 45.0}
+doc_5S 476 21 95 gate drops 3 hits {'J_CONF': 1.0, 'OldConf': 7.0, 'JointT4': 5.0, 'Gate50': 6.0, 'S19c': 6.0, 'Drop': 8.0, 'LowEnt': 8.0}
+doc_5M 503 49 101 gate drops 3 hits {'J_CONF': 2.0, 'OldConf': 26.0, 'JointT4': 25.0, 'Gate50': 25.0, 'S19c': 25.0, 'Drop': 27.0, 'LowEnt': 31.0}
+doc_SM 338 83 68 gate drops 6 hits {'J_CONF': 2.0, 'OldConf': 48.0, 'JointT4': 32.0, 'Gate50': 39.0, 'S19c': 38.0, 'Drop': 21.0, 'LowEnt': 47.0}
+doc_MS 338 77 68 gate drops 20 hits {'J_CONF': 12.0, 'OldConf': 27.0, 'JointT4': 17.0, 'Gate50': 25.0, 'S19c': 27.0, 'Drop': 16.0, 'LowEnt': 25.0}
+fact_SM_C00 47 8 9 gate drops 0 hits {'J_CONF': 0.0, 'OldConf': 6.0, 'JointT4': 6.0, 'Gate50': 6.0, 'S19c': 5.0, 'Drop': 2.0, 'LowEnt': 7.0, 'JointT2': 6.0}
+fact_SM_C01 45 8 9 gate drops 0 hits {'J_CONF': 0.0, 'OldConf': 4.0, 'JointT4': 6.0, 'Gate50': 7.0, 'S19c': 8.0, 'Drop': 2.0, 'LowEnt': 6.0, 'JointT2': 5.0}
+fact_SM_C10 85 14 17 gate drops 1 hits {'J_CONF': 0.0, 'OldConf': 6.0, 'JointT4': 6.0, 'Gate50': 7.0, 'S19c': 6.0, 'Drop': 5.0, 'LowEnt': 4.0, 'JointT2': 6.0}
+fact_SM_C11 111 10 22 gate drops 0 hits {'J_CONF': 1.0, 'OldConf': 4.0, 'JointT4': 7.0, 'Gate50': 7.0, 'S19c': 8.0, 'Drop': 3.0, 'LowEnt': 4.0, 'JointT2': 8.0}
+fact_5M_C00 72 4 14 gate drops 0 hits {'J_CONF': 0.0, 'OldConf': 2.0, 'JointT4': 3.0, 'Gate50': 4.0, 'S19c': 3.0, 'Drop': 2.0, 'LowEnt': 2.0, 'JointT2': 4.0}
+fact_5M_C01 74 5 15 gate drops 0 hits {'J_CONF': 1.0, 'OldConf': 3.0, 'JointT4': 5.0, 'Gate50': 5.0, 'S19c': 5.0, 'Drop': 3.0, 'LowEnt': 2.0, 'JointT2': 5.0}
+fact_5M_C10 91 12 18 gate drops 0 hits {'J_CONF': 0.0, 'OldConf': 9.0, 'JointT4': 8.0, 'Gate50': 9.0, 'S19c': 9.0, 'Drop': 7.0, 'LowEnt': 9.0, 'JointT2': 9.0}
+fact_5M_C11 111 12 22 gate drops 0 hits {'J_CONF': 2.0, 'OldConf': 8.0, 'JointT4': 9.0, 'Gate50': 9.0, 'S19c': 8.0, 'Drop': 8.0, 'LowEnt': 9.0, 'JointT2': 9.0}
+66 34 Counter({'higher': 17, 'lower': 13, 'equal': 4})
+G4 INCOMPLETE, verified 8/10 same-session primary blocks, 32 x 503 weights
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.364s
+
+OK
+PASS cache replay, tables, S40, paper layout, anonymous URL and PDF metadata
+python -B round3/test_validation.py
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 1.175s
+
+OK
+python -B round3/verify.py
+=== GEMINI DEEP RESEARCH ROUND 3 — EXECUTION LOG ===
+Python 3.12.14 | Linux-6.18.64-x86_64-with-glibc2.41
+pandas 2.2.3 | numpy 2.4.6 | scipy scipy.stats
+[Phase 0] d3=1800 rows, 1568 scenes, 9 layouts, val_seen=481, outside=64, width=[113.33, 280.89]
+[Phase 0] d4=792 rows (198x4, 33 IDs)
+[Phase 0] d5=4065 total, 3722 in-frame, 1379 images, 366 scenes, Q=1045, R=24
+[Phase 0] d6=15720 rows, suites={'M20-ALL': 8220, 'M519-PROSP': 3750, 'M519-TEST': 3750}
+[Phase 0] d7=860 rows, paid.csv={'total': 34, 'loss': 13, 'tie': 4, 'gain': 17}
+[1A] v4_to_v5: Q=517 R=84 F=131 D=302 k=103 | OldConf=44.00 LowEnt=45.00 JointT4=26.00 Gate50=35.00(drop=6) S19c=36.00(drop=16) J_CONF=0.00
+[1A] v5_to_small: Q=476 R=21 F=182 D=273 k=95 | OldConf=7.00 LowEnt=8.00 JointT4=5.00 Gate50=6.00(drop=3) S19c=6.00(drop=6) J_CONF=1.00
+[1A] v5_to_medium: Q=503 R=49 F=204 D=250 k=101 | OldConf=26.00 LowEnt=31.00 JointT4=25.00 Gate50=25.00(drop=3) S19c=25.00(drop=6) J_CONF=2.00
+[1A] small_to_medium: Q=338 R=83 F=77 D=178 k=68 | OldConf=48.00 LowEnt=47.00 JointT4=32.00 Gate50=39.00(drop=6) S19c=38.00(drop=14) J_CONF=2.00
+[1A] medium_to_small: Q=338 R=77 F=83 D=178 k=68 | OldConf=27.00 LowEnt=25.00 JointT4=17.00 Gate50=25.00(drop=20) S19c=27.00(drop=26) J_CONF=12.00
+[1A] Running paired whole-scene bootstrap B=10,000 for S->M and M->S...
+  Boot S_to_M_fixed_k68: C-JT4=+18.08 [+7.50, +28.79] p=0.0004 | G50-C=-10.42 [-20.24, -1.09] | zero_ev=0 underfill=0
+  Boot S_to_M_pct20: C-JT4=+18.21 [+7.59, +28.95] p=0.0004 | G50-C=-10.39 [-20.25, -1.09] | zero_ev=0 underfill=0
+  Boot M_to_S_fixed_k68: C-JT4=+14.04 [+1.41, +26.58] p=0.0210 | G50-C=-3.71 [-13.75, +6.25] | zero_ev=0 underfill=0
+  Boot M_to_S_pct20: C-JT4=+13.99 [+1.37, +26.56] p=0.0200 | G50-C=-3.76 [-13.64, +6.10] | zero_ev=0 underfill=0
+[1A-FACT] small->medium C00: Q=47 R=8 evIDs=7 k=9 | C=6.0 E=7.0 J4=6.0 G50=6.0 S19=5.0 | calls Full=1186 G50=624 S19=468
+[1A-FACT] small->medium C01: Q=45 R=8 evIDs=5 k=9 | C=4.0 E=6.0 J4=6.0 G50=7.0 S19=8.0 | calls Full=1146 G50=598 S19=468
+[1A-FACT] small->medium C10: Q=85 R=14 evIDs=11 k=17 | C=6.0 E=4.0 J4=6.0 G50=7.0 S19=6.0 | calls Full=2174 G50=1118 S19=884
+[1A-FACT] small->medium C11: Q=111 R=10 evIDs=9 k=22 | C=4.0 E=4.0 J4=7.0 G50=7.0 S19=8.0 | calls Full=2766 G50=1456 S19=1144
+[1A-FACT] v5->medium C00: Q=72 R=4 evIDs=4 k=14 | C=2.0 E=2.0 J4=3.0 G50=4.0 S19=3.0 | calls Full=1836 G50=936 S19=728
+[1A-FACT] v5->medium C01: Q=74 R=5 evIDs=4 k=15 | C=3.0 E=2.0 J4=5.0 G50=5.0 S19=5.0 | calls Full=1876 G50=962 S19=780
+[1A-FACT] v5->medium C10: Q=91 R=12 evIDs=9 k=18 | C=9.0 E=9.0 J4=8.0 G50=9.0 S19=9.0 | calls Full=2294 G50=1196 S19=936
+[1A-FACT] v5->medium C11: Q=111 R=12 evIDs=9 k=22 | C=8.0 E=9.0 J4=9.0 G50=9.0 S19=8.0 | calls Full=2790 G50=1456 S19=1144
+[1A-2x2] small_ok interaction=-13.13 pp [-21.72, -5.05] p=0.0006
+[1A-2x2] medium_ok interaction=-9.60 pp [-16.16, -3.03] p=0.0038
+[1A-2x2] v5_ok interaction=-10.10 pp [-17.68, -3.03] p=0.0030
+[1A-2x2] S->M reg=40, no_T4_drop=16, same_len_sub=26
+[1B] Unseen validation-purged subset: 1319 fields, 1135 scenes
+  Purge S_to_M: Q=250 R=66 k=50 | OldConf=35.0 JointT4=25.0 LowEnt=34.0 | gap=+15.15 pp
+  Purge M_to_S: Q=250 R=57 k=50 | OldConf=20.0 JointT4=14.0 LowEnt=18.0 | gap=+10.53 pp
+  Purge boot_S_to_M_k50: C-JT4=+13.29 [+1.56, +25.35] p=0.0212
+  Purge boot_S_to_M_pct20: C-JT4=+13.49 [+1.79, +25.40] p=0.0176
+  Purge boot_M_to_S_k50: C-JT4=+11.54 [-2.94, +25.93] p=0.0886
+  Purge boot_M_to_S_pct20: C-JT4=+11.52 [-2.45, +25.81] p=0.0906
+[1B-LOLO] S_to_M: Conf>JT4 in 9/9 (20% rerank) and 9/9 (fixed k=68)
+   omit 3: Q=322 R=78 | k20=64 C=45.0 J=29.0 (+20.51pp) | fk=68 C=47.0 J=33.0 (+17.95pp)
+[1B-LOLO] M_to_S: Conf>JT4 in 8/9 (20% rerank) and 9/9 (fixed k=68)
+   omit 1: Q=333 R=74 | k20=67 C=27.0 J=17.0 (+13.51pp) | fk=68 C=27.0 J=17.0 (+13.51pp)
+   omit 2: Q=306 R=67 | k20=61 C=24.0 J=15.0 (+13.43pp) | fk=68 C=28.0 J=16.0 (+17.91pp)
+   omit 3: Q=322 R=68 | k20=64 C=22.0 J=13.0 (+13.24pp) | fk=68 C=24.0 J=15.0 (+13.24pp)
+   omit 4: Q=181 R=56 | k20=36 C=13.0 J=14.0 (-1.79pp) | fk=68 C=28.0 J=26.0 (+3.57pp)
+   omit 5: Q=311 R=76 | k20=62 C=30.0 J=17.0 (+17.11pp) | fk=68 C=34.0 J=17.0 (+22.37pp)
+   omit 6: Q=318 R=74 | k20=64 C=26.0 J=17.0 (+12.16pp) | fk=68 C=27.0 J=17.0 (+13.51pp)
+   omit 7: Q=283 R=53 | k20=57 C=19.0 J=13.0 (+11.32pp) | fk=68 C=21.0 J=15.0 (+11.32pp)
+   omit 8: Q=319 R=73 | k20=64 C=27.0 J=17.0 (+13.70pp) | fk=68 C=29.0 J=17.0 (+16.44pp)
+   omit 9: Q=331 R=75 | k20=66 C=27.0 J=17.0 (+13.33pp) | fk=68 C=27.0 J=18.0 (+12.00pp)
+[1B-LOLO] v5_to_M: Conf>JT4 in 4/9 (20% rerank) and 8/9 (fixed k=101)
+   omit 1: Q=492 R=47 | k20=98 C=25.0 J=25.0 (+0.00pp) | fk=101 C=25.0 J=25.0 (+0.00pp)
+   omit 3: Q=471 R=45 | k20=94 C=26.0 J=24.0 (+4.44pp) | fk=101 C=28.0 J=24.0 (+8.89pp)
+   omit 4: Q=309 R=48 | k20=62 C=15.0 J=23.0 (-16.67pp) | fk=101 C=26.0 J=25.0 (+2.08pp)
+   omit 7: Q=396 R=46 | k20=79 C=23.0 J=23.0 (+0.00pp) | fk=101 C=28.0 J=25.0 (+6.52pp)
+   omit 8: Q=477 R=37 | k20=95 C=16.0 J=17.0 (-2.70pp) | fk=101 C=18.0 J=17.0 (+2.70pp)
+   omit 9: Q=491 R=47 | k20=98 C=25.0 J=25.0 (+0.00pp) | fk=101 C=26.0 J=25.0 (+2.13pp)
+[1B-S33c] pooled k=99: C=24.0, E=31.0, J=25.0 | per-layout k=99: C=10.0, E=11.0, J=16.0
+[1C] MRZ=3/718 (0.42%) vs Non-MRZ=21/327 (6.42%), crude OR=0.0611
+[1C] Hypergeom k=209: mean=4.80, central 95%=[1, 9]
+[1C] McNemar R=24, p01=0.12: power@20pp=21.1%, MDE80=48.4 pp
+[1D-06] M519-PROSP v4->v5: Q=406 R=35 | C=12.0 JT2=28.0 JT4=28.0
+[1D-06] M519-PROSP v5->v6: Q=327 R=12 | C=10.0 JT2=8.0 JT4=9.0
+[1D-06] M20-SHARED v6: diff=-22.73 pp | Obuchowski SE=8.67 t(13)=-2.623 p_t=0.0211 p_z=0.0087 | JK SE=9.19 raw_p=0.0139 | Boot [-39.56, -6.05] raw_p=0.0008
+[1D-RQ3] width range=[113.33, 280.89] (>320: 0) | Medium flips=140 stable_shift=946
+[1D-RQ3] v5->M Spearman=0.737 turnover=26.7% | S->M Spearman=0.607 turnover=46.6%
+[Phase 2] Running multi-regime Monte Carlo power simulation (B=2,000/cell)...
+  SIM Neutral_M519_like: power@G=33 -> 24.7%, G=304 -> 91.7%, G=450 -> 98.2%
+  SIM Adverse_Sparse_HighICC: power@G=33 -> 29.1%, G=304 -> 58.5%, G=450 -> 72.9%
+  SIM Optimistic_Balanced: power@G=33 -> 43.3%, G=304 -> 100.0%, G=450 -> 100.0%
+  SIM Severe_Degradation_Mix: power@G=33 -> 23.4%, G=304 -> 92.8%, G=450 -> 98.8%
+
+DONE in 68.4s -> <temp>/round3_results.json, <temp>/round3_summary_tables.csv
+PASS paper 10+2, supplement 64, S40/S41, anonymous URL and metadata
+Rebuilding all five CSVs from the checkout and checking original SHA-256 pins.
+PASS 5 original CSV hashes 2899 numeric or Boolean leaves, plus summary CSV
+PASS 27 deletions, S33c, independent purge resampling, 5 fusion rows and {'different_length': 14, 'substitution_same_length': 25, 'case_only': 1}
+PASS manifest and exact file set 344
+PASS full offline score replay. No OCR, acquisition or CPU benchmark.

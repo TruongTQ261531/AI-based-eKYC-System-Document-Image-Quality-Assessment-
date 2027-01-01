@@ -1,0 +1,29 @@
+OFFLINE socket creation denied (EPERM), inherited by children
+test_draw (__main__.Pilot.test_draw) ... ok
+test_explicit_hold (__main__.Pilot.test_explicit_hold) ... ok
+test_fixed_and_cluster (__main__.Pilot.test_fixed_and_cluster) ... ok
+test_invalid (__main__.Pilot.test_invalid) ... ok
+test_uniform_boundary (__main__.Pilot.test_uniform_boundary) ... ok
+test_zero_events (__main__.Pilot.test_zero_events) ... ok
+test_case_collision (__main__.Release.test_case_collision) ... ok
+test_forbidden_payload (__main__.Release.test_forbidden_payload) ... ok
+test_integrity (__main__.Release.test_integrity) ... HOLD FantasyID. No authorized receipt. No OCR. Missing evidence:
+version_and_processing_rights
+test_roster_100
+face_free_bona_fide_crops
+layout_document_copy_device_capture_map
+disjoint_document_and_layout_audit
+double_read_coordinates_and_truth
+blind_adjudication_and_exclusions
+pinned_reader_preflight
+signed_pre_ocr_draw
+PASS manifest and exact file set 1
+ok
+test_nested_host (__main__.Release.test_nested_host) ... ok
+test_ocr_text (__main__.Release.test_ocr_text) ... ok
+test_traversal (__main__.Release.test_traversal) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.078s
+
+OK

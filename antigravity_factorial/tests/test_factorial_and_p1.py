@@ -413,12 +413,12 @@ def test_p0_summary_csvs_and_latex_tables_reproduce_from_saved_records():
         assert "https://figshare.com/s/b390ba15b1eb5ce78a17" in m_pages[9]
         ref_pages = [i + 1 for i, pg in enumerate(m_pages) if any(l.strip().upper() == "REFERENCES" for l in pg.splitlines())]
         assert len(ref_pages) == 1 and ref_pages[0] in (10, 11) and (len(m_pages) - ref_pages[0]) <= 2
-        for marker in ("19.28", "+7.45", "+29.17", "9 Joint-T4-only", "12.99", "+1.49", "+26.76", "10 Joint-T4-only", "860.6", "449.9", "900.6", "472.9", "Bryan S. Morse"):
+        for marker in ("19.28", "+7.45", "+29.17", "vs. 9 unique", "12.99", "+1.49", "+26.76", "20 vs. 10 unique", "863.6", "450.9", "900.6", "472.9", "Bryan S. Morse"):
             assert marker in m_txt, f"Missing unified main marker: {marker}"
         for forbidden in ("pending handoff", "Cloud's reported", "status: INCOMPLETE", "in git", "midv_aggregates"):
             assert forbidden not in m_txt, f"Internal workflow leak in main PDF: {forbidden}"
             assert forbidden not in s_txt, f"Internal workflow leak in supplement PDF: {forbidden}"
-        for sec in ("A1.", "A2.", "A3.", "A4.", "A5.", "A6.", "S37.", "S38.", "S39."):
+        for sec in ("A1.", "A2.", "A3.", "A4.", "A5.", "A6.", "S37.", "S38.", "S39.", "S40.", "S41."):
             assert sec in s_txt, f"Missing unified supplementary section: {sec}"
 
     # Verify deterministic seed offsets in p0_factorial_analyze (no PYTHONHASHSEED dependence)

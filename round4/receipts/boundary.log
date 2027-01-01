@@ -1,0 +1,24 @@
+Python 3.12.14
+pdfinfo version 25.03.0
+No broken requirements found.
+PASS exact installed versions
+ac3e26eb41c2395885a03f7a118ad6459637b782c1f06c773f282a88d0ea7e5a  round4/requirements.lock
+round4/PILOT.md: OK
+round4/pilot.py: OK
+round4/sources.csv: OK
+round4/source_notes.md: OK
+antigravity_delta/data/models.json: OK
+antigravity_delta/src/width.py: OK
+antigravity_delta/ocr.lock: OK
+reviewer_artifact_v12/run.py: OK
+reviewer_artifact_v12/src/codh_core.py: OK
+revision13/common.py: OK
+reviewer_artifact_v13.zip: OK
+reviewer_artifact_unified.zip: OK
+PASS no changes to paper, v13, prior rounds or old unified artifact
+d208a9ab76880ba4d167e88ec2509db779ccdc73	refs/heads/main
+0601ac242cf8cc0b040087b13440ce3ed3289f5e	refs/heads/research/application-algorithm-feasibility
+PASS matching remote refs before and after
+reviewer_artifact_round4_candidate.zip: OK
+344
+Full reviewer suite tests 197
