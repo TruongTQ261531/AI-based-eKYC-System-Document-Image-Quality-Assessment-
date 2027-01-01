@@ -1,0 +1,73 @@
+\clearpage
+\section*{S40. Which regressions survive a confidence screen?}
+\noindent\textbf{A. Comparison inventory.} Each line fixes a disagreement queue and a review allocation. Entries are regression hits at that budget, with expected hits for ties. S and M denote Small and Medium. C is incumbent confidence, E low incumbent entropy, J the product of incumbent confidence and one minus candidate confidence, and B the fitted RiskBlend adaptation. H probes the incumbent only. T2 and T4 probe both readers. G keeps the highest-confidence $\lceil Q/2\rceil$ before Joint T4. Dashes mark comparisons outside this inventory.
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrrrrrrrrr@{}}\toprule
+Queue & $Q$ & $R$ & $k$ & C & Other base-read scores & H2 & H4 & GRC5 & T2 & T4 & G & Paid $\leq$ C\\\midrule
+REUSE 4$\to$5 & 406 & 35 & 81 & 12 & --- & 23.5 & 24.33 & --- & 28 & 28 & --- & 0/4 \\
+REUSE 5$\to$M & 327 & 12 & 65 & 10 & --- & --- & --- & --- & 8 & 9 & --- & 2/2 \\
+Doc 4$\to$5 & 517 & 84 & 103 & 44 & Gini 47 & --- & --- & 30.56 & --- & 26 & --- & 2/2 \\
+Doc 5$\to$S & 476 & 21 & 95 & 7 & B 11 & --- & --- & --- & 6 & 5 & --- & 2/2 \\
+Doc 5$\to$M & 503 & 49 & 101 & 26 & E 31 & --- & --- & --- & 21 & 25 & --- & 2/2 \\
+Doc 5$\to$M pool & 503 & 49 & 99 & 24 & E 31 & --- & --- & --- & --- & 25 & --- & 0/1 \\
+Doc 5$\to$M layout & 503 & 49 & 99 & 10 & E 11 & --- & --- & --- & --- & 16 & --- & 0/1 \\
+Doc S$\to$M & 338 & 83 & 68 & 48 & J 2 & --- & --- & --- & --- & 32 & 39 & 2/2 \\
+Doc M$\to$S & 338 & 77 & 68 & 27 & J 12 & --- & --- & --- & --- & 17 & 25 & 2/2 \\
+FACT S$\to$M C00 & 47 & 8 & 9 & 6 & J 0 & --- & --- & --- & --- & 6 & 6 & 2/2 \\
+FACT S$\to$M C01 & 45 & 8 & 9 & 4 & J 0 & --- & --- & --- & --- & 6 & 7 & 0/2 \\
+FACT S$\to$M C10 & 85 & 14 & 17 & 6 & J 0 & --- & --- & --- & --- & 6 & 7 & 1/2 \\
+FACT S$\to$M C11 & 111 & 10 & 22 & 4 & J 1 & --- & --- & --- & --- & 7 & 7 & 0/2 \\
+FACT 5$\to$M C00 & 72 & 4 & 14 & 2 & J 0 & --- & --- & --- & --- & 3 & 4 & 0/2 \\
+FACT 5$\to$M C01 & 74 & 5 & 15 & 3 & J 1 & --- & --- & --- & --- & 5 & 5 & 0/2 \\
+FACT 5$\to$M C10 & 91 & 12 & 18 & 9 & J 0 & --- & --- & --- & --- & 8 & 9 & 2/2 \\
+FACT 5$\to$M C11 & 111 & 12 & 22 & 8 & J 2 & --- & --- & --- & --- & 9 & 9 & 0/2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent We count 13 losses, 4 ties and 17 gains against C among the 34 comparisons requiring additional OCR. This selected inventory reuses fields across policies, directions and budgets. The 17 settings include the same 503 changes under three allocations (S39). Counts cannot be interpreted as independent replications or a population win rate. Payment means additional queries, with no monetary or latency conversion.
+
+\paragraph{Why a fixed budget matters.} Let $R_k,F_k,D_k$ count regressions, fixes and double failures reviewed. Because $R_k+F_k+D_k=k$, moving slots away from fixes helps only if double failures absorb fewer slots than were freed. At 68 reviews, T4 relative to C changes $(F_k,D_k)$ by $(-6,+22)$ forward and $(-29,+39)$ in reverse. The next panel traces individual hits through screening.
+\clearpage
+\section*{S40 (continued). Retention, overlap and query counts}
+\noindent\textbf{B. Fixed 50\% screen G versus the S19c rule L.} Rank by decreasing incumbent confidence. G keeps exactly $\lceil Q/2\rceil$ (input order for boundary ties, none split here). L keeps the first $2k$ including all boundary ties. Rank survivors by incumbent T4 times one minus candidate T4, sharing final ties uniformly. Full uses all $Q$. Loss counts regressions discarded before probing. Overlap counts regressions found only by C, by both C and G, or only by G. Calls are additional OCR queries in Full/G/L order, summed from per-field records for FACT and upper bounds of 26 per probed field for Doc.
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrrrrrrrr@{}}\toprule
+Queue & $k$ & $R$ & G kept & Loss & C only & Both & G only & Full & G & L & Calls (Full/G/L)\\\midrule
+Doc 5$\to$M & 101 & 49 & 252 & 3 & 8 & 18 & 7 & 25 & 25 & 25 & 13078/6552/5252 \\
+Doc S$\to$M & 68 & 83 & 169 & 6 & 21 & 27 & 12 & 32 & 39 & 38 & 8788/4394/3536 \\
+Doc M$\to$S & 68 & 77 & 169 & 20 & 10 & 17 & 8 & 17 & 25 & 27 & 8788/4394/3536 \\
+FACT S$\to$M C00 & 9 & 8 & 24 & 0 & 2 & 4 & 2 & 6 & 6 & 5 & 1186/624/468 \\
+FACT S$\to$M C01 & 9 & 8 & 23 & 0 & 1 & 3 & 4 & 6 & 7 & 8 & 1146/598/468 \\
+FACT S$\to$M C10 & 17 & 14 & 43 & 1 & 2 & 4 & 3 & 6 & 7 & 6 & 2174/1118/884 \\
+FACT S$\to$M C11 & 22 & 10 & 56 & 0 & 0 & 4 & 3 & 7 & 7 & 8 & 2766/1456/1144 \\
+FACT 5$\to$M C00 & 14 & 4 & 36 & 0 & 0 & 2 & 2 & 3 & 4 & 3 & 1836/936/728 \\
+FACT 5$\to$M C01 & 15 & 5 & 37 & 0 & 0 & 3 & 2 & 5 & 5 & 5 & 1876/962/780 \\
+FACT 5$\to$M C10 & 18 & 12 & 46 & 0 & 2 & 7 & 2 & 8 & 9 & 9 & 2294/1196/936 \\
+FACT 5$\to$M C11 & 22 & 12 & 56 & 0 & 1 & 7 & 2 & 9 & 9 & 8 & 2790/1456/1144 \\
+\bottomrule\end{tabular}\end{center}
+\noindent In C11 the full and half screens retrieve the same regression sets in both directions shown. With Small as incumbent, L finds one more than G for 312 fewer calls. With v5, G finds one more than L for 312 additional calls. The value of that extra hit must exceed the cost of those calls to justify the difference under equal query prices. For Doc v5 to Medium, all three retrieve the same 25 regressions, although the reviewed sets differ. S35 measures a separate, exact schedule that preserves all weights. We did not time these screens.
+
+\paragraph{DocXPand matched vocabulary.} Entries are reviewed regressions/fixes/double failures. Intervals are paired differences in recall percentage points at 68 reviews. J uses base confidence on both readers. G drops 6/83 (7.2\%) forward and 20/77 (26.0\%) in reverse.
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Queue & G slots & J slots & G minus C & G minus Full & G minus L & J minus C & J minus Full\\\midrule
+Doc S$\to$M & 39/15/14 & 2/3/63 & $[-20.51,-1.11]$ & $[1.11,14.86]$ & $[-4.55,6.82]$ & $[-65.57,-43.75]$ & $[-46.38,-26.53]$ \\
+Doc M$\to$S & 25/24/19 & 12/0/56 & $[-13.89,6.17]$ & $[0.00,20.23]$ & $[-10.00,3.95]$ & $[-34.92,-6.85]$ & $[-17.14,3.57]$ \\
+\bottomrule\end{tabular}\end{center}
+\noindent Each of 10,000 paired draws samples 1,568 whole scenes or 33 physical IDs with replacement, including clusters without changes. We rebuild queues and screens with multiplicity. The seed is 20270301 plus the cluster count, shared across conditions within each dataset. All Doc draws here were valid. Limits are pointwise 2.5th and 97.5th percentiles without multiplicity correction. The accompanying tables also recalculate budgets at the nearest 20\% in each draw.
+\clearpage
+\section*{S40 (continued). Cluster diagnostics and boundaries}
+\noindent\textbf{C. Fixed-budget FACT resampling.} Each ID contributes its six fields together. Exclude draws without regressions or enough survivors to fill $k$. We withhold inferential intervals for fewer than ten event IDs. The ranges below are descriptive bootstrap diagnostics (recall pp) for all cells, including sparse ones.
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Queue & Event IDs & Valid draws & G minus C & G minus Full & G minus L\\\midrule
+FACT S$\to$M C00 & 7 & 9997 & $[-40.00,50.00]$ & $[-16.67,20.00]$ & $[-16.67,30.00]$ \\
+FACT S$\to$M C01 & 5 & 9962 & $[-11.11,66.67]$ & $[0.00,37.50]$ & $[-25.00,14.29]$ \\
+FACT S$\to$M C10 & 11 & 10000 & $[-26.67,40.00]$ & $[-18.18,23.08]$ & $[-18.18,20.00]$ \\
+FACT S$\to$M C11 & 9 & 10000 & $[-10.00,69.25]$ & $[0.00,30.00]$ & $[-23.08,20.00]$ \\
+FACT 5$\to$M C00 & 4 & 9836 & $[0.00,100.00]$ & $[0.00,66.67]$ & $[0.00,66.67]$ \\
+FACT 5$\to$M C01 & 4 & 9862 & $[0.00,80.00]$ & $[0.00,16.67]$ & $[-14.29,0.00]$ \\
+FACT 5$\to$M C10 & 9 & 10000 & $[-33.33,40.00]$ & $[0.00,22.22]$ & $[-14.29,10.00]$ \\
+FACT 5$\to$M C11 & 9 & 10000 & $[-37.50,33.33]$ & $[0.00,25.00]$ & $[-8.71,25.00]$ \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{Scene and layout dependence.} We estimate a separate one-way random-effects ICC on binary regression incidence over all 1,800 test fields. With $n$ fields in $g$ clusters, $n_0=(n-\sum_i n_i^2/n)/(g-1)$ and ICC $=(MS_B-MS_W)/(MS_B+(n_0-1)MS_W)$. Forward/reverse estimates are 0.216/$-0.052$ by scene (214 of 1,568 scenes repeat) and 0.025/0.039 by layout (nine groups). The negative moment estimate is untruncated. Each direction has only one regression per affected scene, so these estimates do not describe within-scene dependence of regression hits.
+
+\paragraph{Field composition in 366 validation-unseen scenes.} MRZ contributes 718 of 1,045 changes (68.7\%) and 3 of 24 regressions (12.5\%). Number, birth and expiry fields contribute 14/239, 6/40 and 1/48 regressions per change. The crude MRZ versus other odds ratio is 0.061. Fields and layout sides are unbalanced. A uniform draw of 209 changes without replacement has hypergeometric mean 4.8 and central 95\% range [1,9] hits. No ranking was measured on this extension. For planning only, assume independent events with paired discordance probabilities $0.12$ and $0.12+\Delta$. Averaging a two-sided exact McNemar test at 5\% over the binomial discordance count for 24 events gives 21.1\% power at $\Delta=0.20$ and 80\% at 48.3\,pp. The latter ranges from 40.0 to 58.0\,pp if the first probability ranges from 0.05 to 0.20.
+
+\paragraph{Paired ROC sensitivity (S18).} On Shared, compare each correct score with each error (half credit for ties) and subtract confidence placements from T4 placements. Center row and column means by the overall difference and sum by ID, dividing by 1,474 and 18 respectively to obtain $u_i,v_i$. The clustered placement variance (Obuchowski, Biometrics 53, 1997, 567--578) is $\frac{316}{315}\sum u_i^2+\frac{14}{13}\sum v_i^2+2\frac{319}{318}\sum u_i v_i$. At $-22.73$\,pp, SE is 8.67\,pp. The statistic $-2.623$ gives raw two-sided $p=0.0211$ with 13 df and $0.0087$ under a normal reference. Neither replaces the adjusted bootstrap and jackknife results ($p_H=0.0040$ and $0.0696$).
+
+\paragraph{Geometry (A3).} Matching frozen image digests, field order, layouts, scenes and padded box dimensions gave projected widths $48w/h$ of 113.3--280.9 pixels. All 140 Medium string changes and 946 T4 shifts among 1,660 unchanged strings occur below 320. The wider stratum is empty, so no between-stratum test is defined.
