@@ -1,0 +1,53 @@
+{
+  "source": "CORD-v2",
+  "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+  "sha256": "51c65f1788faff392abe2a0b55b023eb23e9be551c509138eaa3a832514224e7",
+  "documents": 100,
+  "exclusions": {
+    "other_role": 847,
+    "key": 517,
+    "format_or_vocab": 95
+  },
+  "categories": {
+    "quantity": "menu.cnt menu.sub.cnt total.menuqty_cnt total.menutype_cnt",
+    "item": "menu.price menu.unitprice menu.sub.price menu.itemsubtotal menu.discountprice",
+    "settlement": "sub_total.subtotal_price sub_total.discount_price sub_total.service_price sub_total.tax_price total.total_price total.cashprice total.changeprice"
+  },
+  "models": {
+    "S": {
+      "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634",
+      "keys_sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
+      "ordered_dictionary": "e41e95fa4e12cc4e971e2ec4ab32a205a700056bc8a46e0803cd3f59f4d93dcf"
+    },
+    "M": {
+      "sha256": "9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba",
+      "keys_sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
+      "ordered_dictionary": "e41e95fa4e12cc4e971e2ec4ab32a205a700056bc8a46e0803cd3f59f4d93dcf"
+    }
+  },
+  "roster_sha256": "557a798013da2d857d87bc68a2bf3f21468bdd6ba4d57d8e88acc2ac6d783587",
+  "eligible": 897,
+  "represented": 100,
+  "counts": {
+    "quantity": 237,
+    "item": 320,
+    "settlement": 340
+  },
+  "code": {
+    "cord.py": "9d6891eacbf946b02f63a66c5679f7602baeb0419a0ecaf18b1cbd04c1754f04",
+    "execute.py": "760d13cff495daeac6d22935d56a44098bed9a32dedadf243bd9de5e69a7dc56",
+    "run.py": "5315b6c397bd2f0719b8d48abe2702f321307d1b2b2fda613bd49ad75fcd9d86",
+    "codh_core.py": "95e021aad252b18dd8388b73df6b3013580e26309e7997daababd6c0572d7929",
+    "PROTOCOL.md": "6696ee4ac3a45e33fd5962fbb7d2bd6f103f4a42ba8ca2678c1817b23c5abfc4"
+  },
+  "python": "3.12.14",
+  "opencv": "4.11.0",
+  "numpy": "2.3.5",
+  "ort": "1.22.1",
+  "rapidocr": "1.4.4",
+  "threads": 1,
+  "batch": 1,
+  "provider": "CPU",
+  "width": 320,
+  "height": 48
+}

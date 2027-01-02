@@ -1,0 +1,10 @@
+source,subset,modality,status,basis,source_url
+CORD-v2,official test,receipt words,PASS,CC BY 4.0 original valid_line non-key numeric words with quadrilaterals,https://huggingface.co/datasets/naver-clova-ix/cord-v2
+BID,positives,identity,HOLD_RIGHTS,No explicit dataset reuse grant verified in repository or generator. Positive provenance and safe field links unresolved. No images acquired,https://github.com/ricardobnjunior/Brazilian-Identity-Document-Dataset
+BID generator,metadata,identity,HOLD_RIGHTS,Code description cannot establish a license for underlying documents,https://github.com/AlyssonDSS/GeradorBaseSintetica
+IDSpace,template preview,synthetic ID,PASS,CC BY 4.0 annotated synthetic positive templates only. Nine country types with number boxes,https://huggingface.co/datasets/cactuslab/IDSpace
+IDSpace,scan preview,scan variant,HOLD_MAPPING,0 of 100 positive source basenames linked to same-country preview originals. No safe field mapping,https://huggingface.co/datasets/cactuslab/IDSpace
+IDSpace,mobile preview,mobile,HOLD_MAPPING,0 of 100 preview rows with annotations. MIDV provenance also prevents independent ID claim,https://huggingface.co/datasets/cactuslab/IDSpace
+IDNet-2025,EST original positives,synthetic ID,PASS,CC BY 4.0 one bounded partition with exact original annotation keys. Overlapping design family with IDSpace,https://huggingface.co/datasets/cactuslab/IDNet-2025
+IDNet-2025,remaining partitions,templates and scan variants,OUT_OF_SCOPE,No expansion beyond locked EST source. No independent scan truth mapping verified,https://huggingface.co/datasets/cactuslab/IDNet-2025
+SmartDoc-QA,record 5293201,physical documents,BLOCKED_ACCESS,Publisher HTTP 403. No original transcription or images verified for either page or field evaluation,https://zenodo.org/records/5293201

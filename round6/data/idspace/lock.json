@@ -1,0 +1,94 @@
+{
+  "source": "IDSpace-template-preview",
+  "revision": "e3db462f3ba99475fab124f7342fe9b8f458282d",
+  "sha256": {
+    "mobile/mobile.parquet": "270caa65cbd305edecacccbf9cb2c095df13e21fca2d4e224d222f899d52d694",
+    "scan/ALB.parquet": "1654796cfdb30919aeae2edb676ffe9e68a4fb81e3d803aa0052a693f82e0149",
+    "scan/AZE.parquet": "ac7bc8aa18cdb220d64357887f8eab791a683812c4c4bc7ea547ba43ce6f9d7d",
+    "scan/ESP.parquet": "f99b5bb92f90ece7e288519370f52567dd86802e61da6fbd525c157bee4fed0e",
+    "scan/EST.parquet": "be90759506b6920168dc339feba34583ce4f1e922d5e4bf4ff174c5c237a2c46",
+    "scan/FIN.parquet": "d30ac8adbbe690c9c3b3456da37cf70c6363a51020f766805bb21fc4ffbf1235",
+    "scan/GRC.parquet": "8a8368017dc2f15ac5fcabc4e3d5032e17d9ef5d866e82b964bd0c4ceb802f1d",
+    "scan/LVA.parquet": "9abc4a621e34c908253e5aae382722771fe1a7dc2741fe2945d988f66386d40e",
+    "scan/RUS.parquet": "cb83c16de0bcd55bdfead0096cd47ece00a2d22280d84325464d89bce21740cd",
+    "scan/SRB.parquet": "4b9039dbed21d4caaaa3957a832df7cf38a4071fba7df56fb38addb61030ddb7",
+    "scan/SVK.parquet": "c36efbf11a48ce488ee84f51d0908dc3cf8f374258bd44111923bcfa6db2d126",
+    "template/ALB.parquet": "f0954a7081a120297e41196e5cb3b814f171cb8fddf1552422273dfaab01b998",
+    "template/AZE.parquet": "1d70cebdf9a8cef515f58030600be38dddbeca6dfab3a71f36e0ba8e967141f7",
+    "template/ESP.parquet": "2ac5fd15ebb0bcf841a1f12cb65537808415130a577d3f8527c8e5c1db403569",
+    "template/EST.parquet": "9d934b3168568d52b7caef43620bdeef74b609651b372b9c203d2d2a0a4e28b4",
+    "template/FIN.parquet": "0060133b4475b08b4deb72abf7c0eb04166f47853bc9491f4e7d0669b4980c9c",
+    "template/GRC.parquet": "a9388447dae0e69105dafd015487fa7db0e5206d9fe219a7b3d6655c9c286609",
+    "template/LVA.parquet": "959d4f6d1d2cb543b83d153c36ce739e78bde554454a7548d82c88452529ae0b",
+    "template/RUS.parquet": "63b0d9d74db614e9246f411c708840e2b129dc5daadfae16149aad46f5070184",
+    "template/SRB.parquet": "08362957d938688cfcfb6e3a74298b335779e4b5d07b774e7c3631ede40c42fa",
+    "template/SVK.parquet": "2414c4e1923ec45c9fc46707b077a9b7849bf5c1be4973206c5ce6013c720392"
+  },
+  "documents": 100,
+  "exclusions": {
+    "nonpositive_template": 200,
+    "no_number_role": 10
+  },
+  "other_modes": {
+    "positive_scans": 100,
+    "exact_scan_links": 0,
+    "mobile": 100,
+    "mobile_labeled": 0
+  },
+  "unique_card_values": 90,
+  "unique_synthetic_profiles": 90,
+  "earlier_image_hashes_checked": 1998,
+  "models": {
+    "S": {
+      "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634",
+      "keys_sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
+      "ordered_dictionary": "e41e95fa4e12cc4e971e2ec4ab32a205a700056bc8a46e0803cd3f59f4d93dcf"
+    },
+    "M": {
+      "sha256": "9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba",
+      "keys_sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
+      "ordered_dictionary": "e41e95fa4e12cc4e971e2ec4ab32a205a700056bc8a46e0803cd3f59f4d93dcf"
+    }
+  },
+  "roster_sha256": "d3303992c3dfa71980c2bc88eda8a1a4b092831047beae6e31c12546af1c481c",
+  "eligible": 180,
+  "represented": 90,
+  "counts": {
+    "SVK_number": 10,
+    "SVK_expiry": 10,
+    "SRB_number": 10,
+    "SRB_expiry": 10,
+    "LVA_number": 10,
+    "LVA_expiry": 10,
+    "GRC_number": 10,
+    "GRC_expiry": 10,
+    "FIN_number": 10,
+    "FIN_expiry": 10,
+    "EST_number": 10,
+    "EST_expiry": 10,
+    "ESP_number": 10,
+    "ESP_expiry": 10,
+    "AZE_number": 10,
+    "AZE_expiry": 10,
+    "ALB_number": 10,
+    "ALB_expiry": 10
+  },
+  "code": {
+    "identity.py": "bf920f7ed984ec26c2d5b68cc75d2b42e8db7c4df6da7821df79e3c0f87d1e74",
+    "execute.py": "760d13cff495daeac6d22935d56a44098bed9a32dedadf243bd9de5e69a7dc56",
+    "cord.py": "9d6891eacbf946b02f63a66c5679f7602baeb0419a0ecaf18b1cbd04c1754f04",
+    "run.py": "5315b6c397bd2f0719b8d48abe2702f321307d1b2b2fda613bd49ad75fcd9d86",
+    "codh_core.py": "95e021aad252b18dd8388b73df6b3013580e26309e7997daababd6c0572d7929",
+    "PROTOCOL.md": "6696ee4ac3a45e33fd5962fbb7d2bd6f103f4a42ba8ca2678c1817b23c5abfc4"
+  },
+  "python": "3.12.14",
+  "opencv": "4.11.0",
+  "numpy": "2.3.5",
+  "ort": "1.22.1",
+  "rapidocr": "1.4.4",
+  "threads": 1,
+  "batch": 1,
+  "provider": "CPU",
+  "width": 320,
+  "height": 48
+}

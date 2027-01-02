@@ -1,0 +1,161 @@
+{
+  "cord": {
+    "repository": "naver-clova-ix/cord-v2",
+    "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+    "license": "CC-BY-4.0",
+    "files": [
+      {
+        "remote": "data/test-00000-of-00001-9c204eb3f4e11791.parquet",
+        "local": "test.parquet",
+        "bytes": 234202795,
+        "sha256": "51c65f1788faff392abe2a0b55b023eb23e9be551c509138eaa3a832514224e7"
+      }
+    ]
+  },
+  "idspace": {
+    "repository": "cactuslab/IDSpace",
+    "revision": "e3db462f3ba99475fab124f7342fe9b8f458282d",
+    "license": "CC-BY-4.0",
+    "files": [
+      {
+        "remote": "preview/mobile/mobile.parquet",
+        "local": "ids/mobile/mobile.parquet",
+        "bytes": 129966636,
+        "sha256": "270caa65cbd305edecacccbf9cb2c095df13e21fca2d4e224d222f899d52d694"
+      },
+      {
+        "remote": "preview/scan/ALB.parquet",
+        "local": "ids/scan/ALB.parquet",
+        "bytes": 8081245,
+        "sha256": "1654796cfdb30919aeae2edb676ffe9e68a4fb81e3d803aa0052a693f82e0149"
+      },
+      {
+        "remote": "preview/scan/AZE.parquet",
+        "local": "ids/scan/AZE.parquet",
+        "bytes": 10782722,
+        "sha256": "ac7bc8aa18cdb220d64357887f8eab791a683812c4c4bc7ea547ba43ce6f9d7d"
+      },
+      {
+        "remote": "preview/scan/ESP.parquet",
+        "local": "ids/scan/ESP.parquet",
+        "bytes": 6253389,
+        "sha256": "f99b5bb92f90ece7e288519370f52567dd86802e61da6fbd525c157bee4fed0e"
+      },
+      {
+        "remote": "preview/scan/EST.parquet",
+        "local": "ids/scan/EST.parquet",
+        "bytes": 6205038,
+        "sha256": "be90759506b6920168dc339feba34583ce4f1e922d5e4bf4ff174c5c237a2c46"
+      },
+      {
+        "remote": "preview/scan/FIN.parquet",
+        "local": "ids/scan/FIN.parquet",
+        "bytes": 8569171,
+        "sha256": "d30ac8adbbe690c9c3b3456da37cf70c6363a51020f766805bb21fc4ffbf1235"
+      },
+      {
+        "remote": "preview/scan/GRC.parquet",
+        "local": "ids/scan/GRC.parquet",
+        "bytes": 11227984,
+        "sha256": "8a8368017dc2f15ac5fcabc4e3d5032e17d9ef5d866e82b964bd0c4ceb802f1d"
+      },
+      {
+        "remote": "preview/scan/LVA.parquet",
+        "local": "ids/scan/LVA.parquet",
+        "bytes": 14925595,
+        "sha256": "9abc4a621e34c908253e5aae382722771fe1a7dc2741fe2945d988f66386d40e"
+      },
+      {
+        "remote": "preview/scan/RUS.parquet",
+        "local": "ids/scan/RUS.parquet",
+        "bytes": 8491209,
+        "sha256": "cb83c16de0bcd55bdfead0096cd47ece00a2d22280d84325464d89bce21740cd"
+      },
+      {
+        "remote": "preview/scan/SRB.parquet",
+        "local": "ids/scan/SRB.parquet",
+        "bytes": 17906673,
+        "sha256": "4b9039dbed21d4caaaa3957a832df7cf38a4071fba7df56fb38addb61030ddb7"
+      },
+      {
+        "remote": "preview/scan/SVK.parquet",
+        "local": "ids/scan/SVK.parquet",
+        "bytes": 6928036,
+        "sha256": "c36efbf11a48ce488ee84f51d0908dc3cf8f374258bd44111923bcfa6db2d126"
+      },
+      {
+        "remote": "preview/template/ALB.parquet",
+        "local": "ids/template/ALB.parquet",
+        "bytes": 25139578,
+        "sha256": "f0954a7081a120297e41196e5cb3b814f171cb8fddf1552422273dfaab01b998"
+      },
+      {
+        "remote": "preview/template/AZE.parquet",
+        "local": "ids/template/AZE.parquet",
+        "bytes": 13125667,
+        "sha256": "1d70cebdf9a8cef515f58030600be38dddbeca6dfab3a71f36e0ba8e967141f7"
+      },
+      {
+        "remote": "preview/template/ESP.parquet",
+        "local": "ids/template/ESP.parquet",
+        "bytes": 5053451,
+        "sha256": "2ac5fd15ebb0bcf841a1f12cb65537808415130a577d3f8527c8e5c1db403569"
+      },
+      {
+        "remote": "preview/template/EST.parquet",
+        "local": "ids/template/EST.parquet",
+        "bytes": 2654802,
+        "sha256": "9d934b3168568d52b7caef43620bdeef74b609651b372b9c203d2d2a0a4e28b4"
+      },
+      {
+        "remote": "preview/template/FIN.parquet",
+        "local": "ids/template/FIN.parquet",
+        "bytes": 4545213,
+        "sha256": "0060133b4475b08b4deb72abf7c0eb04166f47853bc9491f4e7d0669b4980c9c"
+      },
+      {
+        "remote": "preview/template/GRC.parquet",
+        "local": "ids/template/GRC.parquet",
+        "bytes": 6965079,
+        "sha256": "a9388447dae0e69105dafd015487fa7db0e5206d9fe219a7b3d6655c9c286609"
+      },
+      {
+        "remote": "preview/template/LVA.parquet",
+        "local": "ids/template/LVA.parquet",
+        "bytes": 18202041,
+        "sha256": "959d4f6d1d2cb543b83d153c36ce739e78bde554454a7548d82c88452529ae0b"
+      },
+      {
+        "remote": "preview/template/RUS.parquet",
+        "local": "ids/template/RUS.parquet",
+        "bytes": 6392344,
+        "sha256": "63b0d9d74db614e9246f411c708840e2b129dc5daadfae16149aad46f5070184"
+      },
+      {
+        "remote": "preview/template/SRB.parquet",
+        "local": "ids/template/SRB.parquet",
+        "bytes": 23153275,
+        "sha256": "08362957d938688cfcfb6e3a74298b335779e4b5d07b774e7c3631ede40c42fa"
+      },
+      {
+        "remote": "preview/template/SVK.parquet",
+        "local": "ids/template/SVK.parquet",
+        "bytes": 4985760,
+        "sha256": "2414c4e1923ec45c9fc46707b077a9b7849bf5c1be4973206c5ce6013c720392"
+      }
+    ]
+  },
+  "idnet": {
+    "repository": "cactuslab/IDNet-2025",
+    "revision": "b1b8c7edf56a1cb35f3f001b06735e62b1643284",
+    "license": "CC-BY-4.0",
+    "files": [
+      {
+        "remote": "EST.tar.gz",
+        "local": "EST.tar.gz",
+        "bytes": 1354221557,
+        "sha256": "bd4c6763707fba2bb64eb8d70b65916a5dcb31c7c7109796326cf412cf142ef6"
+      }
+    ]
+  }
+}

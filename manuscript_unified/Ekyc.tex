@@ -321,7 +321,7 @@ Keeping the top 169/338 by incumbent confidence before running Joint T4 excludes
   \label{fig:factorial}
 \end{figure*}
 
-\subsection{Controlled blur $\times$ crop factorial (RQ2)}
+\subsection{Controlled blur \texorpdfstring{$\times$}{by} crop factorial (RQ2)}
 \label{sec:factorial}
 
 Table~\ref{tab:factorial} and Figure~\ref{fig:factorial} isolate blur ($\sigma{=}0.13h$; median Laplacian variance $96.1\to 4.4$) and non-clipping shift ($(0.20h,0.20h)$, 100\% containment) on 198 paired MIDV-500/2019 Clean fields across 33 disjoint evaluation IDs (S37).
@@ -398,15 +398,18 @@ Recognition replay matched 3,287/3,288 flags. Capture checkpoints, 106 T4 distan
 Decision-only checks inspect 47/720 captures and miss 6/9 new errors; compare normalized required values inside unchanged admissions and log capture, box, and crop keys. Run quality, schema, and presence checks before tuning cutoffs: refitting removed 30 errors before validation but 1 after full validation (risk 2.75\%$\to$2.74\%, losing 34 correct captures, without attributing root causes to the 29 filtered errors).
 
 \paragraph{Match queue budgeting, price hits, and test degradations jointly.}
-Report both headcount and review fraction. Losing a layout reduces the number of reviews under a percentage rule, whereas a fixed team can keep its original budget. Benchmark fusion against base-read scores before adding probes. Audit double-failure slot share before probing (24--46 vs.\ 2--7 on DocXPand S$\leftrightarrow$M) and stress-test blur and framing \emph{together} (sharp shifts miss a $-9.6$ to $-13.1$\,pp combined drop). We could not verify an independent physical mobile cohort among 19 sources screened (S14). Future benchmarks should link templates, physical copies, clips and frames.
+Report slots and review fraction. Dropping a layout can shrink the percentage budget even with unchanged staffing. Compare fusion with base scores. Audit double-failure slot share before probing (24--46 vs.\ 2--7 on DocXPand S$\leftrightarrow$M) and stress-test blur and framing \emph{together} (sharp shifts miss a $-9.6$ to $-13.1$\,pp combined drop). We could not verify an independent physical mobile cohort among 19 sources screened (S14). Future benchmarks should link templates, physical copies, clips and frames.
+
+\paragraph{Do review priorities travel?}
+With the same Small-to-Medium rule (S43), both policies caught 3/6 regressions in eight reviews on 897 CORD words, only two in common. Five regressions came from one receipt. In three reviews on 180 IDSpace fields, OldConf caught 0/7 and Joint T4 caught 1/7. IDNet Estonia had no changes in 200 fields. Neither receipts nor synthetic IDs validate physical ID capture. Both readers agreed on incorrect values for 27 CORD words and 41 IDSpace fields. Sample agreements too when testing absolute accuracy.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Decision-only gates missed four new errors beyond case. Required-field checks reduced extra transfer errors from 30 to one. At a fixed review count, allocating slots by layout reversed the entropy versus probing result. Confidence led on both full matched-vocabulary queues, but the reverse advantage was uncertain after excluding shared scenes. No tested fusion improved aggregate yield over the two base-read comparators. Compare normalized values, test combined capture faults and pin image transforms and tensor widths alongside model weights.
+Decision-only gates missed four new errors beyond case. Required-field checks reduced extra transfer errors from 30 to one. At a fixed review count, allocating slots by layout reversed the entropy versus probing result. Confidence led both ways on DocXPand, with an uncertain reverse lead after scene exclusion. No tested fusion improved aggregate yield over the two base-read comparators. Test combined faults and pin transforms and tensor widths alongside weights.
 
 \paragraph{Data and artifact availability.}
-Dataset and model terms govern redistribution. The anonymous record provides baseline materials. S40--S42 and the updated A6 report additional analyses separately. \mbox{\url{https://figshare.com/s/b390ba15b1eb5ce78a17}}.
+The baseline record excludes later S40--S43 and A6 updates. Dataset and model terms apply. \mbox{\url{https://figshare.com/s/b390ba15b1eb5ce78a17}}.
 
 \clearpage
 % Activate the class's two-column bibliography balancing on the last page.

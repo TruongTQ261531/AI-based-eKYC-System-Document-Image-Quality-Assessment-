@@ -30,9 +30,9 @@ def main():
         return subprocess.check_output(["pdftotext","-layout",f,"-"],text=True).rstrip().split("\f")
     main=pages(M/"Ekyc.pdf")
     supp=pages(M/"supplementary/supplementary_results_ekyc.pdf")
-    assert len(main)==12 and len(supp)==65 and "References" in main[10]
+    assert len(main)==12 and len(supp)==66 and "References" in main[10]
     assert all(t in main[9] for t in ("S42","206","4.00","37.18","https://figshare.com/s/b390ba15b1eb5ce78a17"))
-    text=supp[-1].replace("−","-")
+    text=supp[64].replace("−","-")
     assert all(t in text for t in ("S42.","83/1,568","8/9","7/33","206","495","250"))
     for info in [*r["grouping"].values(),*m["grouping"].values(),dict(paired=r["crossed"])]:
         if "design_effect" in info:

@@ -1,0 +1,28 @@
+name: Round 6 external validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  external:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned analysis dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils libseccomp2
+          python -m pip install -r reviewer_artifact_v12/requirements.lock
+      - name: Check frozen evidence and paired resampling without source access
+        run: |
+          sha256sum -c round6/SHA256SUMS
+          python -B round4/offline.py round6/verify.py
+          git diff --exit-code

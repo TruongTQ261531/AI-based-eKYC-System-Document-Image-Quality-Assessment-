@@ -5,11 +5,17 @@ How often does an OCR upgrade change a correct value while the application still
 **[Released Paper (v13)](manuscript_v13/Ekyc.pdf) · [Released Supplement (v13)](manuscript_v13/supplementary/supplementary_results_ekyc.pdf) · [Reviewer artifact](research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip) · [SHA-256](research/evidence_contract/rene_v13/artifact/SHA256SUMS)**  
 **[Unified Internal Candidate Paper](manuscript_unified/Ekyc.pdf) · [Unified Candidate Supplement](manuscript_unified/supplementary/supplementary_results_ekyc.pdf) · [Previous candidate ZIP (fb5a212)](manuscript_unified/artifact/reviewer_artifact_unified.zip) · [Previous ZIP checksum](manuscript_unified/artifact/SHA256SUMS) · [Factorial, S33c & Reverse Controls](antigravity_factorial/README.md)**
 
+## Round 6 candidate
+
+[Reproduce S43](round6/README.md) · [External results](round6/EXTERNAL_VALIDATION_REPORT.md) · [Measured costs](round6/RESULT_BY_DATASET.csv) · [Eligibility](round6/SOURCE_ELIGIBILITY.csv)
+
+At 20% review, OldConf and Joint T4 each found three of six CORD regressions. On IDSpace the counts were zero and one of seven. The IDNet Estonia sample had no disagreements. Receipts and synthetic originals extend the evaluation, while independent physical ID capture remains unverified. The hosted record and earlier archives are unchanged.
+
 ## Round 5 candidate
 
 [Reproduce S42](round5/README.md) · [Cluster results](round5/STATISTICAL_REPORT.md) · [Source eligibility](round5/SOURCE_ELIGIBILITY.csv)
 
-Under pooled 20% review, the Small to Medium recall gap varies with the resampling unit. Drawing both layouts and scenes gives a range spanning zero. The mobile comparison has regressions on just seven physical IDs. The external pilot remains on hold. Neither result establishes equivalence.
+Under pooled 20% review, the Small to Medium recall gap varies with the resampling unit. Drawing both layouts and scenes gives a range spanning zero. The mobile comparison has regressions on just seven physical IDs. The independent physical pilot remains on hold. Neither result establishes equivalence.
 
 ## Round 3 candidate
 

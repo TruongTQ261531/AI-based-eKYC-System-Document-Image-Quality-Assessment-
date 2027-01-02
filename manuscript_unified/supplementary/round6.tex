@@ -1,0 +1,26 @@
+\clearpage
+\section*{S43. Does the same review rule work on other documents?}
+\noindent\textbf{Exploratory transfer.} We fixed eligibility and the Small-to-Medium rule before scoring each sample. We rectified all eligible numeric, non-key words on the 100 CORD v2 test receipts from annotated quadrilaterals. On synthetic originals we used the annotated document number and expiry boxes, excluding attacks and portrait intersections. IDSpace supplied 90 eligible preview documents across nine country types. IDNet supplied 100 hash-ordered originals from one Estonian template after checking for duplicate images, synthetic profiles and numbers against the preview. The two generators can share layouts. Neither sample measures physical ID capture.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}\toprule
+Sample & Fields & Changed & Regressions & Fixes & Both wrong$^*$ & Same wrong & Reviews & Old only & Shared & Joint only & Old recall & Joint recall\\\midrule
+CORD v2 & 897 & 39 & 6 & 31 & 2 & 27 & 8 & 1 & 2 & 1 & 50.00\% & 50.00\%\\
+IDSpace & 180 & 17 & 7 & 5 & 5 & 41 & 3 & 0 & 0 & 1 & 0.00\% & 14.29\%\\
+IDNet EST & 200 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & --- & ---\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent $^*$Different readings, both incorrect. Identical incorrect readings cannot enter the review queue. A regression changes a correct reading to an incorrect one. Each policy reviews the nearest integer to 20\% of changes within a sample, averaging ties. No queue supports 68 reviews.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Sample & Documents with regressions & Old minus Joint (pp) & Valid draws & Paired 95\% range (pp) & Base wall / CPU (s) & Extra probes, wall / CPU (s)\\\midrule
+CORD v2 & 2/100 & 0.00 & 8,602 & suppressed & 128.78 / 128.53 & 1,014,\quad 73.35 / 73.26\\
+IDSpace & 7/90 & $-14.29$ & 9,510 & $[-57.14,+12.50]$ & 26.17 / 26.16 & 442,\quad 36.21 / 36.19\\
+IDNet EST & 0/100 & --- & 0 & undefined & 27.99 / 27.97 & 0,\quad 0.00 / 0.00\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Support and cost.} We reranked both policies in each of 10,000 paired document draws, first sampling country types for IDSpace. Draws without regressions lack a denominator. Below 95\% valid draws we withhold the range. Five CORD regressions came from one receipt. All seven IDSpace regressions came from three types. Drawing documents alone gave $[-50.00,+16.67]$\,pp for IDSpace. The ranges are diagnostic. Base time covers both reads after warm-up. Joint T4 added 13 evaluations per reader per change. Times are single-run process measurements excluding file access and ranking.
+
+\medskip
+\noindent\textbf{Sources and transformations.} CORD (Park et al., 2019, \url{https://huggingface.co/datasets/naver-clova-ix/cord-v2}), IDSpace (Xie et al., 2026, arXiv:2609.03052) and IDNet-2025 (\url{https://huggingface.co/cactuslab}). We cropped annotated fields and derived numeric scores under \url{https://creativecommons.org/licenses/by/4.0/}. The companion directory \texttt{round6/} records source revisions, selection rules, costs and paired scores.

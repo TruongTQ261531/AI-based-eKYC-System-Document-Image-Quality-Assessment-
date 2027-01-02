@@ -1,0 +1,51 @@
+{
+  "source": "IDNet-2025-EST",
+  "revision": "b1b8c7edf56a1cb35f3f001b06735e62b1643284",
+  "sha256": "bd4c6763707fba2bb64eb8d70b65916a5dcb31c7c7109796326cf412cf142ef6",
+  "documents": 5979,
+  "exclusions": {},
+  "candidates_checked": 100,
+  "dependencies": {
+    "identity.py": "bf920f7ed984ec26c2d5b68cc75d2b42e8db7c4df6da7821df79e3c0f87d1e74",
+    "idspace_pins.json": "c92b4b4e8069a92f9f1583fe04259fb094ac008b68c21e22d66f27d86157801a",
+    "EST_PROTOCOL.md": "b6c84926621e9ffe7689d5a72ee5b7b536ed02c8a067d3295338f8b4e1c08034",
+    "ID_PROTOCOL.md": "20be24c9fef48528c98205d7a536b0b08bd02e6bf9ff369a88dd0f7d72b10117"
+  },
+  "models": {
+    "S": {
+      "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634",
+      "keys_sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
+      "ordered_dictionary": "e41e95fa4e12cc4e971e2ec4ab32a205a700056bc8a46e0803cd3f59f4d93dcf"
+    },
+    "M": {
+      "sha256": "9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba",
+      "keys_sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
+      "ordered_dictionary": "e41e95fa4e12cc4e971e2ec4ab32a205a700056bc8a46e0803cd3f59f4d93dcf"
+    }
+  },
+  "roster_sha256": "890ad8d4d5a76aeeb12fbad92f55c333ae9fa0b595568c43f1c93b68b36bac43",
+  "eligible": 200,
+  "represented": 100,
+  "counts": {
+    "EST_number": 100,
+    "EST_expiry": 100
+  },
+  "code": {
+    "est.py": "4baf92cf0a830f790e042756db2557c9acc5d1c45f596cdd75593774bb3eec13",
+    "execute.py": "760d13cff495daeac6d22935d56a44098bed9a32dedadf243bd9de5e69a7dc56",
+    "cord.py": "9d6891eacbf946b02f63a66c5679f7602baeb0419a0ecaf18b1cbd04c1754f04",
+    "run.py": "5315b6c397bd2f0719b8d48abe2702f321307d1b2b2fda613bd49ad75fcd9d86",
+    "codh_core.py": "95e021aad252b18dd8388b73df6b3013580e26309e7997daababd6c0572d7929",
+    "PROTOCOL.md": "6696ee4ac3a45e33fd5962fbb7d2bd6f103f4a42ba8ca2678c1817b23c5abfc4"
+  },
+  "python": "3.12.14",
+  "opencv": "4.11.0",
+  "numpy": "2.3.5",
+  "ort": "1.22.1",
+  "rapidocr": "1.4.4",
+  "threads": 1,
+  "batch": 1,
+  "provider": "CPU",
+  "width": 320,
+  "height": 48
+}
