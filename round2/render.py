@@ -49,44 +49,24 @@ def interval(x):
 
 
 def render():
+    import csv
+    with (ROOT/"round7/matrix.csv").open() as f:
+        matrix=list(csv.DictReader(f))
     emit(r"""\clearpage
 \section*{S40. Which regressions survive a confidence screen?}
-\noindent\textbf{A. Comparison inventory.} Each line fixes a disagreement queue and a review allocation. Entries are regression hits at that budget, with expected hits for ties. S and M denote Small and Medium. C is incumbent confidence, E low incumbent entropy, J the product of incumbent confidence and one minus candidate confidence, and B the fitted RiskBlend adaptation. H probes the incumbent only. T2 and T4 probe both readers. G keeps the highest-confidence $\lceil Q/2\rceil$ before Joint T4. Dashes mark comparisons outside this inventory.""")
-    begin(
-        r"Queue & $Q$ & $R$ & $k$ & C & Other base-read scores & H2 & H4 & GRC5 & T2 & T4 & G & Paid $\leq$ C"
-    )
-    rows = table("ledger")
-    for i in range(1, 18):
-        entries = [r for r in rows if int(r["row"]) == i]
-        z = entries[0]
-        hits = {r["method"]: fmt(r["hits"]) for r in entries}
-        adj = " ".join(
-            b + " " + hits[a]
-            for a, b in [
-                ("J_CONF", "J"),
-                ("LowEnt", "E"),
-                ("RiskBlend", "B"),
-                ("Gini", "Gini"),
-            ]
-            if a in hits
-        )
-        paid = [x for x in entries if int(x["calls"])]
-        line(
-            label(z["queue"]),
-            z["Q"],
-            z["R"],
-            z["k"],
-            hits["OldConf"],
-            adj or "---",
-            *(
-                hits.get(m, "---")
-                for m in ["OldH_T2", "OldH_T4", "GRC5", "JointT2", "JointT4", "Gate50"]
-            ),
-            f"{sum(float(x['delta']) <= 0 for x in paid)}/{len(paid)}",
-        )
-    end()
-    emit(r"""\noindent We count 13 losses, 4 ties and 17 gains against C among the 34 comparisons requiring additional OCR. This selected inventory reuses fields across policies, directions and budgets. The 17 settings include the same 503 changes under three allocations (S39). Counts cannot be interpreted as independent replications or a population win rate. Payment means additional queries, with no monetary or latency conversion.
-
+\noindent\textbf{A. One pooled budget per direction.} We compare expected regression hits at $k=\mathrm{round}(Q/5)$, sharing ties uniformly. C ranks by incumbent confidence. H2/H4 probe the incumbent and T2/T4 probe both readers. GRC5 uses five views. G and L are the two screens in panel B. Dashes mean unavailable paired scores. The final columns compare Joint T4 alone with C.""")
+    for idx,block in enumerate([matrix[:7],matrix[7:]]):
+        if idx:
+            emit(r"\par\noindent\textbf{Paired perturbation controls.} These eight conditions reuse the same 33 physical IDs. Joint T4 loses once, ties twice and gains five times. We keep them outside the seven-direction total.")
+        begin(r"Queue & $Q$ & $R$ & $k$ & C & H2 & H4 & T2 & T4 & GRC5 & G & L & T4 $-$ C & Outcome")
+        for row in block:
+            diff=float(row["Joint4"])-float(row["OldConf"])
+            line(label(row["queue"]),row["Q"],row["R"],row["k"],
+                 *(fmt(row[m]) if row[m] else "---" for m in
+                   ("OldConf","H2","H4","Joint2","Joint4","GRC5","Gate50","S19c")),
+                 "$"+fmt(diff)+"$", "loss" if diff<0 else "gain" if diff>0 else "tie")
+        end()
+    emit(r"""\noindent\textbf{Counting rule.} Joint T4 retrieves fewer regressions on six of seven directions (142 vs.\ 174 summed hits). Small and Medium in reverse share a change set. Totals count occurrences across overlapping directions. Five queues support all four depth scores, giving 16 losses, zero ties and four gains in 20 comparisons. Adding the three available GRC5 comparisons gives 19 losses in 23. This retrospective inventory is descriptive. The two 99-slot allocations of the 503-change queue remain in S39 only as sensitivities. We do not pool screens or perturbations with the depth comparisons.
 \paragraph{Why a fixed budget matters.} Let $R_k,F_k,D_k$ count regressions, fixes and double failures reviewed. Because $R_k+F_k+D_k=k$, moving slots away from fixes helps only if double failures absorb fewer slots than were freed. At 68 reviews, T4 relative to C changes $(F_k,D_k)$ by $(-6,+22)$ forward and $(-29,+39)$ in reverse. The next panel traces individual hits through screening.""")
     emit(r"""\clearpage
 \section*{S40 (continued). Retention, overlap and query counts}

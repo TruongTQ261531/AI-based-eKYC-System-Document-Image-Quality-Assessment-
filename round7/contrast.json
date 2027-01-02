@@ -1,0 +1,78 @@
+{
+  "joint4": {
+    "n": 7,
+    "loss": 6,
+    "tie": 0,
+    "gain": 1
+  },
+  "joint_hits": 142.0,
+  "old_hits": 174.0,
+  "fixed": {
+    "n": 20,
+    "loss": 16,
+    "tie": 0,
+    "gain": 4
+  },
+  "fixed_plus_geo": {
+    "n": 23,
+    "loss": 19,
+    "tie": 0,
+    "gain": 4
+  },
+  "all_depths": {
+    "n": 24,
+    "loss": 20,
+    "tie": 0,
+    "gain": 4
+  },
+  "by_method": {
+    "H2": {
+      "n": 5,
+      "loss": 4,
+      "tie": 0,
+      "gain": 1
+    },
+    "H4": {
+      "n": 7,
+      "loss": 6,
+      "tie": 0,
+      "gain": 1
+    },
+    "Joint2": {
+      "n": 5,
+      "loss": 4,
+      "tie": 0,
+      "gain": 1
+    },
+    "Joint4": {
+      "n": 7,
+      "loss": 6,
+      "tie": 0,
+      "gain": 1
+    },
+    "GRC5": {
+      "n": 3,
+      "loss": 3,
+      "tie": 0,
+      "gain": 0
+    },
+    "Gate50": {
+      "n": 7,
+      "loss": 6,
+      "tie": 0,
+      "gain": 1
+    },
+    "S19c": {
+      "n": 7,
+      "loss": 5,
+      "tie": 1,
+      "gain": 1
+    }
+  },
+  "factorial_joint4": {
+    "n": 8,
+    "loss": 1,
+    "tie": 2,
+    "gain": 5
+  }
+}

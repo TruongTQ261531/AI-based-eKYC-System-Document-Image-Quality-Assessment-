@@ -1,0 +1,25 @@
+{
+  "MIDV_2020": {
+    "status": "BLOCKED_INPUT",
+    "stage": "audit-only",
+    "first_failure": "no roster matching the enrollment digest",
+    "also_missing": ["m20_metadata.json", "photo.tar", "templates.tar", "scan_upright.tar"],
+    "verified_capture_links": null
+  },
+  "calibration": {
+    "status": "BLOCKED_INPUT",
+    "missing": "blind 12-item aggregate with original-reference check",
+    "evidence": "available calibration forms identical to the blank template",
+    "retained_test_n": 36,
+    "combined_n": null
+  },
+  "S28": {
+    "status": "BLOCKED_INPUT",
+    "return_sha256": "b708ca4a0e6829fd4f8c7e7dd124a87de6e65c00092b6547a36c653cde557d5d",
+    "n": 3288,
+    "below_1e_minus_7": 3182,
+    "at_or_above": 106,
+    "numeric_only_distance_count": 0,
+    "percentiles": null
+  }
+}

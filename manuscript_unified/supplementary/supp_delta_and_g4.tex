@@ -85,6 +85,9 @@ Doc & S to M & 338 & 342 & 52 & 48 & 290 & 0.607 & 58 & 0.466 \\
 \bottomrule\end{tabular}\end{center}
 \noindent OpenCV 4.11 vs.\ 5.0 inverse warps on identical decoded arrays altered pixels on all 1,800 DocXPand crops (peak shift 6, channel mean 0.0879, total L1 7,929,208) and all 48 MIDV synthetic warps (peak shift 3, channel mean 0.0460, total L1 1,303,198).
 
+\par\medskip\noindent\textbf{Coordinate precision.} We took every 37th raster location on each of the same 1,800 fronts, retaining interior samples. Bilinear sampling with coordinates rounded to $1/32$ pixel reproduced all 2,424,360 sampled 4.11 channel values. Continuous coordinates reproduced 2,422,827 in 5.0. Of 203,013 differences, 202,187 matched both predictions. Holding OpenCV 5 \texttt{remap} fixed on full crops, snapping its float coordinates reduced channel mismatches against 4.11 from 7,513,914 to 642,420. This localizes a pixel mechanism. We did not attribute individual OCR flips or test affine warps.
+\par\medskip\noindent\textbf{Medium attention intervention.} Widening preserved the input prefix and appended normalized zeros. Decoding only the first 40 of 60 CTC steps left all 140 changes intact. In both attention blocks we biased logits for keys 41--60 by $-10{,}000$ before softmax at width 480. Relative to width 320, this restored 12 strings and introduced 23 changes (151 total). Another 17 changed to a third reading. Attention responds to width, but masking alone fails to recover the baseline. Other receptive-field and boundary effects remain possible. We did not remeasure T4 under masking.
+
 \clearpage
 \section*{A4. Separating clipping from layout exclusion}
 \begin{center}\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}llrrrrrrr@{}}\toprule
@@ -174,4 +177,4 @@ EasyOCR & 0.07040 & 0.88723 & 12.603$\times$ \\
 Tesseract 5.5.0 & 0.25041 & 2.36810 & 9.457$\times$ \\
 \bottomrule\end{tabular}\end{center}
 
-\par\medskip\noindent\textbf{Remaining unexecuted or excluded items.} (1) \textbf{Single-lane CPU timing blocks 3--4:} two same-session blocks remain unverified; S35 therefore serves as the primary completed CPU timing evidence. (2) \textbf{Separate external MIDV-2020 local re-scoring kit (\texttt{antigravity\_delta/local/midv.py}):} not executed (requires licensed local MIDV-2020 archives); completing the separate MIDV-500/2019 factorial (S37) does not satisfy this kit. (3) \textbf{12-item human calibration aggregate:} absent from the archive and excluded from inter-annotator agreement statistics.
+\par\medskip\noindent\textbf{Remaining unexecuted or excluded items.} (1) \textbf{Single-lane CPU timing blocks 3--4:} two same-session blocks remain unverified; S35 therefore serves as the primary completed CPU timing evidence. (2) \textbf{Separate external MIDV-2020 local re-scoring kit (\texttt{antigravity\_delta/local/midv.py}):} preflight stopped at the missing hash-matched roster, before OCR; completing the separate MIDV-500/2019 factorial (S37) does not satisfy this kit. (3) \textbf{12-item human calibration aggregate:} absent from the archive and excluded from inter-annotator agreement statistics.

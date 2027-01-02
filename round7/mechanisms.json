@@ -1,0 +1,31 @@
+{
+  "projection": {
+    "sample_channels": 2424360,
+    "changed": 203013,
+    "grid_old": 2424360,
+    "grid_new": 2221347,
+    "continuous_old": 2221379,
+    "continuous_new": 2422827,
+    "both_match_changed": 202187
+  },
+  "remap": {
+    "old_vs_new": 7513841,
+    "old_vs_float": 7513914,
+    "old_vs_snap": 642420,
+    "new_vs_float": 53914,
+    "new_vs_snap": 7514487,
+    "all_channels": 90171972
+  },
+  "crops_improved": 1800,
+  "attention": {
+    "original_flips": 140,
+    "masked_flips": 151,
+    "mask_changes": 52,
+    "restored": 12,
+    "introduced": 23,
+    "different_again": 17,
+    "first40_flips": 140,
+    "wide_suffix_changes": 0,
+    "masked_first40_flips": 150
+  }
+}

@@ -5,6 +5,12 @@ How often does an OCR upgrade change a correct value while the application still
 **[Released Paper (v13)](manuscript_v13/Ekyc.pdf) · [Released Supplement (v13)](manuscript_v13/supplementary/supplementary_results_ekyc.pdf) · [Reviewer artifact](research/evidence_contract/rene_v13/artifact/reviewer_artifact_v13.zip) · [SHA-256](research/evidence_contract/rene_v13/artifact/SHA256SUMS)**  
 **[Unified Internal Candidate Paper](manuscript_unified/Ekyc.pdf) · [Unified Candidate Supplement](manuscript_unified/supplementary/supplementary_results_ekyc.pdf) · [Previous candidate ZIP (fb5a212)](manuscript_unified/artifact/reviewer_artifact_unified.zip) · [Previous ZIP checksum](manuscript_unified/artifact/SHA256SUMS) · [Factorial, S33c & Reverse Controls](antigravity_factorial/README.md)**
 
+## Round 7 methodological checks
+
+[Revised S40A](round7/matrix.csv) · [Mechanism checks](round7/mechanisms.json) · [Replay and limitations](round7/README.md)
+
+At one pooled budget per direction, Joint T4 retrieves fewer regressions than incumbent confidence on six of seven overlapping directions. The updated A3 tests subpixel precision and attention masking directly.
+
 ## Round 6 candidate
 
 [Reproduce S43](round6/README.md) · [External results](round6/EXTERNAL_VALIDATION_REPORT.md) · [Measured costs](round6/RESULT_BY_DATASET.csv) · [Eligibility](round6/SOURCE_ELIGIBILITY.csv)
