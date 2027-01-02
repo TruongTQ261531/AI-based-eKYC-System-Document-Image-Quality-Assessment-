@@ -1,0 +1,25 @@
+test_cap (__main__.Mapping.test_cap) ... ok
+test_gate (__main__.Mapping.test_gate) ... ok
+test_geometry (__main__.Mapping.test_geometry) ... ok
+test_boundary_tie (__main__.Stats.test_boundary_tie) ... ok
+test_crossed (__main__.Stats.test_crossed) ... ok
+test_dependence (__main__.Stats.test_dependence) ... ok
+test_no_leak (__main__.Stats.test_no_leak) ... ok
+test_sparse (__main__.Stats.test_sparse) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.037s
+
+OK
+test_bounded (__main__.Gate.test_bounded) ... ok
+test_change (__main__.Gate.test_change) ... ok
+test_classic (__main__.Gate.test_classic) ... ok
+test_local_header_forgery (__main__.Gate.test_local_header_forgery) ... ok
+test_no_full_or_invalid_range (__main__.Gate.test_no_full_or_invalid_range) ... ok
+test_zip64 (__main__.Gate.test_zip64) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK
+PASS S42, locked caches, 10000 draws per grouping, no pilot claim

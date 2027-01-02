@@ -61,7 +61,7 @@ def papers():
         ),
         (
             supp / "supplementary_results_ekyc.pdf",
-            64,
+            65,
             [
                 "0.1438",
                 "0.0886",
@@ -84,12 +84,13 @@ def papers():
             .rstrip()
             .split("\f")
         )
-        section = pages[:10] if n == 12 else pages[-3:]
-        if n == 64:
+        section = pages[:10] if n == 12 else pages[61:64]
+        if n == 65:
+            assert "S42." in pages[64]
             assert all("S41" in p for p in section)
         for token in tokens:
             assert token in "".join(section), token
-    print("PASS paper 10+2, supplement 64, S40/S41, anonymous URL and metadata")
+    print("PASS paper 10+2, supplement 65, S40/S41, anonymous URL and metadata")
 
 
 def checks():

@@ -201,7 +201,7 @@ def render():
         )
     end()
     put(
-        r"""\noindent Fewer than two events count as no rejection. The simulation counts a nonzero estimate with zero estimated SE as a rejection, a concern in sparse cells. We propose a minimum of 304 independent templates and a contingency of 450, with a new design calculation if incidence is sparse. The adverse scenario misses 80\% at both sizes. These projections add no observed documents or external validation."""
+        r"""\noindent Fewer than two events count as no rejection. The simulation counts a nonzero estimate with zero estimated SE as a rejection, a concern in sparse cells. The 304 and 450 template scenarios illustrate sensitivity to assumptions. Neither is a locked sample size. The adverse scenario misses 80\% at both sizes. These projections add no observed documents or external validation."""
     )
     return "\n".join(pages) + "\n"
 

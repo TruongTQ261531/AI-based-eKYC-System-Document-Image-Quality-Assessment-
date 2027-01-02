@@ -1,0 +1,33 @@
+{
+  "baseline": "18f874f5e11683138f13a8c99cd8b39c89dad914",
+  "external_pilot": "BLOCKED_INPUT",
+  "confirmatory_power": "BLOCKED_INPUT",
+  "external_ocr_runs": 0,
+  "midv_up": {
+    "url": "https://zenodo.org/records/18775324/files/dataset.zip?download=1",
+    "status": 403,
+    "range_requested": "bytes=-22",
+    "requests": 1,
+    "body_bytes_consumed": 0,
+    "outcome": "HTTP range unavailable"
+  },
+  "fantasy_open_metadata_http": 403,
+  "restricted_access": false,
+  "scope": "https://conf.researchr.org/track/ease-2027/ease-2027-reproducibility-and-negative-results",
+  "metadata_sha256": {
+    "cfp": "edefd0447fc54098e55cf5a337b03fc613f901f073a81b046793d83b3b1a8cef",
+    "lait": "c31b34fef636b059eacd8479ca28e42557cf1374a3acab994281803bb4846721",
+    "scan": "2aeeb752d8c50ae675366e4d2e2bc6c56c19f1c2f1e85e5172fe761cbd51a9d5",
+    "id": "f0c2829c2c72b2d17bad101d7a3bea659bdda87f3dca57053b9cb9d3aaa63829",
+    "more": "8680253de10744763e3aff3ba2071faf7bbf10b32e42b06cce355e269264da6a"
+  },
+  "source_queries": {
+    "lait": "MIDV-LAIT",
+    "id": "identity card dataset smartphone",
+    "scan": "identity document dataset recognition",
+    "more": "mock identity document OCR dataset"
+  },
+  "pilot_protocol_sha256": "4e5798b5f409dd6ae3352f6cfe61d15638cb1d6839af8d80b8e1b1bb39658594",
+  "measurements": "CLUSTER_DEPENDENCE.json",
+  "historical_replay": "round4/receipts/clean-room.log"
+}

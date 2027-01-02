@@ -1,0 +1,32 @@
+\clearpage
+\section*{S42. How many clusters support the review comparison?}
+\noindent\textbf{Retrospective sensitivity.}
+Small to Medium, using the same frozen scores as S37--S39. No new training, perturbations or OCR. We take just the original C00 view on mobile. Its six field observations per physical ID come from separate clips and need not show the same field. A repeated background scene on DocXPand need not represent a repeated identity. We cannot estimate within-person correlation for independent users from either source.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Sample & Fields & Changes & Regressions & Fixes & Both wrong$^*$ & Reviews & Shared hits & OldConf only & Joint T4 only\\\midrule
+DocXPand & 1,800 & 338 & 83 (4.61\%) & 77 & 178 (52.66\%) & 68 & 23 & 25 & 9\\
+Mobile C00 & 198 & 47 & 8 (4.04\%) & 7 & 32 (68.09\%) & 9 & 4 & 2 & 2\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent $^*$Among disagreements only. Regression percentages use all fields. The two policies each retrieved six of eight mobile regressions, but only four in common. Expected hits average over ties independently for each policy. The pooled queue is reranked in every draw. The primary descriptive contrast below is OldConf minus Joint T4 recall, in percentage points.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Resampling unit & Event clusters / total & Max events & Design effect & Equivalent fields & Observed gap & 20\% range & Fixed 68 range\\\midrule
+Scene & 83/1,568 & 1 & 0.99 & 1,814 & 19.28 & [7.69, 29.49] & [7.59, 29.41]\\
+Layout & 8/9 & 23 & 6.04 & 298 & 19.28 & [0.00, 29.41] & [3.82, 28.77]\\
+Layout and scene & --- & --- & --- & --- & 19.28 & [$-4.00$, 37.18] & [$-2.67$, 37.52]\\
+Mobile physical ID & 7/33 & 2 & 1.08 & 184 & 0.00 & [$-50.00$, 42.86] & Infeasible\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Incidence and precision.}
+For $N$ fields, regression fraction $p$ and $G$ clusters with counts $(r_g,n_g)$, divide $G\sum_g(r_g-n_gp)^2/[(G-1)N^2]$ by the independent-field estimate $p(1-p)/(N-1)$. Equivalent fields are $N$ divided by this ratio, rounded, with no cap. This describes precision for incidence only. It neither counts independent regressions nor estimates power for ranked recall. One of 495 same-ID mobile field pairs had two regressions. Among 250 pairs sharing a synthetic scene none did. The layout grouping puts 23 of 83 regressions on one design.
+
+\medskip\noindent\textbf{Budget and dependence.}
+Each row uses 10,000 paired draws with replacement, including clusters with zero changes. The percentage budget rounds the number of disagreements divided by five to the nearest integer. Fixed 68 applies only where feasible. For DocXPand, 206 scenes span multiple layouts. To vary both sources of composition, draw layout and scene multiplicities independently and give each observed field their product. This retains the observed intersections without inventing new fields. The crossed resampling can inflate variance for sparse intersections. It is a stress test, not an estimate for unseen designs. Single-axis rows condition on the other observed dimension. Seeds are 20270501 for scene or physical ID, 20270502 for layout and 20270503 for both. S38 uses a different draw stream.
+
+\medskip\noindent\textbf{Interpretation.}
+Ranges are pointwise 2.5th and 97.5th percentiles over valid draws. Four mobile draws lacked events and four crossed draws could not fill 68 reviews. Other cells retained all draws. Only nine synthetic layouts and seven event-bearing physical IDs support these diagnostics. The crossed range includes zero. Its lower endpoint exceeds $-10$ pp, but this retrospective comparison cannot establish noninferiority. The mobile range includes substantial gains for either ranking. Neither sample supports an equivalence claim. A future design must distinguish layout coverage from the number of reviewed fields.

@@ -1,6 +1,8 @@
+See [Round 5](../round5/README.md) for the current S42 addendum and candidate build. The supplement now spans 65 pages.
+
 # Unified Internal Candidate Manuscript (EASE 2027 RENE)
 
-**[Unified Manuscript Candidate (12 pages: 10-page body + 2-page references only)](Ekyc.pdf) · [Unified Supplementary Results (64 pages, S1–S41, H1–H14, A1–A6)](supplementary/supplementary_results_ekyc.pdf) · [Earlier archive (fb5a212)](artifact/reviewer_artifact_unified.zip) · [SHA-256](artifact/SHA256SUMS)**
+**[Unified Manuscript Candidate (12 pages: 10-page body + 2-page references only)](Ekyc.pdf) · [Unified Supplementary Results (65 pages, S1–S42, H1–H14, A1–A6)](supplementary/supplementary_results_ekyc.pdf) · [Earlier archive (fb5a212)](artifact/reviewer_artifact_unified.zip) · [SHA-256](artifact/SHA256SUMS)**
 
 ## Purpose and Release Boundary
 
